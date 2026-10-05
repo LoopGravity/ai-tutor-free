@@ -1,0 +1,321 @@
+[
+  {
+    "id": "attention",
+    "title": "Attention (QKV)",
+    "trackHints": [
+      "shared",
+      "engineer",
+      "inference"
+    ],
+    "summary": "Attention lets each token weigh others; QKV is the mechanism.",
+    "body": "Self-attention builds three projections from each token: Query (what am I looking for?), Key (what do I contain?), Value (what do I pass along?). Compatibility scores are QK^T / sqrt(d), softmaxed into weights, then applied to V. Multi-head attention runs this in parallel subspaces. Modern LLMs often use GQA/MQA to shrink KV memory.\n\nWorked micro-example: two tokens, d=2. Suppose Q=[1,0], K_rows=[[1,0],[0,1]], then scores before softmax are [1, 0] (scaled). Softmax \u2248 [0.73, 0.27], so the output leans on the first value vector. That weighted mix is the new representation.\n\nCommon mistakes: treating attention weights as human-interpretable 'explanations' always; ignoring that causal masks zero out future tokens in decoders; forgetting KV cache exists so decode does not recompute full QK each step.\n\nIn systems: attention dominates prefill FLOPs and KV dominates decode memory \u2014 the root of almost every inference optimization.",
+    "mermaid": "flowchart LR\n  X[Token embeddings] --> Q[Q proj]\n  X --> K[K proj]\n  X --> V[V proj]\n  Q --> S[Scores QK\u1d40/\u221ad]\n  K --> S\n  S --> SM[Softmax + mask]\n  SM --> O[Weighted sum of V]\n  V --> O",
+    "example": "d=64, seq=1024, batch=8 \u2192 attention score matrix per head is 1024\u00d71024; FlashAttention avoids materializing it fully in HBM."
+  },
+  {
+    "id": "kv-cache",
+    "title": "KV Cache",
+    "trackHints": [
+      "inference",
+      "shared"
+    ],
+    "summary": "Store past keys/values so decode does not re-prefill history.",
+    "body": "During autoregressive decode, each new token must attend to all previous tokens. Recomputing K and V for the entire history every step would redo prefill-sized work repeatedly. The KV cache stores those tensors layer by layer and appends one slice per new token.\n\nMemory scales roughly with: layers \u00d7 KV heads \u00d7 head_dim \u00d7 sequence \u00d7 batch \u00d7 bytes_per_elem \u00d7 2 (K and V). GQA reduces KV heads; quantization shrinks bytes; paged layouts reduce fragmentation.\n\nNumeric sketch: 32 layers, 8 KV heads, dim 128, seq 8192, batch 16, FP16: 32\u00d78\u00d7128\u00d78192\u00d716\u00d72\u00d72 bytes \u2248 32GB order-of-magnitude \u2014 why 8k contexts at batch 16 blow past a 24GB card even before weights.\n\nCommon mistakes: sizing GPUs for weights only; setting max sequence absurdly high 'just in case' and reserving empty pages; forgetting chat templates and tool traces count toward sequence.",
+    "mermaid": "sequenceDiagram\n  participant P as Prefill\n  participant C as KV Cache\n  participant D as Decode\n  P->>C: Write K/V for all prompt tokens\n  loop each new token\n    D->>C: Read past K/V\n    D->>C: Append new K/V\n  end",
+    "example": "If TTFT is fine but tokens/s collapses as chat grows, suspect KV bandwidth/capacity, not 'the model got dumber'."
+  },
+  {
+    "id": "paged-attention",
+    "title": "PagedAttention",
+    "trackHints": [
+      "inference"
+    ],
+    "summary": "Virtual-memory style paging for KV blocks to cut fragmentation.",
+    "body": "Classic serving reserved a contiguous KV slab per sequence at max length \u2014 huge waste and fragmentation when sequences finish at different times. PagedAttention (vLLM) splits KV into fixed-size blocks mapped by a block table, like OS virtual memory pages.\n\nEffects: higher packing, practical continuous batching, sharing blocks for identical prefixes. The scheduler allocates/frees blocks as sequences arrive and complete.\n\nCommon mistakes: confusing PagedAttention (memory layout) with FlashAttention (kernel math) \u2014 they compose; assuming paging removes the need to size total KV bytes; ignoring that very small blocks add map overhead.\n\nIn practice: tune block size and max batched tokens; watch KV utilization metrics, not only GPU util%.",
+    "mermaid": "flowchart TB\n  S1[Seq A tokens] --> B1[Block 3]\n  S1 --> B2[Block 7]\n  S2[Seq B tokens] --> B3[Block 1]\n  S2 --> B2\n  BT[Block table] --> B1\n  BT --> B2\n  BT --> B3\n  GPU[GPU KV pool] --- B1\n  GPU --- B2\n  GPU --- B3",
+    "example": "Two chat sessions sharing a long system prompt can point at the same early KV blocks when prefix caching is enabled."
+  },
+  {
+    "id": "batching",
+    "title": "Continuous Batching",
+    "trackHints": [
+      "inference"
+    ],
+    "summary": "Let finished sequences leave the batch immediately; admit new ones.",
+    "body": "Static batching waits for every sequence in a batch to finish \u2014 short chats wait on long ones. Continuous (iteration-level / in-flight) batching runs a decode step across currently active sequences, drops completed ones, and inserts waiting ones.\n\nChunked prefill inserts pieces of new prompts without stalling all decodes forever. Priorities and fairness policies decide who enters next.\n\nCommon mistakes: chasing max throughput until p99 TBT violates product SLOs; disabling continuous batching 'for simplicity' in production; ignoring that speculation dynamics change with batch size.\n\nMetric to love: goodput under SLO, not peak tokens/s on a synthetic blast.",
+    "mermaid": "flowchart LR\n  Q[Wait queue] -->|admit| B[Active batch]\n  B -->|decode step| B\n  B -->|finished| Out[Responses]\n  B -->|still active| B",
+    "example": "Batch of 32 where 30 finish at 50 tokens and 2 run to 1000: static wastes cycles; continuous refills with new short jobs."
+  },
+  {
+    "id": "quantization",
+    "title": "Quantization for Inference",
+    "trackHints": [
+      "inference",
+      "engineer"
+    ],
+    "summary": "Fewer bits per weight/KV \u2192 more batch or longer context.",
+    "body": "Quantization stores weights (and sometimes KV/activations) in fewer bits: FP8, INT8, INT4 with methods like GPTQ/AWQ, or GGUF variants for llama.cpp. Calibration limits accuracy loss. The serving win is usually memory: larger batch, longer context, or fitting a bigger model.\n\nQuality is task-specific. Math and brittle tool JSON can degrade before chit-chat does. Mixed schemes (heavy layers left richer) are common.\n\nCommon mistakes: declaring victory from a leaderboard delta of 0.2% without domain evals; quantizing a tiny classifier that was already tiny; forgetting tokenizer/chat template issues while blaming INT4.\n\nAlways A/B on your golden set and watch tool-call validity rates.",
+    "mermaid": "flowchart TB\n  BF16[BF16 weights] --> CAL[Calibration]\n  CAL --> Q4[INT4/FP8 weights]\n  Q4 --> FIT[Fits more batch/context]\n  FIT --> EVAL[Task eval gate]",
+    "example": "A 70B FP16 model ~140GB weights; 4-bit ~35GB-class footprint \u2014 suddenly one 80GB H100 can hold weights and still have room for KV."
+  },
+  {
+    "id": "speculative",
+    "title": "Speculative Decoding",
+    "trackHints": [
+      "inference"
+    ],
+    "summary": "Draft many tokens, verify in one target forward when lucky.",
+    "body": "A cheap draft proposes \u03c4 tokens; the target model verifies them in parallel against its distribution; accept a prefix and sample one fresh token on rejection. Variants: smaller draft models, EAGLE/Medusa heads, n-gram lookup, multi-token prediction.\n\nSpeedup \u2248 acceptance-dependent and collapses when the batch is already compute-bound. Acceptance varies by domain and position.\n\nCommon mistakes: enabling speculation on saturated high-batch servers; not measuring quality parity; ignoring verifier overhead.\n\nBenchmark at the batch sizes you actually run.",
+    "mermaid": "sequenceDiagram\n  participant D as Draft\n  participant T as Target\n  D->>T: Propose tokens t1..t\u03c4\n  T->>T: Verify in one forward\n  alt accept k tokens\n    T-->>D: Advance k\n  else reject\n    T-->>D: Keep prefix, resample\n  end",
+    "example": "If mean accepted length is 2.5 and verifier cost is ~1 target forward, wall-clock decode can approach ~2\u00d7 when memory-bound."
+  },
+  {
+    "id": "prefill-decode",
+    "title": "Prefill vs Decode",
+    "trackHints": [
+      "inference"
+    ],
+    "summary": "Two phases, two bottlenecks, two optimization stories.",
+    "body": "Prefill ingests the prompt: heavy matmuls, high compute utilization, sets TTFT. Decode emits tokens one-by-one: reads weights/KV, low arithmetic intensity, sets TBT/ITL.\n\nOptimizations differ: for prefill \u2014 chunking, parallelization, disaggregation; for decode \u2014 KV paging, quant, speculation, larger batches of active sequences.\n\nCommon mistakes: one knobs-for-everything mentality; reporting tokens/s without stating ISL/OSL; blaming the model for TTFT when the prompt is 100k tokens stuffed needlessly.\n\nArchitecture choice: co-locate vs P/D disaggregate depends on traffic shape.",
+    "mermaid": "flowchart TB\n  Prompt --> Prefill[Prefill: compute-bound]\n  Prefill --> KV[Fill KV cache]\n  KV --> Decode[Decode: memory-bound loop]\n  Decode -->|token| User",
+    "example": "Same GPU: short FAQ traffic loves decode batching; long-document ingest loves prefill capacity \u2014 they fight when co-located."
+  },
+  {
+    "id": "pd-disagg",
+    "title": "Prefill/Decode Disaggregation",
+    "trackHints": [
+      "inference",
+      "infra"
+    ],
+    "summary": "Separate GPU pools for prefill and decode; ship KV between them.",
+    "body": "Disaggregation assigns prefill and decode to different replicas (possibly different parallelism). A proxy runs prefill, transfers KV, then decode continues. Planners rate-match pool sizes to SLOs. Bidirectional KV helps multi-turn so history is not recomputed blindly.\n\nWorth it for long ISL + strict TBT. Overkill for short symmetric chat.\n\nCommon mistakes: ignoring transfer bandwidth; static 50/50 pools; no fallback to co-located mode.\n\nWatch TTFT, TBT, transfer latency, and queue times separately.",
+    "mermaid": "flowchart LR\n  C[Client] --> X[Proxy]\n  X --> P[Prefill pool]\n  P -->|KV transfer| D[Decode pool]\n  D --> X --> C",
+    "example": "vLLM's 2026 disagg guide: prefill with max_tokens=1 + remote decode params, then decode pulls KV before generating."
+  },
+  {
+    "id": "parallelism",
+    "title": "Tensor / Pipeline / Expert Parallelism",
+    "trackHints": [
+      "inference",
+      "infra"
+    ],
+    "summary": "How to slice a model across GPUs.",
+    "body": "Tensor parallel (TP) shards matmuls within a layer \u2014 needs high-bandwidth links (NVLink). Pipeline parallel (PP) assigns layer stages to devices \u2014 sensitive to bubbles. Expert parallel (EP) places MoE experts on devices \u2014 needs load balance. Sequence/context parallel shards long sequence dimensions.\n\nCombine carefully: more parallel is not always faster once communication dominates.\n\nCommon mistakes: TP across nodes on weak Ethernet; EP without monitoring imbalance; PP with tiny microbatches.\n\nBring-up includes NCCL all-reduce bandwidth tests.",
+    "mermaid": "flowchart TB\n  M[Model] --> TP[TP: shard within layer]\n  M --> PP[PP: shard by layer stages]\n  M --> EP[EP: shard MoE experts]\n  TP --> FAB[Fast interconnect]\n  EP --> FAB",
+    "example": "70B TP=4 on a NVLink node can beat TP=8 across poorly connected nodes."
+  },
+  {
+    "id": "rag-pipeline",
+    "title": "RAG Pipeline",
+    "trackHints": [
+      "engineer",
+      "architect"
+    ],
+    "summary": "Retrieve evidence, then generate with citations \u2014 and evaluate both stages.",
+    "body": "Index documents (parse, chunk, embed, metadata/ACL). At query time: rewrite, hybrid retrieve (BM25+dense), rerank, build a prompt with evidence, generate, cite, refuse if unsupported. Failures hide in retrieval OR generation \u2014 measure separately.\n\nGraph/structured indexes help relational questions. Injection via malicious docs is a security issue, not only a quality one.\n\nCommon mistakes: one chunk size for all corpora; no ACL filters; stuffing 50 chunks 'to be safe.'\n\nGolden rule: if retrieval@k is bad, stop fine-tuning the generator.",
+    "mermaid": "flowchart LR\n  D[Docs] --> I[Chunk+Embed+Index]\n  Q[Query] --> R[Hybrid retrieve]\n  I --> R\n  R --> RR[Rerank]\n  RR --> G[Generate+cite]\n  G --> A[Answer or refuse]",
+    "example": "If answer is wrong but top-5 passages lack the fact, fix chunking/metadata before prompt poetry."
+  },
+  {
+    "id": "agent-loop",
+    "title": "Agent Loop & Harness",
+    "trackHints": [
+      "agentic",
+      "engineer"
+    ],
+    "summary": "The control plane that turns a model into a worker.",
+    "body": "Loop: observe state \u2192 model decides \u2192 maybe call tools \u2192 validate \u2192 update state \u2192 stop when budgets/conditions hit. The harness adds middleware: schema checks, redaction, approvals, compaction, checkpoints, traces.\n\nSame weights in a toy while-loop versus Claude Code/Codex-like harness behave differently because the control plane differs.\n\nCommon mistakes: no max steps; trusting tool output as system; evaluating only final text.\n\nInvest in harness tests equal to model prompts.",
+    "mermaid": "flowchart TB\n  S[State] --> M[Model]\n  M -->|tool call| V[Validate+policy]\n  V --> T[Tool sandbox]\n  T --> S\n  M -->|final| Stop[Stop conditions]\n  Stop --> Out[Result+trace]",
+    "example": "A payment tool requires human approval middleware even if the model is 'sure'."
+  },
+  {
+    "id": "tool-calling",
+    "title": "Tool Calling",
+    "trackHints": [
+      "engineer",
+      "agentic"
+    ],
+    "summary": "Structured functions the model can request; your code executes.",
+    "body": "The model emits a typed call (name + arguments). Your runtime validates against JSON Schema, executes, and returns a tool message. Parallel calls and repair turns are normal. Side effects must be classified and gated.\n\nDesign fewer task-oriented tools. Descriptions are UX for the model.\n\nCommon mistakes: huge CRUD mirrors; executing before validation; feeding stack traces with secrets back into context.\n\nTreat tool results as untrusted input (injection).",
+    "mermaid": "sequenceDiagram\n  participant U as User\n  participant M as Model\n  participant R as Runtime\n  U->>M: Goal\n  M->>R: tool(name,args)\n  R->>R: schema validate\n  R->>R: execute\n  R->>M: tool result\n  M->>U: answer",
+    "example": "get_order_status(order_id) beats list_orders+filter_orders+get_order_by_id spaghetti."
+  },
+  {
+    "id": "mcp",
+    "title": "Model Context Protocol (MCP)",
+    "trackHints": [
+      "agentic",
+      "architect"
+    ],
+    "summary": "Standard way for hosts to connect to tool/data servers.",
+    "body": "MCP defines hosts, clients, and servers exposing tools, resources, and prompts. It is primarily vertical (agent\u2194tools/data), not a full agent mesh. Gateways add OAuth, rate limits, audit, and manifest pinning against rug-pulls.\n\nSecurity: scoped tokens, egress allowlists, treat tool output as untrusted, review third-party servers like dependencies.\n\nCommon mistakes: equating MCP with multi-agent chat; granting one fat token to all servers.\n\nPin manifests and least-privilege credentials.",
+    "mermaid": "flowchart LR\n  H[Host app] --> C[MCP client]\n  C --> G[Gateway policy]\n  G --> S1[MCP server: tickets]\n  G --> S2[MCP server: docs]",
+    "example": "Cursor/Claude-like hosts attach many MCP servers; your enterprise gateway should sit in the middle."
+  },
+  {
+    "id": "evals",
+    "title": "Evals that Gate Shipping",
+    "trackHints": [
+      "engineer",
+      "shared",
+      "agentic"
+    ],
+    "summary": "Golden sets + process metrics + CI \u2014 or you are guessing.",
+    "body": "Offline suites catch regressions; online sampling catches drift. Split capability/safety/cost. For agents, score trajectories (tool choice) not only finals. LLM-as-judge needs calibration. Contamination inflates scores.\n\nPut evals in CI for critical paths. Track flaky tests.\n\nCommon mistakes: demos before twenty labeled cases; changing model and prompt simultaneously; optimizing the judge until it agrees.\n\nShip the harness on day one.",
+    "mermaid": "flowchart TB\n  P[PR change] --> E[Eval suite]\n  E -->|pass| Prod[Deploy]\n  E -->|fail| Fix[Fix prompt/tools/model]\n  Prod --> S[Sample prod failures]\n  S --> Gold[Grow golden set]",
+    "example": "Block merge if tool-success drops >3% or $/task rises >10% on the critical suite."
+  },
+  {
+    "id": "rlhf-dpo-grpo",
+    "title": "RLHF, DPO, and GRPO",
+    "trackHints": [
+      "engineer",
+      "agentic"
+    ],
+    "summary": "Post-training that aligns behavior with feedback \u2014 and can be hacked.",
+    "body": "SFT teaches format. Preference methods (RLHF with a reward model, or DPO-like objectives) steer choices. GRPO and env-based RL optimize from group-relative or environment rewards \u2014 powerful for tools if you capture real tokens/logprobs through the harness.\n\nReward hacking is the default failure: agents optimize the proxy. Harness overfitting is next: skills that do not transfer.\n\nCommon mistakes: RL to fix a schema bug; rewarding 'submitted'; training in one harness only.\n\nDefine reward on true outcomes; keep held-out envs.",
+    "mermaid": "flowchart LR\n  SFT[SFT] --> Pref[Preference / RL]\n  Pref --> Pol[Policy]\n  Env[Env rewards] --> Pref\n  Pref -->|hack risk| Audit[Eval + red team]",
+    "example": "If reward = 'file exists', agents touch empty files; require tests passed instead."
+  },
+  {
+    "id": "lora",
+    "title": "LoRA Family",
+    "trackHints": [
+      "engineer",
+      "inference"
+    ],
+    "summary": "Low-rank adapters specialize a base without full fine-tunes.",
+    "body": "LoRA learns small rank-r updates beside frozen weights. QLoRA quantizes the base to fit tuning on smaller GPUs. Variants (DoRA etc.) tweak how updates apply. Serving can hot-swap many LoRAs on one engine.\n\nData quality beats rank folklore. Evaluate forgetting and tool validity.\n\nCommon mistakes: LoRA to fix retrieval; no license check on data; loading infinite cold adapters into HBM.\n\nVersion adapters like services.",
+    "mermaid": "flowchart TB\n  B[Base weights frozen] --> Y[Output]\n  A[Adapter A \u0394W] --> Y\n  C[Adapter B \u0394W] --> Y\n  R[Router] --> A\n  R --> C",
+    "example": "One 70B base + 20 customer LoRAs can beat 20 full fine-tunes on cost \u2014 if routing and evals are solid."
+  },
+  {
+    "id": "gpu-memory",
+    "title": "GPU Memory Hierarchy",
+    "trackHints": [
+      "inference",
+      "infra"
+    ],
+    "summary": "HBM vs on-chip; bandwidth is the decode story.",
+    "body": "Tensor Cores crunch fast, but decode is often limited by HBM bandwidth moving weights/KV. L2 and shared memory matter for kernel authors (FlashAttention tiles). Capacity limits batch and context; bandwidth limits tokens/s.\n\nMIG partitions capacity; it does not create bandwidth magic.\n\nCommon mistakes: reading only SM% util; buying capacity without checking interconnect for TP.\n\nRoofline thinking: is the op compute- or memory-bound?",
+    "mermaid": "flowchart TB\n  HBM[HBM high capacity] --> L2[L2 cache]\n  L2 --> SM[SM registers/shared mem]\n  SM --> TC[Tensor Cores]",
+    "example": "If nvidia-smi shows modest SM% but high memory throughput during decode, speculation/quant/KV tricks beat 'more FLOPs' fantasies."
+  },
+  {
+    "id": "nvlink-ib",
+    "title": "NVLink & InfiniBand Topology",
+    "trackHints": [
+      "infra",
+      "inference"
+    ],
+    "summary": "Collectives are only as fast as the fabric.",
+    "body": "NVLink/NVSwitch glue GPUs inside a node/superpod. InfiniBand/RoCE connect nodes. NCCL all-reduce bandwidth depends on topology and lossless config. TP loves NVLink; multi-node TP on weak Ethernet disappoints.\n\nCommon mistakes: RoCE without PFC/ECN care; assuming all '8\u00d7GPU' boxes have the same NVLink mesh; ignoring PCIe bottlenecks to NICs.\n\nRun nccl-tests on day one of cluster life.",
+    "mermaid": "flowchart LR\n  G1[GPU] ---|NVLink| G2[GPU]\n  G1 ---|NVLink| G3[GPU]\n  G1 -->|PCIe+RDMA| IB[IB/RoCE fabric]\n  IB --> NodeB[Other node GPUs]",
+    "example": "algbw << busbw often signals congestion or misconfig \u2014 fix fabric before rewriting the model."
+  },
+  {
+    "id": "k8s-gpu",
+    "title": "Kubernetes GPU Scheduling",
+    "trackHints": [
+      "infra"
+    ],
+    "summary": "Device plugins, operators, gang scheduling, and DRA.",
+    "body": "GPUs appear as extended resources via device plugins; GPU Operator installs drivers/toolkit at scale. Training needs gang scheduling (Kueue/Volcano/Slurm). Serving needs HPA on AI metrics, not only CPU. DRA is the emerging finer-grained allocation story.\n\nCommon mistakes: requesting GPUs without toolkit; mixing train/serve without taints; scaling replicas that all cold-pull 70B.\n\nGolden node pools + reservations.",
+    "mermaid": "flowchart TB\n  Pod --> Sched[Kube scheduler + device plugin]\n  Sched --> Node[GPU node]\n  Op[GPU Operator] --> Node\n  Kueue[Kueue/gang] --> Sched",
+    "example": "A 4-GPU job that starts 3/4 workers and deadlocks is why gang scheduling exists."
+  },
+  {
+    "id": "ref-arch",
+    "title": "Reference AI Platform Architecture",
+    "trackHints": [
+      "architect"
+    ],
+    "summary": "Edge \u2192 API \u2192 orchestration \u2192 gateway \u2192 models/data, plus control plane.",
+    "body": "Split control plane (prompts, policies, evals, routing config) from data plane (tokens, embeddings, tool I/O). Shared services: auth, tenancy, budgets, observability. Patterns: RAG service, agent workers, human review queues, batch enrichment.\n\nBuild/buy at each layer. Design degraded modes.\n\nCommon mistakes: snowflake per squad; no gateway; prompts as Slack folklore.\n\nOne-pagers beat slide decks.",
+    "mermaid": "flowchart TB\n  U[Clients] --> E[Edge/API]\n  E --> O[Orchestration / agents]\n  O --> G[Model gateway]\n  G --> M[Models APIs or vLLM]\n  O --> D[Data: indexes, ACLs]\n  CP[Control: prompts, evals, policy] --> O\n  CP --> G",
+    "example": "A multi-tenant RAG SaaS: gateway enforces budgets; index enforces ACL; orchestrator handles cite-or-refuse."
+  },
+  {
+    "id": "threat-model",
+    "title": "Threat Model for LLM Apps",
+    "trackHints": [
+      "architect",
+      "agentic",
+      "shared"
+    ],
+    "summary": "Injection, tool abuse, supply chain, secrets \u2014 design controls.",
+    "body": "Assets: models, data, tools, keys. Attackers inject via user text OR retrieved docs/tool outputs; abuse confused-deputy tools; poison indexes; compromise MCP servers; exfiltrate via logs.\n\nControls: least privilege, sandboxes, allowlists, approvals, validation, provenance, red-team cadence. Map to OWASP LLM Top 10 and ATLAS.\n\nCommon mistakes: output filters only; shared god-tokens; no inventory of tools.\n\nUpdate the threat model when tools expand.",
+    "mermaid": "flowchart TB\n  Attacker --> Inj[Prompt injection]\n  Attacker --> Docs[Poisoned docs]\n  Inj --> Agent\n  Docs --> Agent\n  Agent --> Tools\n  Tools -->|abuse| Systems\n  Controls[Sandbox+policy+approve] -.-> Tools",
+    "example": "Email-reading agent + broad SaaS token = data exfil risk if injection succeeds."
+  },
+  {
+    "id": "context-eng",
+    "title": "Context Engineering",
+    "trackHints": [
+      "engineer",
+      "agentic"
+    ],
+    "summary": "What enters the window, in what form, in what order.",
+    "body": "System policy, retrieved evidence, tool results, memories, and user goals compete for tokens. Ordering, compaction, and citation rules change quality as much as wording. Lost-in-the-middle is real; summarization loses details.\n\nCommon mistakes: 4k-word system prompts nobody diffs; dropping the only evidence during compaction; mixing untrusted tool text into instruction voice.\n\nVersion context builders like code.",
+    "mermaid": "flowchart LR\n  Pol[Policy] --> W[Window budget]\n  Ret[Retrieved evidence] --> W\n  Mem[Memory summary] --> W\n  Tools[Tool results] --> W\n  User[User goal] --> W\n  W --> Model",
+    "example": "Put critical constraints last and first; pin citations; compact tool dumps aggressively."
+  },
+  {
+    "id": "multi-agent",
+    "title": "Multi-Agent Patterns",
+    "trackHints": [
+      "agentic"
+    ],
+    "summary": "Supervisor-worker and friends \u2014 only when justified.",
+    "body": "Add agents for domain isolation, parallelism, or adversarial review \u2014 not fashion. Supervisor-worker with shared state via tools/MCP is the usual production pattern. Debate/critics help some quality tasks. Meshes are hard to debug.\n\nCommon mistakes: swarm for a form; no cost owner; unbounded delegation.\n\nAlways A/B versus a single agent.",
+    "mermaid": "flowchart TB\n  Sup[Supervisor] --> W1[Worker A]\n  Sup --> W2[Worker B]\n  W1 --> State[Shared state via tools]\n  W2 --> State\n  State --> Sup",
+    "example": "Research supervisor spawns retrieval worker + critic; merges with a budget ceiling."
+  },
+  {
+    "id": "cost-model",
+    "title": "Inference Cost Model",
+    "trackHints": [
+      "architect",
+      "inference",
+      "infra"
+    ],
+    "summary": "$/1M tokens, cache hits, GPU-hours, and tool amplification.",
+    "body": "API world: price input vs output tokens, cache discounts, tool-loop multipliers. Self-host: GPU-hours \u00d7 utilization, engineering, storage, egress. Break-even depends on volume and ISL/OSL.\n\nSemantic cache and routing change the curve. Ignoring output tokens or agent retries underestimates bills.\n\nCommon mistakes: comparing $/GPU-hour to $/1M tokens without a traffic model; no anomaly alerts.\n\nBuild a spreadsheet Finance trusts.",
+    "mermaid": "flowchart TB\n  Traf[Traffic ISL/OSL] --> API[API $ tokens]\n  Traf --> GPU[GPU-hour TCO]\n  Cache[Cache hit rate] --> API\n  Tools[Tool loops] --> API\n  API --> BE[Break-even decision]\n  GPU --> BE",
+    "example": "If agents average 8 model calls/task, your 'cheap' demo cost \u00d78 overnight."
+  },
+  {
+    "id": "flash-attn",
+    "title": "FlashAttention",
+    "trackHints": [
+      "inference"
+    ],
+    "summary": "IO-aware attention that avoids full score matrices in HBM.",
+    "body": "Standard attention materializes N\u00d7N scores \u2014 HBM traffic explodes with sequence length. FlashAttention tiles computation to keep softmax stats in on-chip memory, reducing HBM round-trips while staying exact (in standard forms).\n\nIt is a kernel algorithm, complementary to PagedAttention's memory manager.\n\nCommon mistakes: assuming FlashAttention alone fixes decode KV capacity; mixing numeric modes carelessly.\n\nUse engine defaults first; profile before custom kernels.",
+    "mermaid": "flowchart LR\n  Tiles[On-chip tiles] --> Softmax[Online softmax stats]\n  Softmax --> Out[Output without full N\u00d7N in HBM]",
+    "example": "Long-prefill TTFT drops when FlashAttention (or successor) backends are active versus naive attention."
+  },
+  {
+    "id": "ai-sre",
+    "title": "AI SRE & Incident Response",
+    "trackHints": [
+      "infra",
+      "architect"
+    ],
+    "summary": "Page on quality and cost, not only 5xx.",
+    "body": "SLIs: TTFT, TBT, goodput, KV pressure, tool error rates, eval drift, $. Incidents include NCCL hangs, OOM thrash, poisoned caches, prompt changes gone wrong, model-provider outages.\n\nRunbooks, error budgets, game days. Kill switches for tools.\n\nCommon mistakes: only infrastructure pages; no owner for 'answers got worse.'\n\nQuality regressions are production incidents.",
+    "mermaid": "flowchart TB\n  Alert[Alert: TBT or quality] --> Triage\n  Triage --> Infra[Infra path]\n  Triage --> Model[Prompt/model/gateway path]\n  Triage --> Sec[Security path]\n  Infra --> Fix --> Postmortem\n  Model --> Fix\n  Sec --> Fix",
+    "example": "A bad prompt deploy that triples tool retries should page as hard as a 502 spike."
+  },
+  {
+    "id": "harness",
+    "title": "Harness Engineering",
+    "trackHints": [
+      "agentic"
+    ],
+    "summary": "Middleware, compaction, approvals, traces \u2014 the product around the model.",
+    "body": "Harness engineering makes agents operable: ordered middleware, policy, compaction that preserves pins, checkpoint/resume, deterministic replay, exportable traces for eval and RL.\n\nIt is where security and reliability actually live.\n\nCommon mistakes: bolting approvals late; compacting away constraints; traces without redaction.\n\nTreat harness config as versioned code with evals.",
+    "mermaid": "flowchart LR\n  In[Event] --> MW[Middleware chain]\n  MW --> Loop[Model loop]\n  Loop --> Tools\n  Loop --> Trace[Redacted trace]\n  MW --> Approve[Approval gates]",
+    "example": "Resume-after-kill is a harness feature, not a model feature."
+  }
+]

@@ -1,0 +1,1429 @@
+{
+  "id": "infra",
+  "name": "AI Infrastructure",
+  "icon": "server",
+  "role": "Owns GPU platform: clusters, scheduling, storage, networking, observability, cloud. Differs from Inference (engines) and Architect (solution design).",
+  "levels": [
+    {
+      "id": "f-l1",
+      "name": "L1 Foundations",
+      "subjects": [
+        {
+          "id": "f-gpu",
+          "title": "GPU Architecture Literacy",
+          "why": "Schedule devices you understand.",
+          "explainer": "SMs, HBM, L2, Tensor Cores, numeric formats, MIG/MPS, power/thermals. Drivers, CUDA/ROCm, container toolkits.\n\nCommon mistake: GPU util without HBM/SM clocks. Another: CUDA version skew across nodes.\n\nnvidia-smi and DCGM are literacy.",
+          "resources": [
+            {
+              "title": "CUDA docs",
+              "url": "https://docs.nvidia.com/cuda/"
+            },
+            {
+              "title": "NVIDIA GPU Operator",
+              "url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html"
+            },
+            {
+              "title": "NCCL user guide",
+              "url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/overview.html"
+            }
+          ],
+          "project": "Collect metrics under idle/prefill/decode loads; explain differences.",
+          "topics": [
+            {
+              "id": "f-gpu-hw",
+              "title": "Hardware",
+              "subtopics": [
+                {
+                  "id": "f-gpu-hw-s1",
+                  "title": "SMs, HBM, L2"
+                },
+                {
+                  "id": "f-gpu-hw-s2",
+                  "title": "Numeric formats / Tensor Cores"
+                },
+                {
+                  "id": "f-gpu-hw-s3",
+                  "title": "MIG / MPS"
+                },
+                {
+                  "id": "f-gpu-hw-s4",
+                  "title": "Power and thermals"
+                },
+                {
+                  "id": "f-gpu-hw-s5",
+                  "title": "Failure modes"
+                }
+              ]
+            },
+            {
+              "id": "f-gpu-sw",
+              "title": "Software",
+              "subtopics": [
+                {
+                  "id": "f-gpu-sw-s1",
+                  "title": "CUDA / ROCm drivers"
+                },
+                {
+                  "id": "f-gpu-sw-s2",
+                  "title": "cuDNN / NCCL"
+                },
+                {
+                  "id": "f-gpu-sw-s3",
+                  "title": "Container toolkit"
+                },
+                {
+                  "id": "f-gpu-sw-s4",
+                  "title": "Multi-GPU visibility"
+                },
+                {
+                  "id": "f-gpu-sw-s5",
+                  "title": "Version skew"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "HBM bandwidth most constrains\u2026",
+              "choices": [
+                "Decode-heavy LLM serving",
+                "Tiny compute-bound matmuls always",
+                "DNS",
+                "CSS"
+              ],
+              "answer": 0,
+              "why": "Decode streams weights/KV from HBM."
+            }
+          ],
+          "conceptIds": [
+            "gpu-memory"
+          ]
+        },
+        {
+          "id": "f-k8s",
+          "title": "Kubernetes for Accelerators",
+          "why": "K8s + device plugins is the default platform.",
+          "explainer": "Device plugins, GPU Operator, quotas, taints/affinities, DRA. Jobs vs Deployments vs Ray. Model pull init containers; PVC vs NVMe; pod security.\n\nCommon mistake: YAML asks for 1 GPU, runtime sees 0. Another: no split between train and serve nodes.\n\nGolden images beat snowflakes.",
+          "resources": [
+            {
+              "title": "Kubernetes Device Plugins",
+              "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/"
+            },
+            {
+              "title": "NVIDIA GPU Operator",
+              "url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html"
+            },
+            {
+              "title": "K8s scheduling",
+              "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/"
+            },
+            {
+              "title": "Ray docs",
+              "url": "https://docs.ray.io/en/latest/"
+            }
+          ],
+          "project": "Stand up GPU Operator path; schedule a CUDA job with resource requests.",
+          "topics": [
+            {
+              "id": "f-k8s-dev",
+              "title": "Devices",
+              "subtopics": [
+                {
+                  "id": "f-k8s-dev-s1",
+                  "title": "Device plugins"
+                },
+                {
+                  "id": "f-k8s-dev-s2",
+                  "title": "GPU Operator"
+                },
+                {
+                  "id": "f-k8s-dev-s3",
+                  "title": "Quotas"
+                },
+                {
+                  "id": "f-k8s-dev-s4",
+                  "title": "Taints / affinity"
+                },
+                {
+                  "id": "f-k8s-dev-s5",
+                  "title": "DRA awareness"
+                }
+              ]
+            },
+            {
+              "id": "f-k8s-work",
+              "title": "Workloads",
+              "subtopics": [
+                {
+                  "id": "f-k8s-work-s1",
+                  "title": "Deployments vs Jobs vs Ray"
+                },
+                {
+                  "id": "f-k8s-work-s2",
+                  "title": "Init model pulls"
+                },
+                {
+                  "id": "f-k8s-work-s3",
+                  "title": "EmptyDir vs PVC"
+                },
+                {
+                  "id": "f-k8s-work-s4",
+                  "title": "Pod security"
+                },
+                {
+                  "id": "f-k8s-work-s5",
+                  "title": "Priority classes"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "GPU Operator primarily\u2026",
+              "choices": [
+                "Manages NVIDIA drivers/tooling on K8s",
+                "Trains LLMs alone",
+                "Replaces etcd",
+                "Is a vector DB"
+              ],
+              "answer": 0,
+              "why": "Operator manages GPU software lifecycle."
+            }
+          ],
+          "conceptIds": [
+            "k8s-gpu"
+          ]
+        },
+        {
+          "id": "f-linux",
+          "title": "Linux, Containers & Driver Ops",
+          "why": "The layer that pages you.",
+          "explainer": "cgroups, hugepages, IOMMU, persistence mode, fabric manager, runtime hooks, secure base images. Debug 'GPU not found' in five minutes.\n\nCommon mistake: upgrading driver under pinned CUDA userspace. Another: writable root + host GPU in multi-tenant clusters.\n\nExact-command runbooks.",
+          "resources": [
+            {
+              "title": "Docker docs",
+              "url": "https://docs.docker.com/"
+            },
+            {
+              "title": "CUDA docs",
+              "url": "https://docs.nvidia.com/cuda/"
+            },
+            {
+              "title": "NVIDIA GPU Operator",
+              "url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html"
+            }
+          ],
+          "project": "Runbook: diagnose/fix node that lost GPU visibility after reboot.",
+          "topics": [
+            {
+              "id": "f-linux-os",
+              "title": "OS/Driver",
+              "subtopics": [
+                {
+                  "id": "f-linux-os-s1",
+                  "title": "Persistence mode"
+                },
+                {
+                  "id": "f-linux-os-s2",
+                  "title": "Fabric manager"
+                },
+                {
+                  "id": "f-linux-os-s3",
+                  "title": "Driver/userspace matrix"
+                },
+                {
+                  "id": "f-linux-os-s4",
+                  "title": "IOMMU quirks"
+                },
+                {
+                  "id": "f-linux-os-s5",
+                  "title": "Health checks"
+                }
+              ]
+            },
+            {
+              "id": "f-linux-ct",
+              "title": "Containers",
+              "subtopics": [
+                {
+                  "id": "f-linux-ct-s1",
+                  "title": "Runtime hooks"
+                },
+                {
+                  "id": "f-linux-ct-s2",
+                  "title": "Device mounts"
+                },
+                {
+                  "id": "f-linux-ct-s3",
+                  "title": "Seccomp/AppArmor"
+                },
+                {
+                  "id": "f-linux-ct-s4",
+                  "title": "Image pinning"
+                },
+                {
+                  "id": "f-linux-ct-s5",
+                  "title": "Supply scanning"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "CUDA userspace and driver\u2026",
+              "choices": [
+                "Must be compatible",
+                "Always interchangeable",
+                "Never need pinning",
+                "Only matter on Windows"
+              ],
+              "answer": 0,
+              "why": "Version matrix matters."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    },
+    {
+      "id": "f-l2",
+      "name": "L2 Practitioner",
+      "subjects": [
+        {
+          "id": "f-sched",
+          "title": "Schedulers & Orchestrators",
+          "why": "Scarce GPUs make policy into product.",
+          "explainer": "Slurm, Kueue, Ray/KubeRay, HPA on custom metrics. Gang scheduling, preemption, fairshare, binpacking.\n\nCommon mistake: default K8s assumptions for multi-GPU gangs. Another: train vs serve without priority.\n\nDocument the real policy.",
+          "resources": [
+            {
+              "title": "Slurm docs",
+              "url": "https://slurm.schedmd.com/documentation.html"
+            },
+            {
+              "title": "Kueue",
+              "url": "https://kueue.sigs.k8s.io/"
+            },
+            {
+              "title": "Ray docs",
+              "url": "https://docs.ray.io/en/latest/"
+            },
+            {
+              "title": "K8s scheduling",
+              "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/"
+            }
+          ],
+          "project": "Compare Kueue vs Ray Jobs for inference burst; document fairness.",
+          "topics": [
+            {
+              "id": "f-sched-batch",
+              "title": "Batch/Train",
+              "subtopics": [
+                {
+                  "id": "f-sched-batch-s1",
+                  "title": "Slurm partitions/GRES"
+                },
+                {
+                  "id": "f-sched-batch-s2",
+                  "title": "Gang scheduling"
+                },
+                {
+                  "id": "f-sched-batch-s3",
+                  "title": "Preemption"
+                },
+                {
+                  "id": "f-sched-batch-s4",
+                  "title": "Reservations"
+                },
+                {
+                  "id": "f-sched-batch-s5",
+                  "title": "Fairshare"
+                }
+              ]
+            },
+            {
+              "id": "f-sched-svc",
+              "title": "Serving",
+              "subtopics": [
+                {
+                  "id": "f-sched-svc-s1",
+                  "title": "HPA on tokens/s or queue"
+                },
+                {
+                  "id": "f-sched-svc-s2",
+                  "title": "Kueue"
+                },
+                {
+                  "id": "f-sched-svc-s3",
+                  "title": "KubeRay"
+                },
+                {
+                  "id": "f-sched-svc-s4",
+                  "title": "Binpacking"
+                },
+                {
+                  "id": "f-sched-svc-s5",
+                  "title": "Spot handling"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Gang scheduling is needed when\u2026",
+              "choices": [
+                "All workers must start together",
+                "A single pod suffices",
+                "Only cron",
+                "DNS down"
+              ],
+              "answer": 0,
+              "why": "Distributed barriers need co-start."
+            }
+          ],
+          "conceptIds": [
+            "k8s-gpu"
+          ]
+        },
+        {
+          "id": "f-store",
+          "title": "Storage for Models & Data",
+          "why": "Weight distribution dominates cold start.",
+          "explainer": "Object stores, parallel FS, NVMe scratch, registries, P2P/lazy pulls, dataset streaming, index DR. Immutable versioned artifacts.\n\nCommon mistake: pulling 70B remotely on every scale-up. Another: mutable latest tags.\n\nCold-start budget is an SLO.",
+          "resources": [
+            {
+              "title": "Docker docs",
+              "url": "https://docs.docker.com/"
+            },
+            {
+              "title": "Databricks ML",
+              "url": "https://www.databricks.com/product/machine-learning"
+            },
+            {
+              "title": "Google SRE Book",
+              "url": "https://sre.google/sre-book/table-of-contents/"
+            }
+          ],
+          "project": "Benchmark cold start object storage vs warm cache; add cache layer.",
+          "topics": [
+            {
+              "id": "f-store-types",
+              "title": "Systems",
+              "subtopics": [
+                {
+                  "id": "f-store-types-s1",
+                  "title": "Object stores"
+                },
+                {
+                  "id": "f-store-types-s2",
+                  "title": "Parallel FS"
+                },
+                {
+                  "id": "f-store-types-s3",
+                  "title": "Local NVMe"
+                },
+                {
+                  "id": "f-store-types-s4",
+                  "title": "Registries"
+                },
+                {
+                  "id": "f-store-types-s5",
+                  "title": "Index storage"
+                }
+              ]
+            },
+            {
+              "id": "f-store-pat",
+              "title": "Patterns",
+              "subtopics": [
+                {
+                  "id": "f-store-pat-s1",
+                  "title": "Immutable versions"
+                },
+                {
+                  "id": "f-store-pat-s2",
+                  "title": "P2P / lazy pull"
+                },
+                {
+                  "id": "f-store-pat-s3",
+                  "title": "Dataset streaming"
+                },
+                {
+                  "id": "f-store-pat-s4",
+                  "title": "Backup/DR"
+                },
+                {
+                  "id": "f-store-pat-s5",
+                  "title": "Bandwidth planning"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Production artifacts should be\u2026",
+              "choices": [
+                "Immutably versioned",
+                "Only latest",
+                "Edited on GPU node",
+                "In chat logs"
+              ],
+              "answer": 0,
+              "why": "Immutability enables rollback."
+            }
+          ],
+          "conceptIds": []
+        },
+        {
+          "id": "f-net",
+          "title": "High-Performance Networking",
+          "why": "Distributed AI dies on bad fabric.",
+          "explainer": "NVLink/NVSwitch, PCIe, IB, RoCE, GPUDirect, NCCL knobs, topology-aware placement. Interpret NCCL busbw vs algbw.\n\nCommon mistake: RoCE without lossless config. Another: ignoring PCIe topology.\n\nFabric is in the BOM.",
+          "resources": [
+            {
+              "title": "NCCL user guide",
+              "url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/overview.html"
+            },
+            {
+              "title": "NCCL tests",
+              "url": "https://github.com/NVIDIA/nccl-tests"
+            },
+            {
+              "title": "CUDA docs",
+              "url": "https://docs.nvidia.com/cuda/"
+            }
+          ],
+          "project": "Run NCCL all-reduce tests; document topology and bandwidth.",
+          "topics": [
+            {
+              "id": "f-net-fab",
+              "title": "Fabrics",
+              "subtopics": [
+                {
+                  "id": "f-net-fab-s1",
+                  "title": "NVLink / NVSwitch"
+                },
+                {
+                  "id": "f-net-fab-s2",
+                  "title": "PCIe topology"
+                },
+                {
+                  "id": "f-net-fab-s3",
+                  "title": "InfiniBand"
+                },
+                {
+                  "id": "f-net-fab-s4",
+                  "title": "RoCE congestion"
+                },
+                {
+                  "id": "f-net-fab-s5",
+                  "title": "Ethernet AI NICs"
+                }
+              ]
+            },
+            {
+              "id": "f-net-lib",
+              "title": "Libraries/Ops",
+              "subtopics": [
+                {
+                  "id": "f-net-lib-s1",
+                  "title": "NCCL env knobs"
+                },
+                {
+                  "id": "f-net-lib-s2",
+                  "title": "GPUDirect RDMA"
+                },
+                {
+                  "id": "f-net-lib-s3",
+                  "title": "Topology-aware placement"
+                },
+                {
+                  "id": "f-net-lib-s4",
+                  "title": "Loss symptoms"
+                },
+                {
+                  "id": "f-net-lib-s5",
+                  "title": "Telemetry"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "NCCL all-reduce depends heavily on\u2026",
+              "choices": [
+                "Interconnect topology and config",
+                "Python version only",
+                "CSS",
+                "Prompt text"
+              ],
+              "answer": 0,
+              "why": "Collectives ride the fabric."
+            }
+          ],
+          "conceptIds": [
+            "nvlink-ib"
+          ]
+        },
+        {
+          "id": "f-procure",
+          "title": "GPU Procurement & Capacity Markets",
+          "why": "Capacity is a market.",
+          "explainer": "Reservations, spot, secondary clouds, owned depreciation, lead times, SKU fit to parallelism.\n\nCommon mistake: cheapest GPU-hour without fabric/memory fit. Another: single-region shortage with no exit.\n\nQuarterly plans beat panic buys.",
+          "resources": [
+            {
+              "title": "FinOps Foundation",
+              "url": "https://www.finops.org/"
+            },
+            {
+              "title": "CUDA docs",
+              "url": "https://docs.nvidia.com/cuda/"
+            },
+            {
+              "title": "Google SRE Book",
+              "url": "https://sre.google/sre-book/table-of-contents/"
+            }
+          ],
+          "project": "Quarterly plan: reserved vs on-demand vs spot for steady+burst.",
+          "topics": [
+            {
+              "id": "f-proc-buy",
+              "title": "Buying",
+              "subtopics": [
+                {
+                  "id": "f-proc-buy-s1",
+                  "title": "Reservations"
+                },
+                {
+                  "id": "f-proc-buy-s2",
+                  "title": "Spot"
+                },
+                {
+                  "id": "f-proc-buy-s3",
+                  "title": "Secondary clouds"
+                },
+                {
+                  "id": "f-proc-buy-s4",
+                  "title": "Owned hardware"
+                },
+                {
+                  "id": "f-proc-buy-s5",
+                  "title": "Lead times"
+                }
+              ]
+            },
+            {
+              "id": "f-proc-fit",
+              "title": "Fit",
+              "subtopics": [
+                {
+                  "id": "f-proc-fit-s1",
+                  "title": "HBM needs"
+                },
+                {
+                  "id": "f-proc-fit-s2",
+                  "title": "Interconnect SKUs"
+                },
+                {
+                  "id": "f-proc-fit-s3",
+                  "title": "Power/cooling"
+                },
+                {
+                  "id": "f-proc-fit-s4",
+                  "title": "Software support"
+                },
+                {
+                  "id": "f-proc-fit-s5",
+                  "title": "Vendor lock"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Spot GPUs require\u2026",
+              "choices": [
+                "Checkpointing and interrupt-tolerant workloads",
+                "Zero engineering changes",
+                "Guaranteed global NCCL",
+                "No monitoring"
+              ],
+              "answer": 0,
+              "why": "Interrupts are the deal."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    },
+    {
+      "id": "f-l3",
+      "name": "L3 Advanced",
+      "subjects": [
+        {
+          "id": "f-obs",
+          "title": "Observability & AI SRE",
+          "why": "Different dashboards than web CPUs.",
+          "explainer": "DCGM, engine metrics, AI API SLIs, power/carbon. Runbooks for NCCL hangs, OOM, thrash, quality drops. Error budgets.\n\nCommon mistake: paging only on 5xx while quality collapses. Another: traces without cost.\n\nQuality is an SLI.",
+          "resources": [
+            {
+              "title": "OpenTelemetry",
+              "url": "https://opentelemetry.io/docs/"
+            },
+            {
+              "title": "Prometheus",
+              "url": "https://prometheus.io/docs/introduction/overview/"
+            },
+            {
+              "title": "Google SRE Book",
+              "url": "https://sre.google/sre-book/table-of-contents/"
+            },
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            }
+          ],
+          "project": "Grafana: GPU util, HBM, SM clocks, TTFT, queue, $/1M tokens.",
+          "topics": [
+            {
+              "id": "f-obs-met",
+              "title": "Metrics",
+              "subtopics": [
+                {
+                  "id": "f-obs-met-s1",
+                  "title": "DCGM"
+                },
+                {
+                  "id": "f-obs-met-s2",
+                  "title": "Engine metrics"
+                },
+                {
+                  "id": "f-obs-met-s3",
+                  "title": "AI API SLIs"
+                },
+                {
+                  "id": "f-obs-met-s4",
+                  "title": "Power/carbon"
+                },
+                {
+                  "id": "f-obs-met-s5",
+                  "title": "Cost metrics"
+                }
+              ]
+            },
+            {
+              "id": "f-obs-ops",
+              "title": "Operations",
+              "subtopics": [
+                {
+                  "id": "f-obs-ops-s1",
+                  "title": "Runbooks"
+                },
+                {
+                  "id": "f-obs-ops-s2",
+                  "title": "Error budgets"
+                },
+                {
+                  "id": "f-obs-ops-s3",
+                  "title": "Incident archetypes"
+                },
+                {
+                  "id": "f-obs-ops-s4",
+                  "title": "Postmortems"
+                },
+                {
+                  "id": "f-obs-ops-s5",
+                  "title": "Quality pages"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "AI SRE dashboards should include\u2026",
+              "choices": [
+                "Latency, goodput, memory/KV, quality",
+                "Only loadavg",
+                "Only tweets",
+                "Only disk %"
+              ],
+              "answer": 0,
+              "why": "AI-specific SLIs."
+            }
+          ],
+          "conceptIds": [
+            "ai-sre"
+          ]
+        },
+        {
+          "id": "f-secinfra",
+          "title": "Infra Security & Isolation",
+          "why": "Multi-tenant GPUs are hard.",
+          "explainer": "Namespaces, MIG, sandboxes, egress, signed images/SBOMs, model provenance, admission, secrets, confidential computing.\n\nCommon mistake: shared root-capable GPU containers. Another: unsigned model blobs.\n\nDefense in depth.",
+          "resources": [
+            {
+              "title": "Docker docs",
+              "url": "https://docs.docker.com/"
+            },
+            {
+              "title": "Firecracker",
+              "url": "https://firecracker-microvm.github.io/"
+            },
+            {
+              "title": "gVisor",
+              "url": "https://gvisor.dev/"
+            },
+            {
+              "title": "NIST AI RMF",
+              "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+            },
+            {
+              "title": "OWASP Top 10 for LLM Apps",
+              "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+            }
+          ],
+          "project": "Tenant isolation design: network policies, secrets, MIG vs nodes.",
+          "topics": [
+            {
+              "id": "f-sec-iso",
+              "title": "Isolation",
+              "subtopics": [
+                {
+                  "id": "f-sec-iso-s1",
+                  "title": "Namespace isolation"
+                },
+                {
+                  "id": "f-sec-iso-s2",
+                  "title": "MIG"
+                },
+                {
+                  "id": "f-sec-iso-s3",
+                  "title": "Sandbox runtimes"
+                },
+                {
+                  "id": "f-sec-iso-s4",
+                  "title": "Egress controls"
+                },
+                {
+                  "id": "f-sec-iso-s5",
+                  "title": "Confidential GPUs"
+                }
+              ]
+            },
+            {
+              "id": "f-sec-sup",
+              "title": "Supply Chain",
+              "subtopics": [
+                {
+                  "id": "f-sec-sup-s1",
+                  "title": "Signed images/SBOMs"
+                },
+                {
+                  "id": "f-sec-sup-s2",
+                  "title": "Model provenance"
+                },
+                {
+                  "id": "f-sec-sup-s3",
+                  "title": "Admission controllers"
+                },
+                {
+                  "id": "f-sec-sup-s4",
+                  "title": "Secrets"
+                },
+                {
+                  "id": "f-sec-sup-s5",
+                  "title": "Vuln SLAs"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Agent code tools should run in\u2026",
+              "choices": [
+                "Strong sandboxes with egress allowlists",
+                "K8s control plane",
+                "Unrestricted host PID",
+                "DNS server"
+              ],
+              "answer": 0,
+              "why": "Assume untrusted code."
+            }
+          ],
+          "conceptIds": [
+            "threat-model"
+          ]
+        },
+        {
+          "id": "f-cloud",
+          "title": "Cloud AI Platforms & Accounts",
+          "why": "Hyperscaler primitives.",
+          "explainer": "Bedrock, Azure AI Foundry, Vertex, managed GPU pools, spot, quotas, Private Link, cross-account roles, cost anomalies.\n\nCommon mistake: account sprawl without guardrails. Another: ignoring regional GPU quota until launch.\n\nAccount vending with baselines.",
+          "resources": [
+            {
+              "title": "AWS Bedrock",
+              "url": "https://docs.aws.amazon.com/bedrock/"
+            },
+            {
+              "title": "Azure AI Foundry",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/"
+            },
+            {
+              "title": "Vertex AI",
+              "url": "https://cloud.google.com/vertex-ai/docs"
+            },
+            {
+              "title": "GCP MLOps",
+              "url": "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+            },
+            {
+              "title": "FinOps Foundation",
+              "url": "https://www.finops.org/"
+            }
+          ],
+          "project": "Private inference endpoint with VPC, logging, quota alerts.",
+          "topics": [
+            {
+              "id": "f-cloud-svc",
+              "title": "Services",
+              "subtopics": [
+                {
+                  "id": "f-cloud-svc-s1",
+                  "title": "Managed model APIs"
+                },
+                {
+                  "id": "f-cloud-svc-s2",
+                  "title": "Managed K8s GPU pools"
+                },
+                {
+                  "id": "f-cloud-svc-s3",
+                  "title": "Spot"
+                },
+                {
+                  "id": "f-cloud-svc-s4",
+                  "title": "Marketplace"
+                },
+                {
+                  "id": "f-cloud-svc-s5",
+                  "title": "Serverless GPU"
+                }
+              ]
+            },
+            {
+              "id": "f-cloud-ops",
+              "title": "Ops",
+              "subtopics": [
+                {
+                  "id": "f-cloud-ops-s1",
+                  "title": "Quotas/reservations"
+                },
+                {
+                  "id": "f-cloud-ops-s2",
+                  "title": "Private networking"
+                },
+                {
+                  "id": "f-cloud-ops-s3",
+                  "title": "Cross-account roles"
+                },
+                {
+                  "id": "f-cloud-ops-s4",
+                  "title": "Cost anomalies"
+                },
+                {
+                  "id": "f-cloud-ops-s5",
+                  "title": "Landing zones"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "GPU quota should be\u2026",
+              "choices": [
+                "Requested and monitored before launch",
+                "Ignored until 500s",
+                "Checked annually",
+                "Handled by tokenizer"
+              ],
+              "answer": 0,
+              "why": "Capacity is a dependency."
+            }
+          ],
+          "conceptIds": []
+        },
+        {
+          "id": "f-energy",
+          "title": "Energy, Power & Cooling",
+          "why": "Watts are first-class constraints.",
+          "explainer": "Rack density, liquid cooling, PUE, carbon-aware shifting, utility lead times. Energy per 1M tokens as FinOps/ESG metric.\n\nCommon mistake: BOM facilities cannot power. Another: no summer thermal headroom.\n\nPartner with facilities early.",
+          "resources": [
+            {
+              "title": "FinOps Foundation",
+              "url": "https://www.finops.org/"
+            },
+            {
+              "title": "Google SRE Book",
+              "url": "https://sre.google/sre-book/table-of-contents/"
+            },
+            {
+              "title": "CUDA docs",
+              "url": "https://docs.nvidia.com/cuda/"
+            }
+          ],
+          "project": "Estimate power for N GPUs at TDP; propose cooling constraints for BOM.",
+          "topics": [
+            {
+              "id": "f-en-fac",
+              "title": "Facilities",
+              "subtopics": [
+                {
+                  "id": "f-en-fac-s1",
+                  "title": "Rack density"
+                },
+                {
+                  "id": "f-en-fac-s2",
+                  "title": "Air vs liquid"
+                },
+                {
+                  "id": "f-en-fac-s3",
+                  "title": "PUE"
+                },
+                {
+                  "id": "f-en-fac-s4",
+                  "title": "Utility lead times"
+                },
+                {
+                  "id": "f-en-fac-s5",
+                  "title": "Redundancy"
+                }
+              ]
+            },
+            {
+              "id": "f-en-ops",
+              "title": "Ops/ESG",
+              "subtopics": [
+                {
+                  "id": "f-en-ops-s1",
+                  "title": "Energy per 1M tokens"
+                },
+                {
+                  "id": "f-en-ops-s2",
+                  "title": "Carbon-aware scheduling"
+                },
+                {
+                  "id": "f-en-ops-s3",
+                  "title": "Reporting"
+                },
+                {
+                  "id": "f-en-ops-s4",
+                  "title": "Thermal incidents"
+                },
+                {
+                  "id": "f-en-ops-s5",
+                  "title": "Efficiency"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "AI DC planning must include\u2026",
+              "choices": [
+                "Power and cooling envelopes",
+                "Only model cards",
+                "Only prompts",
+                "Only CSS"
+              ],
+              "answer": 0,
+              "why": "Facilities bound GPUs."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    },
+    {
+      "id": "f-l4",
+      "name": "L4 Expert",
+      "subjects": [
+        {
+          "id": "f-traininfra",
+          "title": "Training Infrastructure at Scale",
+          "why": "Serve-heavy shops still get asked.",
+          "explainer": "FSDP/ZeRO, Megatron TP/PP, checkpoints, mixed precision, elastic jobs, preemption, topology, fairshare.\n\nCommon mistake: checkpoints on untested NFS. Another: no resume for preemptible.\n\n64-GPU runbook is a product.",
+          "resources": [
+            {
+              "title": "PyTorch tutorials",
+              "url": "https://docs.pytorch.org/tutorials/"
+            },
+            {
+              "title": "NCCL user guide",
+              "url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/overview.html"
+            },
+            {
+              "title": "Slurm docs",
+              "url": "https://slurm.schedmd.com/documentation.html"
+            },
+            {
+              "title": "Ray docs",
+              "url": "https://docs.ray.io/en/latest/"
+            }
+          ],
+          "project": "Runbook for 8\u201364 GPU SFT: staging, checkpoints, restart, NCCL debug.",
+          "topics": [
+            {
+              "id": "f-train-soft",
+              "title": "Software",
+              "subtopics": [
+                {
+                  "id": "f-train-soft-s1",
+                  "title": "FSDP / ZeRO"
+                },
+                {
+                  "id": "f-train-soft-s2",
+                  "title": "Megatron TP/PP"
+                },
+                {
+                  "id": "f-train-soft-s3",
+                  "title": "Checkpoints"
+                },
+                {
+                  "id": "f-train-soft-s4",
+                  "title": "Mixed precision"
+                },
+                {
+                  "id": "f-train-soft-s5",
+                  "title": "Profiling"
+                }
+              ]
+            },
+            {
+              "id": "f-train-ops",
+              "title": "Ops",
+              "subtopics": [
+                {
+                  "id": "f-train-ops-s1",
+                  "title": "Elastic jobs"
+                },
+                {
+                  "id": "f-train-ops-s2",
+                  "title": "Preemption"
+                },
+                {
+                  "id": "f-train-ops-s3",
+                  "title": "Topology mapping"
+                },
+                {
+                  "id": "f-train-ops-s4",
+                  "title": "Fairshare"
+                },
+                {
+                  "id": "f-train-ops-s5",
+                  "title": "Failure drills"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Preemptible training requires\u2026",
+              "choices": [
+                "Frequent checkpoints and restartable jobs",
+                "No storage",
+                "Silent failures",
+                "Disable NCCL"
+              ],
+              "answer": 0,
+              "why": "Interrupts expected."
+            }
+          ],
+          "conceptIds": [
+            "parallelism"
+          ]
+        },
+        {
+          "id": "f-mlops",
+          "title": "MLOps / LLMOps Platforms",
+          "why": "Reproducible experiments and delivery.",
+          "explainer": "Run tracking, dataset versioning, prompt lineage, model CI/CD, canary/shadow, prompt flags, rollback. Eval gates.\n\nCommon mistake: weights in MLflow, prompts in Notion. Another: promote without eval artifacts.\n\nLineage across prompt/data/model/eval.",
+          "resources": [
+            {
+              "title": "ml-ops.org",
+              "url": "https://ml-ops.org/"
+            },
+            {
+              "title": "Full Stack Deep Learning",
+              "url": "https://fullstackdeeplearning.com/"
+            },
+            {
+              "title": "Hugging Face TRL docs",
+              "url": "https://huggingface.co/docs/trl/index"
+            },
+            {
+              "title": "OpenTelemetry",
+              "url": "https://opentelemetry.io/docs/"
+            }
+          ],
+          "project": "Tracking + registry for LoRA; CI promote to staging with eval gate.",
+          "topics": [
+            {
+              "id": "f-mlops-exp",
+              "title": "Experimentation",
+              "subtopics": [
+                {
+                  "id": "f-mlops-exp-s1",
+                  "title": "Run tracking"
+                },
+                {
+                  "id": "f-mlops-exp-s2",
+                  "title": "Dataset versioning"
+                },
+                {
+                  "id": "f-mlops-exp-s3",
+                  "title": "Prompt lineage"
+                },
+                {
+                  "id": "f-mlops-exp-s4",
+                  "title": "Reproducible envs"
+                },
+                {
+                  "id": "f-mlops-exp-s5",
+                  "title": "Artifact stores"
+                }
+              ]
+            },
+            {
+              "id": "f-mlops-cd",
+              "title": "Delivery",
+              "subtopics": [
+                {
+                  "id": "f-mlops-cd-s1",
+                  "title": "Model CI/CD"
+                },
+                {
+                  "id": "f-mlops-cd-s2",
+                  "title": "Canary/shadow"
+                },
+                {
+                  "id": "f-mlops-cd-s3",
+                  "title": "Prompt flags"
+                },
+                {
+                  "id": "f-mlops-cd-s4",
+                  "title": "Rollback"
+                },
+                {
+                  "id": "f-mlops-cd-s5",
+                  "title": "Audit trails"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "LLMOps extends MLOps with\u2026",
+              "choices": [
+                "Prompt/version and eval-centric delivery",
+                "Only new GPUs",
+                "Only CSS",
+                "Only DNS TTLs"
+              ],
+              "answer": 0,
+              "why": "Prompts and evals join the loop."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    },
+    {
+      "id": "f-l5",
+      "name": "L5 Frontier",
+      "subjects": [
+        {
+          "id": "f-edgeinfra",
+          "title": "Edge, Sovereign & Air-Gapped",
+          "why": "Not everything can call public APIs.",
+          "explainer": "Appliances vs clusters, offline registries, local PKI, root of trust, attestation, break-glass, non-exfil telemetry, FRUs.\n\nCommon mistake: air-gap means no updates. Another: attestation theater.\n\nUpdate channel on day one.",
+          "resources": [
+            {
+              "title": "Docker docs",
+              "url": "https://docs.docker.com/"
+            },
+            {
+              "title": "NIST AI RMF",
+              "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+            },
+            {
+              "title": "Firecracker",
+              "url": "https://firecracker-microvm.github.io/"
+            },
+            {
+              "title": "CUDA docs",
+              "url": "https://docs.nvidia.com/cuda/"
+            }
+          ],
+          "project": "BOM + signed update pipeline for on-prem 4\u20138 GPU appliance.",
+          "topics": [
+            {
+              "id": "f-edge-des",
+              "title": "Design",
+              "subtopics": [
+                {
+                  "id": "f-edge-des-s1",
+                  "title": "Appliance vs cluster"
+                },
+                {
+                  "id": "f-edge-des-s2",
+                  "title": "Offline registries"
+                },
+                {
+                  "id": "f-edge-des-s3",
+                  "title": "Local DNS/PKI"
+                },
+                {
+                  "id": "f-edge-des-s4",
+                  "title": "Root of trust"
+                },
+                {
+                  "id": "f-edge-des-s5",
+                  "title": "Measured software"
+                }
+              ]
+            },
+            {
+              "id": "f-edge-ops",
+              "title": "Ops",
+              "subtopics": [
+                {
+                  "id": "f-edge-ops-s1",
+                  "title": "Remote attestation"
+                },
+                {
+                  "id": "f-edge-ops-s2",
+                  "title": "Break-glass"
+                },
+                {
+                  "id": "f-edge-ops-s3",
+                  "title": "Non-exfil telemetry"
+                },
+                {
+                  "id": "f-edge-ops-s4",
+                  "title": "FRUs"
+                },
+                {
+                  "id": "f-edge-ops-s5",
+                  "title": "Field support"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Air-gapped clusters still need\u2026",
+              "choices": [
+                "A signed controlled update path",
+                "Infinite CVEs",
+                "Public HF at runtime",
+                "Open web egress"
+              ],
+              "answer": 0,
+              "why": "Updates must still flow."
+            }
+          ],
+          "conceptIds": []
+        },
+        {
+          "id": "f-finops",
+          "title": "Platform FinOps & Allocation",
+          "why": "Showback turns chaos into decisions.",
+          "explainer": "Showback by team/model, idle killers, binpack vs spread, carbon-aware shifting, reserved/spot stewardship.\n\nCommon mistake: shared clusters with no idle reclaim. Another: unbelievable coarse chargeback.\n\nFinOps next to SLOs.",
+          "resources": [
+            {
+              "title": "FinOps Foundation",
+              "url": "https://www.finops.org/"
+            },
+            {
+              "title": "Google SRE Book",
+              "url": "https://sre.google/sre-book/table-of-contents/"
+            },
+            {
+              "title": "Kueue",
+              "url": "https://kueue.sigs.k8s.io/"
+            }
+          ],
+          "project": "Idle-GPU killer + showback by team and endpoint.",
+          "topics": [
+            {
+              "id": "f-fin-alloc",
+              "title": "Allocation",
+              "subtopics": [
+                {
+                  "id": "f-fin-alloc-s1",
+                  "title": "Showback"
+                },
+                {
+                  "id": "f-fin-alloc-s2",
+                  "title": "Idle killers"
+                },
+                {
+                  "id": "f-fin-alloc-s3",
+                  "title": "Binpack vs spread"
+                },
+                {
+                  "id": "f-fin-alloc-s4",
+                  "title": "Carbon-aware"
+                },
+                {
+                  "id": "f-fin-alloc-s5",
+                  "title": "Quota economics"
+                }
+              ]
+            },
+            {
+              "id": "f-fin-gov",
+              "title": "Governance",
+              "subtopics": [
+                {
+                  "id": "f-fin-gov-s1",
+                  "title": "Budgets"
+                },
+                {
+                  "id": "f-fin-gov-s2",
+                  "title": "Anomaly detection"
+                },
+                {
+                  "id": "f-fin-gov-s3",
+                  "title": "Exec reporting"
+                },
+                {
+                  "id": "f-fin-gov-s4",
+                  "title": "Incentives"
+                },
+                {
+                  "id": "f-fin-gov-s5",
+                  "title": "Rightsizing"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Idle GPU reclamation should be\u2026",
+              "choices": [
+                "Automated with policy and grace",
+                "Forbidden",
+                "Manual yearly",
+                "Tweet-based"
+              ],
+              "answer": 0,
+              "why": "Policy-driven savings."
+            }
+          ],
+          "conceptIds": [
+            "cost-model"
+          ]
+        }
+      ]
+    }
+  ]
+}

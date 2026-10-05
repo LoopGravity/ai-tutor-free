@@ -1,0 +1,1548 @@
+{
+  "id": "agentic",
+  "name": "Agentic AI",
+  "icon": "orbit",
+  "role": "Owns the harness: loop, tools, memory, permissions, stop conditions. Day to day: tool APIs, sandboxes, process+outcome evals, MCP, runaway debugging. Differs from AI Engineer by specializing in long-horizon tool-using systems.",
+  "levels": [
+    {
+      "id": "g-l1",
+      "name": "L1 Foundations",
+      "subjects": [
+        {
+          "id": "g-mental",
+          "title": "Agent Mental Model",
+          "why": "A bounded loop \u2014 not magic autonomy.",
+          "explainer": "An agent is a model wrapped in a control loop: perceive, reason, act, observe \u2014 with budgets for steps, tokens, and dollars. State versus transcript matters. Stop conditions are product requirements.\n\nPrefer workflows when steps are known; a single tool-user next; multi-agent last. Human checkpoints on irreversible actions.\n\nCommon mistake: confusing chat UX with an agent. Another: no max_steps so loops run until the bill hurts.\n\nLog every turn from day one.",
+          "resources": [
+            {
+              "title": "Anthropic Building Effective Agents",
+              "url": "https://www.anthropic.com/engineering/building-effective-agents"
+            },
+            {
+              "title": "Model Context Protocol",
+              "url": "https://modelcontextprotocol.io/"
+            },
+            {
+              "title": "OpenEnv",
+              "url": "https://github.com/meta-pytorch/openenv"
+            }
+          ],
+          "project": "40-line agent loop with max_steps and hard timeout; log every turn.",
+          "topics": [
+            {
+              "id": "g-mental-loop",
+              "title": "The Loop",
+              "subtopics": [
+                {
+                  "id": "g-mental-loop-s1",
+                  "title": "Perceive-reason-act-observe"
+                },
+                {
+                  "id": "g-mental-loop-s2",
+                  "title": "State vs transcript"
+                },
+                {
+                  "id": "g-mental-loop-s3",
+                  "title": "Stop conditions"
+                },
+                {
+                  "id": "g-mental-loop-s4",
+                  "title": "Budgets: steps/tokens/$"
+                },
+                {
+                  "id": "g-mental-loop-s5",
+                  "title": "Logging"
+                }
+              ]
+            },
+            {
+              "id": "g-mental-when",
+              "title": "Scope Discipline",
+              "subtopics": [
+                {
+                  "id": "g-mental-when-s1",
+                  "title": "Workflow first"
+                },
+                {
+                  "id": "g-mental-when-s2",
+                  "title": "Single tool-user next"
+                },
+                {
+                  "id": "g-mental-when-s3",
+                  "title": "Multi-agent last"
+                },
+                {
+                  "id": "g-mental-when-s4",
+                  "title": "Human checkpoints"
+                },
+                {
+                  "id": "g-mental-when-s5",
+                  "title": "Kill switches"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "An agent without budgets typically\u2026",
+              "choices": [
+                "Risks runaway cost and loops",
+                "Is always safer",
+                "Needs no tools",
+                "Ignores HTTP"
+              ],
+              "answer": 0,
+              "why": "Unbounded loops are liabilities."
+            }
+          ],
+          "conceptIds": [
+            "agent-loop"
+          ]
+        },
+        {
+          "id": "g-tools",
+          "title": "Tools as the API Surface",
+          "why": "Tool design quality dominates agent IQ.",
+          "explainer": "Task-oriented tools with strict schemas, clear side-effect classes (read/write/irreversible), and versioned descriptions. Discovery and dynamic toolsets need care \u2014 too many similar tools confuse selection.\n\nCommon mistake: mirroring 100 REST endpoints. Another: error strings that leak secrets back into context.\n\nFewer sharper tools win evals.",
+          "resources": [
+            {
+              "title": "Model Context Protocol",
+              "url": "https://modelcontextprotocol.io/"
+            },
+            {
+              "title": "MCP specification",
+              "url": "https://modelcontextprotocol.io/specification/2025-11-25"
+            },
+            {
+              "title": "Anthropic Building Effective Agents",
+              "url": "https://www.anthropic.com/engineering/building-effective-agents"
+            },
+            {
+              "title": "OpenAI prompt engineering",
+              "url": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+            }
+          ],
+          "project": "Rewrite messy 15-endpoint toolset into 5 task-oriented tools; A/B selection accuracy.",
+          "topics": [
+            {
+              "id": "g-tools-des",
+              "title": "Design",
+              "subtopics": [
+                {
+                  "id": "g-tools-des-s1",
+                  "title": "Task-oriented tools"
+                },
+                {
+                  "id": "g-tools-des-s2",
+                  "title": "Strict schemas"
+                },
+                {
+                  "id": "g-tools-des-s3",
+                  "title": "Side-effect classes"
+                },
+                {
+                  "id": "g-tools-des-s4",
+                  "title": "Error contracts"
+                },
+                {
+                  "id": "g-tools-des-s5",
+                  "title": "Idempotency"
+                }
+              ]
+            },
+            {
+              "id": "g-tools-disc",
+              "title": "Discovery",
+              "subtopics": [
+                {
+                  "id": "g-tools-disc-s1",
+                  "title": "Descriptions"
+                },
+                {
+                  "id": "g-tools-disc-s2",
+                  "title": "Dynamic toolsets"
+                },
+                {
+                  "id": "g-tools-disc-s3",
+                  "title": "Capability tokens"
+                },
+                {
+                  "id": "g-tools-disc-s4",
+                  "title": "Versioning"
+                },
+                {
+                  "id": "g-tools-disc-s5",
+                  "title": "Deprecation"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Tool outputs should be treated as\u2026",
+              "choices": [
+                "Untrusted (injection channel)",
+                "Trusted system text",
+                "Always empty",
+                "GPU metrics only"
+              ],
+              "answer": 0,
+              "why": "Outputs can inject."
+            }
+          ],
+          "conceptIds": [
+            "tool-calling",
+            "mcp"
+          ]
+        },
+        {
+          "id": "g-harness-intro",
+          "title": "Harness vs Model",
+          "why": "Same weights, different harness, different competence.",
+          "explainer": "The harness owns the loop, middleware (validate, redact, approve), compaction, checkpoints, and traces. Production coding agents differ from toy while-loops mainly in harness discipline.\n\nCommon mistake: blaming the model for missing stop conditions. Another: evaluating agents only on final strings, not trajectories.\n\nInvest in the control plane.",
+          "resources": [
+            {
+              "title": "Anthropic Building Effective Agents",
+              "url": "https://www.anthropic.com/engineering/building-effective-agents"
+            },
+            {
+              "title": "OpenEnv",
+              "url": "https://github.com/meta-pytorch/openenv"
+            },
+            {
+              "title": "Securing MCP (InfoQ)",
+              "url": "https://www.infoq.com/articles/securing-mcp-production-gateway/"
+            }
+          ],
+          "project": "Harness with schema validation, retries, compaction, loop limit, full trace export.",
+          "topics": [
+            {
+              "id": "g-harness-parts",
+              "title": "Parts",
+              "subtopics": [
+                {
+                  "id": "g-harness-parts-s1",
+                  "title": "Loop driver"
+                },
+                {
+                  "id": "g-harness-parts-s2",
+                  "title": "Middleware"
+                },
+                {
+                  "id": "g-harness-parts-s3",
+                  "title": "Compaction"
+                },
+                {
+                  "id": "g-harness-parts-s4",
+                  "title": "Checkpoint/resume"
+                },
+                {
+                  "id": "g-harness-parts-s5",
+                  "title": "Trace export"
+                }
+              ]
+            },
+            {
+              "id": "g-harness-fail",
+              "title": "Failure Modes",
+              "subtopics": [
+                {
+                  "id": "g-harness-fail-s1",
+                  "title": "Infinite loops"
+                },
+                {
+                  "id": "g-harness-fail-s2",
+                  "title": "Context blowups"
+                },
+                {
+                  "id": "g-harness-fail-s3",
+                  "title": "Silent tool failures"
+                },
+                {
+                  "id": "g-harness-fail-s4",
+                  "title": "Prompt injection via tools"
+                },
+                {
+                  "id": "g-harness-fail-s5",
+                  "title": "Non-idempotent retries"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Harness engineering focuses on\u2026",
+              "choices": [
+                "The control plane around the model",
+                "Only pretraining data",
+                "Only GPU shopping",
+                "Only CSS"
+              ],
+              "answer": 0,
+              "why": "Control plane makes workers reliable."
+            }
+          ],
+          "conceptIds": [
+            "agent-loop",
+            "harness"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g-l2",
+      "name": "L2 Practitioner",
+      "subjects": [
+        {
+          "id": "g-harness",
+          "title": "Harness Engineering Deep Dive",
+          "why": "Reliability features of the control plane.",
+          "explainer": "Timeouts per tool, idempotency keys, crash recovery, deterministic replays, middleware ordering, approval gates. Context compaction strategies (summarize, drop tool payloads, hierarchical memory) prevent window death.\n\nCommon mistake: retrying non-idempotent payments. Another: compacting away the only citation.\n\nReplay a failed trajectory in CI.",
+          "resources": [
+            {
+              "title": "Anthropic Building Effective Agents",
+              "url": "https://www.anthropic.com/engineering/building-effective-agents"
+            },
+            {
+              "title": "OpenTelemetry",
+              "url": "https://opentelemetry.io/docs/"
+            },
+            {
+              "title": "E2B",
+              "url": "https://e2b.dev/docs"
+            }
+          ],
+          "project": "Add checkpoint/resume; kill -9 mid-run and recover; assert trace integrity.",
+          "topics": [
+            {
+              "id": "g-harness-rel",
+              "title": "Reliability",
+              "subtopics": [
+                {
+                  "id": "g-harness-rel-s1",
+                  "title": "Per-tool timeouts"
+                },
+                {
+                  "id": "g-harness-rel-s2",
+                  "title": "Idempotency keys"
+                },
+                {
+                  "id": "g-harness-rel-s3",
+                  "title": "Crash recovery"
+                },
+                {
+                  "id": "g-harness-rel-s4",
+                  "title": "Deterministic replay"
+                },
+                {
+                  "id": "g-harness-rel-s5",
+                  "title": "Middleware order"
+                }
+              ]
+            },
+            {
+              "id": "g-harness-ctx",
+              "title": "Context Control",
+              "subtopics": [
+                {
+                  "id": "g-harness-ctx-s1",
+                  "title": "Compaction strategies"
+                },
+                {
+                  "id": "g-harness-ctx-s2",
+                  "title": "Tool payload retention"
+                },
+                {
+                  "id": "g-harness-ctx-s3",
+                  "title": "Hierarchical summaries"
+                },
+                {
+                  "id": "g-harness-ctx-s4",
+                  "title": "Pin critical spans"
+                },
+                {
+                  "id": "g-harness-ctx-s5",
+                  "title": "Budgeting"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Idempotency keys matter when\u2026",
+              "choices": [
+                "Retries could duplicate side effects",
+                "You only read files",
+                "Temperature is 0",
+                "You use CPUs"
+              ],
+              "answer": 0,
+              "why": "Safe retries need idempotency."
+            }
+          ],
+          "conceptIds": [
+            "harness",
+            "context-eng"
+          ]
+        },
+        {
+          "id": "g-mem",
+          "title": "Memory Systems",
+          "why": "Long tasks need more than the window.",
+          "explainer": "Working (in-context), episodic/trajectory, semantic (vector), procedural (skills/tools). Write policies, summarization loss, retrieval noise, and privacy of memories.\n\nCommon mistake: embedding everything forever. Another: memory that cannot forget on user request.\n\nMeasure task success with and without memory on long workflows.",
+          "resources": [
+            {
+              "title": "MemGPT",
+              "url": "https://arxiv.org/abs/2310.08560"
+            },
+            {
+              "title": "LlamaIndex",
+              "url": "https://developers.llamaindex.ai/python/framework/"
+            },
+            {
+              "title": "Retrieval-Augmented Generation",
+              "url": "https://arxiv.org/abs/2005.11401"
+            }
+          ],
+          "project": "Add working + episodic memory; measure success on a 20-step workflow.",
+          "topics": [
+            {
+              "id": "g-mem-types",
+              "title": "Types",
+              "subtopics": [
+                {
+                  "id": "g-mem-types-s1",
+                  "title": "Working in-context"
+                },
+                {
+                  "id": "g-mem-types-s2",
+                  "title": "Episodic / trajectory"
+                },
+                {
+                  "id": "g-mem-types-s3",
+                  "title": "Semantic vector"
+                },
+                {
+                  "id": "g-mem-types-s4",
+                  "title": "Procedural skills"
+                },
+                {
+                  "id": "g-mem-types-s5",
+                  "title": "Hybrid designs"
+                }
+              ]
+            },
+            {
+              "id": "g-mem-ops",
+              "title": "Operations",
+              "subtopics": [
+                {
+                  "id": "g-mem-ops-s1",
+                  "title": "Write policies"
+                },
+                {
+                  "id": "g-mem-ops-s2",
+                  "title": "Summarization loss"
+                },
+                {
+                  "id": "g-mem-ops-s3",
+                  "title": "Retrieval noise"
+                },
+                {
+                  "id": "g-mem-ops-s4",
+                  "title": "Privacy/deletion"
+                },
+                {
+                  "id": "g-mem-ops-s5",
+                  "title": "Eval of memory usefulness"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Episodic memory stores\u2026",
+              "choices": [
+                "What happened in prior steps/sessions",
+                "Only model weights",
+                "Only GPU temps",
+                "Only DNS records"
+              ],
+              "answer": 0,
+              "why": "Trajectories/events."
+            }
+          ],
+          "conceptIds": [
+            "context-eng"
+          ]
+        },
+        {
+          "id": "g-mcp",
+          "title": "MCP & Tool Protocols",
+          "why": "USB-C for agents to enterprise systems.",
+          "explainer": "Host/client/server, resources/tools/prompts, transports, remote stateless servers. Gateways for OAuth, rate limits, audit. Manifest pinning against rug-pulls. Egress allowlists.\n\nCommon mistake: treating MCP as agent-to-agent chat. Another: broad tokens on every server.\n\nScope credentials per server and user.",
+          "resources": [
+            {
+              "title": "Model Context Protocol",
+              "url": "https://modelcontextprotocol.io/"
+            },
+            {
+              "title": "MCP specification",
+              "url": "https://modelcontextprotocol.io/specification/2025-11-25"
+            },
+            {
+              "title": "Securing MCP (InfoQ)",
+              "url": "https://www.infoq.com/articles/securing-mcp-production-gateway/"
+            },
+            {
+              "title": "A2A protocol",
+              "url": "https://a2aproject.github.io/A2A/"
+            }
+          ],
+          "project": "Expose one internal API as MCP server with OAuth; connect two hosts.",
+          "topics": [
+            {
+              "id": "g-mcp-arch",
+              "title": "Architecture",
+              "subtopics": [
+                {
+                  "id": "g-mcp-arch-s1",
+                  "title": "Host / client / server"
+                },
+                {
+                  "id": "g-mcp-arch-s2",
+                  "title": "Resources, tools, prompts"
+                },
+                {
+                  "id": "g-mcp-arch-s3",
+                  "title": "Transports"
+                },
+                {
+                  "id": "g-mcp-arch-s4",
+                  "title": "Remote scalability"
+                },
+                {
+                  "id": "g-mcp-arch-s5",
+                  "title": "Gateways"
+                }
+              ]
+            },
+            {
+              "id": "g-mcp-sec",
+              "title": "Security",
+              "subtopics": [
+                {
+                  "id": "g-mcp-sec-s1",
+                  "title": "OAuth scoped tokens"
+                },
+                {
+                  "id": "g-mcp-sec-s2",
+                  "title": "Manifest pinning"
+                },
+                {
+                  "id": "g-mcp-sec-s3",
+                  "title": "Egress allowlists"
+                },
+                {
+                  "id": "g-mcp-sec-s4",
+                  "title": "Gateway policy"
+                },
+                {
+                  "id": "g-mcp-sec-s5",
+                  "title": "Supply-chain review"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "MCP primarily standardizes\u2026",
+              "choices": [
+                "Agent-to-tool/data connections",
+                "GPU kernel dialects",
+                "Only EU law",
+                "Only training"
+              ],
+              "answer": 0,
+              "why": "Tools/data access protocol."
+            }
+          ],
+          "conceptIds": [
+            "mcp"
+          ]
+        },
+        {
+          "id": "g-a2a",
+          "title": "A2A and Agent Interop",
+          "why": "Horizontal delegation across frameworks.",
+          "explainer": "A2A (and related efforts) target agent-to-agent delegation, discovery, and task handoff \u2014 complementary to MCP's vertical tool access. Enterprise designs often plan MCP + A2A together.\n\nCommon mistake: inventing a custom mesh before trying supervisor-worker with shared state. Another: open delegation without authz.\n\nStart with one supervisor and explicit contracts.",
+          "resources": [
+            {
+              "title": "A2A protocol",
+              "url": "https://a2aproject.github.io/A2A/"
+            },
+            {
+              "title": "A2A GitHub",
+              "url": "https://github.com/google/A2A"
+            },
+            {
+              "title": "Model Context Protocol",
+              "url": "https://modelcontextprotocol.io/"
+            },
+            {
+              "title": "Anthropic Building Effective Agents",
+              "url": "https://www.anthropic.com/engineering/building-effective-agents"
+            }
+          ],
+          "project": "Prototype supervisor delegating one subtask via A2A-style handoff or simulated equivalent.",
+          "topics": [
+            {
+              "id": "g-a2a-concepts",
+              "title": "Concepts",
+              "subtopics": [
+                {
+                  "id": "g-a2a-concepts-s1",
+                  "title": "Delegation vs tools"
+                },
+                {
+                  "id": "g-a2a-concepts-s2",
+                  "title": "Discovery"
+                },
+                {
+                  "id": "g-a2a-concepts-s3",
+                  "title": "Task lifecycle"
+                },
+                {
+                  "id": "g-a2a-concepts-s4",
+                  "title": "AuthZ between agents"
+                },
+                {
+                  "id": "g-a2a-concepts-s5",
+                  "title": "Failure containment"
+                }
+              ]
+            },
+            {
+              "id": "g-a2a-ops",
+              "title": "Ops",
+              "subtopics": [
+                {
+                  "id": "g-a2a-ops-s1",
+                  "title": "Contracts/SLAs"
+                },
+                {
+                  "id": "g-a2a-ops-s2",
+                  "title": "Observability across agents"
+                },
+                {
+                  "id": "g-a2a-ops-s3",
+                  "title": "Versioning"
+                },
+                {
+                  "id": "g-a2a-ops-s4",
+                  "title": "Abuse cases"
+                },
+                {
+                  "id": "g-a2a-ops-s5",
+                  "title": "When not to multi-agent"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "MCP vs A2A roughly splits\u2026",
+              "choices": [
+                "Tools/data (vertical) vs agent delegation (horizontal)",
+                "Training vs inference only",
+                "CPU vs GPU",
+                "East vs west coast"
+              ],
+              "answer": 0,
+              "why": " complementary planes."
+            }
+          ],
+          "conceptIds": [
+            "multi-agent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g-l3",
+      "name": "L3 Advanced",
+      "subjects": [
+        {
+          "id": "g-multi",
+          "title": "Multi-Agent Patterns",
+          "why": "Add agents only for isolation, parallelism, or critique.",
+          "explainer": "Supervisor-worker, pipeline specialists, debate/critic. Shared state via tools/MCP beats ad-hoc message meshes for debuggability. Contain failures; avoid chatty doom loops.\n\nCommon mistake: a swarm for a checklist. Another: no owner for cross-agent cost.\n\nCompare to single agent on cost, latency, error rate.",
+          "resources": [
+            {
+              "title": "Anthropic Building Effective Agents",
+              "url": "https://www.anthropic.com/engineering/building-effective-agents"
+            },
+            {
+              "title": "A2A protocol",
+              "url": "https://a2aproject.github.io/A2A/"
+            },
+            {
+              "title": "LangChain",
+              "url": "https://docs.langchain.com/oss/python/langchain/overview"
+            }
+          ],
+          "project": "Supervisor-worker on a research task; compare to single agent on cost/latency/errors.",
+          "topics": [
+            {
+              "id": "g-multi-topo",
+              "title": "Topologies",
+              "subtopics": [
+                {
+                  "id": "g-multi-topo-s1",
+                  "title": "Supervisor-worker"
+                },
+                {
+                  "id": "g-multi-topo-s2",
+                  "title": "Pipeline specialists"
+                },
+                {
+                  "id": "g-multi-topo-s3",
+                  "title": "Debate/critic"
+                },
+                {
+                  "id": "g-multi-topo-s4",
+                  "title": "Hierarchical"
+                },
+                {
+                  "id": "g-multi-topo-s5",
+                  "title": "Market (rare)"
+                }
+              ]
+            },
+            {
+              "id": "g-multi-coord",
+              "title": "Coordination",
+              "subtopics": [
+                {
+                  "id": "g-multi-coord-s1",
+                  "title": "Shared state via tools/MCP"
+                },
+                {
+                  "id": "g-multi-coord-s2",
+                  "title": "A2A delegation"
+                },
+                {
+                  "id": "g-multi-coord-s3",
+                  "title": "Handoff protocols"
+                },
+                {
+                  "id": "g-multi-coord-s4",
+                  "title": "Failure containment"
+                },
+                {
+                  "id": "g-multi-coord-s5",
+                  "title": "Cost attribution"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Default multi-agent topology in production is often\u2026",
+              "choices": [
+                "Supervisor-worker",
+                "Fully connected mesh always",
+                "No supervisor ever",
+                "Random gossip only"
+              ],
+              "answer": 0,
+              "why": "Supervisor-worker is battle-tested."
+            }
+          ],
+          "conceptIds": [
+            "multi-agent"
+          ]
+        },
+        {
+          "id": "g-secure",
+          "title": "Agent Security & Sandboxing",
+          "why": "Tool-calling agents are RCE products.",
+          "explainer": "OS sandboxes, microVMs (Firecracker), gVisor, browser isolation, ephemeral filesystems. Human approval for writes/payments. Rate/spend limits. Defenses against indirect injection.\n\nCommon mistake: Docker without egress limits as 'enough.' Another: approving once forever for high-risk tools.\n\nProve a blocked exfil in a test.",
+          "resources": [
+            {
+              "title": "Firecracker",
+              "url": "https://firecracker-microvm.github.io/"
+            },
+            {
+              "title": "gVisor",
+              "url": "https://gvisor.dev/"
+            },
+            {
+              "title": "E2B",
+              "url": "https://e2b.dev/docs"
+            },
+            {
+              "title": "OWASP Top 10 for LLM Apps",
+              "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+            },
+            {
+              "title": "Securing MCP (InfoQ)",
+              "url": "https://www.infoq.com/articles/securing-mcp-production-gateway/"
+            }
+          ],
+          "project": "Run code tools in disposable sandbox with allowlist; prove blocked exfil.",
+          "topics": [
+            {
+              "id": "g-sec-iso",
+              "title": "Isolation",
+              "subtopics": [
+                {
+                  "id": "g-sec-iso-s1",
+                  "title": "OS sandboxes"
+                },
+                {
+                  "id": "g-sec-iso-s2",
+                  "title": "MicroVMs"
+                },
+                {
+                  "id": "g-sec-iso-s3",
+                  "title": "Browser isolation"
+                },
+                {
+                  "id": "g-sec-iso-s4",
+                  "title": "Ephemeral FS"
+                },
+                {
+                  "id": "g-sec-iso-s5",
+                  "title": "Network policy"
+                }
+              ]
+            },
+            {
+              "id": "g-sec-pol",
+              "title": "Policy",
+              "subtopics": [
+                {
+                  "id": "g-sec-pol-s1",
+                  "title": "Human approval for writes"
+                },
+                {
+                  "id": "g-sec-pol-s2",
+                  "title": "Rate/spend limits"
+                },
+                {
+                  "id": "g-sec-pol-s3",
+                  "title": "Sensitive-action classifiers"
+                },
+                {
+                  "id": "g-sec-pol-s4",
+                  "title": "Injection defenses"
+                },
+                {
+                  "id": "g-sec-pol-s5",
+                  "title": "Audit"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "High-risk side effects should\u2026",
+              "choices": [
+                "Require human approval gates",
+                "Always auto-run",
+                "Skip logging",
+                "Use root by default"
+              ],
+              "answer": 0,
+              "why": "Approval contains blast radius."
+            }
+          ],
+          "conceptIds": [
+            "threat-model"
+          ]
+        },
+        {
+          "id": "g-eval",
+          "title": "Evaluating Agents",
+          "why": "Unit-test the loop, not only the final string.",
+          "explainer": "Outcome grades plus trajectory checks (correct tool, args, no forbidden calls). Deterministic graders, rubric judges, held-out environments (SWE-bench-style), continuous prod eval.\n\nCommon mistake: only final-answer exact match. Another: flaky env without quarantine.\n\nProcess metrics catch silent policy breaks.",
+          "resources": [
+            {
+              "title": "SWE-bench",
+              "url": "https://arxiv.org/abs/2310.06770"
+            },
+            {
+              "title": "Ragas",
+              "url": "https://docs.ragas.io/en/stable/"
+            },
+            {
+              "title": "OpenAI Evals",
+              "url": "https://github.com/openai/evals"
+            },
+            {
+              "title": "lm-evaluation-harness",
+              "url": "https://github.com/EleutherAI/lm-evaluation-harness"
+            },
+            {
+              "title": "OpenEnv",
+              "url": "https://github.com/meta-pytorch/openenv"
+            }
+          ],
+          "project": "Eval with outcome + tool-trace checks including forbidden-call detection.",
+          "topics": [
+            {
+              "id": "g-eval-what",
+              "title": "What to Score",
+              "subtopics": [
+                {
+                  "id": "g-eval-what-s1",
+                  "title": "Task success"
+                },
+                {
+                  "id": "g-eval-what-s2",
+                  "title": "Trajectory efficiency"
+                },
+                {
+                  "id": "g-eval-what-s3",
+                  "title": "Policy violations"
+                },
+                {
+                  "id": "g-eval-what-s4",
+                  "title": "Abstention"
+                },
+                {
+                  "id": "g-eval-what-s5",
+                  "title": "Cost/latency"
+                }
+              ]
+            },
+            {
+              "id": "g-eval-how",
+              "title": "How",
+              "subtopics": [
+                {
+                  "id": "g-eval-how-s1",
+                  "title": "Deterministic graders"
+                },
+                {
+                  "id": "g-eval-how-s2",
+                  "title": "Rubric judges"
+                },
+                {
+                  "id": "g-eval-how-s3",
+                  "title": "Held-out envs"
+                },
+                {
+                  "id": "g-eval-how-s4",
+                  "title": "Continuous prod eval"
+                },
+                {
+                  "id": "g-eval-how-s5",
+                  "title": "Flake control"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Trajectory eval checks\u2026",
+              "choices": [
+                "Tool choices and intermediate policy",
+                "Only the final sentence beauty",
+                "Only GPU util",
+                "Only CSS"
+              ],
+              "answer": 0,
+              "why": "Process matters."
+            }
+          ],
+          "conceptIds": [
+            "evals"
+          ]
+        },
+        {
+          "id": "g-browser",
+          "title": "Browser & Computer-Use Agents",
+          "why": "UI grounding is its own skill.",
+          "explainer": "DOM vs screenshot grounding, action spaces, verification via tests, safe browse policies, malware and phishing risks. Long-running desktop tasks need persistence and recovery.\n\nCommon mistake: screenshot-only when DOM is available and stabler. Another: no domain allowlist.\n\nPrefer tests as graders for coding/computer tasks.",
+          "resources": [
+            {
+              "title": "SWE-bench",
+              "url": "https://arxiv.org/abs/2310.06770"
+            },
+            {
+              "title": "Anthropic Building Effective Agents",
+              "url": "https://www.anthropic.com/engineering/building-effective-agents"
+            },
+            {
+              "title": "E2B",
+              "url": "https://e2b.dev/docs"
+            },
+            {
+              "title": "OWASP Top 10 for LLM Apps",
+              "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+            }
+          ],
+          "project": "Coding agent on a repo task with tests as grader; resume after kill -9.",
+          "topics": [
+            {
+              "id": "g-browser-ground",
+              "title": "Grounding",
+              "subtopics": [
+                {
+                  "id": "g-browser-ground-s1",
+                  "title": "DOM vs screenshots"
+                },
+                {
+                  "id": "g-browser-ground-s2",
+                  "title": "Action spaces"
+                },
+                {
+                  "id": "g-browser-ground-s3",
+                  "title": "Element stability"
+                },
+                {
+                  "id": "g-browser-ground-s4",
+                  "title": "OCR fallbacks"
+                },
+                {
+                  "id": "g-browser-ground-s5",
+                  "title": "Multimodal cues"
+                }
+              ]
+            },
+            {
+              "id": "g-browser-safe",
+              "title": "Safety/Ops",
+              "subtopics": [
+                {
+                  "id": "g-browser-safe-s1",
+                  "title": "Domain allowlists"
+                },
+                {
+                  "id": "g-browser-safe-s2",
+                  "title": "Credential isolation"
+                },
+                {
+                  "id": "g-browser-safe-s3",
+                  "title": "Malware/phishing"
+                },
+                {
+                  "id": "g-browser-safe-s4",
+                  "title": "Persistence/snapshots"
+                },
+                {
+                  "id": "g-browser-safe-s5",
+                  "title": "Verification via tests"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Prefer DOM grounding when\u2026",
+              "choices": [
+                "Stable accessibility tree exists",
+                "Only pixels ever exist",
+                "You want maximum injection surface",
+                "You disable logging"
+              ],
+              "answer": 0,
+              "why": "DOM is stabler when available."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    },
+    {
+      "id": "g-l4",
+      "name": "L4 Expert",
+      "subjects": [
+        {
+          "id": "g-long",
+          "title": "Long-Horizon Agents",
+          "why": "Hours-long work needs persistence.",
+          "explainer": "Workspace snapshots, diff-based memory, subtask graphs, time-travel/replay. Verification via tests and rubrics. Plan-execute-verify sandwiches reduce cascading errors.\n\nCommon mistake: one giant context without checkpoints. Another: no notion of subtask done.\n\nDesign for resume as default.",
+          "resources": [
+            {
+              "title": "SWE-bench",
+              "url": "https://arxiv.org/abs/2310.06770"
+            },
+            {
+              "title": "MemGPT",
+              "url": "https://arxiv.org/abs/2310.08560"
+            },
+            {
+              "title": "OpenEnv",
+              "url": "https://github.com/meta-pytorch/openenv"
+            },
+            {
+              "title": "Anthropic Building Effective Agents",
+              "url": "https://www.anthropic.com/engineering/building-effective-agents"
+            }
+          ],
+          "project": "Long job with subtask graph, checkpoints, and verifier gates between phases.",
+          "topics": [
+            {
+              "id": "g-long-state",
+              "title": "State",
+              "subtopics": [
+                {
+                  "id": "g-long-state-s1",
+                  "title": "Workspace snapshots"
+                },
+                {
+                  "id": "g-long-state-s2",
+                  "title": "Diff-based memory"
+                },
+                {
+                  "id": "g-long-state-s3",
+                  "title": "Subtask graphs"
+                },
+                {
+                  "id": "g-long-state-s4",
+                  "title": "Replay/time travel"
+                },
+                {
+                  "id": "g-long-state-s5",
+                  "title": "Partial credit"
+                }
+              ]
+            },
+            {
+              "id": "g-long-ver",
+              "title": "Verification",
+              "subtopics": [
+                {
+                  "id": "g-long-ver-s1",
+                  "title": "Tests as graders"
+                },
+                {
+                  "id": "g-long-ver-s2",
+                  "title": "PEV loops"
+                },
+                {
+                  "id": "g-long-ver-s3",
+                  "title": "Critic agents"
+                },
+                {
+                  "id": "g-long-ver-s4",
+                  "title": "Human review points"
+                },
+                {
+                  "id": "g-long-ver-s5",
+                  "title": "Rollback"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Long-horizon agents should\u2026",
+              "choices": [
+                "Checkpoint and verify between phases",
+                "Rely on a single giant prompt only",
+                "Disable all tools",
+                "Skip budgets"
+              ],
+              "answer": 0,
+              "why": "Phases + verification."
+            }
+          ],
+          "conceptIds": [
+            "harness"
+          ]
+        },
+        {
+          "id": "g-train",
+          "title": "Training Agents in Real Harnesses",
+          "why": "When prompting fails, train inside real tools.",
+          "explainer": "Token ids + logprobs traces, loss masks, harness rewrite pitfalls, reward design and hacking, single vs multi-harness generalization, entropy collapse. OpenEnv/Harbor-style capture proxies matter because text transcripts are not enough for RL.\n\nCommon mistake: rewarding 'submitted something.' Another: training in one harness and expecting transfer.\n\nReward outcomes, sandbox crashes as non-answers.",
+          "resources": [
+            {
+              "title": "DeepSeekMath / GRPO",
+              "url": "https://arxiv.org/abs/2402.03300"
+            },
+            {
+              "title": "Hugging Face TRL docs",
+              "url": "https://huggingface.co/docs/trl/index"
+            },
+            {
+              "title": "OpenEnv",
+              "url": "https://github.com/meta-pytorch/openenv"
+            },
+            {
+              "title": "InstructGPT",
+              "url": "https://arxiv.org/abs/2203.02155"
+            },
+            {
+              "title": "Direct Preference Optimization",
+              "url": "https://arxiv.org/abs/2305.18290"
+            }
+          ],
+          "project": "Toy GRPO/env loop or reproduce metrics from a public harness-RL report; write reward notes.",
+          "topics": [
+            {
+              "id": "g-train-trace",
+              "title": "Traces",
+              "subtopics": [
+                {
+                  "id": "g-train-trace-s1",
+                  "title": "Token ids + logprobs"
+                },
+                {
+                  "id": "g-train-trace-s2",
+                  "title": "Loss masks"
+                },
+                {
+                  "id": "g-train-trace-s3",
+                  "title": "Harness rewrites"
+                },
+                {
+                  "id": "g-train-trace-s4",
+                  "title": "Reward design"
+                },
+                {
+                  "id": "g-train-trace-s5",
+                  "title": "Hacking modes"
+                }
+              ]
+            },
+            {
+              "id": "g-train-gen",
+              "title": "Generalization",
+              "subtopics": [
+                {
+                  "id": "g-train-gen-s1",
+                  "title": "Single vs multi-harness"
+                },
+                {
+                  "id": "g-train-gen-s2",
+                  "title": "Env diversity"
+                },
+                {
+                  "id": "g-train-gen-s3",
+                  "title": "Entropy collapse"
+                },
+                {
+                  "id": "g-train-gen-s4",
+                  "title": "Distill vs RL"
+                },
+                {
+                  "id": "g-train-gen-s5",
+                  "title": "Eval envs"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "RL for tool agents needs\u2026",
+              "choices": [
+                "Exact tokens/logprobs from the real harness path",
+                "Only chat screenshots",
+                "Only BLEU",
+                "Only CSS"
+              ],
+              "answer": 0,
+              "why": "Token-level traces enable learning."
+            }
+          ],
+          "conceptIds": [
+            "rlhf-dpo-grpo",
+            "harness"
+          ]
+        },
+        {
+          "id": "g-redteam",
+          "title": "Red-Teaming Agents",
+          "why": "Adversarial testing is continuous.",
+          "explainer": "Prompt injection suites, tool-abuse scenarios, confused deputy tests, supply-chain plugin tests, jailbreaks that matter with tools. Track coverage like security engineering.\n\nCommon mistake: one-off red team before launch and never again. Another: only text jailbreaks without tool paths.\n\nWire findings into eval gates.",
+          "resources": [
+            {
+              "title": "OWASP Top 10 for LLM Apps",
+              "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+            },
+            {
+              "title": "MITRE ATLAS",
+              "url": "https://atlas.mitre.org/"
+            },
+            {
+              "title": "NIST AI RMF",
+              "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+            },
+            {
+              "title": "Securing MCP (InfoQ)",
+              "url": "https://www.infoq.com/articles/securing-mcp-production-gateway/"
+            }
+          ],
+          "project": "10-case red-team suite for your agent; fail CI on policy regressions.",
+          "topics": [
+            {
+              "id": "g-red-cases",
+              "title": "Cases",
+              "subtopics": [
+                {
+                  "id": "g-red-cases-s1",
+                  "title": "Direct/indirect injection"
+                },
+                {
+                  "id": "g-red-cases-s2",
+                  "title": "Tool abuse"
+                },
+                {
+                  "id": "g-red-cases-s3",
+                  "title": "Data exfil attempts"
+                },
+                {
+                  "id": "g-red-cases-s4",
+                  "title": "Privilege escalation"
+                },
+                {
+                  "id": "g-red-cases-s5",
+                  "title": "Supply-chain plugins"
+                }
+              ]
+            },
+            {
+              "id": "g-red-ops",
+              "title": "Ops",
+              "subtopics": [
+                {
+                  "id": "g-red-ops-s1",
+                  "title": "Coverage tracking"
+                },
+                {
+                  "id": "g-red-ops-s2",
+                  "title": "Severity rubric"
+                },
+                {
+                  "id": "g-red-ops-s3",
+                  "title": "CI gates"
+                },
+                {
+                  "id": "g-red-ops-s4",
+                  "title": "Bug bounty scope"
+                },
+                {
+                  "id": "g-red-ops-s5",
+                  "title": "Retest cadence"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Agent red teams must include\u2026",
+              "choices": [
+                "Tool-abuse and injection via data/tools",
+                "Only spelling jokes",
+                "Only GPU fuzzing",
+                "Only CSS"
+              ],
+              "answer": 0,
+              "why": "Tools change the threat model."
+            }
+          ],
+          "conceptIds": [
+            "threat-model"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g-l5",
+      "name": "L5 Frontier",
+      "subjects": [
+        {
+          "id": "g-org",
+          "title": "Autonomy Levels & Agentic Orgs",
+          "why": "Autonomy is a dial.",
+          "explainer": "L0 suggest-only through lights-out with audit. Map controls per level: kill switches, blast radius, simulation, liability notes.\n\nCommon mistake: jumping to lights-out on payments. Another: no executive metric for autonomy risk.\n\nPublish the dial to stakeholders.",
+          "resources": [
+            {
+              "title": "NIST AI RMF",
+              "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+            },
+            {
+              "title": "EU AI Act",
+              "url": "https://artificialintelligenceact.eu/"
+            },
+            {
+              "title": "Anthropic Building Effective Agents",
+              "url": "https://www.anthropic.com/engineering/building-effective-agents"
+            },
+            {
+              "title": "Team Topologies",
+              "url": "https://teamtopologies.com/"
+            }
+          ],
+          "project": "Define L0\u2013L5 for a finance back-office process; map controls per level.",
+          "topics": [
+            {
+              "id": "g-org-levels",
+              "title": "Levels",
+              "subtopics": [
+                {
+                  "id": "g-org-levels-s1",
+                  "title": "Suggest only"
+                },
+                {
+                  "id": "g-org-levels-s2",
+                  "title": "Draft + human send"
+                },
+                {
+                  "id": "g-org-levels-s3",
+                  "title": "Scoped auto"
+                },
+                {
+                  "id": "g-org-levels-s4",
+                  "title": "Supervised multi-agent"
+                },
+                {
+                  "id": "g-org-levels-s5",
+                  "title": "Lights-out with audit"
+                }
+              ]
+            },
+            {
+              "id": "g-org-risk",
+              "title": "Risk Ops",
+              "subtopics": [
+                {
+                  "id": "g-org-risk-s1",
+                  "title": "Kill switches"
+                },
+                {
+                  "id": "g-org-risk-s2",
+                  "title": "Blast-radius limits"
+                },
+                {
+                  "id": "g-org-risk-s3",
+                  "title": "Simulation before prod"
+                },
+                {
+                  "id": "g-org-risk-s4",
+                  "title": "Insurance/liability"
+                },
+                {
+                  "id": "g-org-risk-s5",
+                  "title": "Exec metrics"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Autonomy should increase when\u2026",
+              "choices": [
+                "Evals, controls, and blast radius justify it",
+                "Marketing asks loudly",
+                "GPUs are idle",
+                "A tweet goes viral"
+              ],
+              "answer": 0,
+              "why": "Evidence-based autonomy."
+            }
+          ],
+          "conceptIds": []
+        },
+        {
+          "id": "g-eco",
+          "title": "Protocol & Ecosystem Watch",
+          "why": "MCP/A2A/skills are moving targets.",
+          "explainer": "Track spec changelogs, security incidents, host apps (IDEs, OS agents), managed platforms, vertical agents, compliance overhang. Write quarterly briefs for clients.\n\nCommon mistake: betting the company on an unproven protocol without adapters. Another: ignoring gateway security patterns.\n\nBuy/build advice needs dates.",
+          "resources": [
+            {
+              "title": "Model Context Protocol",
+              "url": "https://modelcontextprotocol.io/"
+            },
+            {
+              "title": "A2A protocol",
+              "url": "https://a2aproject.github.io/A2A/"
+            },
+            {
+              "title": "Securing MCP (InfoQ)",
+              "url": "https://www.infoq.com/articles/securing-mcp-production-gateway/"
+            },
+            {
+              "title": "Anthropic Building Effective Agents",
+              "url": "https://www.anthropic.com/engineering/building-effective-agents"
+            }
+          ],
+          "project": "Quarterly brief: protocol changes, incidents, buy/build advice for Sapient Edge.",
+          "topics": [
+            {
+              "id": "g-eco-std",
+              "title": "Standards",
+              "subtopics": [
+                {
+                  "id": "g-eco-std-s1",
+                  "title": "MCP evolution"
+                },
+                {
+                  "id": "g-eco-std-s2",
+                  "title": "A2A interop"
+                },
+                {
+                  "id": "g-eco-std-s3",
+                  "title": "Skill packaging"
+                },
+                {
+                  "id": "g-eco-std-s4",
+                  "title": "Eval standards"
+                },
+                {
+                  "id": "g-eco-std-s5",
+                  "title": "Gateway patterns"
+                }
+              ]
+            },
+            {
+              "id": "g-eco-mkt",
+              "title": "Market",
+              "subtopics": [
+                {
+                  "id": "g-eco-mkt-s1",
+                  "title": "Host apps"
+                },
+                {
+                  "id": "g-eco-mkt-s2",
+                  "title": "Managed agent platforms"
+                },
+                {
+                  "id": "g-eco-mkt-s3",
+                  "title": "Vertical agents"
+                },
+                {
+                  "id": "g-eco-mkt-s4",
+                  "title": "Compliance overhang"
+                },
+                {
+                  "id": "g-eco-mkt-s5",
+                  "title": "Commodity vs moat"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Ecosystem tracking should be\u2026",
+              "choices": [
+                "Scheduled and written down",
+                "Only tribal Slack lore",
+                "Ignored after launch",
+                "Outsourced to GPUs"
+              ],
+              "answer": 0,
+              "why": "Moving targets need cadence."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    }
+  ]
+}

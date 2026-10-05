@@ -1,0 +1,1348 @@
+{
+  "id": "inference",
+  "name": "AI Inference Engineer",
+  "icon": "bolt",
+  "role": "Owns tokens/sec, latency SLOs, $/1M tokens. Day to day: engines, KV, batching, speculation, P/D disagg, CUDA profiles. Differs from Infra (clusters) and AI Engineer (apps).",
+  "levels": [
+    {
+      "id": "i-l1",
+      "name": "L1 Foundations",
+      "subjects": [
+        {
+          "id": "i-life",
+          "title": "Inference Request Lifecycle",
+          "why": "Name stages: tokenize, prefill, decode, detokenize.",
+          "explainer": "Prefill is compute-bound over the full prompt; decode is memory-bound while reading KV. TTFT, ITL/TBT, tokens/s, goodput, queue time, and KV utilization are the dashboard language. Streaming improves perceived latency. Chat templates and tool parsers sit on the critical path \u2014 moving render/derender off GPU nodes is an emerging pattern.\n\nCommon mistake: maximizing throughput while missing TTFT SLOs. Another: ignoring tokenizer CPU cost on huge batches.\n\nInstrument before you tune.",
+          "resources": [
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            },
+            {
+              "title": "PagedAttention / Efficient LLM Serving",
+              "url": "https://arxiv.org/abs/2309.06180"
+            },
+            {
+              "title": "PagedAttention paper (HTML)",
+              "url": "https://arxiv.org/html/2309.06180"
+            },
+            {
+              "title": "SGLang documentation",
+              "url": "https://docs.sglang.io/"
+            }
+          ],
+          "project": "Local vLLM: log TTFT, ITL, tokens/s, KV utilization for 3 prompt lengths.",
+          "topics": [
+            {
+              "id": "i-life-stages",
+              "title": "Stages",
+              "subtopics": [
+                {
+                  "id": "i-life-stages-s1",
+                  "title": "Tokenize / chat template"
+                },
+                {
+                  "id": "i-life-stages-s2",
+                  "title": "Prefill compute-bound"
+                },
+                {
+                  "id": "i-life-stages-s3",
+                  "title": "Decode memory-bound"
+                },
+                {
+                  "id": "i-life-stages-s4",
+                  "title": "Detokenize and tool parse"
+                },
+                {
+                  "id": "i-life-stages-s5",
+                  "title": "Streaming vs buffered"
+                }
+              ]
+            },
+            {
+              "id": "i-life-metrics",
+              "title": "Metrics",
+              "subtopics": [
+                {
+                  "id": "i-life-metrics-s1",
+                  "title": "TTFT / TBT / ITL"
+                },
+                {
+                  "id": "i-life-metrics-s2",
+                  "title": "Tokens/s per GPU"
+                },
+                {
+                  "id": "i-life-metrics-s3",
+                  "title": "Goodput vs throughput"
+                },
+                {
+                  "id": "i-life-metrics-s4",
+                  "title": "KV hit rate"
+                },
+                {
+                  "id": "i-life-metrics-s5",
+                  "title": "Queue time"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Prefill is typically\u2026",
+              "choices": [
+                "Compute-bound",
+                "Only memory-bound",
+                "Independent of prompt length",
+                "Free"
+              ],
+              "answer": 0,
+              "why": "Full-prompt matmuls dominate."
+            }
+          ],
+          "conceptIds": [
+            "prefill-decode"
+          ]
+        },
+        {
+          "id": "i-engines",
+          "title": "Serving Engines Landscape",
+          "why": "Pick engine for workload, not blog charts.",
+          "explainer": "vLLM (PagedAttention, broad HW), SGLang (RadixAttention, structured out), TensorRT-LLM (NVIDIA peak), TGI, llama.cpp for edge. Features differ: prefix cache, speculation, LoRA multiplexing, multimodal.\n\nCommon mistake: TRT-LLM without NVIDIA specialization on the team. Another: ignoring observability maturity.\n\nBake off on YOUR ISL/OSL/concurrency.",
+          "resources": [
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            },
+            {
+              "title": "SGLang documentation",
+              "url": "https://docs.sglang.io/"
+            },
+            {
+              "title": "SGLang GitHub",
+              "url": "https://github.com/sgl-project/sglang"
+            },
+            {
+              "title": "TensorRT-LLM docs",
+              "url": "https://nvidia.github.io/TensorRT-LLM/"
+            },
+            {
+              "title": "TensorRT-LLM GitHub",
+              "url": "https://github.com/NVIDIA/TensorRT-LLM"
+            },
+            {
+              "title": "llama.cpp",
+              "url": "https://github.com/ggml-org/llama.cpp"
+            }
+          ],
+          "project": "Same 7B on vLLM and llama.cpp; compare setup, throughput, features.",
+          "topics": [
+            {
+              "id": "i-eng-open",
+              "title": "Open Engines",
+              "subtopics": [
+                {
+                  "id": "i-eng-open-s1",
+                  "title": "vLLM"
+                },
+                {
+                  "id": "i-eng-open-s2",
+                  "title": "SGLang"
+                },
+                {
+                  "id": "i-eng-open-s3",
+                  "title": "TGI"
+                },
+                {
+                  "id": "i-eng-open-s4",
+                  "title": "llama.cpp / Ollama"
+                },
+                {
+                  "id": "i-eng-open-s5",
+                  "title": "Feature matrix"
+                }
+              ]
+            },
+            {
+              "id": "i-eng-nv",
+              "title": "NVIDIA Stack",
+              "subtopics": [
+                {
+                  "id": "i-eng-nv-s1",
+                  "title": "TensorRT-LLM"
+                },
+                {
+                  "id": "i-eng-nv-s2",
+                  "title": "Triton Inference Server"
+                },
+                {
+                  "id": "i-eng-nv-s3",
+                  "title": "Dynamo / disagg pieces"
+                },
+                {
+                  "id": "i-eng-nv-s4",
+                  "title": "NIM"
+                },
+                {
+                  "id": "i-eng-nv-s5",
+                  "title": "Migration costs"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "RadixAttention shines when\u2026",
+              "choices": [
+                "Requests share prefixes",
+                "All prompts unique and short",
+                "CPU-only",
+                "Caching disabled"
+              ],
+              "answer": 0,
+              "why": "Prefix reuse wins."
+            }
+          ],
+          "conceptIds": []
+        },
+        {
+          "id": "i-mem",
+          "title": "GPU Memory Model for Inference",
+          "why": "Weights + KV + activations must fit.",
+          "explainer": "Sizing: parameters times bytes/param plus KV scaling with layers, heads, sequence, batch, precision. PagedAttention treats KV like virtual memory to fight fragmentation.\n\nCommon mistake: forgetting KV when estimating 70B fit. Another: huge max_model_len wasting reserved pages.\n\nBack-of-envelope before buying.",
+          "resources": [
+            {
+              "title": "PagedAttention / Efficient LLM Serving",
+              "url": "https://arxiv.org/abs/2309.06180"
+            },
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            },
+            {
+              "title": "CUDA docs",
+              "url": "https://docs.nvidia.com/cuda/"
+            }
+          ],
+          "project": "Estimate KV bytes for 32B GQA at 8k ctx batch 16; compare to vLLM stats.",
+          "topics": [
+            {
+              "id": "i-mem-fit",
+              "title": "Fitting",
+              "subtopics": [
+                {
+                  "id": "i-mem-fit-s1",
+                  "title": "Weight footprint"
+                },
+                {
+                  "id": "i-mem-fit-s2",
+                  "title": "KV scaling formula"
+                },
+                {
+                  "id": "i-mem-fit-s3",
+                  "title": "Activation peaks"
+                },
+                {
+                  "id": "i-mem-fit-s4",
+                  "title": "Fragmentation"
+                },
+                {
+                  "id": "i-mem-fit-s5",
+                  "title": "Reservation vs utilization"
+                }
+              ]
+            },
+            {
+              "id": "i-mem-tech",
+              "title": "Techniques",
+              "subtopics": [
+                {
+                  "id": "i-mem-tech-s1",
+                  "title": "PagedAttention blocks"
+                },
+                {
+                  "id": "i-mem-tech-s2",
+                  "title": "KV quantization"
+                },
+                {
+                  "id": "i-mem-tech-s3",
+                  "title": "CPU/NVMe offload"
+                },
+                {
+                  "id": "i-mem-tech-s4",
+                  "title": "Prefix sharing"
+                },
+                {
+                  "id": "i-mem-tech-s5",
+                  "title": "Max length policies"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "KV scales primarily with\u2026",
+              "choices": [
+                "Seq length \u00d7 batch \u00d7 layers/heads",
+                "CPU core count only",
+                "Disk RPM",
+                "TLS version"
+              ],
+              "answer": 0,
+              "why": "KV grows with context and concurrency."
+            }
+          ],
+          "conceptIds": [
+            "kv-cache",
+            "paged-attention"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i-l2",
+      "name": "L2 Practitioner",
+      "subjects": [
+        {
+          "id": "i-batch",
+          "title": "Batching, Scheduling & KV Cache",
+          "why": "Continuous batching + paged KV = production.",
+          "explainer": "Static batching waits for the slowest. Continuous/in-flight batching lets finished sequences leave. Chunked prefill reduces TTFT interference. Prefix caching and RadixAttention trees, eviction, quantized KV are levers.\n\nCommon mistake: maximizing batch until TBT dies. Another: disabling prefix cache on agent workloads.\n\nPlot throughput-latency Pareto curves.",
+          "resources": [
+            {
+              "title": "PagedAttention / Efficient LLM Serving",
+              "url": "https://arxiv.org/abs/2309.06180"
+            },
+            {
+              "title": "Orca continuous batching (USENIX OSDI)",
+              "url": "https://www.usenix.org/conference/osdi22/presentation/yu"
+            },
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            },
+            {
+              "title": "SGLang documentation",
+              "url": "https://docs.sglang.io/"
+            }
+          ],
+          "project": "Saturate GPU; ablate max_num_seqs and max_model_len; plot throughput vs latency.",
+          "topics": [
+            {
+              "id": "i-batch-types",
+              "title": "Batching",
+              "subtopics": [
+                {
+                  "id": "i-batch-types-s1",
+                  "title": "Static vs continuous"
+                },
+                {
+                  "id": "i-batch-types-s2",
+                  "title": "Chunked prefill"
+                },
+                {
+                  "id": "i-batch-types-s3",
+                  "title": "Preemption and priorities"
+                },
+                {
+                  "id": "i-batch-types-s4",
+                  "title": "Fairness"
+                },
+                {
+                  "id": "i-batch-types-s5",
+                  "title": "Scheduler knobs"
+                }
+              ]
+            },
+            {
+              "id": "i-kv",
+              "title": "KV Cache",
+              "subtopics": [
+                {
+                  "id": "i-kv-s1",
+                  "title": "Paged blocks"
+                },
+                {
+                  "id": "i-kv-s2",
+                  "title": "Prefix caching"
+                },
+                {
+                  "id": "i-kv-s3",
+                  "title": "RadixAttention"
+                },
+                {
+                  "id": "i-kv-s4",
+                  "title": "Eviction"
+                },
+                {
+                  "id": "i-kv-s5",
+                  "title": "KV FP8/INT8"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Continuous batching helps because\u2026",
+              "choices": [
+                "Finished leave and new join without waiting for whole batch",
+                "Trains faster",
+                "Deletes tokenizer",
+                "Removes attention"
+              ],
+              "answer": 0,
+              "why": "In-flight membership raises utilization."
+            }
+          ],
+          "conceptIds": [
+            "batching",
+            "paged-attention"
+          ]
+        },
+        {
+          "id": "i-quant",
+          "title": "Quantization for Serving",
+          "why": "Bits \u2192 memory \u2192 batch \u2192 money.",
+          "explainer": "Weight quant (INT8/4, GPTQ, AWQ, GGUF), FP8, activation smoothing, KV quant trade quality for capacity. Calibration sets matter. Know when quality collapses on YOUR eval.\n\nCommon mistake: INT4 on safety classifiers. Another: English-only quality checks.\n\nA/B on task gold.",
+          "resources": [
+            {
+              "title": "GPTQ",
+              "url": "https://arxiv.org/abs/2210.17323"
+            },
+            {
+              "title": "AWQ",
+              "url": "https://arxiv.org/abs/2306.00978"
+            },
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            },
+            {
+              "title": "llama.cpp",
+              "url": "https://github.com/ggml-org/llama.cpp"
+            }
+          ],
+          "project": "Serve large model AWQ/FP8; compare quality on 50 prompts vs higher precision.",
+          "topics": [
+            {
+              "id": "i-quant-w",
+              "title": "Weight Quant",
+              "subtopics": [
+                {
+                  "id": "i-quant-w-s1",
+                  "title": "INT8/4 GPTQ/AWQ/GGUF"
+                },
+                {
+                  "id": "i-quant-w-s2",
+                  "title": "FP8"
+                },
+                {
+                  "id": "i-quant-w-s3",
+                  "title": "Calibration"
+                },
+                {
+                  "id": "i-quant-w-s4",
+                  "title": "Accuracy recovery"
+                },
+                {
+                  "id": "i-quant-w-s5",
+                  "title": "Per-channel issues"
+                }
+              ]
+            },
+            {
+              "id": "i-quant-kv",
+              "title": "Activations & KV",
+              "subtopics": [
+                {
+                  "id": "i-quant-kv-s1",
+                  "title": "SmoothQuant ideas"
+                },
+                {
+                  "id": "i-quant-kv-s2",
+                  "title": "KV FP8"
+                },
+                {
+                  "id": "i-quant-kv-s3",
+                  "title": "Outliers"
+                },
+                {
+                  "id": "i-quant-kv-s4",
+                  "title": "Collapse symptoms"
+                },
+                {
+                  "id": "i-quant-kv-s5",
+                  "title": "Mixed schemes"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Main serving win from quant is usually\u2026",
+              "choices": [
+                "Higher effective batch from lower memory",
+                "Perfect accuracy always",
+                "No evals needed",
+                "Free networking"
+              ],
+              "answer": 0,
+              "why": "Memory\u2192batch\u2192throughput/$."
+            }
+          ],
+          "conceptIds": [
+            "quantization"
+          ]
+        },
+        {
+          "id": "i-spec",
+          "title": "Speculative Decoding",
+          "why": "Memory-bound decode; speculation helps at small batch.",
+          "explainer": "Draft models, EAGLE/Medusa, n-gram, MTP, tree verification raise tokens per expensive forward when acceptance is high. Gains shrink at high batch. Measure acceptance by position.\n\nCommon mistake: expecting miracles on saturated high-batch servers. Another: ignoring draft quality drift.\n\nBenchmark batch 1/8/32.",
+          "resources": [
+            {
+              "title": "Speculative Decoding (Leviathan et al.)",
+              "url": "https://arxiv.org/abs/2211.17192"
+            },
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            },
+            {
+              "title": "SGLang documentation",
+              "url": "https://docs.sglang.io/"
+            }
+          ],
+          "project": "Enable EAGLE or draft speculation; measure speedup at batch 1/8/32.",
+          "topics": [
+            {
+              "id": "i-spec-m",
+              "title": "Methods",
+              "subtopics": [
+                {
+                  "id": "i-spec-m-s1",
+                  "title": "Draft model"
+                },
+                {
+                  "id": "i-spec-m-s2",
+                  "title": "EAGLE / Medusa"
+                },
+                {
+                  "id": "i-spec-m-s3",
+                  "title": "N-gram lookup"
+                },
+                {
+                  "id": "i-spec-m-s4",
+                  "title": "MTP"
+                },
+                {
+                  "id": "i-spec-m-s5",
+                  "title": "Tree verification"
+                }
+              ]
+            },
+            {
+              "id": "i-spec-lim",
+              "title": "Limits",
+              "subtopics": [
+                {
+                  "id": "i-spec-lim-s1",
+                  "title": "Acceptance drivers"
+                },
+                {
+                  "id": "i-spec-lim-s2",
+                  "title": "Batch collapse"
+                },
+                {
+                  "id": "i-spec-lim-s3",
+                  "title": "Verifier cost"
+                },
+                {
+                  "id": "i-spec-lim-s4",
+                  "title": "Quality parity"
+                },
+                {
+                  "id": "i-spec-lim-s5",
+                  "title": "Tuning"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Speculation helps most when\u2026",
+              "choices": [
+                "Small/medium batch and high acceptance",
+                "Huge compute-saturated batch",
+                "Target model disabled",
+                "CPU only"
+              ],
+              "answer": 0,
+              "why": "Memory-bound decode + accepts = wins."
+            }
+          ],
+          "conceptIds": [
+            "speculative"
+          ]
+        },
+        {
+          "id": "i-struct",
+          "title": "Structured Output & Constrained Decode",
+          "why": "JSON mode has perf tradeoffs.",
+          "explainer": "FSM/grammar masking, tool-call parsers, token healing keep outputs valid. Grammar compile cost and cache interactions matter.\n\nCommon mistake: regex on unconstrained dumps. Another: recompiling grammars per request.\n\nValidity rate is an SLO.",
+          "resources": [
+            {
+              "title": "SGLang documentation",
+              "url": "https://docs.sglang.io/"
+            },
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            },
+            {
+              "title": "OpenAI prompt engineering",
+              "url": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+            }
+          ],
+          "project": "Benchmark unconstrained vs grammar JSON; measure tokens/s and validity.",
+          "topics": [
+            {
+              "id": "i-struct-tech",
+              "title": "Techniques",
+              "subtopics": [
+                {
+                  "id": "i-struct-tech-s1",
+                  "title": "FSM / grammar masking"
+                },
+                {
+                  "id": "i-struct-tech-s2",
+                  "title": "Token healing"
+                },
+                {
+                  "id": "i-struct-tech-s3",
+                  "title": "Partial JSON repair"
+                },
+                {
+                  "id": "i-struct-tech-s4",
+                  "title": "Tool-call parsers"
+                },
+                {
+                  "id": "i-struct-tech-s5",
+                  "title": "Schema versioning"
+                }
+              ]
+            },
+            {
+              "id": "i-struct-ops",
+              "title": "Ops",
+              "subtopics": [
+                {
+                  "id": "i-struct-ops-s1",
+                  "title": "Compile cost"
+                },
+                {
+                  "id": "i-struct-ops-s2",
+                  "title": "Cache interactions"
+                },
+                {
+                  "id": "i-struct-ops-s3",
+                  "title": "Failure modes"
+                },
+                {
+                  "id": "i-struct-ops-s4",
+                  "title": "Client contracts"
+                },
+                {
+                  "id": "i-struct-ops-s5",
+                  "title": "Observability"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Constrained decoding enforces\u2026",
+              "choices": [
+                "Token choices compatible with grammar/schema",
+                "Lower electricity always",
+                "License changes",
+                "NCCL topology"
+              ],
+              "answer": 0,
+              "why": "Masked logits implement grammar."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    },
+    {
+      "id": "i-l3",
+      "name": "L3 Advanced",
+      "subjects": [
+        {
+          "id": "i-pd",
+          "title": "Prefill/Decode Disaggregation",
+          "why": "Long prompts stall decodes; split when justified.",
+          "explainer": "Co-located serving couples FTL and TBT. P/D disagg separates pools, transfers KV, rate-matches capacity. Bidirectional KV helps multi-turn.\n\nCommon mistake: disaggregating low-ISL chat where co-location wins. Another: ignoring transfer bandwidth.\n\nSLA-aware planners beat static ratios.",
+          "resources": [
+            {
+              "title": "DistServe Prefill/Decode Disaggregation",
+              "url": "https://arxiv.org/abs/2401.09670"
+            },
+            {
+              "title": "vLLM disaggregated serving guide",
+              "url": "https://blog.vllm.ai/2026/09/29/disaggregated-serving-guide.html"
+            },
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            },
+            {
+              "title": "TensorRT-LLM docs",
+              "url": "https://nvidia.github.io/TensorRT-LLM/"
+            }
+          ],
+          "project": "Minimal P/D split or simulation; compare TTFT/TBT under long-ISL load.",
+          "topics": [
+            {
+              "id": "i-pd-why",
+              "title": "Motivation",
+              "subtopics": [
+                {
+                  "id": "i-pd-why-s1",
+                  "title": "ISL/OSL asymmetry"
+                },
+                {
+                  "id": "i-pd-why-s2",
+                  "title": "Piggyback interference"
+                },
+                {
+                  "id": "i-pd-why-s3",
+                  "title": "SLA rate matching"
+                },
+                {
+                  "id": "i-pd-why-s4",
+                  "title": "When co-locate wins"
+                },
+                {
+                  "id": "i-pd-why-s5",
+                  "title": "Cost model"
+                }
+              ]
+            },
+            {
+              "id": "i-pd-impl",
+              "title": "Implementation",
+              "subtopics": [
+                {
+                  "id": "i-pd-impl-s1",
+                  "title": "KV transfer"
+                },
+                {
+                  "id": "i-pd-impl-s2",
+                  "title": "Proxy orchestration"
+                },
+                {
+                  "id": "i-pd-impl-s3",
+                  "title": "Bidirectional KV"
+                },
+                {
+                  "id": "i-pd-impl-s4",
+                  "title": "Capacity planning"
+                },
+                {
+                  "id": "i-pd-impl-s5",
+                  "title": "Failure modes"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "P/D disagg targets\u2026",
+              "choices": [
+                "Interference between long prefills and ongoing decodes",
+                "Tokenizer training",
+                "EU paperwork",
+                "CSS"
+              ],
+              "answer": 0,
+              "why": "Stage separation reduces cross-SLO interference."
+            }
+          ],
+          "conceptIds": [
+            "prefill-decode",
+            "pd-disagg"
+          ]
+        },
+        {
+          "id": "i-dist",
+          "title": "Distributed Inference Parallelism",
+          "why": "Bigger than one GPU needs a plan.",
+          "explainer": "Tensor, pipeline, expert (MoE), sequence/context parallelism. NCCL, NVLink/NVSwitch, IB/RoCE, overlap decide scale-out value.\n\nCommon mistake: TP across nodes without bandwidth. Another: EP without load-balance monitors.\n\nNCCL tests are bring-up.",
+          "resources": [
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            },
+            {
+              "title": "NCCL user guide",
+              "url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/overview.html"
+            },
+            {
+              "title": "CUDA docs",
+              "url": "https://docs.nvidia.com/cuda/"
+            },
+            {
+              "title": "TensorRT-LLM docs",
+              "url": "https://nvidia.github.io/TensorRT-LLM/"
+            },
+            {
+              "title": "Mixture of Experts (Shazeer et al.)",
+              "url": "https://arxiv.org/abs/1701.06538"
+            }
+          ],
+          "project": "Serve TP=2 and TP=4; explain bottlenecks; note when PP/EP helps.",
+          "topics": [
+            {
+              "id": "i-dist-types",
+              "title": "Types",
+              "subtopics": [
+                {
+                  "id": "i-dist-types-s1",
+                  "title": "Tensor parallel"
+                },
+                {
+                  "id": "i-dist-types-s2",
+                  "title": "Pipeline parallel"
+                },
+                {
+                  "id": "i-dist-types-s3",
+                  "title": "Expert parallel"
+                },
+                {
+                  "id": "i-dist-types-s4",
+                  "title": "Sequence/context parallel"
+                },
+                {
+                  "id": "i-dist-types-s5",
+                  "title": "Combined"
+                }
+              ]
+            },
+            {
+              "id": "i-dist-comm",
+              "title": "Communication",
+              "subtopics": [
+                {
+                  "id": "i-dist-comm-s1",
+                  "title": "NCCL collectives"
+                },
+                {
+                  "id": "i-dist-comm-s2",
+                  "title": "NVLink/NVSwitch"
+                },
+                {
+                  "id": "i-dist-comm-s3",
+                  "title": "InfiniBand/RoCE"
+                },
+                {
+                  "id": "i-dist-comm-s4",
+                  "title": "Overlap"
+                },
+                {
+                  "id": "i-dist-comm-s5",
+                  "title": "Topology awareness"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Tensor parallelism shards\u2026",
+              "choices": [
+                "Matmuls across GPUs for one replica",
+                "Unrelated models only",
+                "Only tokenizer",
+                "Only audit log"
+              ],
+              "answer": 0,
+              "why": "TP splits layer math."
+            }
+          ],
+          "conceptIds": [
+            "parallelism",
+            "nvlink-ib"
+          ]
+        },
+        {
+          "id": "i-lora-serve",
+          "title": "Multi-LoRA & Adapter Serving",
+          "why": "Many customers, one base.",
+          "explainer": "Multi-LoRA batching hosts many adapters with request routing. Memory, hot-swap, noisy-neighbor need policy.\n\nCommon mistake: thousands of cold adapters in GPU memory. Another: no tenant rate isolation.\n\nAdapters are first-class deployables.",
+          "resources": [
+            {
+              "title": "LoRA: Low-Rank Adaptation",
+              "url": "https://arxiv.org/abs/2106.09685"
+            },
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            },
+            {
+              "title": "Hugging Face PEFT docs",
+              "url": "https://huggingface.co/docs/peft/index"
+            },
+            {
+              "title": "SGLang documentation",
+              "url": "https://docs.sglang.io/"
+            }
+          ],
+          "project": "Serve two LoRAs on one vLLM; measure switch overhead and isolation.",
+          "topics": [
+            {
+              "id": "i-lora-mem",
+              "title": "Memory & Routing",
+              "subtopics": [
+                {
+                  "id": "i-lora-mem-s1",
+                  "title": "Adapter footprints"
+                },
+                {
+                  "id": "i-lora-mem-s2",
+                  "title": "Request routing"
+                },
+                {
+                  "id": "i-lora-mem-s3",
+                  "title": "Hot vs cold"
+                },
+                {
+                  "id": "i-lora-mem-s4",
+                  "title": "Quantized adapters"
+                },
+                {
+                  "id": "i-lora-mem-s5",
+                  "title": "Batching constraints"
+                }
+              ]
+            },
+            {
+              "id": "i-lora-ops",
+              "title": "Ops",
+              "subtopics": [
+                {
+                  "id": "i-lora-ops-s1",
+                  "title": "Versioning"
+                },
+                {
+                  "id": "i-lora-ops-s2",
+                  "title": "Canary"
+                },
+                {
+                  "id": "i-lora-ops-s3",
+                  "title": "Noisy neighbor"
+                },
+                {
+                  "id": "i-lora-ops-s4",
+                  "title": "Rollback"
+                },
+                {
+                  "id": "i-lora-ops-s5",
+                  "title": "Per-adapter obs"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Multi-LoRA aims to\u2026",
+              "choices": [
+                "Host many adapters on one base engine",
+                "Train foundations nightly",
+                "Replace networking",
+                "Eliminate evals"
+              ],
+              "answer": 0,
+              "why": "Specialization without full replicas."
+            }
+          ],
+          "conceptIds": [
+            "lora"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i-l4",
+      "name": "L4 Expert",
+      "subjects": [
+        {
+          "id": "i-kernel",
+          "title": "GPU Kernels & Attention Impls",
+          "why": "Profiles and sometimes Triton.",
+          "explainer": "FlashAttention IO-aware algorithm, GQA/MQA paths, paged kernels, MLA variants. Nsight, Triton, CUDA graphs, torch.compile.\n\nCommon mistake: 'faster' kernels ignoring numerics. Another: microbenchmarks that vanish under continuous batching.\n\nRead the profile first.",
+          "resources": [
+            {
+              "title": "FlashAttention",
+              "url": "https://arxiv.org/abs/2205.14135"
+            },
+            {
+              "title": "FlashAttention-2",
+              "url": "https://arxiv.org/abs/2307.08691"
+            },
+            {
+              "title": "FlashAttention GitHub",
+              "url": "https://github.com/Dao-AILab/flash-attention"
+            },
+            {
+              "title": "Triton language",
+              "url": "https://triton-lang.org/"
+            },
+            {
+              "title": "CUDA docs",
+              "url": "https://docs.nvidia.com/cuda/"
+            }
+          ],
+          "project": "Profile attention; write small Triton fused op; compare to PyTorch.",
+          "topics": [
+            {
+              "id": "i-kern-attn",
+              "title": "Attention Kernels",
+              "subtopics": [
+                {
+                  "id": "i-kern-attn-s1",
+                  "title": "FlashAttention IO awareness"
+                },
+                {
+                  "id": "i-kern-attn-s2",
+                  "title": "GQA/MQA paths"
+                },
+                {
+                  "id": "i-kern-attn-s3",
+                  "title": "Paged kernels"
+                },
+                {
+                  "id": "i-kern-attn-s4",
+                  "title": "MLA variants"
+                },
+                {
+                  "id": "i-kern-attn-s5",
+                  "title": "Numeric modes"
+                }
+              ]
+            },
+            {
+              "id": "i-kern-tool",
+              "title": "Tooling",
+              "subtopics": [
+                {
+                  "id": "i-kern-tool-s1",
+                  "title": "Nsight"
+                },
+                {
+                  "id": "i-kern-tool-s2",
+                  "title": "Triton"
+                },
+                {
+                  "id": "i-kern-tool-s3",
+                  "title": "CUDA graphs"
+                },
+                {
+                  "id": "i-kern-tool-s4",
+                  "title": "torch.compile"
+                },
+                {
+                  "id": "i-kern-tool-s5",
+                  "title": "Roofline"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "FlashAttention mainly reduces\u2026",
+              "choices": [
+                "HBM traffic for attention",
+                "Need for positions",
+                "Dataset size",
+                "HTTP codes"
+              ],
+              "answer": 0,
+              "why": "IO-aware tiling cuts HBM trips."
+            }
+          ],
+          "conceptIds": [
+            "flash-attn"
+          ]
+        },
+        {
+          "id": "i-slo",
+          "title": "Capacity Planning & SLO Engineering",
+          "why": "Inference is SRE with GPUs.",
+          "explainer": "Load shapes, concurrency vs batch, autoscale signals, warm pools, admission control, shedding, fallbacks, priority lanes.\n\nCommon mistake: autoscaling on CPU while GPUs bottleneck. Another: no overload playbook.\n\nWrite runbooks while calm.",
+          "resources": [
+            {
+              "title": "Google SRE Book",
+              "url": "https://sre.google/sre-book/table-of-contents/"
+            },
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            },
+            {
+              "title": "vLLM disaggregated serving guide",
+              "url": "https://blog.vllm.ai/2026/09/29/disaggregated-serving-guide.html"
+            }
+          ],
+          "project": "Size GPUs for a latency SLO with headroom; write overload runbook.",
+          "topics": [
+            {
+              "id": "i-slo-plan",
+              "title": "Planning",
+              "subtopics": [
+                {
+                  "id": "i-slo-plan-s1",
+                  "title": "Load shapes"
+                },
+                {
+                  "id": "i-slo-plan-s2",
+                  "title": "Concurrency vs batch"
+                },
+                {
+                  "id": "i-slo-plan-s3",
+                  "title": "Autoscale signals"
+                },
+                {
+                  "id": "i-slo-plan-s4",
+                  "title": "Warm pools"
+                },
+                {
+                  "id": "i-slo-plan-s5",
+                  "title": "Headroom"
+                }
+              ]
+            },
+            {
+              "id": "i-slo-deg",
+              "title": "Degradation",
+              "subtopics": [
+                {
+                  "id": "i-slo-deg-s1",
+                  "title": "Admission control"
+                },
+                {
+                  "id": "i-slo-deg-s2",
+                  "title": "Shed non-critical"
+                },
+                {
+                  "id": "i-slo-deg-s3",
+                  "title": "Fallback model"
+                },
+                {
+                  "id": "i-slo-deg-s4",
+                  "title": "Priority lanes"
+                },
+                {
+                  "id": "i-slo-deg-s5",
+                  "title": "Incident comms"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Goodput emphasizes\u2026",
+              "choices": [
+                "Useful successful tokens under SLO",
+                "Only peak FLOPs",
+                "Only disk IOPS",
+                "Only marketing QPS"
+              ],
+              "answer": 0,
+              "why": "SLO-compliant useful work."
+            }
+          ],
+          "conceptIds": [
+            "cost-model"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i-l5",
+      "name": "L5 Frontier",
+      "subjects": [
+        {
+          "id": "i-hw",
+          "title": "Next-Gen Hardware & Memory Systems",
+          "why": "GB200-class and offload change designs.",
+          "explainer": "Blackwell/GB200, AMD MI300/ROCm, hybrid CPU+GPU, other accelerators, HBM limits, KV offload, CXL, multi-host KV.\n\nCommon mistake: interconnect-light hardware for heavy TP/EP. Another: ignoring power/cooling in BOM.\n\nBriefs tied to traffic mix.",
+          "resources": [
+            {
+              "title": "CUDA docs",
+              "url": "https://docs.nvidia.com/cuda/"
+            },
+            {
+              "title": "NCCL user guide",
+              "url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/overview.html"
+            },
+            {
+              "title": "TensorRT-LLM docs",
+              "url": "https://nvidia.github.io/TensorRT-LLM/"
+            },
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            }
+          ],
+          "project": "Design brief: NVLink-heavy vs many smaller GPUs for your ISL/OSL mix.",
+          "topics": [
+            {
+              "id": "i-hw-plat",
+              "title": "Platforms",
+              "subtopics": [
+                {
+                  "id": "i-hw-plat-s1",
+                  "title": "Blackwell/GB200 class"
+                },
+                {
+                  "id": "i-hw-plat-s2",
+                  "title": "AMD ROCm"
+                },
+                {
+                  "id": "i-hw-plat-s3",
+                  "title": "CPU+GPU hybrid"
+                },
+                {
+                  "id": "i-hw-plat-s4",
+                  "title": "Other accelerators"
+                },
+                {
+                  "id": "i-hw-plat-s5",
+                  "title": "Power envelopes"
+                }
+              ]
+            },
+            {
+              "id": "i-hw-mem",
+              "title": "Memory",
+              "subtopics": [
+                {
+                  "id": "i-hw-mem-s1",
+                  "title": "HBM capacity/bandwidth"
+                },
+                {
+                  "id": "i-hw-mem-s2",
+                  "title": "KV offload"
+                },
+                {
+                  "id": "i-hw-mem-s3",
+                  "title": "CXL pools"
+                },
+                {
+                  "id": "i-hw-mem-s4",
+                  "title": "Multi-host KV"
+                },
+                {
+                  "id": "i-hw-mem-s5",
+                  "title": "Failure domains"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Heavy TP across nodes needs\u2026",
+              "choices": [
+                "High-bandwidth low-latency interconnect",
+                "Only cheap gigabit always",
+                "No NCCL",
+                "No evaluation"
+              ],
+              "answer": 0,
+              "why": "Collectives demand fabric."
+            }
+          ],
+          "conceptIds": [
+            "nvlink-ib"
+          ]
+        },
+        {
+          "id": "i-research",
+          "title": "Inference Research Watchlist",
+          "why": "Papers become engine features fast.",
+          "explainer": "Better speculation, learned schedulers, cross-request memory, energy-aware serving, MoE placement. Follow MLSys and engine roadmaps.\n\nCommon mistake: adopting a paper before the bottleneck matches. Another: never revisiting quarterly.\n\nTag reading: try/watch/ignore.",
+          "resources": [
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            },
+            {
+              "title": "SGLang documentation",
+              "url": "https://docs.sglang.io/"
+            },
+            {
+              "title": "PagedAttention / Efficient LLM Serving",
+              "url": "https://arxiv.org/abs/2309.06180"
+            },
+            {
+              "title": "DistServe Prefill/Decode Disaggregation",
+              "url": "https://arxiv.org/abs/2401.09670"
+            },
+            {
+              "title": "Speculative Decoding (Leviathan et al.)",
+              "url": "https://arxiv.org/abs/2211.17192"
+            }
+          ],
+          "project": "Pick one recent inference paper; reproduce a figure or toy the idea.",
+          "topics": [
+            {
+              "id": "i-res-topics",
+              "title": "Active Topics",
+              "subtopics": [
+                {
+                  "id": "i-res-topics-s1",
+                  "title": "Better speculation"
+                },
+                {
+                  "id": "i-res-topics-s2",
+                  "title": "Learned schedulers"
+                },
+                {
+                  "id": "i-res-topics-s3",
+                  "title": "Cross-request KV"
+                },
+                {
+                  "id": "i-res-topics-s4",
+                  "title": "Energy-aware serving"
+                },
+                {
+                  "id": "i-res-topics-s5",
+                  "title": "MoE placement"
+                },
+                {
+                  "id": "i-res-topics-s6",
+                  "title": "Disagg variants"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Before adopting a paper\u2026",
+              "choices": [
+                "Confirm it targets your measured bottleneck",
+                "Always rewrite CUDA",
+                "Delete evals",
+                "Ignore ISL/OSL"
+              ],
+              "answer": 0,
+              "why": "Bottleneck fit first."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    }
+  ]
+}

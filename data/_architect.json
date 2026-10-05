@@ -1,0 +1,1514 @@
+{
+  "id": "architect",
+  "name": "AI Architect",
+  "role": "Owns system shape: requirements to reference architecture, build/buy, governance, cost and risk. Day to day: ADRs, vendor bake-offs, security reviews, capacity models. Differs from AI Engineer (ships the app) and Infra (runs GPUs): you decide what gets built and why it survives a year.",
+  "icon": "compass",
+  "levels": [
+    {
+      "id": "a-l1",
+      "name": "L1 Foundations",
+      "subjects": [
+        {
+          "id": "a-sys",
+          "title": "Systems Thinking for AI Products",
+          "why": "AI is a probabilistic subsystem; architecture must absorb that.",
+          "explainer": "Classical architecture assumes deterministic services. AI features return distributions, burn tokens, and fail semantically even when HTTP is 200. Your job is to place bounds: SLOs for latency and quality, human-in-the-loop where irreversible actions live, and clear ownership of model versus product metrics.\n\nDecompose around bounded contexts, not around the newest framework. Prefer sync paths for user-facing chat and async workers for long agents. Design degraded modes (smaller model, cached answers, keyword search) the same way you design for AZ loss.\n\nCommon mistake: a single mega-agent diagram with no failure domains. Another: copying a Big Tech reference architecture that assumes their data platform.\n\nWrite ADRs that record the probabilistic assumptions \u2014 future you will need them when the model changes.",
+          "resources": [
+            {
+              "title": "Designing Data-Intensive Applications",
+              "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/"
+            },
+            {
+              "title": "Google SRE Book",
+              "url": "https://sre.google/sre-book/table-of-contents/"
+            },
+            {
+              "title": "Azure AI architecture",
+              "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/"
+            },
+            {
+              "title": "Designing Machine Learning Systems",
+              "url": "https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/"
+            }
+          ],
+          "project": "Write an ADR for customer-support AI: workflow vs agent, retrieval vs fine-tune, rollback plan.",
+          "topics": [
+            {
+              "id": "a-sys-req",
+              "title": "Requirements",
+              "subtopics": [
+                {
+                  "id": "a-sys-req-s1",
+                  "title": "Functional vs NFR"
+                },
+                {
+                  "id": "a-sys-req-s2",
+                  "title": "Latency / accuracy / cost SLOs"
+                },
+                {
+                  "id": "a-sys-req-s3",
+                  "title": "Data residency and tenancy"
+                },
+                {
+                  "id": "a-sys-req-s4",
+                  "title": "Human-in-the-loop needs"
+                },
+                {
+                  "id": "a-sys-req-s5",
+                  "title": "Abuse and misuse cases"
+                }
+              ]
+            },
+            {
+              "id": "a-sys-decomp",
+              "title": "Decomposition",
+              "subtopics": [
+                {
+                  "id": "a-sys-decomp-s1",
+                  "title": "Bounded contexts"
+                },
+                {
+                  "id": "a-sys-decomp-s2",
+                  "title": "Sync vs async paths"
+                },
+                {
+                  "id": "a-sys-decomp-s3",
+                  "title": "Failure domains"
+                },
+                {
+                  "id": "a-sys-decomp-s4",
+                  "title": "Strangler patterns"
+                },
+                {
+                  "id": "a-sys-decomp-s5",
+                  "title": "Degraded modes"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "A 200 OK from an LLM API guarantees\u2026",
+              "choices": [
+                "Bytes returned, not semantic correctness",
+                "Grounded truth",
+                "Compliance",
+                "Zero cost"
+              ],
+              "answer": 0,
+              "why": "Transport success is not task success."
+            }
+          ],
+          "conceptIds": [
+            "ref-arch"
+          ]
+        },
+        {
+          "id": "a-mlsys",
+          "title": "ML / LLM System Lifecycle",
+          "why": "Know data to production so you do not design dead ends.",
+          "explainer": "Hidden Technical Debt in ML Systems still applies \u2014 only now prompts, tools, and indexes are also config. Map data, train or adapt, eval, serve, monitor, feedback. Offline versus online features matter for classical ML; for LLMs the analogs are frozen corpora versus live retrieval and tool results.\n\nDrift is not only statistical: prompt drift, schema drift, and harness drift break agents. Shadow and canary deployments need quality gates, not only error-rate gates.\n\nCommon mistake: treating the prompt store as tribal knowledge in Slack. Another: no owner for evaluation when the model vendor ships a silent upgrade.\n\nArchitects insist on lineage: which prompt, which index build, which model revision produced this answer.",
+          "resources": [
+            {
+              "title": "Designing Machine Learning Systems",
+              "url": "https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/"
+            },
+            {
+              "title": "Chip Huyen ML Systems Design",
+              "url": "https://github.com/chiphuyen/machine-learning-systems-design"
+            },
+            {
+              "title": "Full Stack Deep Learning",
+              "url": "https://fullstackdeeplearning.com/"
+            },
+            {
+              "title": "ml-ops.org",
+              "url": "https://ml-ops.org/"
+            },
+            {
+              "title": "GCP MLOps",
+              "url": "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+            }
+          ],
+          "project": "Map a past project onto the lifecycle; list every place drift can hide.",
+          "topics": [
+            {
+              "id": "a-mlsys-pipe",
+              "title": "Pipeline",
+              "subtopics": [
+                {
+                  "id": "a-mlsys-pipe-s1",
+                  "title": "Data to adapt to eval to serve to monitor"
+                },
+                {
+                  "id": "a-mlsys-pipe-s2",
+                  "title": "Offline vs online signals"
+                },
+                {
+                  "id": "a-mlsys-pipe-s3",
+                  "title": "Feedback loops"
+                },
+                {
+                  "id": "a-mlsys-pipe-s4",
+                  "title": "Shadow / canary / blue-green"
+                },
+                {
+                  "id": "a-mlsys-pipe-s5",
+                  "title": "Artifact lineage"
+                }
+              ]
+            },
+            {
+              "id": "a-mlsys-debt",
+              "title": "Debt and Drift",
+              "subtopics": [
+                {
+                  "id": "a-mlsys-debt-s1",
+                  "title": "Data / concept drift"
+                },
+                {
+                  "id": "a-mlsys-debt-s2",
+                  "title": "Prompt and config drift"
+                },
+                {
+                  "id": "a-mlsys-debt-s3",
+                  "title": "Harness drift"
+                },
+                {
+                  "id": "a-mlsys-debt-s4",
+                  "title": "Glue-code jungles"
+                },
+                {
+                  "id": "a-mlsys-debt-s5",
+                  "title": "Metric ownership"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Prompt changes should be\u2026",
+              "choices": [
+                "Versioned and eval-gated like code",
+                "Edited live in prod only",
+                "Stored only in chat history",
+                "Ignored if the demo works"
+              ],
+              "answer": 0,
+              "why": "Prompts are production config."
+            }
+          ],
+          "conceptIds": []
+        },
+        {
+          "id": "a-llm-arch",
+          "title": "Model Landscape Literacy for Architects",
+          "why": "You cannot choose platforms without knowing model shapes.",
+          "explainer": "Frontier APIs, open-weight dense models, MoE, small on-device models, and VLMs are different animals for cost, control, and failure modes. Licensing (open weights versus open source versus proprietary API) constrains commercialization. Context length, tool-calling quality, and multilingual fertility change the architecture more than brand names.\n\nCommon mistake: picking a model from a leaderboard without matching the client's data residency and latency envelope. Another: ignoring tokenizer and chat-template lock-in when planning multi-vendor routing.\n\nKeep a living scorecard: capability, controllability, cost, compliance, community.",
+          "resources": [
+            {
+              "title": "Hugging Face LLM Course",
+              "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+            },
+            {
+              "title": "Stanford CS336",
+              "url": "https://cs336.stanford.edu/"
+            },
+            {
+              "title": "Chinchilla scaling laws",
+              "url": "https://arxiv.org/abs/2203.15556"
+            },
+            {
+              "title": "Mixture of Experts (Shazeer et al.)",
+              "url": "https://arxiv.org/abs/1701.06538"
+            }
+          ],
+          "project": "Build a one-page scorecard comparing one frontier API, one open 70B, and one small edge model for a fixed use case.",
+          "topics": [
+            {
+              "id": "a-llm-types",
+              "title": "Model Types",
+              "subtopics": [
+                {
+                  "id": "a-llm-types-s1",
+                  "title": "Frontier APIs"
+                },
+                {
+                  "id": "a-llm-types-s2",
+                  "title": "Open-weight dense"
+                },
+                {
+                  "id": "a-llm-types-s3",
+                  "title": "MoE serving implications"
+                },
+                {
+                  "id": "a-llm-types-s4",
+                  "title": "SLMs / on-device"
+                },
+                {
+                  "id": "a-llm-types-s5",
+                  "title": "VLMs and speech"
+                }
+              ]
+            },
+            {
+              "id": "a-llm-select",
+              "title": "Selection",
+              "subtopics": [
+                {
+                  "id": "a-llm-select-s1",
+                  "title": "Leaderboard skepticism"
+                },
+                {
+                  "id": "a-llm-select-s2",
+                  "title": "Licensing and use rights"
+                },
+                {
+                  "id": "a-llm-select-s3",
+                  "title": "Tokenizer / template lock-in"
+                },
+                {
+                  "id": "a-llm-select-s4",
+                  "title": "Tool-calling maturity"
+                },
+                {
+                  "id": "a-llm-select-s5",
+                  "title": "Eval on YOUR data"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Open weights always means\u2026",
+              "choices": [
+                "Not automatically OSI open source or unlimited commercial rights",
+                "Free for any military use",
+                "No safety risk",
+                "Identical to the API twin"
+              ],
+              "answer": 0,
+              "why": "Weights, license, and API product are distinct."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    },
+    {
+      "id": "a-l2",
+      "name": "L2 Practitioner",
+      "subjects": [
+        {
+          "id": "a-ref",
+          "title": "Reference Architectures",
+          "why": "Reuse proven shapes; do not invent a snowflake per client.",
+          "explainer": "Most enterprise AI systems are compositions of a few patterns: request/response LLM API, RAG with citations, batch enrichment, event-driven agent workers, and human review queues. Layer edge, API, orchestration, model gateway, and data carefully. Separate control plane (prompts, policies, evals) from data plane (tokens, embeddings, tool I/O).\n\nMulti-region and multi-tenant designs need sticky considerations for prefix caches and per-tenant keys.\n\nCommon mistake: drawing microservices everywhere when a modular monolith with a model gateway would ship sooner. Another: no shared observability layer, so every squad invents tracing.\n\nYour deliverable is a one-pager engineers can build from \u2014 not a slide museum.",
+          "resources": [
+            {
+              "title": "Azure AI architecture",
+              "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/"
+            },
+            {
+              "title": "GCP MLOps",
+              "url": "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+            },
+            {
+              "title": "AWS Bedrock",
+              "url": "https://docs.aws.amazon.com/bedrock/"
+            },
+            {
+              "title": "Google SRE Book",
+              "url": "https://sre.google/sre-book/table-of-contents/"
+            }
+          ],
+          "project": "Produce a one-page reference for multi-tenant RAG SaaS with auth, quotas, and audit.",
+          "topics": [
+            {
+              "id": "a-ref-pat",
+              "title": "Patterns",
+              "subtopics": [
+                {
+                  "id": "a-ref-pat-s1",
+                  "title": "LLM API facade"
+                },
+                {
+                  "id": "a-ref-pat-s2",
+                  "title": "RAG plus citations"
+                },
+                {
+                  "id": "a-ref-pat-s3",
+                  "title": "Batch enrichment"
+                },
+                {
+                  "id": "a-ref-pat-s4",
+                  "title": "Agent workers"
+                },
+                {
+                  "id": "a-ref-pat-s5",
+                  "title": "Human review queues"
+                }
+              ]
+            },
+            {
+              "id": "a-ref-layers",
+              "title": "Layering",
+              "subtopics": [
+                {
+                  "id": "a-ref-layers-s1",
+                  "title": "Edge / API / orchestration / model / data"
+                },
+                {
+                  "id": "a-ref-layers-s2",
+                  "title": "Control vs data plane"
+                },
+                {
+                  "id": "a-ref-layers-s3",
+                  "title": "Multi-region failover"
+                },
+                {
+                  "id": "a-ref-layers-s4",
+                  "title": "Shared services (auth, billing, obs)"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Control plane for AI usually includes\u2026",
+              "choices": [
+                "Prompt registry, policies, evals, routing config",
+                "Only GPU drivers",
+                "Only the vector DB",
+                "Customer PII tables"
+              ],
+              "answer": 0,
+              "why": "Control plane governs how models are used."
+            }
+          ],
+          "conceptIds": [
+            "ref-arch"
+          ]
+        },
+        {
+          "id": "a-bb",
+          "title": "Build vs Buy vs Host",
+          "why": "Wrong call here burns months of runway.",
+          "explainer": "Decision dimensions: capability ceiling, latency and region, data control and sovereignty, unit economics, lock-in and exit. Options: frontier APIs, cloud managed (Bedrock, Azure AI Foundry, Vertex), open-weight self-host, and hybrid routing (cheap model with escalation).\n\nGateways like LiteLLM or custom routers buy portability but add an ops surface. Self-hosting shifts spend from tokens to GPUs, people, and reliability engineering.\n\nCommon mistake: self-hosting for 'savings' at low volume where APIs would be cheaper. Another: all-in on one vendor with no export path for prompts, evals, and traces.\n\nScore options with explicit weights tied to the client's constraints \u2014 not your favorite stack.",
+          "resources": [
+            {
+              "title": "AWS Bedrock",
+              "url": "https://docs.aws.amazon.com/bedrock/"
+            },
+            {
+              "title": "Azure AI Foundry",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/"
+            },
+            {
+              "title": "Vertex AI",
+              "url": "https://cloud.google.com/vertex-ai/docs"
+            },
+            {
+              "title": "LiteLLM",
+              "url": "https://docs.litellm.ai/"
+            },
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            }
+          ],
+          "project": "Scored decision matrix: Bedrock vs Azure AI Foundry vs self-hosted vLLM for a mid-market client.",
+          "topics": [
+            {
+              "id": "a-bb-dim",
+              "title": "Dimensions",
+              "subtopics": [
+                {
+                  "id": "a-bb-dim-s1",
+                  "title": "Capability ceiling"
+                },
+                {
+                  "id": "a-bb-dim-s2",
+                  "title": "Latency and region"
+                },
+                {
+                  "id": "a-bb-dim-s3",
+                  "title": "Sovereignty"
+                },
+                {
+                  "id": "a-bb-dim-s4",
+                  "title": "Unit economics"
+                },
+                {
+                  "id": "a-bb-dim-s5",
+                  "title": "Lock-in / exit"
+                }
+              ]
+            },
+            {
+              "id": "a-bb-opt",
+              "title": "Options",
+              "subtopics": [
+                {
+                  "id": "a-bb-opt-s1",
+                  "title": "Frontier APIs"
+                },
+                {
+                  "id": "a-bb-opt-s2",
+                  "title": "Cloud managed platforms"
+                },
+                {
+                  "id": "a-bb-opt-s3",
+                  "title": "Open-weight self-host"
+                },
+                {
+                  "id": "a-bb-opt-s4",
+                  "title": "Hybrid routing"
+                },
+                {
+                  "id": "a-bb-opt-s5",
+                  "title": "Gateway layers (LiteLLM etc.)"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Hybrid routing primarily optimizes\u2026",
+              "choices": [
+                "Cost/quality by sending easy work to cheaper models",
+                "GPU thermals only",
+                "Tokenizer fertility",
+                "EU AI Act automatically"
+              ],
+              "answer": 0,
+              "why": "Route by difficulty/risk to control spend."
+            }
+          ],
+          "conceptIds": [
+            "cost-model"
+          ]
+        },
+        {
+          "id": "a-data",
+          "title": "Enterprise Data Platforms for AI",
+          "why": "Most AI projects fail on data access, quality, and rights.",
+          "explainer": "Lakehouse/warehouse, vector and keyword indexes, catalogs, lineage, and quality monitors are the substrate. Rights (training versus inference use), PII/PHI, and freshness SLAs constrain design. Chunking and metadata standards are architectural decisions, not afterthoughts.\n\nCommon mistake: a pilot on a CSV export that cannot be refreshed in production. Another: embeddings of secrets that now live forever in a vector store.\n\nDefine data contracts for each retrieval slice before model selection.",
+          "resources": [
+            {
+              "title": "Databricks ML",
+              "url": "https://www.databricks.com/product/machine-learning"
+            },
+            {
+              "title": "Designing Machine Learning Systems",
+              "url": "https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/"
+            },
+            {
+              "title": "Designing Data-Intensive Applications",
+              "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/"
+            }
+          ],
+          "project": "Design a data contract and retrieval slice for one domain including PII handling.",
+          "topics": [
+            {
+              "id": "a-data-plat",
+              "title": "Platform",
+              "subtopics": [
+                {
+                  "id": "a-data-plat-s1",
+                  "title": "Lakehouse / warehouse"
+                },
+                {
+                  "id": "a-data-plat-s2",
+                  "title": "Vector + keyword indexes"
+                },
+                {
+                  "id": "a-data-plat-s3",
+                  "title": "Catalog, lineage, quality"
+                },
+                {
+                  "id": "a-data-plat-s4",
+                  "title": "Embedding stores"
+                },
+                {
+                  "id": "a-data-plat-s5",
+                  "title": "Access patterns"
+                }
+              ]
+            },
+            {
+              "id": "a-data-gov",
+              "title": "Rights and Quality",
+              "subtopics": [
+                {
+                  "id": "a-data-gov-s1",
+                  "title": "Licensing / training rights"
+                },
+                {
+                  "id": "a-data-gov-s2",
+                  "title": "PII/PHI/secrets scanning"
+                },
+                {
+                  "id": "a-data-gov-s3",
+                  "title": "Freshness SLAs"
+                },
+                {
+                  "id": "a-data-gov-s4",
+                  "title": "Chunking and metadata standards"
+                },
+                {
+                  "id": "a-data-gov-s5",
+                  "title": "Retention and deletion"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Deleting a source document requires\u2026",
+              "choices": [
+                "Also deleting or regenerating derived embeddings/chunks",
+                "Only removing the UI link",
+                "Retraining the foundation model",
+                "Nothing \u2014 vectors expire automatically"
+              ],
+              "answer": 0,
+              "why": "Derived indexes retain content unless purged."
+            }
+          ],
+          "conceptIds": []
+        },
+        {
+          "id": "a-gateway",
+          "title": "Model Gateways, Semantic Cache & Routing",
+          "why": "The gateway is where cost, policy, and portability meet.",
+          "explainer": "A model gateway centralizes auth, budgets, routing, fallbacks, and observability across providers. Semantic caching (embedding-similar prompt reuse) can slash cost for FAQs but risks stale or cross-tenant leaks if keyed poorly. Structured rate limits and circuit breakers protect both wallet and upstream SLAs.\n\nCommon mistake: caching on raw prompt strings only, missing near-duplicates \u2014 or worse, caching across tenants. Another: a gateway that rewrites prompts silently and breaks eval baselines.\n\nTreat the gateway as a product with its own SLOs and audit log.",
+          "resources": [
+            {
+              "title": "LiteLLM",
+              "url": "https://docs.litellm.ai/"
+            },
+            {
+              "title": "OpenTelemetry",
+              "url": "https://opentelemetry.io/docs/"
+            },
+            {
+              "title": "AWS Bedrock",
+              "url": "https://docs.aws.amazon.com/bedrock/"
+            }
+          ],
+          "project": "Sketch a gateway: routes, cache key design, tenant isolation, and fallback chain.",
+          "topics": [
+            {
+              "id": "a-gw-feat",
+              "title": "Gateway Features",
+              "subtopics": [
+                {
+                  "id": "a-gw-feat-s1",
+                  "title": "Multi-provider adapters"
+                },
+                {
+                  "id": "a-gw-feat-s2",
+                  "title": "Auth and budgets"
+                },
+                {
+                  "id": "a-gw-feat-s3",
+                  "title": "Fallbacks and hedges"
+                },
+                {
+                  "id": "a-gw-feat-s4",
+                  "title": "Policy hooks"
+                },
+                {
+                  "id": "a-gw-feat-s5",
+                  "title": "Unified traces"
+                }
+              ]
+            },
+            {
+              "id": "a-gw-cache",
+              "title": "Semantic Cache",
+              "subtopics": [
+                {
+                  "id": "a-gw-cache-s1",
+                  "title": "Embedding similarity keys"
+                },
+                {
+                  "id": "a-gw-cache-s2",
+                  "title": "TTL and invalidation"
+                },
+                {
+                  "id": "a-gw-cache-s3",
+                  "title": "Tenant isolation"
+                },
+                {
+                  "id": "a-gw-cache-s4",
+                  "title": "Stale answer risk"
+                },
+                {
+                  "id": "a-gw-cache-s5",
+                  "title": "Bypass rules"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Semantic cache keys should\u2026",
+              "choices": [
+                "Include tenant and policy scope, not only text similarity",
+                "Be a global hash of the prompt alone",
+                "Ignore safety tier",
+                "Store raw secrets for speed"
+              ],
+              "answer": 0,
+              "why": "Isolation and policy beat naive similarity."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    },
+    {
+      "id": "a-l3",
+      "name": "L3 Advanced",
+      "subjects": [
+        {
+          "id": "a-secarch",
+          "title": "Security Architecture & Threat Modeling",
+          "why": "Own the threat model before engineers write the loop.",
+          "explainer": "Assets include models, data, tools, and keys. Attack paths include indirect injection via retrieval, confused-deputy tool abuse, and supply-chain tampering of MCP servers. Map STRIDE-like analysis onto LLM apps; align with OWASP LLM Top 10 and ATLAS techniques.\n\nArchitectural controls: network isolation, sandboxes, tool allowlists, approval gates, vaulted secrets, immutable audits.\n\nCommon mistake: bolting a content filter on outputs while tools can still wire money. Another: shared service accounts for all agents.\n\nThreat models are living documents \u2014 update when tools expand.",
+          "resources": [
+            {
+              "title": "OWASP Top 10 for LLM Apps",
+              "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+            },
+            {
+              "title": "MITRE ATLAS",
+              "url": "https://atlas.mitre.org/"
+            },
+            {
+              "title": "NIST AI RMF",
+              "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+            },
+            {
+              "title": "Securing MCP (InfoQ)",
+              "url": "https://www.infoq.com/articles/securing-mcp-production-gateway/"
+            }
+          ],
+          "project": "STRIDE-style threat model for an agent with email-read and ticket-write tools.",
+          "topics": [
+            {
+              "id": "a-sec-tm",
+              "title": "Threat Modeling",
+              "subtopics": [
+                {
+                  "id": "a-sec-tm-s1",
+                  "title": "Assets: models, data, tools, keys"
+                },
+                {
+                  "id": "a-sec-tm-s2",
+                  "title": "Indirect injection paths"
+                },
+                {
+                  "id": "a-sec-tm-s3",
+                  "title": "Confused deputy / tool abuse"
+                },
+                {
+                  "id": "a-sec-tm-s4",
+                  "title": "Supply chain"
+                },
+                {
+                  "id": "a-sec-tm-s5",
+                  "title": "Abuse at scale"
+                }
+              ]
+            },
+            {
+              "id": "a-sec-ctrl",
+              "title": "Controls",
+              "subtopics": [
+                {
+                  "id": "a-sec-ctrl-s1",
+                  "title": "Network isolation and sandboxes"
+                },
+                {
+                  "id": "a-sec-ctrl-s2",
+                  "title": "Tool allowlists / approvals"
+                },
+                {
+                  "id": "a-sec-ctrl-s3",
+                  "title": "Secrets vaulting"
+                },
+                {
+                  "id": "a-sec-ctrl-s4",
+                  "title": "Immutable audit logs"
+                },
+                {
+                  "id": "a-sec-ctrl-s5",
+                  "title": "Red-team cadence"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "A confused deputy in agent systems is often\u2026",
+              "choices": [
+                "A powerful tool identity abused via malicious instructions",
+                "A misnamed Kubernetes pod",
+                "A cold GPU",
+                "A tokenizer bug only"
+              ],
+              "answer": 0,
+              "why": "Over-privileged tools act on injected instructions."
+            }
+          ],
+          "conceptIds": [
+            "threat-model"
+          ]
+        },
+        {
+          "id": "a-gov",
+          "title": "Governance, Risk & Compliance",
+          "why": "Enterprise deals die on GRC, not demos.",
+          "explainer": "EU AI Act risk tiers, NIST AI RMF functions, ISO 42001 AIMS, and sector rules (HIPAA, SOC2, FedRAMP) define the operating theater. Model cards, system cards, DPIAs, and human oversight roles are deliverables, not paperwork theater.\n\nCommon mistake: claiming 'we use OpenAI so we are compliant.' Another: no incident response playbook for model hallucinations that caused customer harm.\n\nArchitects translate legal tiers into technical controls and evidence packs.",
+          "resources": [
+            {
+              "title": "EU AI Act",
+              "url": "https://artificialintelligenceact.eu/"
+            },
+            {
+              "title": "NIST AI RMF",
+              "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+            },
+            {
+              "title": "ISO/IEC 42001",
+              "url": "https://www.iso.org/standard/81230.html"
+            },
+            {
+              "title": "OWASP Top 10 for LLM Apps",
+              "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+            }
+          ],
+          "project": "Classify a proposed system under EU AI Act tiers; draft a conformity checklist.",
+          "topics": [
+            {
+              "id": "a-gov-fw",
+              "title": "Frameworks",
+              "subtopics": [
+                {
+                  "id": "a-gov-fw-s1",
+                  "title": "EU AI Act tiers"
+                },
+                {
+                  "id": "a-gov-fw-s2",
+                  "title": "NIST AI RMF"
+                },
+                {
+                  "id": "a-gov-fw-s3",
+                  "title": "ISO 42001"
+                },
+                {
+                  "id": "a-gov-fw-s4",
+                  "title": "Sector regimes"
+                },
+                {
+                  "id": "a-gov-fw-s5",
+                  "title": "Contractual flow-downs"
+                }
+              ]
+            },
+            {
+              "id": "a-gov-ops",
+              "title": "Operating Model",
+              "subtopics": [
+                {
+                  "id": "a-gov-ops-s1",
+                  "title": "Model / system cards"
+                },
+                {
+                  "id": "a-gov-ops-s2",
+                  "title": "DPIA / AI impact assessments"
+                },
+                {
+                  "id": "a-gov-ops-s3",
+                  "title": "Human oversight roles"
+                },
+                {
+                  "id": "a-gov-ops-s4",
+                  "title": "Incident response"
+                },
+                {
+                  "id": "a-gov-ops-s5",
+                  "title": "Evidence for auditors"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "ISO 42001 is best described as\u2026",
+              "choices": [
+                "An AI management system standard",
+                "A GPU benchmark",
+                "A tokenizer",
+                "An agent protocol"
+              ],
+              "answer": 0,
+              "why": "42001 is AIMS \u2014 management system for AI."
+            }
+          ],
+          "conceptIds": []
+        },
+        {
+          "id": "a-cost",
+          "title": "Cost Modeling & AI FinOps",
+          "why": "Unit economics decide whether the architecture is viable.",
+          "explainer": "Model cost as dollars per million tokens in and out, cache hit savings, tool-call overhead, and GPU-hour TCO for self-host. Add egress, storage for indexes, and eval spend. Quotas, routing tiers, and batch versus realtime are architectural levers.\n\nCommon mistake: ignoring output tokens (often more expensive) or tool loops that multiply calls. Another: no chargeback, so every team treats the LLM budget as infinite.\n\nBuild a spreadsheet the CFO can read and the engineer can update.",
+          "resources": [
+            {
+              "title": "FinOps Foundation",
+              "url": "https://www.finops.org/"
+            },
+            {
+              "title": "AWS Bedrock",
+              "url": "https://docs.aws.amazon.com/bedrock/"
+            },
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            }
+          ],
+          "project": "Spreadsheet: tokens in/out, cache hit rate, tool calls, GPU-hour alternative; find break-even.",
+          "topics": [
+            {
+              "id": "a-cost-units",
+              "title": "Unit Economics",
+              "subtopics": [
+                {
+                  "id": "a-cost-units-s1",
+                  "title": "$/1M tokens in vs out"
+                },
+                {
+                  "id": "a-cost-units-s2",
+                  "title": "Cache / prefix savings"
+                },
+                {
+                  "id": "a-cost-units-s3",
+                  "title": "GPU-hour TCO"
+                },
+                {
+                  "id": "a-cost-units-s4",
+                  "title": "Egress and storage"
+                },
+                {
+                  "id": "a-cost-units-s5",
+                  "title": "Eval and human review cost"
+                }
+              ]
+            },
+            {
+              "id": "a-cost-ctrl",
+              "title": "Controls",
+              "subtopics": [
+                {
+                  "id": "a-cost-ctrl-s1",
+                  "title": "Per-tenant budgets"
+                },
+                {
+                  "id": "a-cost-ctrl-s2",
+                  "title": "Model routing tiers"
+                },
+                {
+                  "id": "a-cost-ctrl-s3",
+                  "title": "Batch vs realtime"
+                },
+                {
+                  "id": "a-cost-ctrl-s4",
+                  "title": "Chargeback / showback"
+                },
+                {
+                  "id": "a-cost-ctrl-s5",
+                  "title": "Anomaly alerts"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Prefix caching helps most when\u2026",
+              "choices": [
+                "Many requests share a long stable prompt prefix",
+                "Every prompt is unique",
+                "You only use CPU",
+                "You disable TLS"
+              ],
+              "answer": 0,
+              "why": "Shared prefixes make KV reuse pay off."
+            }
+          ],
+          "conceptIds": [
+            "cost-model"
+          ]
+        },
+        {
+          "id": "a-privacy",
+          "title": "Privacy, PII & Data Minimization",
+          "why": "Privacy failures end deals and careers.",
+          "explainer": "Minimize what enters prompts and logs. Redact PII before tracing vendors. Prefer retrieval filters and field-level encryption over stuffing whole records. Understand training-use opt-outs on APIs versus self-host. Retention and right-to-be-forgotten must include vector indexes.\n\nCommon mistake: pasting production rows into a consumer ChatGPT account during debugging. Another: indefinite retention of session transcripts 'for quality.'\n\nPrivacy is an architecture constraint equal to latency.",
+          "resources": [
+            {
+              "title": "NIST AI RMF",
+              "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+            },
+            {
+              "title": "EU AI Act",
+              "url": "https://artificialintelligenceact.eu/"
+            },
+            {
+              "title": "OWASP Top 10 for LLM Apps",
+              "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+            }
+          ],
+          "project": "Design a PII redaction path for prompts, tools, logs, and embeddings with deletion workflow.",
+          "topics": [
+            {
+              "id": "a-priv-min",
+              "title": "Minimization",
+              "subtopics": [
+                {
+                  "id": "a-priv-min-s1",
+                  "title": "Prompt data minimization"
+                },
+                {
+                  "id": "a-priv-min-s2",
+                  "title": "Log redaction"
+                },
+                {
+                  "id": "a-priv-min-s3",
+                  "title": "Field-level controls"
+                },
+                {
+                  "id": "a-priv-min-s4",
+                  "title": "Vendor DPA review"
+                },
+                {
+                  "id": "a-priv-min-s5",
+                  "title": "Training-use opt-out"
+                }
+              ]
+            },
+            {
+              "id": "a-priv-ops",
+              "title": "Operations",
+              "subtopics": [
+                {
+                  "id": "a-priv-ops-s1",
+                  "title": "Retention schedules"
+                },
+                {
+                  "id": "a-priv-ops-s2",
+                  "title": "Index purge on delete"
+                },
+                {
+                  "id": "a-priv-ops-s3",
+                  "title": "Access reviews"
+                },
+                {
+                  "id": "a-priv-ops-s4",
+                  "title": "Breach playbooks"
+                },
+                {
+                  "id": "a-priv-ops-s5",
+                  "title": "Regional processing"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Right-to-be-forgotten for RAG requires\u2026",
+              "choices": [
+                "Purging derived chunks/embeddings, not only the source row",
+                "Deleting the foundation model",
+                "Turning off GPUs",
+                "Clearing browser cookies only"
+              ],
+              "answer": 0,
+              "why": "Derived artifacts retain personal data."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    },
+    {
+      "id": "a-l4",
+      "name": "L4 Expert",
+      "subjects": [
+        {
+          "id": "a-scale",
+          "title": "Multi-Region, Multi-Tenant, HA",
+          "why": "Production AI must survive AZ loss and noisy neighbors.",
+          "explainer": "Tenancy isolation (keys, quotas, data partitions) prevents noisy-neighbor and leak disasters. HA needs RPO/RTO for model artifacts and indexes, traffic shifting, and degraded modes. Prefix-cache affinity can conflict with naive load balancing \u2014 design sticky or replicated caches deliberately.\n\nCommon mistake: active-active without index consistency story. Another: one GPU pool for all tenants with no fair-share.\n\nRunbooks beat diagrams when pages fire at 3am.",
+          "resources": [
+            {
+              "title": "Google SRE Book",
+              "url": "https://sre.google/sre-book/table-of-contents/"
+            },
+            {
+              "title": "Azure AI architecture",
+              "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/"
+            },
+            {
+              "title": "K8s scheduling",
+              "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/"
+            }
+          ],
+          "project": "Design active-active inference across two regions with failover runbook and degraded mode.",
+          "topics": [
+            {
+              "id": "a-scale-ten",
+              "title": "Tenancy",
+              "subtopics": [
+                {
+                  "id": "a-scale-ten-s1",
+                  "title": "Noisy-neighbor isolation"
+                },
+                {
+                  "id": "a-scale-ten-s2",
+                  "title": "Per-tenant keys and quotas"
+                },
+                {
+                  "id": "a-scale-ten-s3",
+                  "title": "Data partitioning"
+                },
+                {
+                  "id": "a-scale-ten-s4",
+                  "title": "Fairness in queues"
+                },
+                {
+                  "id": "a-scale-ten-s5",
+                  "title": "Cross-tenant cache risk"
+                }
+              ]
+            },
+            {
+              "id": "a-scale-ha",
+              "title": "HA/DR",
+              "subtopics": [
+                {
+                  "id": "a-scale-ha-s1",
+                  "title": "RPO/RTO for model and index"
+                },
+                {
+                  "id": "a-scale-ha-s2",
+                  "title": "Artifact replication"
+                },
+                {
+                  "id": "a-scale-ha-s3",
+                  "title": "Traffic shifting"
+                },
+                {
+                  "id": "a-scale-ha-s4",
+                  "title": "Degraded modes"
+                },
+                {
+                  "id": "a-scale-ha-s5",
+                  "title": "Game days"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Sticky routing is sometimes needed to\u2026",
+              "choices": [
+                "Preserve KV/prefix cache locality",
+                "Avoid TLS",
+                "Skip auth",
+                "Disable evals"
+              ],
+              "answer": 0,
+              "why": "Cache locality can dominate latency and cost."
+            }
+          ],
+          "conceptIds": []
+        },
+        {
+          "id": "a-plat",
+          "title": "Internal AI Platforms",
+          "why": "Scale the company by productizing plumbing once.",
+          "explainer": "An internal platform offers model gateway, prompt registry, shared evals, sandbox tool runtime, and cost dashboards as golden paths. Developer experience matters: templates, guardrail defaults, observability out of the box, clear chargeback.\n\nCommon mistake: a platform so rigid that squads shadow-IT another vendor. Another: a platform with no product owner \u2014 just tickets.\n\nMeasure adoption and time-to-first-eval, not only GPU utilization.",
+          "resources": [
+            {
+              "title": "Full Stack Deep Learning",
+              "url": "https://fullstackdeeplearning.com/"
+            },
+            {
+              "title": "ml-ops.org",
+              "url": "https://ml-ops.org/"
+            },
+            {
+              "title": "Team Topologies",
+              "url": "https://teamtopologies.com/"
+            },
+            {
+              "title": "LiteLLM",
+              "url": "https://docs.litellm.ai/"
+            }
+          ],
+          "project": "Sketch an internal AI platform: registry, eval harness, gateway, sandbox, cost view.",
+          "topics": [
+            {
+              "id": "a-plat-cap",
+              "title": "Capabilities",
+              "subtopics": [
+                {
+                  "id": "a-plat-cap-s1",
+                  "title": "Gateway and routing"
+                },
+                {
+                  "id": "a-plat-cap-s2",
+                  "title": "Prompt/version registry"
+                },
+                {
+                  "id": "a-plat-cap-s3",
+                  "title": "Shared eval service"
+                },
+                {
+                  "id": "a-plat-cap-s4",
+                  "title": "Sandbox tool runtime"
+                },
+                {
+                  "id": "a-plat-cap-s5",
+                  "title": "Cost dashboards"
+                }
+              ]
+            },
+            {
+              "id": "a-plat-dx",
+              "title": "Developer Experience",
+              "subtopics": [
+                {
+                  "id": "a-plat-dx-s1",
+                  "title": "Golden paths"
+                },
+                {
+                  "id": "a-plat-dx-s2",
+                  "title": "Guardrail defaults"
+                },
+                {
+                  "id": "a-plat-dx-s3",
+                  "title": "Obs by default"
+                },
+                {
+                  "id": "a-plat-dx-s4",
+                  "title": "Chargeback clarity"
+                },
+                {
+                  "id": "a-plat-dx-s5",
+                  "title": "Self-serve vs ticketed"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "A healthy AI platform optimizes for\u2026",
+              "choices": [
+                "Squad time-to-safe-production",
+                "Maximum number of frameworks",
+                "Hiding all costs",
+                "Forbidding APIs entirely"
+              ],
+              "answer": 0,
+              "why": "Enable safe speed."
+            }
+          ],
+          "conceptIds": [
+            "ref-arch"
+          ]
+        },
+        {
+          "id": "a-cards",
+          "title": "Model Cards, Licensing & Procurement",
+          "why": "Paperwork is part of the architecture in regulated deals.",
+          "explainer": "Model cards and system cards communicate intended use, limits, and eval summaries. Licensing distinguishes API ToS, open weights, copyleft, and training-data provenance claims. Procurement needs security questionnaires, subprocessors, and exit clauses.\n\nCommon mistake: assuming Hugging Face hosting implies a particular license. Another: no plan to extract prompts and evals when switching vendors.\n\nKeep a contract checklist next to the reference architecture.",
+          "resources": [
+            {
+              "title": "EU AI Act",
+              "url": "https://artificialintelligenceact.eu/"
+            },
+            {
+              "title": "NIST AI RMF",
+              "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+            },
+            {
+              "title": "Hugging Face LLM Course",
+              "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+            }
+          ],
+          "project": "Fill a model/system card for a client-facing RAG assistant; list license and exit risks.",
+          "topics": [
+            {
+              "id": "a-cards-doc",
+              "title": "Documentation",
+              "subtopics": [
+                {
+                  "id": "a-cards-doc-s1",
+                  "title": "Model cards"
+                },
+                {
+                  "id": "a-cards-doc-s2",
+                  "title": "System cards"
+                },
+                {
+                  "id": "a-cards-doc-s3",
+                  "title": "Eval summaries"
+                },
+                {
+                  "id": "a-cards-doc-s4",
+                  "title": "Known limitations"
+                },
+                {
+                  "id": "a-cards-doc-s5",
+                  "title": "Change logs"
+                }
+              ]
+            },
+            {
+              "id": "a-cards-buy",
+              "title": "Procurement",
+              "subtopics": [
+                {
+                  "id": "a-cards-buy-s1",
+                  "title": "ToS vs weight licenses"
+                },
+                {
+                  "id": "a-cards-buy-s2",
+                  "title": "Subprocessors"
+                },
+                {
+                  "id": "a-cards-buy-s3",
+                  "title": "Security questionnaires"
+                },
+                {
+                  "id": "a-cards-buy-s4",
+                  "title": "Exit and data return"
+                },
+                {
+                  "id": "a-cards-buy-s5",
+                  "title": "Insurance / liability notes"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "A model card should include\u2026",
+              "choices": [
+                "Intended use, limits, and evaluation notes",
+                "Only marketing screenshots",
+                "Root passwords",
+                "GPU serial numbers"
+              ],
+              "answer": 0,
+              "why": "Cards communicate safe use boundaries."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    },
+    {
+      "id": "a-l5",
+      "name": "L5 Frontier",
+      "subjects": [
+        {
+          "id": "a-sov",
+          "title": "Sovereign & Regulated Architectures",
+          "why": "Governments and banks pay for in-boundary designs.",
+          "explainer": "Sovereign AI keeps weights, logs, and often embeddings inside a boundary. Confidential GPUs/TEEs, air-gapped MLOps, signed supply chains, and offline red-team processes appear. Update channels become sneakernet or heavily controlled mirrors.\n\nCommon mistake: 'private VPC endpoint to a public model' sold as sovereign. Another: no patch story for CVEs in the serving stack.\n\nDesign evidence packs auditors can consume without a live demo.",
+          "resources": [
+            {
+              "title": "EU AI Act",
+              "url": "https://artificialintelligenceact.eu/"
+            },
+            {
+              "title": "NIST AI RMF",
+              "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+            },
+            {
+              "title": "vLLM documentation",
+              "url": "https://docs.vllm.ai/en/latest/"
+            },
+            {
+              "title": "CUDA docs",
+              "url": "https://docs.nvidia.com/cuda/"
+            }
+          ],
+          "project": "Design an air-gapped inference plus RAG stack with signed update channel.",
+          "topics": [
+            {
+              "id": "a-sov-ctrl",
+              "title": "Controls",
+              "subtopics": [
+                {
+                  "id": "a-sov-ctrl-s1",
+                  "title": "In-boundary weights and logs"
+                },
+                {
+                  "id": "a-sov-ctrl-s2",
+                  "title": "Confidential computing / TEEs"
+                },
+                {
+                  "id": "a-sov-ctrl-s3",
+                  "title": "Offline eval and red-team"
+                },
+                {
+                  "id": "a-sov-ctrl-s4",
+                  "title": "Signed model supply chain"
+                },
+                {
+                  "id": "a-sov-ctrl-s5",
+                  "title": "Local embedding/search"
+                }
+              ]
+            },
+            {
+              "id": "a-sov-ops",
+              "title": "Operations",
+              "subtopics": [
+                {
+                  "id": "a-sov-ops-s1",
+                  "title": "Signed updates / sneakernet"
+                },
+                {
+                  "id": "a-sov-ops-s2",
+                  "title": "Break-glass access"
+                },
+                {
+                  "id": "a-sov-ops-s3",
+                  "title": "Telemetry without exfil"
+                },
+                {
+                  "id": "a-sov-ops-s4",
+                  "title": "Auditor evidence packs"
+                },
+                {
+                  "id": "a-sov-ops-s5",
+                  "title": "Field support model"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "A public-model Private Link alone\u2026",
+              "choices": [
+                "Does not make processing fully sovereign",
+                "Deletes all logs",
+                "Removes prompt injection",
+                "Guarantees ISO 42001"
+              ],
+              "answer": 0,
+              "why": "Data still leaves the boundary to the provider."
+            }
+          ],
+          "conceptIds": []
+        },
+        {
+          "id": "a-org",
+          "title": "Org Design & AI Transformation",
+          "why": "Architecture without operating model fails at handoff.",
+          "explainer": "CoE versus federated versus hub-spoke, platform versus product teams, RACI for model incidents, and hiring skills matrices determine whether designs live. Pilots need explicit scale criteria; vendor sprawl needs governance; executives need metrics beyond demo wow.\n\nCommon mistake: centralizing all AI in a team that becomes a bottleneck. Another: federating with zero shared eval standards.\n\nTeam Topologies-style thinking maps cleanly onto AI platforms.",
+          "resources": [
+            {
+              "title": "Team Topologies",
+              "url": "https://teamtopologies.com/"
+            },
+            {
+              "title": "Full Stack Deep Learning",
+              "url": "https://fullstackdeeplearning.com/"
+            },
+            {
+              "title": "NIST AI RMF",
+              "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+            }
+          ],
+          "project": "Propose CoE plus federated squads for a 2,000-person company adopting agents.",
+          "topics": [
+            {
+              "id": "a-org-model",
+              "title": "Operating Models",
+              "subtopics": [
+                {
+                  "id": "a-org-model-s1",
+                  "title": "CoE vs federated vs hub-spoke"
+                },
+                {
+                  "id": "a-org-model-s2",
+                  "title": "Platform vs product"
+                },
+                {
+                  "id": "a-org-model-s3",
+                  "title": "RACI for incidents"
+                },
+                {
+                  "id": "a-org-model-s4",
+                  "title": "Skills matrix"
+                },
+                {
+                  "id": "a-org-model-s5",
+                  "title": "Vendor management"
+                }
+              ]
+            },
+            {
+              "id": "a-org-change",
+              "title": "Change",
+              "subtopics": [
+                {
+                  "id": "a-org-change-s1",
+                  "title": "Pilot to scale criteria"
+                },
+                {
+                  "id": "a-org-change-s2",
+                  "title": "Shadow IT risk"
+                },
+                {
+                  "id": "a-org-change-s3",
+                  "title": "Sprawl control"
+                },
+                {
+                  "id": "a-org-change-s4",
+                  "title": "Executive metrics"
+                },
+                {
+                  "id": "a-org-change-s5",
+                  "title": "Training plans"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "A platform team should\u2026",
+              "choices": [
+                "Provide golden paths and reduce cognitive load",
+                "Approve every prompt manually forever",
+                "Own all product UX",
+                "Ban external APIs always"
+              ],
+              "answer": 0,
+              "why": "Platforms enable; they do not bottleneck forever."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    }
+  ]
+}

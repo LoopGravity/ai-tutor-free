@@ -1,0 +1,1602 @@
+{
+  "id": "engineer",
+  "name": "AI Engineer",
+  "icon": "wrench",
+  "role": "Ships AI-powered products: prompts, tools, RAG, evals, APIs, hardening. Day to day: features, golden sets, traces, cost/latency. Differs from Architect (system shape) and Inference (engines): you own the application that calls the model.",
+  "levels": [
+    {
+      "id": "e-l1",
+      "name": "L1 Foundations",
+      "subjects": [
+        {
+          "id": "e-api",
+          "title": "LLM Application Fundamentals",
+          "why": "Every product starts as messages, tokens, and a reliable client.",
+          "explainer": "Production LLM apps are distributed systems that speak chat APIs. Master streaming SSE, retries with jitter, deadlines, cancellation, and token accounting. Know the difference between chat, completions, and newer responses-style APIs. Structured JSON mode and schema adherence prevent brittle string parsing.\n\nMessage design (system/user/assistant/tool) and chat templates are part of the contract with the model. Context budgets are product decisions: what stays, what summarizes, what retrieves.\n\nCommon mistake: unbounded retries that amplify outages and bills. Another: blocking the request thread on a 60s model call with no timeout.\n\nWrap the vendor SDK behind your own client so you can swap providers and add telemetry once.",
+          "resources": [
+            {
+              "title": "OpenAI prompt engineering",
+              "url": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+            },
+            {
+              "title": "Anthropic prompt engineering",
+              "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+            },
+            {
+              "title": "PyTorch tutorials",
+              "url": "https://docs.pytorch.org/tutorials/"
+            },
+            {
+              "title": "Twelve-Factor App",
+              "url": "https://12factor.net/"
+            },
+            {
+              "title": "Docker docs",
+              "url": "https://docs.docker.com/"
+            }
+          ],
+          "project": "FastAPI service with streaming chat, retries, timeouts, token accounting, JSON schema mode.",
+          "topics": [
+            {
+              "id": "e-api-client",
+              "title": "Client Craft",
+              "subtopics": [
+                {
+                  "id": "e-api-client-s1",
+                  "title": "Chat vs completions vs responses APIs"
+                },
+                {
+                  "id": "e-api-client-s2",
+                  "title": "Streaming SSE"
+                },
+                {
+                  "id": "e-api-client-s3",
+                  "title": "Idempotency and retries"
+                },
+                {
+                  "id": "e-api-client-s4",
+                  "title": "Timeouts and cancellation"
+                },
+                {
+                  "id": "e-api-client-s5",
+                  "title": "Token and cost accounting"
+                }
+              ]
+            },
+            {
+              "id": "e-api-msg",
+              "title": "Message Design",
+              "subtopics": [
+                {
+                  "id": "e-api-msg-s1",
+                  "title": "Roles and chat templates"
+                },
+                {
+                  "id": "e-api-msg-s2",
+                  "title": "Few-shot packing"
+                },
+                {
+                  "id": "e-api-msg-s3",
+                  "title": "Context budgets"
+                },
+                {
+                  "id": "e-api-msg-s4",
+                  "title": "Multi-turn state"
+                },
+                {
+                  "id": "e-api-msg-s5",
+                  "title": "Provider quirks"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Streaming primarily improves\u2026",
+              "choices": [
+                "Time-to-first-token UX",
+                "Final answer accuracy always",
+                "GPU utilization to 100%",
+                "Compliance automatically"
+              ],
+              "answer": 0,
+              "why": "Users see tokens sooner; quality unchanged."
+            }
+          ],
+          "conceptIds": []
+        },
+        {
+          "id": "e-prompt",
+          "title": "Prompt & Context Engineering",
+          "why": "Most quality gains before fine-tuning live here.",
+          "explainer": "Prompting is specifying behavior under uncertainty. Clear instructions, constraints, schemas, and carefully chosen examples beat purple prose. Context engineering decides what enters the window: system policy, retrieved evidence, tool results, memory summaries \u2014 and in what order.\n\nLost-in-the-middle, recency bias, and compaction loss are practical failure modes. Prefer explicit refusal rules over hoping the model abstains.\n\nCommon mistake: a 4,000-word system prompt nobody diffs. Another: stuffing retrieval without citations or overlap checks.\n\nTreat prompts as versioned code with evals on every change.",
+          "resources": [
+            {
+              "title": "OpenAI prompt engineering",
+              "url": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+            },
+            {
+              "title": "Anthropic prompt engineering",
+              "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+            },
+            {
+              "title": "Prompting Guide",
+              "url": "https://www.promptingguide.ai/"
+            },
+            {
+              "title": "Stanford CS224N",
+              "url": "https://web.stanford.edu/class/cs224n/"
+            }
+          ],
+          "project": "Take a flaky prompt; add schema, examples, failure modes; measure on 30 cases before/after.",
+          "topics": [
+            {
+              "id": "e-prompt-tech",
+              "title": "Techniques",
+              "subtopics": [
+                {
+                  "id": "e-prompt-tech-s1",
+                  "title": "Instructions and constraints"
+                },
+                {
+                  "id": "e-prompt-tech-s2",
+                  "title": "CoT vs no-CoT"
+                },
+                {
+                  "id": "e-prompt-tech-s3",
+                  "title": "Self-consistency"
+                },
+                {
+                  "id": "e-prompt-tech-s4",
+                  "title": "Structured output / JSON schema"
+                },
+                {
+                  "id": "e-prompt-tech-s5",
+                  "title": "Delimiter and role hygiene"
+                }
+              ]
+            },
+            {
+              "id": "e-prompt-ctx",
+              "title": "Context Engineering",
+              "subtopics": [
+                {
+                  "id": "e-prompt-ctx-s1",
+                  "title": "System vs retrieved vs memory"
+                },
+                {
+                  "id": "e-prompt-ctx-s2",
+                  "title": "Ordering and recency"
+                },
+                {
+                  "id": "e-prompt-ctx-s3",
+                  "title": "Compaction / summarization"
+                },
+                {
+                  "id": "e-prompt-ctx-s4",
+                  "title": "Lost-in-the-middle"
+                },
+                {
+                  "id": "e-prompt-ctx-s5",
+                  "title": "Citation requirements"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Context engineering is mainly about\u2026",
+              "choices": [
+                "What enters the window and in what form",
+                "Only temperature",
+                "Only GPU choice",
+                "Only EU AI Act text"
+              ],
+              "answer": 0,
+              "why": "Selection and arrangement of context dominate quality."
+            }
+          ],
+          "conceptIds": [
+            "context-eng"
+          ]
+        },
+        {
+          "id": "e-tok",
+          "title": "Tokenizer & Embedding Internals for App Devs",
+          "why": "Token and embedding choices silently set cost and recall.",
+          "explainer": "You rarely train a tokenizer, but you must know fertility, multilingual blowups, and how embedding models differ from the chat model. Chunk boundaries that split sentences kill retrieval. Dimension, MRL, and similarity metrics affect index design.\n\nCommon mistake: embedding with model A and assuming chat model B 'understands' the same vectors. Another: giant chunks to 'save' embeddings that then exceed useful context.\n\nMeasure tokens per page of your real corpus before pricing the product.",
+          "resources": [
+            {
+              "title": "minbpe",
+              "url": "https://github.com/karpathy/minbpe"
+            },
+            {
+              "title": "Hugging Face LLM Course",
+              "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+            },
+            {
+              "title": "Retrieval-Augmented Generation",
+              "url": "https://arxiv.org/abs/2005.11401"
+            }
+          ],
+          "project": "Tokenize 20 real docs; report fertility; chunk three ways and compare retrieval hit rate.",
+          "topics": [
+            {
+              "id": "e-tok-bpe",
+              "title": "Tokenizers",
+              "subtopics": [
+                {
+                  "id": "e-tok-bpe-s1",
+                  "title": "Fertility by domain"
+                },
+                {
+                  "id": "e-tok-bpe-s2",
+                  "title": "Multilingual cost"
+                },
+                {
+                  "id": "e-tok-bpe-s3",
+                  "title": "Special tokens"
+                },
+                {
+                  "id": "e-tok-bpe-s4",
+                  "title": "Truncation strategies"
+                },
+                {
+                  "id": "e-tok-bpe-s5",
+                  "title": "Counting before send"
+                }
+              ]
+            },
+            {
+              "id": "e-emb",
+              "title": "Embeddings",
+              "subtopics": [
+                {
+                  "id": "e-emb-s1",
+                  "title": "Bi-encoders vs cross-encoders"
+                },
+                {
+                  "id": "e-emb-s2",
+                  "title": "Dimension and MRL"
+                },
+                {
+                  "id": "e-emb-s3",
+                  "title": "Similarity metrics"
+                },
+                {
+                  "id": "e-emb-s4",
+                  "title": "Domain drift"
+                },
+                {
+                  "id": "e-emb-s5",
+                  "title": "Asymmetric query/doc models"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "A bi-encoder is typically used to\u2026",
+              "choices": [
+                "Embed queries/docs for ANN search",
+                "Generate the final answer tokens",
+                "Train the GPU driver",
+                "Replace HTTPS"
+              ],
+              "answer": 0,
+              "why": "Bi-encoders enable fast retrieval."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    },
+    {
+      "id": "e-l2",
+      "name": "L2 Practitioner",
+      "subjects": [
+        {
+          "id": "e-tools",
+          "title": "Tool Calling & Structured I/O",
+          "why": "Tools turn chat into software; schemas keep it sane.",
+          "explainer": "Design task-oriented tools with strict schemas and server-side validation. Parallel tool calls, repair turns, max iterations, and human confirmation for irreversible side effects are part of the loop. Error messages back to the model should be actionable, not stack traces with secrets.\n\nCommon mistake: exposing 80 CRUD endpoints and wondering why tool selection flails. Another: trusting model-produced SQL without a permission layer.\n\nFewer, sharper tools beat a mirror of your REST API.",
+          "resources": [
+            {
+              "title": "OpenAI prompt engineering",
+              "url": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+            },
+            {
+              "title": "Anthropic Building Effective Agents",
+              "url": "https://www.anthropic.com/engineering/building-effective-agents"
+            },
+            {
+              "title": "Model Context Protocol",
+              "url": "https://modelcontextprotocol.io/"
+            }
+          ],
+          "project": "Implement 5 tools with strict schemas, validation, and safe errors back to the model.",
+          "topics": [
+            {
+              "id": "e-tools-des",
+              "title": "Design",
+              "subtopics": [
+                {
+                  "id": "e-tools-des-s1",
+                  "title": "Task-oriented vs CRUD"
+                },
+                {
+                  "id": "e-tools-des-s2",
+                  "title": "Descriptions models can use"
+                },
+                {
+                  "id": "e-tools-des-s3",
+                  "title": "Argument schemas"
+                },
+                {
+                  "id": "e-tools-des-s4",
+                  "title": "Idempotent side effects"
+                },
+                {
+                  "id": "e-tools-des-s5",
+                  "title": "Side-effect classes"
+                }
+              ]
+            },
+            {
+              "id": "e-tools-loop",
+              "title": "Loop",
+              "subtopics": [
+                {
+                  "id": "e-tools-loop-s1",
+                  "title": "Parallel tool calls"
+                },
+                {
+                  "id": "e-tools-loop-s2",
+                  "title": "Error repair turns"
+                },
+                {
+                  "id": "e-tools-loop-s3",
+                  "title": "Max iterations"
+                },
+                {
+                  "id": "e-tools-loop-s4",
+                  "title": "Human confirmation"
+                },
+                {
+                  "id": "e-tools-loop-s5",
+                  "title": "Timeouts per tool"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Tool results should be treated as\u2026",
+              "choices": [
+                "Untrusted input that can inject instructions",
+                "Trusted system prompts",
+                "GPU telemetry only",
+                "Always empty"
+              ],
+              "answer": 0,
+              "why": "Tool outputs are an injection channel."
+            }
+          ],
+          "conceptIds": [
+            "tool-calling"
+          ]
+        },
+        {
+          "id": "e-rag",
+          "title": "RAG Systems Deep Dive",
+          "why": "Retrieval is the default enterprise grounding path.",
+          "explainer": "Indexing (chunking, embeddings, metadata), hybrid BM25+dense, reranking, query rewrite, multi-hop, and citation grounding form the pipeline. Failures: wrong chunk, split fact, stale index, injection via docs, over-retrieval noise. GraphRAG and knowledge-graph hybrids help when relations matter more than similarity.\n\nEvaluate retrieval and generation separately. Refuse when unsupported.\n\nCommon mistake: one-size chunking for policies, tables, and code. Another: no ACL filters on the index in a multi-tenant app.",
+          "resources": [
+            {
+              "title": "Retrieval-Augmented Generation",
+              "url": "https://arxiv.org/abs/2005.11401"
+            },
+            {
+              "title": "LlamaIndex",
+              "url": "https://developers.llamaindex.ai/python/framework/"
+            },
+            {
+              "title": "LangChain",
+              "url": "https://docs.langchain.com/oss/python/langchain/overview"
+            },
+            {
+              "title": "Ragas",
+              "url": "https://docs.ragas.io/en/stable/"
+            }
+          ],
+          "project": "Hybrid BM25+vector RAG with citations, refusal, ACL filters, and a Ragas-style report.",
+          "topics": [
+            {
+              "id": "e-rag-index",
+              "title": "Indexing",
+              "subtopics": [
+                {
+                  "id": "e-rag-index-s1",
+                  "title": "Chunking strategies"
+                },
+                {
+                  "id": "e-rag-index-s2",
+                  "title": "Embeddings choice"
+                },
+                {
+                  "id": "e-rag-index-s3",
+                  "title": "Metadata and ACLs"
+                },
+                {
+                  "id": "e-rag-index-s4",
+                  "title": "Hybrid BM25+dense"
+                },
+                {
+                  "id": "e-rag-index-s5",
+                  "title": "Graph / hierarchical indexes"
+                }
+              ]
+            },
+            {
+              "id": "e-rag-query",
+              "title": "Query Path",
+              "subtopics": [
+                {
+                  "id": "e-rag-query-s1",
+                  "title": "Query rewrite / HyDE"
+                },
+                {
+                  "id": "e-rag-query-s2",
+                  "title": "Multi-hop"
+                },
+                {
+                  "id": "e-rag-query-s3",
+                  "title": "Reranking"
+                },
+                {
+                  "id": "e-rag-query-s4",
+                  "title": "Citation grounding"
+                },
+                {
+                  "id": "e-rag-query-s5",
+                  "title": "Refusal and coverage"
+                }
+              ]
+            },
+            {
+              "id": "e-rag-fail",
+              "title": "Failure Modes",
+              "subtopics": [
+                {
+                  "id": "e-rag-fail-s1",
+                  "title": "Wrong chunk / split fact"
+                },
+                {
+                  "id": "e-rag-fail-s2",
+                  "title": "Stale index"
+                },
+                {
+                  "id": "e-rag-fail-s3",
+                  "title": "Doc-based injection"
+                },
+                {
+                  "id": "e-rag-fail-s4",
+                  "title": "Over-retrieval noise"
+                },
+                {
+                  "id": "e-rag-fail-s5",
+                  "title": "Eval blind spots"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Hybrid search combines\u2026",
+              "choices": [
+                "Lexical (e.g. BM25) and dense vectors",
+                "Two GPUs only",
+                "HTTP and FTP",
+                "Training and inference licenses"
+              ],
+              "answer": 0,
+              "why": "Lexical+dense covers complementary failures."
+            }
+          ],
+          "conceptIds": [
+            "rag-pipeline"
+          ]
+        },
+        {
+          "id": "e-cache",
+          "title": "Semantic Caching & Gateway Clients",
+          "why": "Repeat traffic should not always pay full token price.",
+          "explainer": "Application-level semantic caches and gateway features (LiteLLM and friends) reduce spend on FAQs and repeated agent prefixes. Keys must include tenant, tool policy version, and model identity. Bypass on freshness-critical or personalized paths.\n\nCommon mistake: caching answers that include time-varying inventory. Another: sharing cache across permission tiers.\n\nInstrument hit rate next to quality \u2014 a high hit rate with wrong answers is a silent outage.",
+          "resources": [
+            {
+              "title": "LiteLLM",
+              "url": "https://docs.litellm.ai/"
+            },
+            {
+              "title": "OpenTelemetry",
+              "url": "https://opentelemetry.io/docs/"
+            },
+            {
+              "title": "Ragas",
+              "url": "https://docs.ragas.io/en/stable/"
+            }
+          ],
+          "project": "Add a semantic cache with tenant keys; measure hit rate and quality on 100 repeated queries.",
+          "topics": [
+            {
+              "id": "e-cache-des",
+              "title": "Design",
+              "subtopics": [
+                {
+                  "id": "e-cache-des-s1",
+                  "title": "Similarity thresholds"
+                },
+                {
+                  "id": "e-cache-des-s2",
+                  "title": "Key composition"
+                },
+                {
+                  "id": "e-cache-des-s3",
+                  "title": "TTL and invalidation"
+                },
+                {
+                  "id": "e-cache-des-s4",
+                  "title": "Bypass rules"
+                },
+                {
+                  "id": "e-cache-des-s5",
+                  "title": "Cold-start behavior"
+                }
+              ]
+            },
+            {
+              "id": "e-cache-ops",
+              "title": "Ops",
+              "subtopics": [
+                {
+                  "id": "e-cache-ops-s1",
+                  "title": "Hit rate dashboards"
+                },
+                {
+                  "id": "e-cache-ops-s2",
+                  "title": "Poisoned cache incidents"
+                },
+                {
+                  "id": "e-cache-ops-s3",
+                  "title": "Versioned policy in keys"
+                },
+                {
+                  "id": "e-cache-ops-s4",
+                  "title": "Multi-region cache"
+                },
+                {
+                  "id": "e-cache-ops-s5",
+                  "title": "Cost attribution"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Cache keys should change when\u2026",
+              "choices": [
+                "Model, prompt version, or permission scope changes",
+                "Only the wall clock changes by 1s",
+                "The GPU UUID changes",
+                "The user scrolls"
+              ],
+              "answer": 0,
+              "why": "Semantic identity includes policy and model."
+            }
+          ],
+          "conceptIds": []
+        },
+        {
+          "id": "e-eval",
+          "title": "Product Evals & Quality Loops",
+          "why": "Ship with a gate, not a vibe check.",
+          "explainer": "Suites need capability, safety, and style slices; golden plus adversarial cases; process metrics for tools; cost and latency budgets. Put evals in CI. Calibrate judges. Sample production for new failures.\n\nCommon mistake: only happy-path demos in the suite. Another: changing model and prompt simultaneously without a factorial eval.\n\nMake failing evals block merges for critical paths.",
+          "resources": [
+            {
+              "title": "OpenAI Evals",
+              "url": "https://github.com/openai/evals"
+            },
+            {
+              "title": "Ragas",
+              "url": "https://docs.ragas.io/en/stable/"
+            },
+            {
+              "title": "Stanford HELM",
+              "url": "https://crfm.stanford.edu/helm/"
+            },
+            {
+              "title": "Judging LLM-as-a-Judge",
+              "url": "https://arxiv.org/abs/2306.05685"
+            },
+            {
+              "title": "lm-evaluation-harness",
+              "url": "https://github.com/EleutherAI/lm-evaluation-harness"
+            }
+          ],
+          "project": "CI evals: 40 golden cases; fail PR on >3% quality drop or cost/latency regress.",
+          "topics": [
+            {
+              "id": "e-eval-suite",
+              "title": "Suite Design",
+              "subtopics": [
+                {
+                  "id": "e-eval-suite-s1",
+                  "title": "Capability / safety / style"
+                },
+                {
+                  "id": "e-eval-suite-s2",
+                  "title": "Golden + adversarial"
+                },
+                {
+                  "id": "e-eval-suite-s3",
+                  "title": "Process metrics"
+                },
+                {
+                  "id": "e-eval-suite-s4",
+                  "title": "Cost and latency budgets"
+                },
+                {
+                  "id": "e-eval-suite-s5",
+                  "title": "Slice by user cohort"
+                }
+              ]
+            },
+            {
+              "id": "e-eval-ops",
+              "title": "Ops",
+              "subtopics": [
+                {
+                  "id": "e-eval-ops-s1",
+                  "title": "Versioned prompts in evals"
+                },
+                {
+                  "id": "e-eval-ops-s2",
+                  "title": "Judge calibration"
+                },
+                {
+                  "id": "e-eval-ops-s3",
+                  "title": "Production sampling"
+                },
+                {
+                  "id": "e-eval-ops-s4",
+                  "title": "Regression dashboards"
+                },
+                {
+                  "id": "e-eval-ops-s5",
+                  "title": "Flaky eval hygiene"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Process metrics for agents include\u2026",
+              "choices": [
+                "Whether the correct tool and args were chosen",
+                "Only BLEU",
+                "Only GPU temp",
+                "Only NPS"
+              ],
+              "answer": 0,
+              "why": "Trajectory correctness matters."
+            }
+          ],
+          "conceptIds": [
+            "evals"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e-l3",
+      "name": "L3 Advanced",
+      "subjects": [
+        {
+          "id": "e-agents",
+          "title": "Application-Level Agents",
+          "why": "When the next step depends on the last result \u2014 and only then.",
+          "explainer": "Start with workflows and state machines. Promote to a single tool-using agent when branching is truly model-driven. Use plan-act-observe loops with budgets. Subagents need clear contracts. Deterministic wrappers around brittle steps reduce variance.\n\nCommon mistake: a swarm for a form-fill. Another: no stop condition beyond 'model says done.'\n\nCompare agent versus workflow on evals and cost before celebrating autonomy.",
+          "resources": [
+            {
+              "title": "Anthropic Building Effective Agents",
+              "url": "https://www.anthropic.com/engineering/building-effective-agents"
+            },
+            {
+              "title": "LangChain",
+              "url": "https://docs.langchain.com/oss/python/langchain/overview"
+            },
+            {
+              "title": "Model Context Protocol",
+              "url": "https://modelcontextprotocol.io/"
+            }
+          ],
+          "project": "Replace a brittle chain with one agent plus tools and stop conditions; compare evals and cost.",
+          "topics": [
+            {
+              "id": "e-agents-when",
+              "title": "When to Agent",
+              "subtopics": [
+                {
+                  "id": "e-agents-when-s1",
+                  "title": "Workflow vs agent tree"
+                },
+                {
+                  "id": "e-agents-when-s2",
+                  "title": "State machines first"
+                },
+                {
+                  "id": "e-agents-when-s3",
+                  "title": "Single agent before swarm"
+                },
+                {
+                  "id": "e-agents-when-s4",
+                  "title": "Human escalation"
+                },
+                {
+                  "id": "e-agents-when-s5",
+                  "title": "Budgeting"
+                }
+              ]
+            },
+            {
+              "id": "e-agents-impl",
+              "title": "Implementation",
+              "subtopics": [
+                {
+                  "id": "e-agents-impl-s1",
+                  "title": "Plan-Act-Observe"
+                },
+                {
+                  "id": "e-agents-impl-s2",
+                  "title": "Scratchpads"
+                },
+                {
+                  "id": "e-agents-impl-s3",
+                  "title": "Subagents"
+                },
+                {
+                  "id": "e-agents-impl-s4",
+                  "title": "Deterministic wrappers"
+                },
+                {
+                  "id": "e-agents-impl-s5",
+                  "title": "Idempotency"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Prefer a workflow when\u2026",
+              "choices": [
+                "Steps are known and stable",
+                "Every step needs creative tool choice",
+                "You have infinite budget",
+                "Evals are impossible"
+              ],
+              "answer": 0,
+              "why": "Deterministic pipelines beat agents when known."
+            }
+          ],
+          "conceptIds": [
+            "agent-loop"
+          ]
+        },
+        {
+          "id": "e-prod",
+          "title": "Production Hardening",
+          "why": "Demos are not products.",
+          "explainer": "Timeouts, circuit breakers, fallback models, queues, backpressure, and idempotent writes keep systems alive. Observability needs structured traces of prompts, tools, tokens, and dollars \u2014 with PII redaction. AuthN/Z on tools, output filters, dependency pinning, and spend caps are mandatory.\n\nCommon mistake: logging raw prompts to a multi-tenant sink. Another: no kill switch when a prompt change loops tools.\n\nOn-call for AI includes quality pages, not only 5xx.",
+          "resources": [
+            {
+              "title": "Twelve-Factor App",
+              "url": "https://12factor.net/"
+            },
+            {
+              "title": "OpenTelemetry",
+              "url": "https://opentelemetry.io/docs/"
+            },
+            {
+              "title": "OWASP Top 10 for LLM Apps",
+              "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+            },
+            {
+              "title": "Docker docs",
+              "url": "https://docs.docker.com/"
+            },
+            {
+              "title": "Google SRE Book",
+              "url": "https://sre.google/sre-book/table-of-contents/"
+            }
+          ],
+          "project": "Add tracing, rate limits, spend caps, and a kill switch to your LLM API app.",
+          "topics": [
+            {
+              "id": "e-prod-rel",
+              "title": "Reliability",
+              "subtopics": [
+                {
+                  "id": "e-prod-rel-s1",
+                  "title": "Timeouts / breakers"
+                },
+                {
+                  "id": "e-prod-rel-s2",
+                  "title": "Fallback models"
+                },
+                {
+                  "id": "e-prod-rel-s3",
+                  "title": "Queues and backpressure"
+                },
+                {
+                  "id": "e-prod-rel-s4",
+                  "title": "Idempotent writes"
+                },
+                {
+                  "id": "e-prod-rel-s5",
+                  "title": "Load shedding"
+                }
+              ]
+            },
+            {
+              "id": "e-prod-obs",
+              "title": "Observability",
+              "subtopics": [
+                {
+                  "id": "e-prod-obs-s1",
+                  "title": "Structured traces"
+                },
+                {
+                  "id": "e-prod-obs-s2",
+                  "title": "Token and $ metrics"
+                },
+                {
+                  "id": "e-prod-obs-s3",
+                  "title": "Quality sampling"
+                },
+                {
+                  "id": "e-prod-obs-s4",
+                  "title": "Alerting on drift"
+                },
+                {
+                  "id": "e-prod-obs-s5",
+                  "title": "Redacted logs"
+                }
+              ]
+            },
+            {
+              "id": "e-prod-sec",
+              "title": "App Security",
+              "subtopics": [
+                {
+                  "id": "e-prod-sec-s1",
+                  "title": "AuthN/Z on tools"
+                },
+                {
+                  "id": "e-prod-sec-s2",
+                  "title": "Output filters"
+                },
+                {
+                  "id": "e-prod-sec-s3",
+                  "title": "PII redaction"
+                },
+                {
+                  "id": "e-prod-sec-s4",
+                  "title": "Dependency pinning"
+                },
+                {
+                  "id": "e-prod-sec-s5",
+                  "title": "Spend caps"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "A kill switch should be able to\u2026",
+              "choices": [
+                "Disable tools or force safe mode quickly",
+                "Only restart Nginx",
+                "Wipe the model weights",
+                "Ignore audits"
+              ],
+              "answer": 0,
+              "why": "Operational safety needs fast containment."
+            }
+          ],
+          "conceptIds": []
+        },
+        {
+          "id": "e-ft",
+          "title": "Fine-Tuning & Adaptation",
+          "why": "Fine-tune when prompting and retrieval hit a ceiling.",
+          "explainer": "SFT for format and style, LoRA/QLoRA for efficient adaptation, DPO-style preference methods when ranked feedback exists. Data quality beats quantity. Watch for catastrophic forgetting and eval before merge. Synthetic data helps if validated against held-out human gold.\n\nCommon mistake: fine-tuning to fix retrieval failures. Another: no license review on training data.\n\nKeep a decision record: why fine-tune beat better prompts.",
+          "resources": [
+            {
+              "title": "LoRA: Low-Rank Adaptation",
+              "url": "https://arxiv.org/abs/2106.09685"
+            },
+            {
+              "title": "QLoRA",
+              "url": "https://arxiv.org/abs/2305.14314"
+            },
+            {
+              "title": "Direct Preference Optimization",
+              "url": "https://arxiv.org/abs/2305.18290"
+            },
+            {
+              "title": "Hugging Face PEFT docs",
+              "url": "https://huggingface.co/docs/peft/index"
+            },
+            {
+              "title": "Hugging Face TRL docs",
+              "url": "https://huggingface.co/docs/trl/index"
+            }
+          ],
+          "project": "LoRA-tune a small open model on 500 curated examples; compare to prompt+RAG on the same eval.",
+          "topics": [
+            {
+              "id": "e-ft-when",
+              "title": "Decision",
+              "subtopics": [
+                {
+                  "id": "e-ft-when-s1",
+                  "title": "Prompt/RAG ceiling tests"
+                },
+                {
+                  "id": "e-ft-when-s2",
+                  "title": "Style / format / domain gaps"
+                },
+                {
+                  "id": "e-ft-when-s3",
+                  "title": "Data volume and quality"
+                },
+                {
+                  "id": "e-ft-when-s4",
+                  "title": "Forgetting risk"
+                },
+                {
+                  "id": "e-ft-when-s5",
+                  "title": "License constraints"
+                }
+              ]
+            },
+            {
+              "id": "e-ft-how",
+              "title": "Methods",
+              "subtopics": [
+                {
+                  "id": "e-ft-how-s1",
+                  "title": "SFT"
+                },
+                {
+                  "id": "e-ft-how-s2",
+                  "title": "LoRA / QLoRA / DoRA family"
+                },
+                {
+                  "id": "e-ft-how-s3",
+                  "title": "DPO / ORPO / KTO"
+                },
+                {
+                  "id": "e-ft-how-s4",
+                  "title": "Synthetic data with validation"
+                },
+                {
+                  "id": "e-ft-how-s5",
+                  "title": "Eval before merge"
+                }
+              ]
+            },
+            {
+              "id": "e-ft-ops",
+              "title": "Ops",
+              "subtopics": [
+                {
+                  "id": "e-ft-ops-s1",
+                  "title": "Dataset versioning"
+                },
+                {
+                  "id": "e-ft-ops-s2",
+                  "title": "Checkpoint selection"
+                },
+                {
+                  "id": "e-ft-ops-s3",
+                  "title": "Regression suites"
+                },
+                {
+                  "id": "e-ft-ops-s4",
+                  "title": "Rollback"
+                },
+                {
+                  "id": "e-ft-ops-s5",
+                  "title": "Cost of refresh"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "LoRA adapts models by\u2026",
+              "choices": [
+                "Learning low-rank update matrices",
+                "Rewriting all tokenizer rules",
+                "Changing GPU firmware",
+                "Deleting the base weights"
+              ],
+              "answer": 0,
+              "why": "Low-rank adapters are the core idea."
+            }
+          ],
+          "conceptIds": [
+            "lora"
+          ]
+        },
+        {
+          "id": "e-synth",
+          "title": "Synthetic Data & Distillation",
+          "why": "Teacher models can mint training fuel \u2014 carefully.",
+          "explainer": "Distillation and synthetic data expand scarce labels. Risks: mirroring teacher blind spots, leaking eval contamination, and mode collapse. Prefer diverse generators, critique/filter pipelines, and human spot checks. On-policy data from your own agent traces often beats generic synthetic chat.\n\nCommon mistake: training on the same scraped web as the teacher without filters. Another: reporting gains only on synthetic tests.\n\nAlways hold out real user-like gold.",
+          "resources": [
+            {
+              "title": "InstructGPT",
+              "url": "https://arxiv.org/abs/2203.02155"
+            },
+            {
+              "title": "Hugging Face TRL docs",
+              "url": "https://huggingface.co/docs/trl/index"
+            },
+            {
+              "title": "Direct Preference Optimization",
+              "url": "https://arxiv.org/abs/2305.18290"
+            }
+          ],
+          "project": "Generate synthetic tool-call traces; filter with a critic; train a small student; eval on human gold.",
+          "topics": [
+            {
+              "id": "e-synth-gen",
+              "title": "Generation",
+              "subtopics": [
+                {
+                  "id": "e-synth-gen-s1",
+                  "title": "Teacher prompting"
+                },
+                {
+                  "id": "e-synth-gen-s2",
+                  "title": "Diversity controls"
+                },
+                {
+                  "id": "e-synth-gen-s3",
+                  "title": "Critique/filter loops"
+                },
+                {
+                  "id": "e-synth-gen-s4",
+                  "title": "On-policy traces"
+                },
+                {
+                  "id": "e-synth-gen-s5",
+                  "title": "Contamination checks"
+                }
+              ]
+            },
+            {
+              "id": "e-synth-dist",
+              "title": "Distillation",
+              "subtopics": [
+                {
+                  "id": "e-synth-dist-s1",
+                  "title": "Logit / response distillation"
+                },
+                {
+                  "id": "e-synth-dist-s2",
+                  "title": "Task-specific students"
+                },
+                {
+                  "id": "e-synth-dist-s3",
+                  "title": "Size/latency targets"
+                },
+                {
+                  "id": "e-synth-dist-s4",
+                  "title": "Failure inheritance"
+                },
+                {
+                  "id": "e-synth-dist-s5",
+                  "title": "Refresh cadence"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Synthetic data is safest when\u2026",
+              "choices": [
+                "Filtered and validated against held-out human gold",
+                "Used as the only test set",
+                "Copied from the eval set",
+                "Unlimited and unreviewed"
+              ],
+              "answer": 0,
+              "why": "Human gold keeps you honest."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    },
+    {
+      "id": "e-l4",
+      "name": "L4 Expert",
+      "subjects": [
+        {
+          "id": "e-multi",
+          "title": "Multi-Model Routing & Ensembles",
+          "why": "Route cheap to expensive; specialize by task.",
+          "explainer": "Heuristic or learned routers, confidence/entropy signals, cascades, and verifiers reduce spend. Best-of-N and critique patterns trade cost for quality. Keep A/B assignment honest.\n\nCommon mistake: a router trained on demos that never sees production dialects. Another: cascades without a hard cost ceiling.\n\nMeasure dollars and quality together on the same slices.",
+          "resources": [
+            {
+              "title": "LiteLLM",
+              "url": "https://docs.litellm.ai/"
+            },
+            {
+              "title": "Stanford HELM",
+              "url": "https://crfm.stanford.edu/helm/"
+            },
+            {
+              "title": "Judging LLM-as-a-Judge",
+              "url": "https://arxiv.org/abs/2306.05685"
+            }
+          ],
+          "project": "Build a difficulty router: easy to small model, hard to frontier; report $ and quality.",
+          "topics": [
+            {
+              "id": "e-multi-route",
+              "title": "Routing",
+              "subtopics": [
+                {
+                  "id": "e-multi-route-s1",
+                  "title": "Heuristic vs learned"
+                },
+                {
+                  "id": "e-multi-route-s2",
+                  "title": "Confidence / entropy"
+                },
+                {
+                  "id": "e-multi-route-s3",
+                  "title": "Cascade and deferral"
+                },
+                {
+                  "id": "e-multi-route-s4",
+                  "title": "A/B assignment"
+                },
+                {
+                  "id": "e-multi-route-s5",
+                  "title": "Feature signals"
+                }
+              ]
+            },
+            {
+              "id": "e-multi-ens",
+              "title": "Ensembles",
+              "subtopics": [
+                {
+                  "id": "e-multi-ens-s1",
+                  "title": "Best-of-N"
+                },
+                {
+                  "id": "e-multi-ens-s2",
+                  "title": "Verifier models"
+                },
+                {
+                  "id": "e-multi-ens-s3",
+                  "title": "Debate / critique"
+                },
+                {
+                  "id": "e-multi-ens-s4",
+                  "title": "Cost caps"
+                },
+                {
+                  "id": "e-multi-ens-s5",
+                  "title": "Latency SLOs"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "A cascade should\u2026",
+              "choices": [
+                "Stop at the first model that meets a confidence policy",
+                "Always call every model",
+                "Ignore latency",
+                "Disable logging"
+              ],
+              "answer": 0,
+              "why": "Early exit is the point."
+            }
+          ],
+          "conceptIds": []
+        },
+        {
+          "id": "e-datafly",
+          "title": "Data Flywheels",
+          "why": "Production traffic is training fuel if you instrument it.",
+          "explainer": "Capture consenting, redacted traces; mine failures; queue active learning. Feed eval expansion, SFT, and preference pairs. Close the loop weekly.\n\nCommon mistake: storing everything forever without redaction. Another: never promoting production failures into the golden set.\n\nFlywheels need product and legal buy-in, not only ML enthusiasm.",
+          "resources": [
+            {
+              "title": "Hugging Face TRL docs",
+              "url": "https://huggingface.co/docs/trl/index"
+            },
+            {
+              "title": "OpenAI Evals",
+              "url": "https://github.com/openai/evals"
+            },
+            {
+              "title": "Designing Machine Learning Systems",
+              "url": "https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/"
+            }
+          ],
+          "project": "Thumbs and tool-success signals \u2192 weekly curated fine-tune and eval delta sets.",
+          "topics": [
+            {
+              "id": "e-fly-cap",
+              "title": "Capture",
+              "subtopics": [
+                {
+                  "id": "e-fly-cap-s1",
+                  "title": "Consent and redaction"
+                },
+                {
+                  "id": "e-fly-cap-s2",
+                  "title": "Session traces"
+                },
+                {
+                  "id": "e-fly-cap-s3",
+                  "title": "Failure mining"
+                },
+                {
+                  "id": "e-fly-cap-s4",
+                  "title": "Active learning queues"
+                },
+                {
+                  "id": "e-fly-cap-s5",
+                  "title": "Sampling bias"
+                }
+              ]
+            },
+            {
+              "id": "e-fly-use",
+              "title": "Use",
+              "subtopics": [
+                {
+                  "id": "e-fly-use-s1",
+                  "title": "Eval expansion"
+                },
+                {
+                  "id": "e-fly-use-s2",
+                  "title": "SFT / preference pairs"
+                },
+                {
+                  "id": "e-fly-use-s3",
+                  "title": "Reward signals"
+                },
+                {
+                  "id": "e-fly-use-s4",
+                  "title": "Prompt regressions"
+                },
+                {
+                  "id": "e-fly-use-s5",
+                  "title": "Quality reports"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "A flywheel without redaction\u2026",
+              "choices": [
+                "Creates privacy and compliance risk",
+                "Speeds compliance",
+                "Removes injection",
+                "Fixes MoE load balance"
+              ],
+              "answer": 0,
+              "why": "Traces often contain secrets and PII."
+            }
+          ],
+          "conceptIds": []
+        },
+        {
+          "id": "e-edge",
+          "title": "On-Device & Edge Apps",
+          "why": "Local models change latency, privacy, and UX.",
+          "explainer": "GGUF/llama.cpp, MLX, ExecuTorch, NPUs, and hybrid local+cloud patterns matter. Cold start, memory budgets, update channels, and honest privacy UX copy are product work.\n\nCommon mistake: promising fully offline while still shipping telemetry that needs network. Another: a 7B model that jetsams the OS on mid phones.\n\nBenchmark on target devices, not only your MacBook.",
+          "resources": [
+            {
+              "title": "llama.cpp",
+              "url": "https://github.com/ggml-org/llama.cpp"
+            },
+            {
+              "title": "Hugging Face LLM Course",
+              "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+            },
+            {
+              "title": "PyTorch tutorials",
+              "url": "https://docs.pytorch.org/tutorials/"
+            }
+          ],
+          "project": "Local RAG demo with llama.cpp or similar; compare quality/latency to cloud on 20 queries.",
+          "topics": [
+            {
+              "id": "e-edge-stack",
+              "title": "Stack",
+              "subtopics": [
+                {
+                  "id": "e-edge-stack-s1",
+                  "title": "GGUF / quantized runtimes"
+                },
+                {
+                  "id": "e-edge-stack-s2",
+                  "title": "NPU/GPU/CPU backends"
+                },
+                {
+                  "id": "e-edge-stack-s3",
+                  "title": "Memory budgets"
+                },
+                {
+                  "id": "e-edge-stack-s4",
+                  "title": "Hybrid local+cloud"
+                },
+                {
+                  "id": "e-edge-stack-s5",
+                  "title": "Update channels"
+                }
+              ]
+            },
+            {
+              "id": "e-edge-ux",
+              "title": "UX",
+              "subtopics": [
+                {
+                  "id": "e-edge-ux-s1",
+                  "title": "Cold start"
+                },
+                {
+                  "id": "e-edge-ux-s2",
+                  "title": "Partial offline"
+                },
+                {
+                  "id": "e-edge-ux-s3",
+                  "title": "Privacy copy"
+                },
+                {
+                  "id": "e-edge-ux-s4",
+                  "title": "Degraded modes"
+                },
+                {
+                  "id": "e-edge-ux-s5",
+                  "title": "Battery impact"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Edge deployments most improve\u2026",
+              "choices": [
+                "Privacy and latency for suitable workloads",
+                "Unlimited frontier reasoning always",
+                "Cluster NCCL bandwidth",
+                "EU AI Act auto-certification"
+              ],
+              "answer": 0,
+              "why": "Fit the workload to the device."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    },
+    {
+      "id": "e-l5",
+      "name": "L5 Frontier",
+      "subjects": [
+        {
+          "id": "e-post",
+          "title": "Post-Training Collaboration",
+          "why": "Speak research-engineer when prompting is not enough.",
+          "explainer": "Map SFT to preference to RL (RLHF/RLAIF, DPO, GRPO, env-based RL). Understand harness overfitting, reward hacking, and contamination. Know when to request a training run versus change the product.\n\nCommon mistake: asking for RL to fix a tool schema bug. Another: optimizing a proxy reward that the agent games.\n\nBring clean env definitions and evals to the training conversation.",
+          "resources": [
+            {
+              "title": "InstructGPT",
+              "url": "https://arxiv.org/abs/2203.02155"
+            },
+            {
+              "title": "Direct Preference Optimization",
+              "url": "https://arxiv.org/abs/2305.18290"
+            },
+            {
+              "title": "DeepSeekMath / GRPO",
+              "url": "https://arxiv.org/abs/2402.03300"
+            },
+            {
+              "title": "Hugging Face TRL docs",
+              "url": "https://huggingface.co/docs/trl/index"
+            },
+            {
+              "title": "OpenEnv",
+              "url": "https://github.com/meta-pytorch/openenv"
+            }
+          ],
+          "project": "Read a GRPO/DPO report; write a one-pager on product signals that would improve reward.",
+          "topics": [
+            {
+              "id": "e-post-map",
+              "title": "Methods Map",
+              "subtopics": [
+                {
+                  "id": "e-post-map-s1",
+                  "title": "SFT to preference to RL"
+                },
+                {
+                  "id": "e-post-map-s2",
+                  "title": "RLHF / RLAIF"
+                },
+                {
+                  "id": "e-post-map-s3",
+                  "title": "DPO / ORPO / KTO"
+                },
+                {
+                  "id": "e-post-map-s4",
+                  "title": "GRPO and env RL"
+                },
+                {
+                  "id": "e-post-map-s5",
+                  "title": "Distillation vs RL"
+                }
+              ]
+            },
+            {
+              "id": "e-post-risk",
+              "title": "Risks",
+              "subtopics": [
+                {
+                  "id": "e-post-risk-s1",
+                  "title": "Harness overfitting"
+                },
+                {
+                  "id": "e-post-risk-s2",
+                  "title": "Reward hacking"
+                },
+                {
+                  "id": "e-post-risk-s3",
+                  "title": "Entropy collapse"
+                },
+                {
+                  "id": "e-post-risk-s4",
+                  "title": "Eval contamination"
+                },
+                {
+                  "id": "e-post-risk-s5",
+                  "title": "When not to train"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Reward hacking means\u2026",
+              "choices": [
+                "Optimizing the proxy without true task success",
+                "A GPU ECC error",
+                "Tokenizer fertility",
+                "A 404 on docs"
+              ],
+              "answer": 0,
+              "why": "The agent games the metric."
+            }
+          ],
+          "conceptIds": [
+            "rlhf-dpo-grpo"
+          ]
+        },
+        {
+          "id": "e-multimodal-app",
+          "title": "Multimodal Product Engineering",
+          "why": "Images, PDFs, and audio change the application contract.",
+          "explainer": "Document AI, screenshot agents, and voice wraps need parsers, size limits, malware scanning, and modality-specific evals. Do not send binaries to a VLM when text extraction suffices.\n\nCommon mistake: no max upload or MIME allowlist. Another: evaluating only on clean digital PDFs when users send photos of pages.\n\nDesign modality gates in the API, not only in the prompt.",
+          "resources": [
+            {
+              "title": "Hugging Face LLM Course",
+              "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+            },
+            {
+              "title": "OWASP Top 10 for LLM Apps",
+              "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+            },
+            {
+              "title": "Anthropic Building Effective Agents",
+              "url": "https://www.anthropic.com/engineering/building-effective-agents"
+            }
+          ],
+          "project": "Build an upload path: MIME allowlist, size cap, text-first extraction, VLM fallback, eval set with photos.",
+          "topics": [
+            {
+              "id": "e-mm-pipe",
+              "title": "Pipelines",
+              "subtopics": [
+                {
+                  "id": "e-mm-pipe-s1",
+                  "title": "PDF/OCR first"
+                },
+                {
+                  "id": "e-mm-pipe-s2",
+                  "title": "VLM fallback"
+                },
+                {
+                  "id": "e-mm-pipe-s3",
+                  "title": "Audio STT"
+                },
+                {
+                  "id": "e-mm-pipe-s4",
+                  "title": "Screenshot understanding"
+                },
+                {
+                  "id": "e-mm-pipe-s5",
+                  "title": "Size and MIME gates"
+                }
+              ]
+            },
+            {
+              "id": "e-mm-eval",
+              "title": "Eval and Safety",
+              "subtopics": [
+                {
+                  "id": "e-mm-eval-s1",
+                  "title": "Modality-specific gold"
+                },
+                {
+                  "id": "e-mm-eval-s2",
+                  "title": "Adversarial images"
+                },
+                {
+                  "id": "e-mm-eval-s3",
+                  "title": "Prompt injection in pixels"
+                },
+                {
+                  "id": "e-mm-eval-s4",
+                  "title": "Malware scanning"
+                },
+                {
+                  "id": "e-mm-eval-s5",
+                  "title": "Accessibility"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Prefer text extraction before VLM when\u2026",
+              "choices": [
+                "Digital text PDFs are available and reliable",
+                "Every input is a photo of a whiteboard",
+                "You want maximum cost",
+                "You lack an allowlist"
+              ],
+              "answer": 0,
+              "why": "Cheaper and often more accurate."
+            }
+          ],
+          "conceptIds": []
+        }
+      ]
+    }
+  ]
+}
