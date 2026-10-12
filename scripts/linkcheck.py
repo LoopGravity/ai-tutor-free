@@ -13,15 +13,19 @@ for t in cur["tracks"]:
             for r in s["resources"]:
                 urls[r["url"]] = r["title"]
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-def check(url):
+def _curl(url, head):
+    args=["curl","-sL","--max-time","20","-A",UA,"-o","/dev/null","-w","%{http_code}|%{url_effective}"]
+    if head: args.insert(1,"-I")
     try:
-        out = subprocess.check_output(
-            ["curl","-sIL","--max-time","15","-A",UA,"-o","/dev/null","-w","%{http_code}|%{url_effective}",url],
-            stderr=subprocess.DEVNULL, text=True)
-        code, final = out.split("|",1)
-        return url, code, final
+        out=subprocess.check_output(args+[url],stderr=subprocess.DEVNULL,text=True)
+        return out.split("|",1)
     except Exception as e:
-        return url, "000", str(e)
+        return "000", str(e)
+def check(url):
+    code, final = _curl(url, True)
+    if not code[:1] in ("2","3"):   # some servers reject HEAD; retry with GET
+        code, final = _curl(url, False)
+    return url, code, final
 rows=[]
 with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
     for url, code, final in ex.map(check, urls):
