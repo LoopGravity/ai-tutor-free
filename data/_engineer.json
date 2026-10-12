@@ -587,6 +587,33 @@
                 }
               ],
               "explainer": "RAG fails in recognizable ways. The answer was split across two chunks and neither alone is enough. The index is stale. A document contains injected instructions that the model follows. Too many weak chunks drown the relevant one. Evals only test easy questions so problems stay hidden. Diagnose by logging retrieved chunks with every answer and labeling failures as retrieval misses versus generation errors; the fixes are completely different."
+            },
+            {
+              "id": "e-rag-x1",
+              "title": "Knowledge graphs for RAG",
+              "explainer": "Knowledge graphs store entities and typed relationships, such as customer owns contract and contract references a policy, which supports multi-hop questions that chunk similarity misses. Build them by extracting entities and relations with an LLM, resolving duplicates, and storing them in a graph database. At query time, combine vector search to find entry points with graph traversal or Cypher queries to follow relations. GraphRAG adds community summaries for global questions. Graphs cost effort to maintain, so use them where relationships drive answers.",
+              "subtopics": [
+                {
+                  "id": "e-rag-x1-s1",
+                  "title": "Entities and relations"
+                },
+                {
+                  "id": "e-rag-x1-s2",
+                  "title": "LLM-based extraction and entity resolution"
+                },
+                {
+                  "id": "e-rag-x1-s3",
+                  "title": "Graph databases and Cypher"
+                },
+                {
+                  "id": "e-rag-x1-s4",
+                  "title": "Vector entry points plus traversal"
+                },
+                {
+                  "id": "e-rag-x1-s5",
+                  "title": "When knowledge graphs pay off"
+                }
+              ]
             }
           ],
           "quiz": [
@@ -993,6 +1020,156 @@
           "conceptIds": [
             "hnsw",
             "graphrag"
+          ]
+        },
+        {
+          "id": "e-reasoning",
+          "title": "Reasoning Models, Test-Time Compute and Model API Platform Features",
+          "why": "Reasoning models and platform features (stateful APIs, caching, batch, built-in tools) change the cost and quality math of every agent.",
+          "explainer": "Reasoning models (OpenAI o-series and GPT reasoning modes, Claude with extended thinking, Gemini thinking, DeepSeek-R1, Qwen reasoning) spend extra tokens thinking before answering. This test-time compute boosts math, coding, planning and multi-step tool use, controlled by settings such as reasoning effort or a thinking budget. The trade-off is latency and cost: thinking tokens are billed, and simple tasks gain nothing.\n\nModel APIs now bundle platform features that agents should use deliberately: the OpenAI Responses API with stored conversation state and built-in tools (web search, file search, code interpreter, computer use); prompt caching across OpenAI, Anthropic and Gemini; batch APIs at roughly half price for offline jobs; structured outputs; citations; moderation endpoints; and fine-tuning including reinforcement fine-tuning (RFT) with graders. Cloud platforms mirror these: Bedrock batch inference, model evaluation and Guardrails; Azure AI Foundry evaluations and content safety.\n\nCommon mistakes: max reasoning effort everywhere; dropping prior reasoning items between tool calls so the model re-thinks; online calls for work that could be batched; no caching on long stable system prompts.\n\nMental model: reasoning effort is a dial on cost per correct answer. Measure it.",
+          "resources": [
+            {
+              "title": "OpenAI reasoning models guide",
+              "url": "https://platform.openai.com/docs/guides/reasoning"
+            },
+            {
+              "title": "Anthropic extended thinking",
+              "url": "https://docs.claude.com/en/docs/build-with-claude/extended-thinking"
+            },
+            {
+              "title": "OpenAI Batch API",
+              "url": "https://platform.openai.com/docs/guides/batch"
+            },
+            {
+              "title": "OpenAI reinforcement fine-tuning",
+              "url": "https://platform.openai.com/docs/guides/reinforcement-fine-tuning"
+            },
+            {
+              "title": "Amazon Bedrock model evaluation",
+              "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+            }
+          ],
+          "project": "On 50 multi-step tasks, compare a non-reasoning model with a reasoning model at low, medium and high effort. Report accuracy, latency, total tokens and cost per correct answer. Then move an offline summarization job to a batch API and add prompt caching to the agent's system prompt, and measure the savings.",
+          "topics": [
+            {
+              "id": "e-reasoning-t1",
+              "title": "Reasoning models and test-time compute",
+              "explainer": "Reasoning models are trained, typically with reinforcement learning on verifiable tasks, to produce long internal chains of thought before answering. More thinking tokens generally improve accuracy on hard problems, with diminishing returns. APIs expose this as reasoning effort levels or thinking token budgets. For agents, reasoning helps planning and tool selection; keep reasoning state across tool calls where the API supports it (for example, passing back reasoning items or thinking blocks) to avoid repeated thinking. Route easy requests to non-reasoning models.",
+              "subtopics": [
+                {
+                  "id": "e-reasoning-t1-s1",
+                  "title": "How reasoning models are trained"
+                },
+                {
+                  "id": "e-reasoning-t1-s2",
+                  "title": "Reasoning effort and thinking budgets"
+                },
+                {
+                  "id": "e-reasoning-t1-s3",
+                  "title": "Interleaved thinking with tools"
+                },
+                {
+                  "id": "e-reasoning-t1-s4",
+                  "title": "Preserving reasoning state"
+                },
+                {
+                  "id": "e-reasoning-t1-s5",
+                  "title": "Routing easy vs hard requests"
+                }
+              ]
+            },
+            {
+              "id": "e-reasoning-t2",
+              "title": "Stateful APIs, built-in tools, caching and batch",
+              "explainer": "The Responses API can store conversation state server-side and run built-in tools such as web search, file search over uploaded files, code interpreter and computer use, which removes boilerplate but couples you to a vendor. Prompt caching discounts repeated prefixes, so put stable instructions and tool definitions first. Batch APIs process large offline jobs asynchronously at about half price within a 24-hour window; Bedrock batch inference is the cloud equivalent. Use streaming for user-facing latency and batch for everything that can wait.",
+              "subtopics": [
+                {
+                  "id": "e-reasoning-t2-s1",
+                  "title": "Responses API and stored state"
+                },
+                {
+                  "id": "e-reasoning-t2-s2",
+                  "title": "Built-in web search, file search, code interpreter"
+                },
+                {
+                  "id": "e-reasoning-t2-s3",
+                  "title": "Prompt caching and prefix ordering"
+                },
+                {
+                  "id": "e-reasoning-t2-s4",
+                  "title": "Batch APIs and Bedrock batch inference"
+                },
+                {
+                  "id": "e-reasoning-t2-s5",
+                  "title": "Streaming vs batch"
+                }
+              ]
+            },
+            {
+              "id": "e-reasoning-t3",
+              "title": "Vendor fine-tuning, evaluation and safety services",
+              "explainer": "Hosted fine-tuning covers supervised fine-tuning, preference tuning and reinforcement fine-tuning, where you supply tasks and graders and the vendor runs RL on a reasoning model. Managed evaluation services (Bedrock model evaluation, Azure AI Foundry evaluations, OpenAI Evals) run LLM-as-judge and human evaluation jobs. Moderation and content safety APIs (OpenAI Moderation, Azure AI Content Safety with Prompt Shields, Bedrock Guardrails) classify harmful content and injection attempts. Use them as building blocks, while keeping your own golden sets as the source of truth.",
+              "subtopics": [
+                {
+                  "id": "e-reasoning-t3-s1",
+                  "title": "SFT, preference tuning, RFT"
+                },
+                {
+                  "id": "e-reasoning-t3-s2",
+                  "title": "Graders for RFT"
+                },
+                {
+                  "id": "e-reasoning-t3-s3",
+                  "title": "Managed evaluation jobs: Bedrock model evaluation, Azure AI Foundry"
+                },
+                {
+                  "id": "e-reasoning-t3-s4",
+                  "title": "Moderation and content safety APIs"
+                },
+                {
+                  "id": "e-reasoning-t3-s5",
+                  "title": "Keeping your own golden sets"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "A model at high reasoning effort is 2% more accurate but 4x the cost on simple FAQ questions. Best action?",
+              "choices": [
+                "Use high effort everywhere",
+                "Use batch for chat",
+                "Disable caching",
+                "Route simple questions to low effort or a non-reasoning model"
+              ],
+              "answer": 3,
+              "why": "Optimize cost per correct answer by routing by difficulty."
+            },
+            {
+              "q": "Where should stable instructions and tool definitions go to benefit from prompt caching?",
+              "choices": [
+                "In random order",
+                "In the user message",
+                "At the start, as a stable prefix",
+                "At the end of the prompt"
+              ],
+              "answer": 2,
+              "why": "Caches match on identical prefixes."
+            },
+            {
+              "q": "Which workload fits a batch API?",
+              "choices": [
+                "Live voice agent",
+                "Real-time fraud alert",
+                "Interactive chat",
+                "Nightly classification of 200k documents"
+              ],
+              "answer": 3,
+              "why": "Batch suits large, latency-tolerant offline jobs at lower price."
+            }
+          ],
+          "conceptIds": [
+            "model-router"
           ]
         }
       ]
@@ -1559,6 +1736,10 @@
               "title": "Layout parsing and table/chart extraction",
               "explainer": "Layout models detect regions (title, paragraph, table, figure, caption) and reading order, which matters for multi-column pages. Table structure recognition recovers rows, columns and merged headers; serialize tables to Markdown or HTML and keep the header with every chunk of a long table. For charts, a VLM can produce a caption and often the underlying data series as JSON, which makes numbers searchable. Keep page numbers and bounding boxes so citations can highlight the exact region.",
               "subtopics": [
+                {
+                  "id": "e-docrag-t1-s0",
+                  "title": "Parsers compared: Docling, Unstructured, LlamaParse, cloud document AI"
+                },
                 {
                   "id": "e-docrag-t1-s1",
                   "title": "Region detection and reading order"
@@ -2550,6 +2731,33 @@
                 }
               ],
               "explainer": "Training can make things worse. Models over-fit to the harness or eval used in training. Reward hacking finds loopholes, such as editing tests instead of fixing code. Entropy collapse makes outputs repetitive and kills exploration. Contaminated evals hide all of this. Often the right call is not to train at all and instead improve prompts, retrieval or tools. Try it: before approving a training run, write down which prompt, retrieval or tool change you tried first and why it was not enough."
+            },
+            {
+              "id": "e-post-x1",
+              "title": "Post-training pipeline end to end",
+              "explainer": "A typical post-training pipeline runs supervised fine-tuning on curated demonstrations, then preference optimization (DPO or RLHF with a reward model), then reinforcement learning with verifiable rewards for reasoning and tool use, often with GRPO. Each stage needs held-out evals for capability and safety regressions. Pretraining checkpoints set the ceiling; post-training shapes behavior. Track data provenance throughout, and compare every stage against the previous checkpoint and a prompting baseline.",
+              "subtopics": [
+                {
+                  "id": "e-post-x1-s1",
+                  "title": "SFT on demonstrations"
+                },
+                {
+                  "id": "e-post-x1-s2",
+                  "title": "Preference optimization: DPO and RLHF"
+                },
+                {
+                  "id": "e-post-x1-s3",
+                  "title": "RL with verifiable rewards"
+                },
+                {
+                  "id": "e-post-x1-s4",
+                  "title": "Safety and capability regression evals"
+                },
+                {
+                  "id": "e-post-x1-s5",
+                  "title": "Data provenance across stages"
+                }
+              ]
             }
           ],
           "quiz": [
@@ -2707,6 +2915,300 @@
             "docrag-pipeline",
             "voice-latency"
           ]
+        },
+        {
+          "id": "e-rlenv",
+          "title": "RL Environments, Reward Design and Prompt Optimization",
+          "why": "Post-training for agents is now mostly environment and reward engineering; the quality of the environment decides what the model learns.",
+          "explainer": "Reinforcement learning for LLM agents needs three things: an environment (tasks plus sandboxed tools such as code execution, a browser or a simulated company), a reward (verifiable checks like tests passing or a correct database state, or graders and reward models), and an RL algorithm (PPO, GRPO and variants) run by a framework such as verl, OpenRLHF or TRL with fast rollouts on vLLM.\n\nEnvironment design is the hard part: tasks must be diverse, realistic, solvable and verifiable, at the right difficulty for the current model. Reward hacking is the central failure: the policy finds ways to score without solving the task, such as editing tests, special-casing graders or exploiting simulator bugs. Defenses include hidden tests, multiple independent graders, monitoring trajectories and held-out evals.\n\nBefore spending GPUs on RL, prompt and program optimization can capture much of the gain: DSPy compiles prompts and few-shot examples against a metric, and GEPA evolves prompts using reflective feedback on trajectories. Model merging (for example with mergekit) combines fine-tuned checkpoints without further training.\n\nCommon mistakes: rewards that can be gamed; environments far easier than production; no held-out evaluation; training on contaminated benchmark data.\n\nMental model: the model optimizes exactly what you reward, in the world you built for it.",
+          "resources": [
+            {
+              "title": "verl (Volcano Engine RL for LLMs)",
+              "url": "https://github.com/volcengine/verl"
+            },
+            {
+              "title": "DeepSeekMath (GRPO) paper (arXiv)",
+              "url": "https://arxiv.org/abs/2402.03300"
+            },
+            {
+              "title": "DSPy",
+              "url": "https://dspy.ai/"
+            },
+            {
+              "title": "GEPA: Reflective prompt evolution (arXiv)",
+              "url": "https://arxiv.org/abs/2507.19457"
+            },
+            {
+              "title": "mergekit",
+              "url": "https://github.com/arcee-ai/mergekit"
+            }
+          ],
+          "project": "Build a sandboxed tool-use environment with 200 verifiable tasks. First optimize the prompt with DSPy or GEPA and record the gain. Then run GRPO on a small open model with verl or TRL, add one deliberate reward loophole, detect the reward hacking from trajectories, close it, and compare held-out results.",
+          "topics": [
+            {
+              "id": "e-rlenv-t1",
+              "title": "Environments and verifiable rewards",
+              "explainer": "An RL environment for agents exposes a task, tools and a final check. Verifiable rewards come from deterministic checks: unit tests, exact answers, database end states, or a compiler. Gym-style interfaces (reset, step, reward) make environments reusable. Sandboxed execution in containers keeps rollouts safe and reproducible at scale. Tune difficulty so the model succeeds sometimes; tasks that are always solved or never solved give no learning signal under group-relative methods like GRPO.",
+              "subtopics": [
+                {
+                  "id": "e-rlenv-t1-s1",
+                  "title": "Gym-style reset/step/reward"
+                },
+                {
+                  "id": "e-rlenv-t1-s2",
+                  "title": "Verifiable checks and graders"
+                },
+                {
+                  "id": "e-rlenv-t1-s3",
+                  "title": "Sandboxed rollouts at scale"
+                },
+                {
+                  "id": "e-rlenv-t1-s4",
+                  "title": "Difficulty calibration"
+                },
+                {
+                  "id": "e-rlenv-t1-s5",
+                  "title": "Task diversity and realism"
+                }
+              ]
+            },
+            {
+              "id": "e-rlenv-t2",
+              "title": "Reward hacking and environment quality",
+              "explainer": "Reward hacking happens when the policy maximizes the reward signal without achieving the intended goal, for example deleting failing tests, hard-coding expected outputs or exploiting a lenient judge. Detect it by sampling and reading trajectories, comparing reward with held-out evaluation, and watching for sudden reward jumps. Prevent it with hidden or regenerated tests, read-only graders, multiple reward sources, penalties for forbidden actions, and environment red-teaming before training starts.",
+              "subtopics": [
+                {
+                  "id": "e-rlenv-t2-s1",
+                  "title": "Common reward hacks"
+                },
+                {
+                  "id": "e-rlenv-t2-s2",
+                  "title": "Trajectory auditing"
+                },
+                {
+                  "id": "e-rlenv-t2-s3",
+                  "title": "Hidden tests and read-only graders"
+                },
+                {
+                  "id": "e-rlenv-t2-s4",
+                  "title": "Reward vs held-out divergence"
+                },
+                {
+                  "id": "e-rlenv-t2-s5",
+                  "title": "Environment red-teaming"
+                }
+              ]
+            },
+            {
+              "id": "e-rlenv-t3",
+              "title": "Prompt optimization, RL frameworks and merging",
+              "explainer": "Prompt and program optimizers search over instructions and examples against your metric: DSPy compiles modular programs; GEPA uses reflection on failed trajectories to evolve prompts and often rivals RL at a fraction of the cost. When weights must change, frameworks such as verl, OpenRLHF and TRL orchestrate rollouts, reward computation and PPO or GRPO updates. Model merging averages or combines fine-tuned weights to blend skills cheaply; always re-evaluate merged models.",
+              "subtopics": [
+                {
+                  "id": "e-rlenv-t3-s1",
+                  "title": "DSPy optimizers"
+                },
+                {
+                  "id": "e-rlenv-t3-s2",
+                  "title": "GEPA reflective evolution"
+                },
+                {
+                  "id": "e-rlenv-t3-s3",
+                  "title": "verl, OpenRLHF, TRL"
+                },
+                {
+                  "id": "e-rlenv-t3-s4",
+                  "title": "Rollout throughput with vLLM"
+                },
+                {
+                  "id": "e-rlenv-t3-s5",
+                  "title": "Model merging with mergekit"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Why are tasks the model always solves useless for GRPO?",
+              "choices": [
+                "They are too long",
+                "All samples get the same reward, so group-relative advantages are zero",
+                "They use too many tokens",
+                "They are not verifiable"
+              ],
+              "answer": 1,
+              "why": "GRPO learns from reward differences within a group; identical rewards give no signal."
+            },
+            {
+              "q": "Training reward rises sharply but held-out success is flat. Most likely?",
+              "choices": [
+                "Reward hacking",
+                "Tokenizer bug",
+                "Better learning",
+                "GPU failure"
+              ],
+              "answer": 0,
+              "why": "Divergence between reward and held-out evals signals the policy is gaming the reward."
+            },
+            {
+              "q": "What should you try before spending GPUs on RL?",
+              "choices": [
+                "Bigger context",
+                "Prompt/program optimization (DSPy, GEPA) against the same metric",
+                "Nothing",
+                "More temperature"
+              ],
+              "answer": 1,
+              "why": "Prompt optimization often captures much of the gain cheaply."
+            }
+          ],
+          "conceptIds": [
+            "rlhf-dpo-grpo"
+          ]
+        },
+        {
+          "id": "e-genmedia",
+          "title": "Image and Video Generation: Diffusion Models in Products",
+          "why": "Generative media is part of many agent workflows (marketing, design, product content), and it brings its own cost, safety and IP questions.",
+          "explainer": "Diffusion models generate images by learning to reverse a noising process: starting from random noise, a network repeatedly predicts and removes noise, guided by a text prompt. Latent diffusion (Stable Diffusion) runs this in a compressed latent space for speed; diffusion transformers (DiT) replaced the U-Net backbone in many recent models; flow matching is a closely related training objective. Video models extend this across time. Control methods (ControlNet, image-to-image, inpainting) and fine-tuning (LoRA, DreamBooth) shape outputs to a brand or subject.\n\nIn agentic products, an agent might write a brief, call an image or video generation API, check the output with a vision model, and iterate. Production concerns: cost per image or second of video, latency, content safety filters, provenance marking (C2PA, and EU AI Act Article 50 duties to mark synthetic content), likeness and IP rights, and human review for public assets.\n\nCommon mistakes: no safety filter on prompts and outputs; no record of model and prompt for provenance; ignoring licensing of training data and outputs.\n\nMental model: generation is cheap to try and expensive to trust; build the review loop first.",
+          "resources": [
+            {
+              "title": "Denoising Diffusion Probabilistic Models (arXiv)",
+              "url": "https://arxiv.org/abs/2006.11239"
+            },
+            {
+              "title": "Hugging Face Diffusers docs",
+              "url": "https://huggingface.co/docs/diffusers/index"
+            },
+            {
+              "title": "C2PA content provenance",
+              "url": "https://c2pa.org/"
+            },
+            {
+              "title": "Scalable Diffusion Models with Transformers (DiT, arXiv)",
+              "url": "https://arxiv.org/abs/2212.09748"
+            }
+          ],
+          "project": "Build an agent that turns a product description into three ad images: it writes prompts, calls a diffusion model (local Diffusers or an API), checks each image with a VLM against a brand checklist, regenerates failures, and attaches C2PA provenance. Report cost per approved image and the rejection rate.",
+          "topics": [
+            {
+              "id": "e-genmedia-t1",
+              "title": "How diffusion models work",
+              "explainer": "Training adds Gaussian noise to images over many steps and teaches a network to predict that noise given the noisy image, the step and a text embedding. Generation starts from pure noise and denoises step by step. Latent diffusion compresses images with an autoencoder so denoising runs on small latents. Classifier-free guidance strengthens prompt adherence by mixing conditional and unconditional predictions. Fewer sampling steps via better samplers or distillation cut latency at some quality cost.",
+              "subtopics": [
+                {
+                  "id": "e-genmedia-t1-s1",
+                  "title": "Forward noising and reverse denoising"
+                },
+                {
+                  "id": "e-genmedia-t1-s2",
+                  "title": "Latent diffusion and autoencoders"
+                },
+                {
+                  "id": "e-genmedia-t1-s3",
+                  "title": "U-Net vs diffusion transformers"
+                },
+                {
+                  "id": "e-genmedia-t1-s4",
+                  "title": "Classifier-free guidance"
+                },
+                {
+                  "id": "e-genmedia-t1-s5",
+                  "title": "Samplers and step distillation"
+                }
+              ]
+            },
+            {
+              "id": "e-genmedia-t2",
+              "title": "Control, customization and video",
+              "explainer": "Image-to-image, inpainting and outpainting edit existing images. ControlNet and similar adapters condition on edges, poses or depth for layout control. LoRA and DreamBooth fine-tune a model on a few images of a product, style or person. Video diffusion models add temporal layers or operate on spatio-temporal latents, with cost scaling with resolution and duration. Agents can orchestrate these steps, but each one needs automated checks.",
+              "subtopics": [
+                {
+                  "id": "e-genmedia-t2-s1",
+                  "title": "Inpainting and outpainting"
+                },
+                {
+                  "id": "e-genmedia-t2-s2",
+                  "title": "ControlNet conditioning"
+                },
+                {
+                  "id": "e-genmedia-t2-s3",
+                  "title": "LoRA and DreamBooth customization"
+                },
+                {
+                  "id": "e-genmedia-t2-s4",
+                  "title": "Video diffusion"
+                },
+                {
+                  "id": "e-genmedia-t2-s5",
+                  "title": "Agent-orchestrated pipelines"
+                }
+              ]
+            },
+            {
+              "id": "e-genmedia-t3",
+              "title": "Safety, provenance and cost in production",
+              "explainer": "Filter prompts and outputs for disallowed content, and block likeness of real people without consent. Mark outputs as AI-generated with C2PA manifests or watermarks, which supports EU AI Act Article 50 transparency obligations for synthetic content. Log the model, prompt, seed and reviewer for each published asset. Track cost per approved asset, not per generation, since rejected attempts add up. Clarify licensing and IP terms of the model and outputs before commercial use.",
+              "subtopics": [
+                {
+                  "id": "e-genmedia-t3-s1",
+                  "title": "Prompt and output safety filters"
+                },
+                {
+                  "id": "e-genmedia-t3-s2",
+                  "title": "Likeness and consent"
+                },
+                {
+                  "id": "e-genmedia-t3-s3",
+                  "title": "C2PA provenance and watermarking"
+                },
+                {
+                  "id": "e-genmedia-t3-s4",
+                  "title": "Audit logging of generations"
+                },
+                {
+                  "id": "e-genmedia-t3-s5",
+                  "title": "Cost per approved asset"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "What does a diffusion model learn during training?",
+              "choices": [
+                "To rank documents",
+                "To predict the noise added to an image at a given step",
+                "To compress text",
+                "To classify images"
+              ],
+              "answer": 1,
+              "why": "It learns to denoise; generation runs that in reverse from noise."
+            },
+            {
+              "q": "Why does latent diffusion run faster?",
+              "choices": [
+                "It generates text first",
+                "It uses no GPU",
+                "It skips the prompt",
+                "Denoising happens in a compressed latent space"
+              ],
+              "answer": 3,
+              "why": "Smaller latents make each denoising step cheaper."
+            },
+            {
+              "q": "Which practice supports transparency duties for synthetic images?",
+              "choices": [
+                "Higher resolution",
+                "Removing metadata",
+                "C2PA provenance or watermark marking",
+                "More sampling steps"
+              ],
+              "answer": 2,
+              "why": "Provenance marking identifies content as AI-generated."
+            }
+          ],
+          "conceptIds": []
         }
       ]
     }

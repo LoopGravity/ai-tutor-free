@@ -27,7 +27,11 @@ Everything is centered on agentic AI and on the data engineering agents depend o
 | Learning paths | 5 | **6** |
 | Glossary terms | 104 | **136** |
 
-### New in v5
+### New in v6: coverage audit
+We checked the atlas against 167 topics taken from about 45 job postings from 2026, course syllabi (DeepLearning.AI, CS336, CS224N, FSDL, Hugging Face), vendor docs (OpenAI, Anthropic, Google, Bedrock, Azure Foundry, Databricks, LangChain, LlamaIndex) and roadmap repos. Before: 114 covered, 31 thin, 22 missing. After: 167 covered. See `docs/coverage_audit.csv` (after) and `docs/coverage_audit_before.csv`. To re-run it: `python3 scripts/audit/audit.py`.
+The audit added 8 subjects: NLP Foundations, Agentic Design Patterns, Agent Frameworks & Platforms, Reasoning Models & API Platform, RL Environments, Generative Media, Agent Attacks and Responsible AI. It also added 8 topics to existing subjects.
+
+## New in v5
 
 - **Project Ladder view: one AI skill = one project.** There are 21 hands-on builds in 4 tiers (Starter → Expert). Each has a goal, stack options, steps, stretch goals, checkable "done when" criteria, mapped roles and linked subjects. They cover semantic search over notes, your own MCP server to a database, function calling that books real calendar meetings, evals that catch prompt regressions, multimodal PDF RAG, a receipt reader, model routing, an observability dashboard, guardrails, a research/cold-email agent, a LoRA fine-tune in your voice, and a phone voice agent. The agentic, data and ops builds are CDC data product, durable workflows, kill switches, policy as code, audit trail, secure landing zone, trajectory evals, self-hosted inference and an end-to-end FDE engagement.
 - **3 new subjects:** Multimodal and Document RAG (layout parsing, tables/charts, ColPali visual retrieval, multimodal embeddings), Vision and Document AI (OCR vs VLM extraction, validated JSON from receipts and invoices), and Real-Time Voice Agents (STT/TTS, speech-to-speech, VAD and turn-taking, barge-in, latency budget, SIP/Twilio).
@@ -73,7 +77,7 @@ Progress, XP, rank and streaks are saved in your browser (`localStorage`). Use *
 
 ## Link check
 
-All 228 resource URLs were checked on 2026-10-12, and 224 passed the automated check. The 4 exceptions are known false negatives. ISO/IEC 42001 (iso.org) returns 403 to scripted clients. Three docs.vllm.ai pages returned 429 (rate limiting) during the run but are live. EUR-Lex returns a 202 bot challenge to scripts; the Digital Omnibus page it links to was confirmed separately. See `docs/resources_linkcheck.csv`.
+All 259 resource URLs were checked on 2026-10-11, and 254 passed the automated check. The 5 exceptions are known false negatives. ISO/IEC 42001 (iso.org) returns 403 to scripted clients. Three docs.vllm.ai pages returned 429 (rate limiting) but are live. The Stanford CS336 site timed out at 20 s but answers with a 301 when given a longer timeout. EUR-Lex returns a 202 bot challenge to scripts. See `docs/resources_linkcheck.csv`.
 
 ## GitHub Pages
 
