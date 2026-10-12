@@ -741,7 +741,9 @@
               "why": "Their correct answers depend on user-specific state."
             }
           ],
-          "conceptIds": []
+          "conceptIds": [
+            "model-router"
+          ]
         },
         {
           "id": "e-eval",
@@ -1526,6 +1528,298 @@
           "conceptIds": [
             "distillation"
           ]
+        },
+        {
+          "id": "e-docrag",
+          "title": "Multimodal and Document RAG: PDFs, Tables, Charts and Images",
+          "why": "Enterprise answers hide in tables, charts and scanned pages; text-only RAG silently fails on them.",
+          "explainer": "Document RAG extends retrieval to the parts of a document that are not running prose. There are two families of approaches.\n\nParse-then-embed: a layout-aware parser (Docling, Unstructured, Azure Document Intelligence, AWS Textract, LlamaParse) detects headings, tables, figures and reading order. Tables become Markdown or HTML with headers preserved; charts and images get VLM-generated descriptions (and ideally extracted data series); everything is chunked with page and bounding-box references and embedded as text.\n\nEmbed-the-page: visual document retrieval models such as ColPali/ColQwen embed page images directly into multi-vector representations and use late interaction (MaxSim) to match query tokens to image patches. No OCR pipeline, strong on charts and complex layouts, but indexes are larger and answers need a VLM that reads the retrieved page images.\n\nMany production systems are hybrid: text retrieval over parsed content plus visual retrieval over pages, fused and reranked, with a VLM generating the answer and citing page regions.\n\nCommon mistakes: flattening tables into word soup; ignoring figures; losing page references so answers cannot be cited; sending 40 full-resolution page images to a VLM per question.\n\nMental model: a PDF is a picture of information. Either turn the picture into faithful structure, or retrieve the picture itself.",
+          "resources": [
+            {
+              "title": "ColPali paper (arXiv)",
+              "url": "https://arxiv.org/abs/2407.01449"
+            },
+            {
+              "title": "Docling (IBM) document conversion",
+              "url": "https://github.com/docling-project/docling"
+            },
+            {
+              "title": "Byaldi (ColPali made easy)",
+              "url": "https://github.com/AnswerDotAI/byaldi"
+            },
+            {
+              "title": "Azure AI Document Intelligence",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview"
+            }
+          ],
+          "project": "Take 30 annual-report PDFs. Build (a) a parse-then-embed pipeline with Docling plus VLM chart captions and (b) a ColPali/ColQwen page index. Write 40 questions (15 about tables, 15 about charts, 10 prose) and compare recall@5 and answer accuracy per question type, plus index size and cost.",
+          "topics": [
+            {
+              "id": "e-docrag-t1",
+              "title": "Layout parsing and table/chart extraction",
+              "explainer": "Layout models detect regions (title, paragraph, table, figure, caption) and reading order, which matters for multi-column pages. Table structure recognition recovers rows, columns and merged headers; serialize tables to Markdown or HTML and keep the header with every chunk of a long table. For charts, a VLM can produce a caption and often the underlying data series as JSON, which makes numbers searchable. Keep page numbers and bounding boxes so citations can highlight the exact region.",
+              "subtopics": [
+                {
+                  "id": "e-docrag-t1-s1",
+                  "title": "Region detection and reading order"
+                },
+                {
+                  "id": "e-docrag-t1-s2",
+                  "title": "Table structure recognition"
+                },
+                {
+                  "id": "e-docrag-t1-s3",
+                  "title": "Serializing tables with headers"
+                },
+                {
+                  "id": "e-docrag-t1-s4",
+                  "title": "Chart-to-data with VLMs"
+                },
+                {
+                  "id": "e-docrag-t1-s5",
+                  "title": "Page and bounding-box citations"
+                }
+              ]
+            },
+            {
+              "id": "e-docrag-t2",
+              "title": "Visual retrieval with ColPali-style models",
+              "explainer": "ColPali feeds a page image through a vision-language model and keeps one embedding per image patch, about a thousand vectors per page. A query is embedded per token, and the score is the sum, over query tokens, of the best-matching patch (late interaction, MaxSim). This captures layout, fonts, charts and tables without OCR. The cost is storage and compute: multi-vector indexes are much larger than one-vector-per-chunk indexes, so use token pooling, binarization or a first-stage single-vector filter.",
+              "subtopics": [
+                {
+                  "id": "e-docrag-t2-s1",
+                  "title": "Patch embeddings and late interaction"
+                },
+                {
+                  "id": "e-docrag-t2-s2",
+                  "title": "MaxSim scoring"
+                },
+                {
+                  "id": "e-docrag-t2-s3",
+                  "title": "Index size and compression"
+                },
+                {
+                  "id": "e-docrag-t2-s4",
+                  "title": "Two-stage retrieval"
+                },
+                {
+                  "id": "e-docrag-t2-s5",
+                  "title": "When visual retrieval beats parsing"
+                }
+              ]
+            },
+            {
+              "id": "e-docrag-t3",
+              "title": "Multimodal embeddings, fusion and generation",
+              "explainer": "Multimodal embedding models place images and text in one space so a text query can find a photo or diagram. Hybrid systems run text and visual retrieval in parallel, fuse with reciprocal rank fusion, and rerank. Generation uses a VLM that receives the top pages as images plus extracted text, with instructions to cite page and region. Evaluate by question type, because a system that is great on prose can still be poor on charts, and control image count and resolution to manage latency and cost.",
+              "subtopics": [
+                {
+                  "id": "e-docrag-t3-s1",
+                  "title": "Multimodal embedding models"
+                },
+                {
+                  "id": "e-docrag-t3-s2",
+                  "title": "Reciprocal rank fusion"
+                },
+                {
+                  "id": "e-docrag-t3-s3",
+                  "title": "VLM answer generation with citations"
+                },
+                {
+                  "id": "e-docrag-t3-s4",
+                  "title": "Per-question-type evals"
+                },
+                {
+                  "id": "e-docrag-t3-s5",
+                  "title": "Image resolution and token budgets"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "What does ColPali embed?",
+              "choices": [
+                "Page images as multi-vector patch embeddings",
+                "SQL tables",
+                "Audio",
+                "Only OCR text"
+              ],
+              "answer": 0,
+              "why": "It embeds page images directly with one vector per patch and scores with late interaction."
+            },
+            {
+              "q": "A long table is split across chunks and answers get columns wrong. Best fix?",
+              "choices": [
+                "Use smaller embeddings",
+                "Raise temperature",
+                "Remove the table",
+                "Repeat the table header in every chunk of the table"
+              ],
+              "answer": 3,
+              "why": "Headers give each chunk the column meaning."
+            },
+            {
+              "q": "Main trade-off of multi-vector visual indexes?",
+              "choices": [
+                "Worse on charts",
+                "Much larger storage and scoring cost",
+                "Require OCR",
+                "Cannot be searched"
+              ],
+              "answer": 1,
+              "why": "Hundreds to thousands of vectors per page increase index size; compress or use two stages."
+            }
+          ],
+          "conceptIds": [
+            "docrag-pipeline"
+          ]
+        },
+        {
+          "id": "e-vision",
+          "title": "Vision and Document AI: OCR vs VLM Extraction to Structured Data",
+          "why": "Receipts, invoices, IDs and forms drive real workflows; agents need their data as validated JSON, not as a picture.",
+          "explainer": "Document AI turns images and scans into structured records. Classic pipelines run OCR (Tesseract, PaddleOCR, cloud OCR) to get text with coordinates, then rules or a small model map text to fields. Specialized processors (AWS Textract AnalyzeExpense, Azure prebuilt receipt/invoice, Google Document AI) return typed fields with confidence scores.\n\nVision-language models (GPT-class, Claude, Gemini, Qwen-VL) can read an image and emit JSON directly against a schema using structured outputs. They handle messy layouts and handwriting better than rules, but can hallucinate a plausible total. The robust pattern combines them: VLM or processor extraction into a strict schema, then deterministic validation (line items sum to subtotal, subtotal plus tax equals total, dates parse, currency is known, vendor matches a known list), confidence thresholds, and a human review queue for failures.\n\nCommon mistakes: trusting a single extraction without arithmetic checks; storing floats for money; ignoring image quality (blur, rotation, glare); no ground-truth set to measure field accuracy.\n\nMental model: extraction is a guess; validation turns it into data.",
+          "resources": [
+            {
+              "title": "AWS Textract AnalyzeExpense",
+              "url": "https://docs.aws.amazon.com/textract/latest/dg/analyzing-document-expense.html"
+            },
+            {
+              "title": "PaddleOCR",
+              "url": "https://github.com/PaddlePaddle/PaddleOCR"
+            },
+            {
+              "title": "OpenAI structured outputs",
+              "url": "https://platform.openai.com/docs/guides/structured-outputs"
+            },
+            {
+              "title": "Google Document AI",
+              "url": "https://cloud.google.com/document-ai/docs/overview"
+            }
+          ],
+          "project": "Build a receipt reader: photo in, validated JSON out (vendor, date, currency, line items, tax, total) logged to a SQLite expenses table. Compare a VLM with structured output against OCR + rules on 50 hand-labeled receipts; report per-field accuracy, validation catch rate and cost per receipt.",
+          "topics": [
+            {
+              "id": "e-vision-t1",
+              "title": "OCR pipelines and specialized processors",
+              "explainer": "OCR detects text regions and recognizes characters, returning words with bounding boxes and confidence. Preprocessing (deskew, denoise, contrast, crop) matters as much as the engine for phone photos. Specialized cloud processors add document understanding on top: they know where totals and tax usually sit and return normalized fields. They are fast, cheap per page and give confidence scores, but only for supported document types and languages.",
+              "subtopics": [
+                {
+                  "id": "e-vision-t1-s1",
+                  "title": "Text detection and recognition"
+                },
+                {
+                  "id": "e-vision-t1-s2",
+                  "title": "Image preprocessing"
+                },
+                {
+                  "id": "e-vision-t1-s3",
+                  "title": "Word boxes and confidence"
+                },
+                {
+                  "id": "e-vision-t1-s4",
+                  "title": "Prebuilt receipt and invoice processors"
+                },
+                {
+                  "id": "e-vision-t1-s5",
+                  "title": "Language and layout coverage"
+                }
+              ]
+            },
+            {
+              "id": "e-vision-t2",
+              "title": "VLM extraction with structured outputs",
+              "explainer": "Give the VLM the image, a JSON schema and field definitions, and use structured-output mode so the response always parses. Ask for null rather than guesses when a field is unreadable, and for the source text of each value to aid review. Downscale images to the smallest resolution that preserves legibility to control tokens. VLMs generalize to new layouts without templates, which makes them the fastest way to cover long-tail documents.",
+              "subtopics": [
+                {
+                  "id": "e-vision-t2-s1",
+                  "title": "Schema-constrained JSON"
+                },
+                {
+                  "id": "e-vision-t2-s2",
+                  "title": "Null instead of guessing"
+                },
+                {
+                  "id": "e-vision-t2-s3",
+                  "title": "Field-level evidence"
+                },
+                {
+                  "id": "e-vision-t2-s4",
+                  "title": "Resolution and token cost"
+                },
+                {
+                  "id": "e-vision-t2-s5",
+                  "title": "Long-tail document coverage"
+                }
+              ]
+            },
+            {
+              "id": "e-vision-t3",
+              "title": "Validation, confidence and human review",
+              "explainer": "Validate every record deterministically: arithmetic (line items sum to subtotal, subtotal plus tax equals total), formats (dates, currency codes), ranges and reference data (known vendors, tax rates). Store money as integer cents or decimals, never floats. Route records that fail validation or have low confidence to a review queue, and feed corrections back into the eval set. Measure field-level accuracy and straight-through processing rate, the share of documents needing no human touch.",
+              "subtopics": [
+                {
+                  "id": "e-vision-t3-s1",
+                  "title": "Arithmetic and format checks"
+                },
+                {
+                  "id": "e-vision-t3-s2",
+                  "title": "Decimal money handling"
+                },
+                {
+                  "id": "e-vision-t3-s3",
+                  "title": "Confidence thresholds"
+                },
+                {
+                  "id": "e-vision-t3-s4",
+                  "title": "Human review queues"
+                },
+                {
+                  "id": "e-vision-t3-s5",
+                  "title": "Straight-through processing rate"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "A VLM returns a receipt total that does not equal its line items plus tax. Which check catches this?",
+              "choices": [
+                "Higher temperature",
+                "Spell check",
+                "Subtotal + tax = total arithmetic validation",
+                "Image resize"
+              ],
+              "answer": 2,
+              "why": "Deterministic arithmetic checks catch inconsistent extractions."
+            },
+            {
+              "q": "How should money be stored?",
+              "choices": [
+                "Integer cents or decimal type",
+                "float",
+                "String with $",
+                "Embedding"
+              ],
+              "answer": 0,
+              "why": "Floats introduce rounding errors."
+            },
+            {
+              "q": "What does straight-through processing rate measure?",
+              "choices": [
+                "OCR font size",
+                "Share of documents processed with no human review",
+                "GPU speed",
+                "Token count"
+              ],
+              "answer": 1,
+              "why": "It is the key automation metric for document AI."
+            }
+          ],
+          "conceptIds": [
+            "docrag-pipeline"
+          ]
         }
       ]
     },
@@ -2018,7 +2312,154 @@
           ],
           "conceptIds": [
             "eval-pipeline",
-            "agentops-loop"
+            "agentops-loop",
+            "model-router"
+          ]
+        },
+        {
+          "id": "e-voice",
+          "title": "Real-Time Voice Agents: STT, TTS, Turn-Taking and Telephony",
+          "why": "Voice is the most natural agent interface and the least forgiving: a second of silence feels broken.",
+          "explainer": "A voice agent listens, decides and speaks in real time. Two architectures dominate.\n\nCascaded: streaming speech-to-text (Deepgram, AssemblyAI, Whisper variants) → LLM with tools → streaming text-to-speech (ElevenLabs, Cartesia, others). Each stage is swappable and inspectable, and you can use any LLM and tool stack.\n\nSpeech-to-speech: a single realtime model (OpenAI Realtime API, Gemini Live and similar) takes audio in and produces audio out, preserving tone and cutting latency, with less control over each stage.\n\nEither way the hard parts are conversational: voice activity detection (VAD) and turn detection decide when the user has finished; barge-in lets the user interrupt and must stop TTS instantly and truncate the agent's context to what was actually spoken; backchannels and fillers mask tool latency. Everything streams: partial transcripts, token streaming into TTS sentence by sentence, audio chunks over WebRTC or WebSockets.\n\nTelephony adds SIP trunks or providers like Twilio, 8 kHz audio, DTMF, call transfer to humans, and recording consent. Frameworks such as LiveKit Agents and Pipecat handle the plumbing.\n\nCommon mistakes: waiting for full LLM output before speaking; fixed silence timeouts that cut people off; no barge-in; tools that take 4 seconds with no filler.\n\nMental model: a voice agent is a latency budget with a personality.",
+          "resources": [
+            {
+              "title": "LiveKit Agents docs",
+              "url": "https://docs.livekit.io/agents/"
+            },
+            {
+              "title": "Pipecat (open-source voice agent framework)",
+              "url": "https://github.com/pipecat-ai/pipecat"
+            },
+            {
+              "title": "OpenAI Realtime API guide",
+              "url": "https://platform.openai.com/docs/guides/realtime"
+            },
+            {
+              "title": "Twilio Media Streams",
+              "url": "https://www.twilio.com/docs/voice/media-streams"
+            }
+          ],
+          "project": "Build a phone receptionist for a local business (hours, booking, FAQs, transfer to a human) with LiveKit Agents or Pipecat and a Twilio number. Measure voice-to-voice latency p50/p95, barge-in stop time and task success on 20 scripted calls; compare cascaded vs speech-to-speech.",
+          "topics": [
+            {
+              "id": "e-voice-t1",
+              "title": "Cascaded vs speech-to-speech",
+              "explainer": "Cascaded pipelines give control: best-in-class STT for accents, any LLM with tools and guardrails, a branded TTS voice, and text transcripts for evals and audits. The cost is latency stacking across three services. Speech-to-speech models collapse the pipeline, respond faster and carry prosody and emotion, but limit model choice and make text-level guardrails and logging harder. Many teams start cascaded for control, then move latency-critical flows to realtime models.",
+              "subtopics": [
+                {
+                  "id": "e-voice-t1-s1",
+                  "title": "Cascaded STT → LLM → TTS"
+                },
+                {
+                  "id": "e-voice-t1-s2",
+                  "title": "Speech-to-speech realtime models"
+                },
+                {
+                  "id": "e-voice-t1-s3",
+                  "title": "Control vs latency trade-off"
+                },
+                {
+                  "id": "e-voice-t1-s4",
+                  "title": "Transcripts for evals and audit"
+                },
+                {
+                  "id": "e-voice-t1-s5",
+                  "title": "Hybrid designs"
+                }
+              ]
+            },
+            {
+              "id": "e-voice-t2",
+              "title": "Turn-taking, VAD and barge-in",
+              "explainer": "VAD classifies audio frames as speech or silence; turn detection decides whether a pause means the user is done, increasingly using small semantic models on the partial transcript instead of fixed silence timers. Barge-in: when the user starts speaking during agent speech, stop TTS within about 200 ms, cancel pending generation, and record only the words actually played into context so the agent does not believe it said things the user never heard. Echo cancellation prevents the agent hearing itself.",
+              "subtopics": [
+                {
+                  "id": "e-voice-t2-s1",
+                  "title": "Voice activity detection"
+                },
+                {
+                  "id": "e-voice-t2-s2",
+                  "title": "Semantic end-of-turn detection"
+                },
+                {
+                  "id": "e-voice-t2-s3",
+                  "title": "Barge-in and cancellation"
+                },
+                {
+                  "id": "e-voice-t2-s4",
+                  "title": "Truncating context to spoken words"
+                },
+                {
+                  "id": "e-voice-t2-s5",
+                  "title": "Echo cancellation"
+                }
+              ]
+            },
+            {
+              "id": "e-voice-t3",
+              "title": "Streaming, latency budget and telephony",
+              "explainer": "Target roughly 800 ms or less from end of user speech to first agent audio. Budget each hop: end-of-turn detection, final transcript, LLM time to first token, first TTS audio, and network. Stream everything and start TTS on the first sentence. Mask slow tools with short fillers. For phone calls, connect via SIP trunk or Twilio Media Streams, handle 8 kHz mu-law audio, DTMF input, warm transfer to humans, recording disclosures and call-level analytics.",
+              "subtopics": [
+                {
+                  "id": "e-voice-t3-s1",
+                  "title": "Voice-to-voice latency budget"
+                },
+                {
+                  "id": "e-voice-t3-s2",
+                  "title": "Sentence-level streaming to TTS"
+                },
+                {
+                  "id": "e-voice-t3-s3",
+                  "title": "Fillers for tool latency"
+                },
+                {
+                  "id": "e-voice-t3-s4",
+                  "title": "SIP, Twilio and 8 kHz audio"
+                },
+                {
+                  "id": "e-voice-t3-s5",
+                  "title": "Transfers, DTMF and consent"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "The user interrupts the agent mid-sentence. What must happen to the agent's context?",
+              "choices": [
+                "Keep the full planned reply",
+                "Nothing",
+                "Clear all history",
+                "Truncate to the words actually spoken before the interruption"
+              ],
+              "answer": 3,
+              "why": "Otherwise the agent believes the user heard things they did not."
+            },
+            {
+              "q": "Biggest latency win in a cascaded pipeline?",
+              "choices": [
+                "Longer silence timeout",
+                "Higher sample rate",
+                "Bigger model",
+                "Streaming LLM tokens into TTS sentence by sentence"
+              ],
+              "answer": 3,
+              "why": "Starting TTS on the first sentence avoids waiting for the full reply."
+            },
+            {
+              "q": "Why use semantic end-of-turn detection instead of a fixed silence timer?",
+              "choices": [
+                "It removes STT",
+                "It avoids cutting off users who pause mid-thought while staying responsive",
+                "It is cheaper",
+                "Required by SIP"
+              ],
+              "answer": 1,
+              "why": "Pauses do not always mean the turn is over."
+            }
+          ],
+          "conceptIds": [
+            "voice-latency"
           ]
         }
       ]
@@ -2262,7 +2703,10 @@
               "why": "Vision inputs are another untrusted channel."
             }
           ],
-          "conceptIds": []
+          "conceptIds": [
+            "docrag-pipeline",
+            "voice-latency"
+          ]
         }
       ]
     }

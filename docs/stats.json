@@ -1,13 +1,14 @@
 {
-  "subjects": 118,
-  "topics": 279,
-  "subtopics": 1395,
-  "quiz": 364,
-  "resources": 217,
-  "concepts": 51,
-  "glossary": 128,
+  "subjects": 121,
+  "topics": 288,
+  "subtopics": 1440,
+  "quiz": 373,
+  "resources": 228,
+  "concepts": 54,
+  "glossary": 136,
   "paths": 6,
   "capstones": 8,
   "roles": 13,
+  "projects": 21,
   "tracks": 8
 }

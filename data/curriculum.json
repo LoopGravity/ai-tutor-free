@@ -4,7 +4,7 @@
     "subtitle": "0→100 expert paths for 13 agentic AI roles: explainers, diagrams, labs, capstones and learning paths",
     "audience": "Working engineers leveling into any of 13 enterprise agentic-AI roles",
     "as_of": "2026-10",
-    "version": "4.0.0",
+    "version": "5.0.0",
     "credit": "Sapient Edge",
     "license_content": "CC BY 4.0",
     "license_code": "MIT"
@@ -3928,7 +3928,9 @@
                   "why": "Their correct answers depend on user-specific state."
                 }
               ],
-              "conceptIds": []
+              "conceptIds": [
+                "model-router"
+              ]
             },
             {
               "id": "e-eval",
@@ -4713,6 +4715,298 @@
               "conceptIds": [
                 "distillation"
               ]
+            },
+            {
+              "id": "e-docrag",
+              "title": "Multimodal and Document RAG: PDFs, Tables, Charts and Images",
+              "why": "Enterprise answers hide in tables, charts and scanned pages; text-only RAG silently fails on them.",
+              "explainer": "Document RAG extends retrieval to the parts of a document that are not running prose. There are two families of approaches.\n\nParse-then-embed: a layout-aware parser (Docling, Unstructured, Azure Document Intelligence, AWS Textract, LlamaParse) detects headings, tables, figures and reading order. Tables become Markdown or HTML with headers preserved; charts and images get VLM-generated descriptions (and ideally extracted data series); everything is chunked with page and bounding-box references and embedded as text.\n\nEmbed-the-page: visual document retrieval models such as ColPali/ColQwen embed page images directly into multi-vector representations and use late interaction (MaxSim) to match query tokens to image patches. No OCR pipeline, strong on charts and complex layouts, but indexes are larger and answers need a VLM that reads the retrieved page images.\n\nMany production systems are hybrid: text retrieval over parsed content plus visual retrieval over pages, fused and reranked, with a VLM generating the answer and citing page regions.\n\nCommon mistakes: flattening tables into word soup; ignoring figures; losing page references so answers cannot be cited; sending 40 full-resolution page images to a VLM per question.\n\nMental model: a PDF is a picture of information. Either turn the picture into faithful structure, or retrieve the picture itself.",
+              "resources": [
+                {
+                  "title": "ColPali paper (arXiv)",
+                  "url": "https://arxiv.org/abs/2407.01449"
+                },
+                {
+                  "title": "Docling (IBM) document conversion",
+                  "url": "https://github.com/docling-project/docling"
+                },
+                {
+                  "title": "Byaldi (ColPali made easy)",
+                  "url": "https://github.com/AnswerDotAI/byaldi"
+                },
+                {
+                  "title": "Azure AI Document Intelligence",
+                  "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview"
+                }
+              ],
+              "project": "Take 30 annual-report PDFs. Build (a) a parse-then-embed pipeline with Docling plus VLM chart captions and (b) a ColPali/ColQwen page index. Write 40 questions (15 about tables, 15 about charts, 10 prose) and compare recall@5 and answer accuracy per question type, plus index size and cost.",
+              "topics": [
+                {
+                  "id": "e-docrag-t1",
+                  "title": "Layout parsing and table/chart extraction",
+                  "explainer": "Layout models detect regions (title, paragraph, table, figure, caption) and reading order, which matters for multi-column pages. Table structure recognition recovers rows, columns and merged headers; serialize tables to Markdown or HTML and keep the header with every chunk of a long table. For charts, a VLM can produce a caption and often the underlying data series as JSON, which makes numbers searchable. Keep page numbers and bounding boxes so citations can highlight the exact region.",
+                  "subtopics": [
+                    {
+                      "id": "e-docrag-t1-s1",
+                      "title": "Region detection and reading order"
+                    },
+                    {
+                      "id": "e-docrag-t1-s2",
+                      "title": "Table structure recognition"
+                    },
+                    {
+                      "id": "e-docrag-t1-s3",
+                      "title": "Serializing tables with headers"
+                    },
+                    {
+                      "id": "e-docrag-t1-s4",
+                      "title": "Chart-to-data with VLMs"
+                    },
+                    {
+                      "id": "e-docrag-t1-s5",
+                      "title": "Page and bounding-box citations"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-docrag-t2",
+                  "title": "Visual retrieval with ColPali-style models",
+                  "explainer": "ColPali feeds a page image through a vision-language model and keeps one embedding per image patch, about a thousand vectors per page. A query is embedded per token, and the score is the sum, over query tokens, of the best-matching patch (late interaction, MaxSim). This captures layout, fonts, charts and tables without OCR. The cost is storage and compute: multi-vector indexes are much larger than one-vector-per-chunk indexes, so use token pooling, binarization or a first-stage single-vector filter.",
+                  "subtopics": [
+                    {
+                      "id": "e-docrag-t2-s1",
+                      "title": "Patch embeddings and late interaction"
+                    },
+                    {
+                      "id": "e-docrag-t2-s2",
+                      "title": "MaxSim scoring"
+                    },
+                    {
+                      "id": "e-docrag-t2-s3",
+                      "title": "Index size and compression"
+                    },
+                    {
+                      "id": "e-docrag-t2-s4",
+                      "title": "Two-stage retrieval"
+                    },
+                    {
+                      "id": "e-docrag-t2-s5",
+                      "title": "When visual retrieval beats parsing"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-docrag-t3",
+                  "title": "Multimodal embeddings, fusion and generation",
+                  "explainer": "Multimodal embedding models place images and text in one space so a text query can find a photo or diagram. Hybrid systems run text and visual retrieval in parallel, fuse with reciprocal rank fusion, and rerank. Generation uses a VLM that receives the top pages as images plus extracted text, with instructions to cite page and region. Evaluate by question type, because a system that is great on prose can still be poor on charts, and control image count and resolution to manage latency and cost.",
+                  "subtopics": [
+                    {
+                      "id": "e-docrag-t3-s1",
+                      "title": "Multimodal embedding models"
+                    },
+                    {
+                      "id": "e-docrag-t3-s2",
+                      "title": "Reciprocal rank fusion"
+                    },
+                    {
+                      "id": "e-docrag-t3-s3",
+                      "title": "VLM answer generation with citations"
+                    },
+                    {
+                      "id": "e-docrag-t3-s4",
+                      "title": "Per-question-type evals"
+                    },
+                    {
+                      "id": "e-docrag-t3-s5",
+                      "title": "Image resolution and token budgets"
+                    }
+                  ]
+                }
+              ],
+              "quiz": [
+                {
+                  "q": "What does ColPali embed?",
+                  "choices": [
+                    "Page images as multi-vector patch embeddings",
+                    "SQL tables",
+                    "Audio",
+                    "Only OCR text"
+                  ],
+                  "answer": 0,
+                  "why": "It embeds page images directly with one vector per patch and scores with late interaction."
+                },
+                {
+                  "q": "A long table is split across chunks and answers get columns wrong. Best fix?",
+                  "choices": [
+                    "Use smaller embeddings",
+                    "Raise temperature",
+                    "Remove the table",
+                    "Repeat the table header in every chunk of the table"
+                  ],
+                  "answer": 3,
+                  "why": "Headers give each chunk the column meaning."
+                },
+                {
+                  "q": "Main trade-off of multi-vector visual indexes?",
+                  "choices": [
+                    "Worse on charts",
+                    "Much larger storage and scoring cost",
+                    "Require OCR",
+                    "Cannot be searched"
+                  ],
+                  "answer": 1,
+                  "why": "Hundreds to thousands of vectors per page increase index size; compress or use two stages."
+                }
+              ],
+              "conceptIds": [
+                "docrag-pipeline"
+              ]
+            },
+            {
+              "id": "e-vision",
+              "title": "Vision and Document AI: OCR vs VLM Extraction to Structured Data",
+              "why": "Receipts, invoices, IDs and forms drive real workflows; agents need their data as validated JSON, not as a picture.",
+              "explainer": "Document AI turns images and scans into structured records. Classic pipelines run OCR (Tesseract, PaddleOCR, cloud OCR) to get text with coordinates, then rules or a small model map text to fields. Specialized processors (AWS Textract AnalyzeExpense, Azure prebuilt receipt/invoice, Google Document AI) return typed fields with confidence scores.\n\nVision-language models (GPT-class, Claude, Gemini, Qwen-VL) can read an image and emit JSON directly against a schema using structured outputs. They handle messy layouts and handwriting better than rules, but can hallucinate a plausible total. The robust pattern combines them: VLM or processor extraction into a strict schema, then deterministic validation (line items sum to subtotal, subtotal plus tax equals total, dates parse, currency is known, vendor matches a known list), confidence thresholds, and a human review queue for failures.\n\nCommon mistakes: trusting a single extraction without arithmetic checks; storing floats for money; ignoring image quality (blur, rotation, glare); no ground-truth set to measure field accuracy.\n\nMental model: extraction is a guess; validation turns it into data.",
+              "resources": [
+                {
+                  "title": "AWS Textract AnalyzeExpense",
+                  "url": "https://docs.aws.amazon.com/textract/latest/dg/analyzing-document-expense.html"
+                },
+                {
+                  "title": "PaddleOCR",
+                  "url": "https://github.com/PaddlePaddle/PaddleOCR"
+                },
+                {
+                  "title": "OpenAI structured outputs",
+                  "url": "https://platform.openai.com/docs/guides/structured-outputs"
+                },
+                {
+                  "title": "Google Document AI",
+                  "url": "https://cloud.google.com/document-ai/docs/overview"
+                }
+              ],
+              "project": "Build a receipt reader: photo in, validated JSON out (vendor, date, currency, line items, tax, total) logged to a SQLite expenses table. Compare a VLM with structured output against OCR + rules on 50 hand-labeled receipts; report per-field accuracy, validation catch rate and cost per receipt.",
+              "topics": [
+                {
+                  "id": "e-vision-t1",
+                  "title": "OCR pipelines and specialized processors",
+                  "explainer": "OCR detects text regions and recognizes characters, returning words with bounding boxes and confidence. Preprocessing (deskew, denoise, contrast, crop) matters as much as the engine for phone photos. Specialized cloud processors add document understanding on top: they know where totals and tax usually sit and return normalized fields. They are fast, cheap per page and give confidence scores, but only for supported document types and languages.",
+                  "subtopics": [
+                    {
+                      "id": "e-vision-t1-s1",
+                      "title": "Text detection and recognition"
+                    },
+                    {
+                      "id": "e-vision-t1-s2",
+                      "title": "Image preprocessing"
+                    },
+                    {
+                      "id": "e-vision-t1-s3",
+                      "title": "Word boxes and confidence"
+                    },
+                    {
+                      "id": "e-vision-t1-s4",
+                      "title": "Prebuilt receipt and invoice processors"
+                    },
+                    {
+                      "id": "e-vision-t1-s5",
+                      "title": "Language and layout coverage"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-vision-t2",
+                  "title": "VLM extraction with structured outputs",
+                  "explainer": "Give the VLM the image, a JSON schema and field definitions, and use structured-output mode so the response always parses. Ask for null rather than guesses when a field is unreadable, and for the source text of each value to aid review. Downscale images to the smallest resolution that preserves legibility to control tokens. VLMs generalize to new layouts without templates, which makes them the fastest way to cover long-tail documents.",
+                  "subtopics": [
+                    {
+                      "id": "e-vision-t2-s1",
+                      "title": "Schema-constrained JSON"
+                    },
+                    {
+                      "id": "e-vision-t2-s2",
+                      "title": "Null instead of guessing"
+                    },
+                    {
+                      "id": "e-vision-t2-s3",
+                      "title": "Field-level evidence"
+                    },
+                    {
+                      "id": "e-vision-t2-s4",
+                      "title": "Resolution and token cost"
+                    },
+                    {
+                      "id": "e-vision-t2-s5",
+                      "title": "Long-tail document coverage"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-vision-t3",
+                  "title": "Validation, confidence and human review",
+                  "explainer": "Validate every record deterministically: arithmetic (line items sum to subtotal, subtotal plus tax equals total), formats (dates, currency codes), ranges and reference data (known vendors, tax rates). Store money as integer cents or decimals, never floats. Route records that fail validation or have low confidence to a review queue, and feed corrections back into the eval set. Measure field-level accuracy and straight-through processing rate, the share of documents needing no human touch.",
+                  "subtopics": [
+                    {
+                      "id": "e-vision-t3-s1",
+                      "title": "Arithmetic and format checks"
+                    },
+                    {
+                      "id": "e-vision-t3-s2",
+                      "title": "Decimal money handling"
+                    },
+                    {
+                      "id": "e-vision-t3-s3",
+                      "title": "Confidence thresholds"
+                    },
+                    {
+                      "id": "e-vision-t3-s4",
+                      "title": "Human review queues"
+                    },
+                    {
+                      "id": "e-vision-t3-s5",
+                      "title": "Straight-through processing rate"
+                    }
+                  ]
+                }
+              ],
+              "quiz": [
+                {
+                  "q": "A VLM returns a receipt total that does not equal its line items plus tax. Which check catches this?",
+                  "choices": [
+                    "Higher temperature",
+                    "Spell check",
+                    "Subtotal + tax = total arithmetic validation",
+                    "Image resize"
+                  ],
+                  "answer": 2,
+                  "why": "Deterministic arithmetic checks catch inconsistent extractions."
+                },
+                {
+                  "q": "How should money be stored?",
+                  "choices": [
+                    "Integer cents or decimal type",
+                    "float",
+                    "String with $",
+                    "Embedding"
+                  ],
+                  "answer": 0,
+                  "why": "Floats introduce rounding errors."
+                },
+                {
+                  "q": "What does straight-through processing rate measure?",
+                  "choices": [
+                    "OCR font size",
+                    "Share of documents processed with no human review",
+                    "GPU speed",
+                    "Token count"
+                  ],
+                  "answer": 1,
+                  "why": "It is the key automation metric for document AI."
+                }
+              ],
+              "conceptIds": [
+                "docrag-pipeline"
+              ]
             }
           ]
         },
@@ -5205,7 +5499,154 @@
               ],
               "conceptIds": [
                 "eval-pipeline",
-                "agentops-loop"
+                "agentops-loop",
+                "model-router"
+              ]
+            },
+            {
+              "id": "e-voice",
+              "title": "Real-Time Voice Agents: STT, TTS, Turn-Taking and Telephony",
+              "why": "Voice is the most natural agent interface and the least forgiving: a second of silence feels broken.",
+              "explainer": "A voice agent listens, decides and speaks in real time. Two architectures dominate.\n\nCascaded: streaming speech-to-text (Deepgram, AssemblyAI, Whisper variants) → LLM with tools → streaming text-to-speech (ElevenLabs, Cartesia, others). Each stage is swappable and inspectable, and you can use any LLM and tool stack.\n\nSpeech-to-speech: a single realtime model (OpenAI Realtime API, Gemini Live and similar) takes audio in and produces audio out, preserving tone and cutting latency, with less control over each stage.\n\nEither way the hard parts are conversational: voice activity detection (VAD) and turn detection decide when the user has finished; barge-in lets the user interrupt and must stop TTS instantly and truncate the agent's context to what was actually spoken; backchannels and fillers mask tool latency. Everything streams: partial transcripts, token streaming into TTS sentence by sentence, audio chunks over WebRTC or WebSockets.\n\nTelephony adds SIP trunks or providers like Twilio, 8 kHz audio, DTMF, call transfer to humans, and recording consent. Frameworks such as LiveKit Agents and Pipecat handle the plumbing.\n\nCommon mistakes: waiting for full LLM output before speaking; fixed silence timeouts that cut people off; no barge-in; tools that take 4 seconds with no filler.\n\nMental model: a voice agent is a latency budget with a personality.",
+              "resources": [
+                {
+                  "title": "LiveKit Agents docs",
+                  "url": "https://docs.livekit.io/agents/"
+                },
+                {
+                  "title": "Pipecat (open-source voice agent framework)",
+                  "url": "https://github.com/pipecat-ai/pipecat"
+                },
+                {
+                  "title": "OpenAI Realtime API guide",
+                  "url": "https://platform.openai.com/docs/guides/realtime"
+                },
+                {
+                  "title": "Twilio Media Streams",
+                  "url": "https://www.twilio.com/docs/voice/media-streams"
+                }
+              ],
+              "project": "Build a phone receptionist for a local business (hours, booking, FAQs, transfer to a human) with LiveKit Agents or Pipecat and a Twilio number. Measure voice-to-voice latency p50/p95, barge-in stop time and task success on 20 scripted calls; compare cascaded vs speech-to-speech.",
+              "topics": [
+                {
+                  "id": "e-voice-t1",
+                  "title": "Cascaded vs speech-to-speech",
+                  "explainer": "Cascaded pipelines give control: best-in-class STT for accents, any LLM with tools and guardrails, a branded TTS voice, and text transcripts for evals and audits. The cost is latency stacking across three services. Speech-to-speech models collapse the pipeline, respond faster and carry prosody and emotion, but limit model choice and make text-level guardrails and logging harder. Many teams start cascaded for control, then move latency-critical flows to realtime models.",
+                  "subtopics": [
+                    {
+                      "id": "e-voice-t1-s1",
+                      "title": "Cascaded STT → LLM → TTS"
+                    },
+                    {
+                      "id": "e-voice-t1-s2",
+                      "title": "Speech-to-speech realtime models"
+                    },
+                    {
+                      "id": "e-voice-t1-s3",
+                      "title": "Control vs latency trade-off"
+                    },
+                    {
+                      "id": "e-voice-t1-s4",
+                      "title": "Transcripts for evals and audit"
+                    },
+                    {
+                      "id": "e-voice-t1-s5",
+                      "title": "Hybrid designs"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-voice-t2",
+                  "title": "Turn-taking, VAD and barge-in",
+                  "explainer": "VAD classifies audio frames as speech or silence; turn detection decides whether a pause means the user is done, increasingly using small semantic models on the partial transcript instead of fixed silence timers. Barge-in: when the user starts speaking during agent speech, stop TTS within about 200 ms, cancel pending generation, and record only the words actually played into context so the agent does not believe it said things the user never heard. Echo cancellation prevents the agent hearing itself.",
+                  "subtopics": [
+                    {
+                      "id": "e-voice-t2-s1",
+                      "title": "Voice activity detection"
+                    },
+                    {
+                      "id": "e-voice-t2-s2",
+                      "title": "Semantic end-of-turn detection"
+                    },
+                    {
+                      "id": "e-voice-t2-s3",
+                      "title": "Barge-in and cancellation"
+                    },
+                    {
+                      "id": "e-voice-t2-s4",
+                      "title": "Truncating context to spoken words"
+                    },
+                    {
+                      "id": "e-voice-t2-s5",
+                      "title": "Echo cancellation"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-voice-t3",
+                  "title": "Streaming, latency budget and telephony",
+                  "explainer": "Target roughly 800 ms or less from end of user speech to first agent audio. Budget each hop: end-of-turn detection, final transcript, LLM time to first token, first TTS audio, and network. Stream everything and start TTS on the first sentence. Mask slow tools with short fillers. For phone calls, connect via SIP trunk or Twilio Media Streams, handle 8 kHz mu-law audio, DTMF input, warm transfer to humans, recording disclosures and call-level analytics.",
+                  "subtopics": [
+                    {
+                      "id": "e-voice-t3-s1",
+                      "title": "Voice-to-voice latency budget"
+                    },
+                    {
+                      "id": "e-voice-t3-s2",
+                      "title": "Sentence-level streaming to TTS"
+                    },
+                    {
+                      "id": "e-voice-t3-s3",
+                      "title": "Fillers for tool latency"
+                    },
+                    {
+                      "id": "e-voice-t3-s4",
+                      "title": "SIP, Twilio and 8 kHz audio"
+                    },
+                    {
+                      "id": "e-voice-t3-s5",
+                      "title": "Transfers, DTMF and consent"
+                    }
+                  ]
+                }
+              ],
+              "quiz": [
+                {
+                  "q": "The user interrupts the agent mid-sentence. What must happen to the agent's context?",
+                  "choices": [
+                    "Keep the full planned reply",
+                    "Nothing",
+                    "Clear all history",
+                    "Truncate to the words actually spoken before the interruption"
+                  ],
+                  "answer": 3,
+                  "why": "Otherwise the agent believes the user heard things they did not."
+                },
+                {
+                  "q": "Biggest latency win in a cascaded pipeline?",
+                  "choices": [
+                    "Longer silence timeout",
+                    "Higher sample rate",
+                    "Bigger model",
+                    "Streaming LLM tokens into TTS sentence by sentence"
+                  ],
+                  "answer": 3,
+                  "why": "Starting TTS on the first sentence avoids waiting for the full reply."
+                },
+                {
+                  "q": "Why use semantic end-of-turn detection instead of a fixed silence timer?",
+                  "choices": [
+                    "It removes STT",
+                    "It avoids cutting off users who pause mid-thought while staying responsive",
+                    "It is cheaper",
+                    "Required by SIP"
+                  ],
+                  "answer": 1,
+                  "why": "Pauses do not always mean the turn is over."
+                }
+              ],
+              "conceptIds": [
+                "voice-latency"
               ]
             }
           ]
@@ -5449,7 +5890,10 @@
                   "why": "Vision inputs are another untrusted channel."
                 }
               ],
-              "conceptIds": []
+              "conceptIds": [
+                "docrag-pipeline",
+                "voice-latency"
+              ]
             }
           ]
         }
@@ -7011,7 +7455,8 @@
                 }
               ],
               "conceptIds": [
-                "llm-gateway-routing"
+                "llm-gateway-routing",
+                "model-router"
               ]
             }
           ]
@@ -15558,7 +16003,10 @@
     "policy-gate",
     "audit-trail",
     "controls-crosswalk",
-    "fde-lifecycle"
+    "fde-lifecycle",
+    "voice-latency",
+    "docrag-pipeline",
+    "model-router"
   ],
   "capstones": {
     "shared": {
@@ -16133,6 +16581,16 @@
           "Unstructured pipelines at scale"
         ],
         [
+          "engineer",
+          "e-docrag",
+          "Multimodal and document RAG"
+        ],
+        [
+          "engineer",
+          "e-vision",
+          "Vision and document AI extraction"
+        ],
+        [
           "data",
           "d-cdc",
           "Fresh context with CDC"
@@ -16186,6 +16644,11 @@
           "trust",
           "t-agentops",
           "Tracing and SLOs"
+        ],
+        [
+          "engineer",
+          "e-voice",
+          "Real-time voice agents"
         ],
         [
           "trust",
@@ -16359,6 +16822,10 @@
       "def": "Activation-aware weight quantization method for INT4 weights."
     },
     {
+      "term": "Barge-in",
+      "def": "The user interrupting a voice agent mid-speech; the agent must stop audio and truncate context to what was spoken."
+    },
+    {
       "term": "Best-of-N",
       "def": "Sample N answers and pick the best with a scorer or verifier."
     },
@@ -16397,6 +16864,10 @@
     {
       "term": "Cold start",
       "def": "Time for a new replica to become ready: node, image, weights, engine init."
+    },
+    {
+      "term": "ColPali",
+      "def": "A visual document retrieval model that embeds page images as patch vectors and scores with late interaction."
     },
     {
       "term": "Confidential computing",
@@ -16595,6 +17066,10 @@
       "def": "Object storage plus open table formats (Iceberg, Delta) giving warehouse-like tables on open files."
     },
     {
+      "term": "Late interaction",
+      "def": "Scoring by matching each query token to its best document vector (MaxSim) and summing."
+    },
+    {
       "term": "Lethal trifecta",
       "def": "An agent with private data access, exposure to untrusted content and an exfiltration channel."
     },
@@ -16633,6 +17108,10 @@
     {
       "term": "MLA",
       "def": "Multi-head latent attention: compresses KV into a smaller latent."
+    },
+    {
+      "term": "Model router",
+      "def": "A component that sends each request to the cheapest model likely to answer correctly, escalating when needed."
     },
     {
       "term": "MoE",
@@ -16779,8 +17258,16 @@
       "def": "Draft tokens cheaply, verify them in one target-model pass."
     },
     {
+      "term": "Speech-to-speech model",
+      "def": "A realtime model that takes audio in and produces audio out without separate STT and TTS."
+    },
+    {
       "term": "Straggler",
       "def": "A slow rank holding back a synchronous distributed job."
+    },
+    {
+      "term": "Straight-through processing",
+      "def": "The share of documents processed end to end with no human review."
     },
     {
       "term": "Structured output",
@@ -16811,8 +17298,16 @@
       "def": "Time to first token."
     },
     {
+      "term": "VAD",
+      "def": "Voice activity detection: classifying audio frames as speech or silence."
+    },
+    {
       "term": "vLLM",
       "def": "Open-source LLM serving engine with PagedAttention and continuous batching."
+    },
+    {
+      "term": "Voice-to-voice latency",
+      "def": "Time from the end of user speech to the first audible agent reply."
     },
     {
       "term": "Volcano",
@@ -16886,7 +17381,10 @@
         "g-mcp",
         "d-connect",
         "e-prod",
-        "e-cache"
+        "e-cache",
+        "e-docrag",
+        "e-vision",
+        "e-voice"
       ]
     },
     {
@@ -16933,7 +17431,8 @@
         "t-cloudsec",
         "e-prod",
         "a-solarch",
-        "a-product"
+        "a-product",
+        "e-voice"
       ]
     },
     {
@@ -17252,7 +17751,8 @@
         "d-products",
         "d-memory",
         "d-fleetdata",
-        "a-data"
+        "a-data",
+        "e-docrag"
       ]
     },
     {
@@ -17433,5 +17933,814 @@
         "a-org"
       ]
     }
-  ]
+  ],
+  "projects": [
+    {
+      "id": "p-semsearch",
+      "emoji": "🔎",
+      "title": "Semantic search over your notes",
+      "tier": 1,
+      "goal": "Search your own notes by meaning, not keywords, and get cited answers.",
+      "stack": [
+        "Python",
+        "sentence-transformers or an embedding API",
+        "pgvector / LanceDB / Chroma",
+        "Obsidian or Markdown folder"
+      ],
+      "steps": [
+        "Load notes and split by heading",
+        "Embed and index with metadata (path, date, tags)",
+        "Add BM25 and fuse with vector results",
+        "Answer with an LLM that cites note paths",
+        "Re-index only changed files by content hash"
+      ],
+      "stretch": [
+        "Reranker",
+        "Agent tool: search_notes exposed via MCP",
+        "Daily digest of related notes"
+      ],
+      "done": [
+        "20-question golden set with recall@5 ≥ 0.8",
+        "Every answer cites at least one note",
+        "Incremental re-index under 10 s for one changed note"
+      ],
+      "roles": [
+        "ai-engineer",
+        "data-eng"
+      ],
+      "subjects": [
+        "e-vector",
+        "e-rag",
+        "d-unstruct"
+      ]
+    },
+    {
+      "id": "p-mcp-db",
+      "emoji": "🔌",
+      "title": "Your own MCP server to a database",
+      "tier": 1,
+      "goal": "Let any MCP client (Claude, Cursor, your agent) safely query and update a real database.",
+      "stack": [
+        "Python or TypeScript MCP SDK",
+        "SQLite or Postgres",
+        "Read-only DB role"
+      ],
+      "steps": [
+        "Design 4 task-shaped tools (search, get, query_metric, create_task)",
+        "Use a read-only role for read tools",
+        "Cap rows and response size; paginate",
+        "Require confirmation for the write tool",
+        "Log every call with arguments and caller"
+      ],
+      "stretch": [
+        "OAuth on-behalf-of with row-level security",
+        "Semantic-layer metric tool",
+        "Publish in an internal registry"
+      ],
+      "done": [
+        "Works from 2 different MCP clients",
+        "Injection test: a row containing instructions does not trigger writes",
+        "20 task scenarios with ≥ 90% success"
+      ],
+      "roles": [
+        "ai-engineer",
+        "data-eng",
+        "fde"
+      ],
+      "subjects": [
+        "g-mcp",
+        "d-connect",
+        "d-perm"
+      ]
+    },
+    {
+      "id": "p-calendar",
+      "emoji": "📅",
+      "title": "Function calling that books real calendar meetings",
+      "tier": 1,
+      "goal": "An assistant that finds free slots and books meetings on your real calendar.",
+      "stack": [
+        "OpenAI/Anthropic/Gemini tool calling",
+        "Google Calendar or Microsoft Graph API",
+        "OAuth"
+      ],
+      "steps": [
+        "Define tools: find_free_slots, create_event, cancel_event with strict schemas",
+        "Handle time zones explicitly (store UTC, display local)",
+        "Confirm before creating or cancelling",
+        "Use idempotency keys so retries never double-book",
+        "Log tool calls and results"
+      ],
+      "stretch": [
+        "Multi-attendee scheduling",
+        "Rescheduling by natural language",
+        "Voice front end (see voice project)"
+      ],
+      "done": [
+        "30 scheduling requests with ≥ 95% correct slot and time zone",
+        "Zero double bookings under retry tests",
+        "Never books without confirmation"
+      ],
+      "roles": [
+        "ai-engineer",
+        "fde"
+      ],
+      "subjects": [
+        "e-tools",
+        "e-api",
+        "d-connect"
+      ]
+    },
+    {
+      "id": "p-evals-ci",
+      "emoji": "🧪",
+      "title": "Evals that catch prompt regressions",
+      "tier": 1,
+      "goal": "A CI gate that blocks a prompt or model change when quality drops.",
+      "stack": [
+        "promptfoo or Inspect AI",
+        "GitHub Actions",
+        "LLM judge + code assertions"
+      ],
+      "steps": [
+        "Do error analysis on 50 real outputs",
+        "Build a 60-case golden set with per-failure-mode assertions",
+        "Add one calibrated judge for a subjective criterion",
+        "Run in CI on every PR and compare to main",
+        "Block merges on significant drops"
+      ],
+      "stretch": [
+        "Online evals on sampled production traffic",
+        "Judge calibration report (TPR/TNR)",
+        "Dashboard of scores over time"
+      ],
+      "done": [
+        "A deliberately bad prompt change is blocked",
+        "Judge agreement with your labels ≥ 85% on held-out cases",
+        "Suite runs in under 5 minutes"
+      ],
+      "roles": [
+        "evals",
+        "ai-engineer",
+        "platform"
+      ],
+      "subjects": [
+        "t-evalfound",
+        "t-judge",
+        "e-eval"
+      ]
+    },
+    {
+      "id": "p-docrag",
+      "emoji": "📄",
+      "title": "Multimodal RAG over PDFs with charts, tables and images",
+      "tier": 2,
+      "goal": "Answer questions about reports where the answer lives in a table or chart, with page citations.",
+      "stack": [
+        "Docling / Unstructured / LlamaParse",
+        "ColPali or ColQwen via Byaldi",
+        "A VLM (GPT, Claude, Gemini, Qwen-VL)",
+        "Vector DB with multi-vector support"
+      ],
+      "steps": [
+        "Parse PDFs into text, Markdown tables and figure captions",
+        "Build a ColPali page index alongside the text index",
+        "Fuse with reciprocal rank fusion and rerank",
+        "Answer with a VLM given top page images and text",
+        "Cite page numbers and regions"
+      ],
+      "stretch": [
+        "Chart-to-data extraction",
+        "Binarized visual index",
+        "Per-question-type dashboard"
+      ],
+      "done": [
+        "40 questions split prose/table/chart with accuracy reported per type",
+        "Chart questions ≥ 70% correct",
+        "Every answer cites a page"
+      ],
+      "roles": [
+        "ai-engineer",
+        "data-eng"
+      ],
+      "subjects": [
+        "e-docrag",
+        "d-unstruct",
+        "e-rag"
+      ]
+    },
+    {
+      "id": "p-receipts",
+      "emoji": "🧾",
+      "title": "Computer-vision receipt reader that logs expenses",
+      "tier": 2,
+      "goal": "Snap a receipt; get validated JSON logged to an expenses table.",
+      "stack": [
+        "VLM with structured outputs or Textract AnalyzeExpense",
+        "Pydantic / JSON Schema",
+        "SQLite or Google Sheets"
+      ],
+      "steps": [
+        "Define a receipt schema with decimal money",
+        "Extract with a VLM in structured-output mode",
+        "Validate arithmetic, dates, currency",
+        "Route failures to a review list",
+        "Log valid records to the expenses table"
+      ],
+      "stretch": [
+        "Compare OCR + rules vs VLM",
+        "Telegram/WhatsApp bot intake",
+        "Monthly spend summary agent"
+      ],
+      "done": [
+        "50 labeled receipts: field accuracy ≥ 95% on total and date",
+        "Validation catches all seeded inconsistent totals",
+        "Cost per receipt reported"
+      ],
+      "roles": [
+        "ai-engineer",
+        "fde"
+      ],
+      "subjects": [
+        "e-vision",
+        "e-tools"
+      ]
+    },
+    {
+      "id": "p-router",
+      "emoji": "🔀",
+      "title": "Model routing: cheap vs smart",
+      "tier": 2,
+      "goal": "Route each request to the cheapest model that gets it right, and prove the savings.",
+      "stack": [
+        "LiteLLM or another gateway",
+        "Small and large models",
+        "Golden set + verifier"
+      ],
+      "steps": [
+        "Score both models on a golden set",
+        "Implement rules-based routing, then a cascade with a verifier",
+        "Log route, cost and quality per request",
+        "Compare routed vs always-large on quality and cost",
+        "Alert on escalation-rate drift"
+      ],
+      "stretch": [
+        "Trained difficulty classifier",
+        "Per-tenant routing policies",
+        "Latency-aware routing"
+      ],
+      "done": [
+        "Quality within 2 points of always-large on the golden set",
+        "Cost reduction measured and reported",
+        "Every request logs its route and reason"
+      ],
+      "roles": [
+        "platform",
+        "ai-infra",
+        "ai-engineer"
+      ],
+      "subjects": [
+        "i-gateway",
+        "e-llmops",
+        "e-cache"
+      ]
+    },
+    {
+      "id": "p-obs",
+      "emoji": "📊",
+      "title": "Observability dashboard: per-request cost, latency and failures",
+      "tier": 2,
+      "goal": "See every agent request's cost, latency, tokens and failure reason.",
+      "stack": [
+        "OpenTelemetry GenAI conventions",
+        "Langfuse or Arize Phoenix",
+        "Grafana (optional)"
+      ],
+      "steps": [
+        "Instrument model, tool and retrieval spans",
+        "Attach run_id, user, tenant, cost and outcome",
+        "Build fleet and per-agent dashboards",
+        "Add burn-rate and cost-spike alerts",
+        "Inject failures and confirm they show up"
+      ],
+      "stretch": [
+        "Tail-based sampling",
+        "Cost per successful task SLO",
+        "Link user feedback to traces"
+      ],
+      "done": [
+        "Any user complaint can be traced to its run in under a minute",
+        "Injected timeout, loop and bad retrieval are all visible",
+        "Cost per request shown per agent"
+      ],
+      "roles": [
+        "agentops",
+        "platform"
+      ],
+      "subjects": [
+        "t-agentops",
+        "f-obs"
+      ]
+    },
+    {
+      "id": "p-guardrails",
+      "emoji": "🛡️",
+      "title": "Guardrails blocking prompt injection and PII leaks",
+      "tier": 2,
+      "goal": "Defense-in-depth around an agent: input and output checks plus containment.",
+      "stack": [
+        "Presidio (PII)",
+        "Prompt-injection classifier (e.g. Llama Prompt Guard)",
+        "promptfoo / PyRIT red team",
+        "Policy engine (OPA)"
+      ],
+      "steps": [
+        "Threat-model the agent and its tools",
+        "Add PII detection and redaction on inputs, outputs and traces",
+        "Add injection detection on tool outputs",
+        "Enforce tool permissions outside the model",
+        "Red-team with 50 payloads and measure attack success"
+      ],
+      "stretch": [
+        "Egress allowlist",
+        "Human approval for external sends",
+        "CI red-team regression suite"
+      ],
+      "done": [
+        "Attack success rate reported before and after",
+        "No PII in stored traces",
+        "A classifier miss still cannot exfiltrate data (containment test)"
+      ],
+      "roles": [
+        "ai-security",
+        "governance"
+      ],
+      "subjects": [
+        "t-threat",
+        "g-secure",
+        "t-policy"
+      ]
+    },
+    {
+      "id": "p-research-email",
+      "emoji": "✉️",
+      "title": "Research agent that writes cold emails",
+      "tier": 2,
+      "goal": "Given a company, research it and draft a personalized, accurate outreach email for human review.",
+      "stack": [
+        "Agent framework (LangGraph / Agents SDK)",
+        "Web search and fetch tools",
+        "CRM or spreadsheet"
+      ],
+      "steps": [
+        "Plan research steps with a budget",
+        "Search, fetch and extract facts with source URLs",
+        "Draft an email citing only verified facts",
+        "Score drafts with a judge for accuracy and tone",
+        "Queue drafts for human approval; never auto-send"
+      ],
+      "stretch": [
+        "Batch mode with durable workflows",
+        "Personalization A/B test",
+        "CRM write-back"
+      ],
+      "done": [
+        "Every factual claim links to a source",
+        "Hallucinated-fact rate < 5% on 30 companies",
+        "Step and cost caps enforced per run"
+      ],
+      "roles": [
+        "ai-engineer",
+        "fde",
+        "product"
+      ],
+      "subjects": [
+        "g-harness",
+        "e-agents",
+        "t-runbook"
+      ]
+    },
+    {
+      "id": "p-lora",
+      "emoji": "🎙️",
+      "title": "LoRA fine-tune in your voice",
+      "tier": 3,
+      "goal": "Fine-tune a small open model to write like you, and prove it beats prompting.",
+      "stack": [
+        "Hugging Face TRL / Unsloth / Axolotl",
+        "Llama, Qwen or Mistral 7-8B",
+        "One GPU (cloud or local)"
+      ],
+      "steps": [
+        "Collect and clean 1-5k examples of your writing (with consent for others' text)",
+        "Format as instruction pairs",
+        "Train a LoRA adapter",
+        "Blind-compare against few-shot prompting",
+        "Serve the adapter with vLLM multi-LoRA"
+      ],
+      "stretch": [
+        "DPO on preferred vs rejected drafts",
+        "Quantize for laptop inference",
+        "Style classifier eval"
+      ],
+      "done": [
+        "Blind preference test: adapter wins ≥ 60% vs prompting",
+        "Training cost and time reported",
+        "No private data leaked in samples"
+      ],
+      "roles": [
+        "ml-posttrain"
+      ],
+      "subjects": [
+        "e-ft",
+        "e-post",
+        "i-lora-serve"
+      ]
+    },
+    {
+      "id": "p-voice",
+      "emoji": "📞",
+      "title": "Voice agent answering calls for a local business",
+      "tier": 3,
+      "goal": "A phone receptionist that answers FAQs, books appointments and transfers to a human.",
+      "stack": [
+        "LiveKit Agents or Pipecat",
+        "Deepgram/AssemblyAI + ElevenLabs/Cartesia, or a realtime speech-to-speech model",
+        "Twilio number / SIP",
+        "Calendar tool"
+      ],
+      "steps": [
+        "Set up telephony and media streaming",
+        "Wire STT → LLM with tools → TTS, streaming",
+        "Add semantic turn detection and barge-in",
+        "Add booking and warm transfer tools",
+        "Measure latency and run 20 scripted calls"
+      ],
+      "stretch": [
+        "Compare cascaded vs speech-to-speech",
+        "Call analytics dashboard",
+        "Multilingual support"
+      ],
+      "done": [
+        "p95 voice-to-voice latency ≤ 1 s",
+        "Barge-in stops audio in ≤ 200 ms",
+        "≥ 90% task success on scripted calls; recording disclosure played"
+      ],
+      "roles": [
+        "ai-engineer",
+        "fde",
+        "agentops"
+      ],
+      "subjects": [
+        "e-voice",
+        "e-tools",
+        "t-agentops"
+      ]
+    },
+    {
+      "id": "p-data-product",
+      "emoji": "🗄️",
+      "title": "AI-ready data product with CDC",
+      "tier": 3,
+      "goal": "Turn one domain into fresh, contracted, permission-aware data an agent can use.",
+      "stack": [
+        "Postgres + Debezium + Kafka/Redpanda",
+        "Iceberg + dbt",
+        "OpenMetadata",
+        "pgvector + OpenFGA"
+      ],
+      "steps": [
+        "Stream changes into gold tables",
+        "Write an ODCS contract and tests",
+        "Index documents with ACLs and sync deletes",
+        "Expose via an MCP server",
+        "Ship an eval set with the product"
+      ],
+      "stretch": [
+        "Semantic layer metrics",
+        "OpenLineage to the agent",
+        "Freshness canary"
+      ],
+      "done": [
+        "p95 freshness ≤ 30 s",
+        "Revoked document unretrievable within SLO",
+        "Another agent uses it without help"
+      ],
+      "roles": [
+        "data-eng"
+      ],
+      "subjects": [
+        "d-cdc",
+        "d-quality",
+        "d-products",
+        "d-perm"
+      ]
+    },
+    {
+      "id": "p-durable",
+      "emoji": "⏳",
+      "title": "Durable long-running agent workflow",
+      "tier": 3,
+      "goal": "An agent that survives crashes, waits for human approval and never double-acts.",
+      "stack": [
+        "Temporal or Restate",
+        "Queue (SQS / Redis)",
+        "LLM gateway"
+      ],
+      "steps": [
+        "Model the task as workflow + activities",
+        "Add retries, timeouts and idempotency keys",
+        "Add a human approval signal",
+        "Kill workers mid-run and verify resume",
+        "Add per-tenant concurrency limits"
+      ],
+      "stretch": [
+        "Workflow versioning",
+        "Dead-letter handling",
+        "Cost per workflow report"
+      ],
+      "done": [
+        "Resumes without repeating completed LLM calls",
+        "Zero duplicate side effects under chaos test",
+        "Fairness test across tenants passes"
+      ],
+      "roles": [
+        "agentops",
+        "platform"
+      ],
+      "subjects": [
+        "t-durable",
+        "t-runbook"
+      ]
+    },
+    {
+      "id": "p-killswitch",
+      "emoji": "🛑",
+      "title": "Kill switches and budgets for an agent fleet",
+      "tier": 3,
+      "goal": "Stop runaway agents in seconds and cap spend.",
+      "stack": [
+        "OpenFeature flags",
+        "LiteLLM budgets",
+        "Tool middleware"
+      ],
+      "steps": [
+        "Add tool, agent, tenant and global-autonomy switches",
+        "Enforce step/token/time caps per run",
+        "Set per-tenant daily budgets",
+        "Write runbooks for 5 incident types",
+        "Run a game day with a simulated loop"
+      ],
+      "stretch": [
+        "Automated cost anomaly response",
+        "Atomic rollback manifest",
+        "Postmortem template"
+      ],
+      "done": [
+        "Switch takes effect in < 10 s",
+        "Runaway loop capped at the budget",
+        "Game-day postmortem written"
+      ],
+      "roles": [
+        "agentops"
+      ],
+      "subjects": [
+        "t-runbook",
+        "t-fleet"
+      ]
+    },
+    {
+      "id": "p-policy",
+      "emoji": "⚖️",
+      "title": "Policy-as-code gate for agent tools",
+      "tier": 3,
+      "goal": "Make tool permissions and deploy rules executable and auditable.",
+      "stack": [
+        "OPA/Rego or Cedar",
+        "Conftest",
+        "Gatekeeper (optional)"
+      ],
+      "steps": [
+        "Write tool-call policies with allow/deny/require-approval",
+        "Unit-test every rule",
+        "Check agent manifests in CI",
+        "Log every decision with policy version",
+        "Roll out in dry-run first"
+      ],
+      "stretch": [
+        "Cedar formal analysis",
+        "Admission control for model versions",
+        "Deny-rate dashboard"
+      ],
+      "done": [
+        "100% of tool calls pass through the engine",
+        "Policy tests in CI",
+        "Decision log reconstructs any run's permissions"
+      ],
+      "roles": [
+        "governance",
+        "ai-security",
+        "cloud-security"
+      ],
+      "subjects": [
+        "t-policy",
+        "t-audit"
+      ]
+    },
+    {
+      "id": "p-audit",
+      "emoji": "📜",
+      "title": "Audit trail and EU AI Act evidence pack",
+      "tier": 4,
+      "goal": "Prove what your agent did and map it to obligations.",
+      "stack": [
+        "S3 Object Lock or immutable storage",
+        "Hash chaining",
+        "OSCAL (optional)"
+      ],
+      "steps": [
+        "Define an audit event schema",
+        "Emit events with run IDs to WORM storage",
+        "Minimize PII",
+        "Build run-reconstruction queries",
+        "Map fields to EU AI Act Art. 12, ISO 42001 and SOC 2"
+      ],
+      "stretch": [
+        "Controls crosswalk with automated gates",
+        "Mock audit",
+        "Retention and legal hold automation"
+      ],
+      "done": [
+        "Any run reconstructable from its ID",
+        "Tampering detected by the hash chain",
+        "Evidence pack generated per agent"
+      ],
+      "roles": [
+        "governance",
+        "cloud-security"
+      ],
+      "subjects": [
+        "t-audit",
+        "t-reg"
+      ]
+    },
+    {
+      "id": "p-cloudsec",
+      "emoji": "☁️",
+      "title": "Secure agent landing zone",
+      "tier": 4,
+      "goal": "Deploy an agent with least privilege, private networking and no static keys.",
+      "stack": [
+        "Terraform",
+        "EKS/GKE/AKS with workload identity",
+        "Private endpoints, KMS",
+        "Prowler / CSPM"
+      ],
+      "steps": [
+        "Workload identity per agent",
+        "Private endpoints to model API and data",
+        "Egress allowlist proxy",
+        "KMS-encrypted vector store",
+        "Scan and fix posture findings"
+      ],
+      "stretch": [
+        "AI-SPM inventory",
+        "Automated compliance evidence",
+        "Multi-account guardrails"
+      ],
+      "done": [
+        "No static credentials anywhere",
+        "Simulated exfiltration blocked at network layer",
+        "Clean CSPM scan"
+      ],
+      "roles": [
+        "cloud-security",
+        "ai-security"
+      ],
+      "subjects": [
+        "t-cloudsec",
+        "f-secinfra"
+      ]
+    },
+    {
+      "id": "p-traj",
+      "emoji": "🎯",
+      "title": "Agent trajectory eval sandbox",
+      "tier": 4,
+      "goal": "Measure agent reliability with end-state checks and pass^k.",
+      "stack": [
+        "Inspect AI or custom harness",
+        "Mock APIs with fault injection",
+        "LLM user simulator"
+      ],
+      "steps": [
+        "Build a sandbox with seeded data and policies",
+        "Write 40 tasks with verifiable end states",
+        "Add trajectory assertions",
+        "Run each task 5 times",
+        "Report pass@1, pass^5, steps and cost"
+      ],
+      "stretch": [
+        "Simulator validation",
+        "CI integration",
+        "Model-upgrade campaign"
+      ],
+      "done": [
+        "pass^5 reported with confidence intervals",
+        "Failures categorized by type",
+        "One prompt change's reliability/cost trade-off shown"
+      ],
+      "roles": [
+        "evals",
+        "agentops"
+      ],
+      "subjects": [
+        "t-traj",
+        "g-eval"
+      ]
+    },
+    {
+      "id": "p-inference",
+      "emoji": "🖥️",
+      "title": "Self-hosted inference with autoscaling",
+      "tier": 4,
+      "goal": "Serve an open model on Kubernetes within an SLO and know its $/1M tokens.",
+      "stack": [
+        "Kubernetes + GPU Operator",
+        "vLLM or SGLang",
+        "KEDA / HPA",
+        "Prometheus + Grafana"
+      ],
+      "steps": [
+        "Deploy vLLM with a pinned model",
+        "Load test for TTFT and tokens/s",
+        "Autoscale on queue depth",
+        "Add gateway routing and fallback",
+        "Compute $/1M tokens at 3 loads"
+      ],
+      "stretch": [
+        "Prefix caching",
+        "Multi-LoRA serving",
+        "Disaggregated prefill/decode"
+      ],
+      "done": [
+        "p95 TTFT within target at planned RPS",
+        "Scale-up time measured",
+        "Cost model published"
+      ],
+      "roles": [
+        "ai-infra",
+        "platform"
+      ],
+      "subjects": [
+        "i-engines",
+        "i-batch",
+        "f-k8s",
+        "f-econ"
+      ]
+    },
+    {
+      "id": "p-fde",
+      "emoji": "🚀",
+      "title": "End-to-end FDE engagement (capstone)",
+      "tier": 4,
+      "goal": "Take a real workflow from discovery to a handed-over production pilot.",
+      "stack": [
+        "Everything above, chosen to fit the customer"
+      ],
+      "steps": [
+        "Shadow a workflow and scope one use case with a metric",
+        "Prototype on real-shaped data in days",
+        "Build evals, connectors, tracing and guardrails",
+        "Pass a security review",
+        "Pilot, measure and hand over with runbooks"
+      ],
+      "stretch": [
+        "Reusable accelerator",
+        "Exec ROI readout",
+        "Second-customer reuse"
+      ],
+      "done": [
+        "Baseline vs pilot metric reported",
+        "Customer team operates it without you",
+        "Runbooks, dashboards and eval suite delivered"
+      ],
+      "roles": [
+        "fde",
+        "solutions-architect",
+        "product"
+      ],
+      "subjects": [
+        "a-fde",
+        "a-solarch",
+        "a-product"
+      ]
+    }
+  ],
+  "projectTiers": {
+    "1": "Starter",
+    "2": "Builder",
+    "3": "Production",
+    "4": "Expert"
+  }
 }

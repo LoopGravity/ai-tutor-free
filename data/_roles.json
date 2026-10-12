@@ -45,7 +45,10 @@
       "g-mcp",
       "d-connect",
       "e-prod",
-      "e-cache"
+      "e-cache",
+      "e-docrag",
+      "e-vision",
+      "e-voice"
     ]
   },
   {
@@ -92,7 +95,8 @@
       "t-cloudsec",
       "e-prod",
       "a-solarch",
-      "a-product"
+      "a-product",
+      "e-voice"
     ]
   },
   {
@@ -411,7 +415,8 @@
       "d-products",
       "d-memory",
       "d-fleetdata",
-      "a-data"
+      "a-data",
+      "e-docrag"
     ]
   },
   {

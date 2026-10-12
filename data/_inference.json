@@ -1554,7 +1554,8 @@
             }
           ],
           "conceptIds": [
-            "llm-gateway-routing"
+            "llm-gateway-routing",
+            "model-router"
           ]
         }
       ]
