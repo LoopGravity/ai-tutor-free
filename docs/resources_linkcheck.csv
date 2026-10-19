@@ -7,7 +7,7 @@ https://a2aproject.github.io/A2A/,200,https://a2a-protocol.org/,A2A protocol
 https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/,200,https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/,GitLab: Postmortem of database outage of January 31 (2017)
 https://adr.github.io/,200,https://adr.github.io/,ADR GitHub organization
 https://aigateway.envoyproxy.io/,200,https://theagentrouter.ai/,Envoy AI Gateway
-https://api.sap.com/,200,https://api.sap.com/,SAP Business Accelerator Hub
+https://api.sap.com/,000,"Command '['curl', '-sL', '--max-time', '20', '-A', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36', '-o', '/dev/null', '-w', '%{http_code}|%{url_effective}', 'https://api.sap.com/']' returned non-zero exit status 56.",SAP Business Accelerator Hub
 https://arize.com/docs/phoenix,200,https://arize.com/docs/phoenix,Arize Phoenix docs
 https://artificialintelligenceact.eu/,200,https://artificialintelligenceact.eu/,EU AI Act
 https://artificialintelligenceact.eu/ai-act-explorer/,200,https://artificialintelligenceact.eu/ai-act-explorer/,EU AI Act explorer
@@ -23,26 +23,35 @@ https://arxiv.org/abs/2101.03961,200,https://arxiv.org/abs/2101.03961,Switch Tra
 https://arxiv.org/abs/2104.09864,200,https://arxiv.org/abs/2104.09864,RoPE / RoFormer
 https://arxiv.org/abs/2106.09685,200,https://arxiv.org/abs/2106.09685,LoRA: Low-Rank Adaptation
 https://arxiv.org/abs/2203.02155,200,https://arxiv.org/abs/2203.02155,InstructGPT
+https://arxiv.org/abs/2203.11171,200,https://arxiv.org/abs/2203.11171,"Self-Consistency Improves Chain of Thought Reasoning in Language Models (Wang et al., 2022)"
 https://arxiv.org/abs/2203.15556,200,https://arxiv.org/abs/2203.15556,Chinchilla scaling laws
 https://arxiv.org/abs/2205.14135,200,https://arxiv.org/abs/2205.14135,FlashAttention
 https://arxiv.org/abs/2210.03629,200,https://arxiv.org/abs/2210.03629,ReAct paper (arXiv)
 https://arxiv.org/abs/2210.17323,200,https://arxiv.org/abs/2210.17323,GPTQ
 https://arxiv.org/abs/2211.17192,200,https://arxiv.org/abs/2211.17192,Speculative Decoding (Leviathan et al.)
 https://arxiv.org/abs/2212.09748,200,https://arxiv.org/abs/2212.09748,"Scalable Diffusion Models with Transformers (DiT, arXiv)"
+https://arxiv.org/abs/2303.11366,200,https://arxiv.org/abs/2303.11366,"Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)"
+https://arxiv.org/abs/2303.17651,200,https://arxiv.org/abs/2303.17651,"Self-Refine: Iterative Refinement with Self-Feedback (Madaan et al., 2023)"
 https://arxiv.org/abs/2304.03442,200,https://arxiv.org/abs/2304.03442,Generative Agents paper (arXiv)
+https://arxiv.org/abs/2305.11738,200,https://arxiv.org/abs/2305.11738,"CRITIC: LLMs Can Self-Correct with Tool-Interactive Critiquing (Gou et al., 2023)"
 https://arxiv.org/abs/2305.13245,200,https://arxiv.org/abs/2305.13245,Grouped-Query Attention
 https://arxiv.org/abs/2305.14314,200,https://arxiv.org/abs/2305.14314,QLoRA
+https://arxiv.org/abs/2305.14325,200,https://arxiv.org/abs/2305.14325,"Improving Factuality and Reasoning in Language Models through Multiagent Debate (Du et al., 2023)"
 https://arxiv.org/abs/2305.18290,200,https://arxiv.org/abs/2305.18290,Direct Preference Optimization
 https://arxiv.org/abs/2306.00978,200,https://arxiv.org/abs/2306.00978,AWQ
 https://arxiv.org/abs/2306.05685,200,https://arxiv.org/abs/2306.05685,Judging LLM-as-a-Judge (Zheng et al.)
 https://arxiv.org/abs/2307.08691,200,https://arxiv.org/abs/2307.08691,FlashAttention-2
+https://arxiv.org/abs/2307.13854,200,https://arxiv.org/abs/2307.13854,"WebArena (Zhou et al., 2023)"
 https://arxiv.org/abs/2309.06180,200,https://arxiv.org/abs/2309.06180,PagedAttention / Efficient LLM Serving
+https://arxiv.org/abs/2310.01798,200,https://arxiv.org/abs/2310.01798,"Large Language Models Cannot Self-Correct Reasoning Yet (Huang et al., 2023)"
 https://arxiv.org/abs/2310.06770,200,https://arxiv.org/abs/2310.06770,SWE-bench
 https://arxiv.org/abs/2310.08560,200,https://arxiv.org/abs/2310.08560,MemGPT
+https://arxiv.org/abs/2310.11441,200,https://arxiv.org/abs/2310.11441,"Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V (Yang et al., 2023)"
 https://arxiv.org/abs/2310.11511,200,https://arxiv.org/abs/2310.11511,Self-RAG paper (arXiv)
 https://arxiv.org/abs/2401.09670,200,https://arxiv.org/abs/2401.09670,DistServe Prefill/Decode Disaggregation
 https://arxiv.org/abs/2401.15884,200,https://arxiv.org/abs/2401.15884,Corrective RAG (CRAG) paper (arXiv)
 https://arxiv.org/abs/2402.03300,200,https://arxiv.org/abs/2402.03300,DeepSeekMath / GRPO
+https://arxiv.org/abs/2404.07972,200,https://arxiv.org/abs/2404.07972,"OSWorld benchmark (Xie et al., 2024)"
 https://arxiv.org/abs/2407.01449,200,https://arxiv.org/abs/2407.01449,ColPali paper (arXiv)
 https://arxiv.org/abs/2507.19457,200,https://arxiv.org/abs/2507.19457,GEPA: Reflective prompt evolution (arXiv)
 https://arxiv.org/html/2309.06180,200,https://arxiv.org/html/2309.06180,PagedAttention paper (HTML)
@@ -86,6 +95,7 @@ https://developers.google.com/machine-learning/guides/rules-of-ml,200,https://de
 https://developers.llamaindex.ai/python/framework/,200,https://developers.llamaindex.ai/python/framework/,LlamaIndex
 https://developers.openai.com/api/docs/guides/prompt-engineering,200,https://developers.openai.com/api/docs/guides/prompt-engineering,OpenAI prompt engineering
 https://discord.com/blog/how-discord-stores-billions-of-messages,200,https://discord.com/blog/how-discord-stores-billions-of-messages,Discord: How Discord stores billions of messages
+https://docs.anthropic.com/en/docs/agents-and-tools/computer-use,200,https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool,Anthropic: Computer use tool documentation
 https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching,200,https://platform.claude.com/docs/en/build-with-claude/prompt-caching,Anthropic prompt caching docs
 https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview,200,https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview,Anthropic prompt engineering
 https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html,200,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html,Amazon SQS: dead-letter queues
@@ -152,7 +162,7 @@ https://dropbox.tech/application/our-journey-to-type-checking-4-million-lines-of
 https://dspy.ai/,200,https://dspy.ai/,DSPy
 https://e2b.dev/docs,200,https://docs.e2b.dev/,E2B
 https://eugeneyan.com/writing/llm-evaluators/,200,https://eugeneyan.com/writing/llm-evaluators/,Eugene Yan: Evaluating LLM-evaluators
-https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744,202,https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744,"Digital Omnibus on AI, Regulation (EU) 2026/1744 (EUR-Lex)"
+https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744,200,https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744,"Digital Omnibus on AI, Regulation (EU) 2026/1744 (EUR-Lex)"
 https://experimentguide.com/,200,https://experimentguide.com/,"Trustworthy Online Controlled Experiments (Kohavi, Tang, Xu)"
 https://fairlearn.org/,200,https://fairlearn.org/,Fairlearn
 https://fastapi.tiangolo.com/,200,https://fastapi.tiangolo.com/,FastAPI documentation
@@ -268,6 +278,7 @@ https://platform.openai.com/docs/guides/reasoning,200,https://developers.openai.
 https://platform.openai.com/docs/guides/reinforcement-fine-tuning,200,https://developers.openai.com/api/docs/guides/reinforcement-fine-tuning,OpenAI reinforcement fine-tuning
 https://platform.openai.com/docs/guides/streaming-responses,200,https://developers.openai.com/api/docs/guides/streaming-responses,OpenAI streaming responses guide
 https://platform.openai.com/docs/guides/structured-outputs,200,https://developers.openai.com/api/docs/guides/structured-outputs,OpenAI structured outputs
+https://playwright.dev/python/docs/locators,200,https://playwright.dev/python/docs/locators,Playwright: Locators
 https://prometheus.io/docs/introduction/overview/,200,https://prometheus.io/docs/introduction/overview/,Prometheus
 https://pytorch.org/docs/stable/distributed.elastic.html,200,https://docs.pytorch.org/docs/stable/distributed.elastic.html,PyTorch distributed elastic
 https://redis.io/docs/latest/develop/,200,https://redis.io/docs/latest/develop/,Redis documentation: Develop with Redis
@@ -301,6 +312,7 @@ https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents,200,https
 https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents,200,https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents,Anthropic: Effective context engineering for AI agents
 https://www.anthropic.com/engineering/multi-agent-research-system,200,https://www.anthropic.com/engineering/multi-agent-research-system,Anthropic: How we built our multi-agent research system
 https://www.anthropic.com/engineering/writing-tools-for-agents,200,https://www.anthropic.com/engineering/writing-tools-for-agents,Anthropic: Writing effective tools for agents
+https://www.anthropic.com/news/3-5-models-and-computer-use,200,https://www.anthropic.com/news/3-5-models-and-computer-use,Anthropic: Introducing computer use
 https://www.anthropic.com/news/contextual-retrieval,200,https://www.anthropic.com/engineering/contextual-retrieval,Anthropic: Introducing contextual retrieval
 https://www.brendangregg.com/usemethod.html,200,https://www.brendangregg.com/usemethod.html,Brendan Gregg: The USE Method
 https://www.cisecurity.org/cis-benchmarks,200,https://www.cisecurity.org/cis-benchmarks,CIS Benchmarks

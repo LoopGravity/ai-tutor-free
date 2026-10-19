@@ -709,5 +709,17 @@
     "body": "An integration map makes an AI deployment reviewable. Rows are integrations: system (ServiceNow, Salesforce, SAP, SharePoint), network path (SaaS over TLS, site-to-site VPN, private endpoint, outbound connector), authentication (SSO for users; OAuth client credentials, on-behalf-of or a technical user for services), objects and actions allowed (read incident, write work notes), rate limits, data classification and the owner on the customer side. The diagram shows trust boundaries and where data crosses them, including model providers and logs. Every agent tool maps to exactly one row, and every row is enforced in code and logged.\n\nCommon mistakes: admin integration users, undocumented 'temporary' VPNs, tools that call systems not on the map, and missing rate-limit planning.\n\nMental model: a building's floor plan plus key register. Every door, which key opens it, and who holds the key.",
     "mermaid": "flowchart LR\n  U[\"Users\"] -->|\"SAML / OIDC\"| IDP[\"IdP\"]\n  IDP --> AI[\"AI assistant\"]\n  AI -->|\"TLS, OAuth, scoped\"| SN[\"ServiceNow\"]\n  AI -->|\"TLS, OAuth, scoped\"| SF[\"Salesforce\"]\n  AI -->|\"outbound connector\"| SAP[\"SAP (on-prem)\"]\n  AI -->|\"zero-retention endpoint, EU\"| LLM[\"Model provider\"]\n  AI --> LOG[(\"Audit log, EU\")]",
     "example": "A support assistant's map has 5 rows: ServiceNow (read incident, write 2 fields, about 6,000 calls/day), Salesforce (read Account, about 4,000 of a 100,000-call daily limit), SAP via an outbound connector (read sales orders), the model provider (EU endpoint, zero retention) and the audit log (EU, 1-year retention). The security review found one tool calling a SharePoint search that wasn't on the map. It was blocked until a row with a read-only site scope was added and approved."
+  },
+  {
+    "id": "signal-driven-correction",
+    "title": "Self-correction needs a signal",
+    "summary": "Reflection loops help when the critic has new information (tests, compilers, tools, evidence) and are unreliable without it.",
+    "body": "Self-Refine, Reflexion and CRITIC show gains from iterative revision, with the strongest results when feedback comes from tests or tools. Huang et al. (2023) found that, without external feedback, LLMs struggle to self-correct reasoning and can get worse. The same logic applies to voting: agreement among correlated voters is not evidence. Design loops around real signals, bound them, and escalate.",
+    "example": "A code agent that retries with the failing pytest output in context converges; one that is told only 'check your work' flips correct answers.",
+    "mermaid": "flowchart LR\n  A[\"Attempt\"] --> S{\"New information? (tests, tools, evidence)\"}\n  S -- yes --> R[\"Revise: likely to help\"]\n  S -- no --> N[\"Self-review: unreliable\"]\n  R --> B[\"Bounded retries, then escalate\"]\n  N --> B",
+    "trackHints": [
+      "agentic",
+      "trust"
+    ]
   }
 ]

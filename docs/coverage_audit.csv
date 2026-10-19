@@ -8,8 +8,8 @@ Jailbreaks,job postings 2026,Lakera; Cloudflare AI Red Team; CMU SEI AI Red Team
 OWASP Top 10 for LLMs/agents,job postings 2026,Replit AI Agent Security Architect,owasp,covered,True,6,10,t-threat; a-secarch; sc-sec; t-agentattacks; concept:threat-model; capstone:architect
 MITRE ATLAS,job postings 2026,Replit AI Agent Security Architect,mitre atlas,covered,True,4,6,a-secarch; t-threat; sc-sec; t-agentattacks
 Semantic firewall / runtime guardrails,job postings 2026,Replit; Brookfield Staff Security Engineer,guardrail,covered,True,22,41,a-plat; a-product; a-roi; g-frameworks; a-cards; e-reasoning
-Sandboxing for code-executing agents,job postings 2026,Replit; Mirendil RL Environments,sandbox,covered,True,15,44,t-threat; g-secure; a-plat; e-rlenv; f-secinfra; t-traj
-LLM-as-judge calibration vs human labels,job postings 2026,Distyl AI Engineer Evaluation; Salla Agent Evaluation,calibrat,covered,True,13,41,t-judge; sc-math; sc-eval; i-quant; concept:eval-pipeline; e-eval
+Sandboxing for code-executing agents,job postings 2026,Replit; Mirendil RL Environments,sandbox,covered,True,16,47,t-threat; g-secure; a-plat; e-rlenv; f-secinfra; t-traj
+LLM-as-judge calibration vs human labels,job postings 2026,Distyl AI Engineer Evaluation; Salla Agent Evaluation,calibrat,covered,True,14,43,t-judge; sc-math; sc-eval; i-quant; concept:eval-pipeline; e-eval
 User simulators for agent testing,job postings 2026,Salla Agent Evaluation; Hark RL Environments,user simulator,covered,True,2,6,t-traj; project:p-traj
 Per-PR eval harness / regression in CI,job postings 2026,Salla; Distyl; Apple ML Evaluation Engineer,regression,covered,True,24,43,g-redteam; t-evalfound; sc-eval; b-debug; e-datafly; e-eval
 Groundedness / faithfulness metrics,job postings 2026,Apple ML Evaluation Engineer,grounded|faithful,covered,False,4,5,t-judge; a-sys; e-docrag; g-patterns
@@ -29,16 +29,16 @@ Multi-tenant GPU clusters / neoclouds,job postings 2026,vCluster AI Infrastructu
 Snowflake Cortex / warehouse-native AI,job postings 2026,Accenture Sr. AI & Data Engineer – Snowflake,cortex|snowflake,covered,True,7,19,d-connect; g-frameworks; d-model; a-ref; f-k8s; d-found
 Databricks vector search / Genie,job postings 2026,GM Senior Data Engineer – Agentic AI,databricks|genie,covered,True,4,13,g-frameworks; d-connect; i-gateway; d-found
 Embedding pipelines at scale,job postings 2026,Fil Distinguished Data Engineer,embedding (pipeline|job)|batch embedding|re-embed,covered,True,8,14,d-cdc; a-data; d-unstruct; d-catalog; concept:cdc-freshness; e-vector
-Evaluation datasets as data products,job postings 2026,Fil Distinguished Data Engineer,eval set|eval(uation)? dataset,covered,True,13,21,d-products; a-fde; a-solarch; a-product; d-memory; sc-eval
+Evaluation datasets as data products,job postings 2026,Fil Distinguished Data Engineer,eval set|eval(uation)? dataset,covered,True,14,24,d-products; g-consensus; a-fde; a-solarch; a-product; d-memory
 "Multi-agent orchestration frameworks (CrewAI, AutoGen)",job postings 2026,EXL Agentic AI Data Engineer; Indicium FDE,crewai|autogen,covered,True,1,6,g-frameworks
 Unity Catalog,job postings 2026,Indicium Forward Deployed AI Engineer,unity catalog,covered,True,3,7,d-connect; g-frameworks; d-catalog
 Bedrock AgentCore / managed agent runtimes,job postings 2026,EXL Agentic AI Data Engineer,agentcore|agent engine|agent service,covered,True,3,16,g-frameworks; b-python; t-cloudsec
 Reward hacking prevention,job postings 2026,Mirendil Post-Training RL Environments; Bespoke Labs,reward hack,covered,True,4,12,e-rlenv; e-post; t-agentattacks; concept:rlhf-dpo-grpo
 "RL environments (Gym-style, sandboxes)",job postings 2026,Hark Frontier RL Environments; Bespoke Labs,rl environment|environments? for (agentic )?rl|gym,covered,True,1,4,e-rlenv
 GRPO / PPO / DPO,job postings 2026,Hark Post-training,grpo|ppo|dpo,covered,True,64,163,t-cloudsec; e-post; e-rlenv; i-gateway; g-frameworks; b-apis
-"RL training frameworks (verl, OpenRLHF)",job postings 2026,Preference Model Research Engineer,verl|openrlhf,covered,True,12,22,e-rlenv; i-dist; i-slo; f-cloud; b-python; b-async
+"RL training frameworks (verl, OpenRLHF)",job postings 2026,Preference Model Research Engineer,verl|openrlhf,covered,True,13,23,e-rlenv; i-dist; i-slo; f-cloud; b-python; b-async
 "Prompt/policy optimization (GEPA, DSPy)",job postings 2026,Bespoke Labs RL Environment Research Engineer,gepa|dspy|prompt optimi,covered,True,2,14,e-rlenv; f-linux
-"Computer-use / GUI agents (OSWorld, WebArena)",job postings 2026,Hark Post-training,computer[- ]use|osworld|webarena,covered,True,4,6,e-reasoning; concept:computer-use; e-multimodal-app; g-browser
+"Computer-use / GUI agents (OSWorld, WebArena)",job postings 2026,Hark Post-training,computer[- ]use|osworld|webarena,covered,True,5,9,g-cua; e-reasoning; concept:computer-use; e-multimodal-app; g-browser
 LLM gateway with budgets and failover,job postings 2026,Handshake Senior LLM Platform; Kuok AI Platform Engineer,gateway,covered,True,34,107,i-gateway; a-gateway; g-mcp; t-runbook; a-bb; e-llmops
 Prompt/model version registry,job postings 2026,Kuok AI Platform Engineer; Prairie LLMOps,prompt registry|registry,covered,True,15,30,t-fleet; a-plat; e-llmops; f-mlops; g-mcp; d-connect
 Bedrock Guardrails,job postings 2026,Brookfield Staff Security Engineer,bedrock guardrail|guardrails? (for|in) bedrock|bedrock,covered,True,6,23,g-frameworks; e-reasoning; t-cloudsec; a-bb; f-cloud; t-responsible
@@ -68,18 +68,18 @@ Pretraining data curation and filtering,course syllabus,Stanford CS336,data (cur
 Mixed precision / FP8 training,course syllabus,Stanford CS336,mixed precision|fp8|bf16,covered,True,8,24,i-quant; f-traininfra; i-batch; i-kernel; f-gpu; i-mem
 Instruction tuning / SFT,course syllabus,CS336; HF LLM Course,sft|instruction tun|supervised fine,covered,True,6,16,e-post; e-ft; e-datafly; e-reasoning; f-traininfra; concept:rlhf-dpo-grpo
 RLHF,course syllabus,CS336; CS224N,rlhf,covered,True,4,11,e-post; e-rlenv; concept:rlhf-dpo-grpo; sc-math
-Reasoning models / test-time compute,course syllabus,CS336 2025-26; DeepLearning.AI reasoning short courses,test-time compute|reasoning model|thinking tokens|extended thinking|chain-of-thought,covered,True,2,19,e-reasoning; e-prompt
+Reasoning models / test-time compute,course syllabus,CS336 2025-26; DeepLearning.AI reasoning short courses,test-time compute|reasoning model|thinking tokens|extended thinking|chain-of-thought,covered,True,3,20,e-reasoning; e-prompt; g-consensus
 "Interpretability (probing, SAEs)",course syllabus,CS224N,interpretab|sparse autoencoder|probing,covered,True,2,13,sc-found; concept:attention
-Benchmarks and evaluation methodology,course syllabus,CS224N; CS336,benchmark,covered,True,18,29,a-sys; t-cloudsec; project:p-teardown; a-llm-arch; i-spec; f-econ
+Benchmarks and evaluation methodology,course syllabus,CS224N; CS336,benchmark,covered,True,19,30,a-sys; t-cloudsec; project:p-teardown; a-llm-arch; i-spec; f-econ
 Hugging Face Transformers / Hub,course syllabus,Hugging Face LLM Course,hugging face,covered,False,5,5,a-cards; i-engines; g-frameworks; project:p-lora; project:p-flywheel
 Hugging Face smolagents / agents course,course syllabus,Hugging Face Agents Course,smolagents|hugging face agents,covered,True,1,3,g-frameworks
-Prompt engineering for developers,course syllabus,DeepLearning.AI ChatGPT Prompt Engineering for Developers,prompt engineering|prompting,covered,True,10,14,project:p-lora; e-synth; e-post; sc-nn; a-fde; e-prompt
+Prompt engineering for developers,course syllabus,DeepLearning.AI ChatGPT Prompt Engineering for Developers,prompt engineering|prompting,covered,True,11,17,g-cua; project:p-lora; e-synth; e-post; sc-nn; a-fde
 "Building systems with LLM APIs (chaining, moderation)",course syllabus,DeepLearning.AI Building Systems with the ChatGPT API,moderation,covered,True,2,9,t-responsible; e-reasoning
 Knowledge graphs for RAG,course syllabus,DeepLearning.AI Knowledge Graphs for RAG,knowledge graph|graphrag,covered,True,2,9,e-rag; concept:graphrag
 "Advanced retrieval (reranking, query rewriting, HyDE)",course syllabus,DeepLearning.AI Advanced Retrieval for AI with Chroma,rerank|query rewrit|hyde|query expansion,covered,True,13,25,e-rag; e-docrag; e-tok; e-vector; d-unstruct; concept:rag-pipeline
-"Agentic design patterns (reflection, planning, tool use, multi-agent)",course syllabus,DeepLearning.AI Agentic AI (Andrew Ng),reflection,covered,True,2,11,g-patterns; e-rlenv
-Agent memory,course syllabus,DeepLearning.AI LLMs as Operating Systems: Agent Memory,memory,covered,True,63,209,g-mem; d-memory; t-agentattacks; i-mem; e-vector; i-lora-serve
-MCP course,course syllabus,DeepLearning.AI MCP: Build Rich-Context AI Apps with Anthropic; HF MCP Course,mcp,covered,True,36,116,g-mcp; d-connect; t-agentattacks; f-aisec; project:p-mcp-raw; project:p-mcp-db
+"Agentic design patterns (reflection, planning, tool use, multi-agent)",course syllabus,DeepLearning.AI Agentic AI (Andrew Ng),reflection,covered,True,4,17,g-patterns; g-reflect; e-rlenv; concept:signal-driven-correction
+Agent memory,course syllabus,DeepLearning.AI LLMs as Operating Systems: Agent Memory,memory,covered,True,64,210,g-mem; d-memory; t-agentattacks; i-mem; e-vector; i-lora-serve
+MCP course,course syllabus,DeepLearning.AI MCP: Build Rich-Context AI Apps with Anthropic; HF MCP Course,mcp,covered,True,37,117,g-mcp; d-connect; t-agentattacks; f-aisec; project:p-mcp-raw; project:p-mcp-db
 A2A protocol,course syllabus,DeepLearning.AI A2A short course,a2a,covered,True,7,21,g-a2a; g-frameworks; g-eco; g-multi; t-fleet; concept:a2a
 Evaluating and debugging generative AI,course syllabus,DeepLearning.AI Evaluating and Debugging Generative AI,debug,covered,True,21,36,b-debug; f-interconnect; f-net; g-harness; t-agentops; t-audit
 Quantization fundamentals,course syllabus,DeepLearning.AI Quantization Fundamentals,quantiz,covered,True,16,36,i-quant; e-vector; i-engines; e-edge; concept:quantization; i-mem
@@ -100,21 +100,21 @@ Deep research agents,course syllabus,DeepLearning.AI building deep research agen
 Responses API / stateful conversations,vendor docs,OpenAI API docs,responses api|conversation state,covered,True,4,8,e-reasoning; a-scale; e-api; capstone:backend
 Prompt caching,vendor docs,"OpenAI, Anthropic, Gemini docs",prompt caching|prefix cach|context caching,covered,True,15,27,i-batch; e-reasoning; b-async; a-cost; e-tok; a-ref
 Batch APIs,vendor docs,OpenAI Batch; Anthropic Message Batches; Bedrock batch inference,batch api|batch inference|batch job,covered,True,6,13,e-reasoning; a-ref; a-cost; i-slo; f-gpushare; d-found
-Structured outputs / JSON schema,vendor docs,OpenAI structured outputs,structured output|json schema,covered,True,14,22,e-prompt; e-vision; i-struct; project:p-receipts; sc-llm; b-python
+Structured outputs / JSON schema,vendor docs,OpenAI structured outputs,structured output|json schema,covered,True,15,23,e-prompt; e-vision; i-struct; project:p-receipts; sc-llm; b-python
 Embeddings APIs,vendor docs,"OpenAI, Gemini, Bedrock",embedding,covered,True,42,121,a-data; e-tok; b-async; e-docrag; d-unstruct; d-fleetdata
-Vision input,vendor docs,"OpenAI, Anthropic, Gemini",vision,covered,True,18,28,b-auth; sc-long; e-vision; i-coldstart; d-unstruct; concept:cold-start
+Vision input,vendor docs,"OpenAI, Anthropic, Gemini",vision,covered,True,20,35,g-cua; b-auth; sc-long; e-vision; i-coldstart; d-unstruct
 Realtime / Live API,vendor docs,OpenAI Realtime; Gemini Live API,realtime|live api,covered,True,5,9,e-voice; a-cost; a-ref; a-sov; project:p-voice
 Fine-tuning APIs / reinforcement fine-tuning,vendor docs,OpenAI fine-tuning & RFT,reinforcement fine-tuning|fine-tuning api|rft,covered,True,1,5,e-reasoning
 Moderation / content safety APIs,vendor docs,OpenAI Moderation; Azure AI Content Safety,moderation|content safety,covered,True,4,22,t-responsible; e-reasoning; e-genmedia; t-cloudsec
 Prompt Shields / jailbreak detection,vendor docs,Azure AI Content Safety Prompt Shields,prompt shield|prompt guard|injection classifier|classifier,covered,True,17,27,t-judge; t-threat; project:p-guardrails; e-genmedia; g-secure; t-cloudsec
-"Agents SDK (handoffs, guardrails, tracing)",vendor docs,OpenAI Agents SDK,agents sdk|handoff,covered,True,7,13,g-frameworks; a-product; g-a2a; g-multi; a-org; i-pd
-"Built-in tools (web search, file search, code interpreter)",vendor docs,OpenAI built-in tools; Anthropic web search,web search|file search|code interpreter,covered,True,6,18,e-reasoning; g-patterns; e-rag; concept:agentic-rag-loop; project:p-research-email; project:p-agentic-rag
+"Agents SDK (handoffs, guardrails, tracing)",vendor docs,OpenAI Agents SDK,agents sdk|handoff,covered,True,8,15,g-frameworks; a-product; g-a2a; g-multi; g-consensus; a-org
+"Built-in tools (web search, file search, code interpreter)",vendor docs,OpenAI built-in tools; Anthropic web search,web search|file search|code interpreter,covered,True,7,19,e-reasoning; g-patterns; e-rag; g-reflect; concept:agentic-rag-loop; project:p-research-email
 Extended thinking / reasoning effort,vendor docs,"Anthropic, OpenAI reasoning docs",extended thinking|reasoning effort|thinking budget,covered,True,1,9,e-reasoning
 Context window management / compaction,vendor docs,Anthropic context management; Agent SDK,compaction|context management|context engineering,covered,True,10,30,e-prompt; g-harness; g-harness-intro; concept:context-eng; e-tok; g-frameworks
 Citations API / grounded answers,vendor docs,Anthropic Citations,citation,covered,True,15,31,g-patterns; a-ref; e-prompt; e-rag; e-docrag; d-unstruct
 Agent Skills,vendor docs,Anthropic Agent Skills,agent skills|\bskills\b,covered,True,10,16,a-org; g-mem; e-ft; concept:a2a; b-cli; b-postgres
 Claude Agent SDK,vendor docs,Anthropic Claude Agent SDK,agent sdk,covered,True,2,6,g-frameworks; b-python
-Grounding with Google Search,vendor docs,Gemini API grounding,grounding,covered,True,2,7,g-browser; e-rag
+Grounding with Google Search,vendor docs,Gemini API grounding,grounding,covered,True,3,20,g-cua; g-browser; e-rag
 Long context (1M tokens),vendor docs,Gemini long context,long context|long-context,covered,True,3,8,sc-long; concept:rope-long-context; concept:context-budget
 Google ADK (Agent Development Kit),vendor docs,Google ADK docs,\badk\b|agent development kit,covered,True,1,6,g-frameworks
 Vertex AI Agent Engine,vendor docs,Vertex AI Agent Engine,agent engine,covered,True,1,4,g-frameworks
@@ -122,26 +122,26 @@ Bedrock Knowledge Bases,vendor docs,AWS Bedrock Knowledge Bases,knowledge base,c
 Bedrock Agents / AgentCore,vendor docs,AWS Bedrock AgentCore,agentcore|bedrock agents,covered,True,1,8,g-frameworks
 Bedrock model evaluation,vendor docs,AWS Bedrock evaluations,model evaluation,covered,True,1,3,e-reasoning
 Provisioned throughput / reserved capacity,vendor docs,Bedrock provisioned throughput; Azure PTU,provisioned throughput|reserved capacity|ptu,covered,True,28,41,e-datafly; d-cdc; d-memory; b-debug; a-product; e-rlenv
-Intelligent prompt routing / model router,vendor docs,Bedrock Intelligent Prompt Routing; Azure Foundry model router,model router|prompt routing|routing,covered,True,35,74,i-gateway; concept:llm-gateway-routing; a-bb; e-multi; g-patterns; project:p-router
+Intelligent prompt routing / model router,vendor docs,Bedrock Intelligent Prompt Routing; Azure Foundry model router,model router|prompt routing|routing,covered,True,36,77,i-gateway; concept:llm-gateway-routing; a-bb; e-multi; g-patterns; project:p-router
 Azure AI Foundry Agent Service,vendor docs,Azure AI Foundry docs,foundry,covered,True,5,14,g-frameworks; a-bb; e-reasoning; t-cloudsec; f-cloud
 Azure AI evaluation SDK / tracing,vendor docs,Azure AI Foundry evaluation & tracing,tracing,covered,True,12,27,g-frameworks; t-agentops; e-llmops; a-plat; a-ref; a-fde
 Mosaic AI Agent Framework / Agent Evaluation,vendor docs,Databricks Mosaic AI docs,mosaic,covered,True,1,3,g-frameworks
 Databricks AI Gateway,vendor docs,Databricks AI Gateway,ai gateway,covered,True,2,4,i-gateway; a-bb
 LangGraph state graphs and checkpointing,vendor docs,LangGraph docs,langgraph,covered,True,5,10,g-frameworks; t-agentops; t-durable; project:p-research-email; project:p-agentic-rag
-Human-in-the-loop interrupts,vendor docs,LangGraph interrupts,human-in-the-loop|interrupt|approval,covered,True,45,101,g-frameworks; f-aisec; g-secure; sc-sec; a-secarch; t-agentattacks
+Human-in-the-loop interrupts,vendor docs,LangGraph interrupts,human-in-the-loop|interrupt|approval,covered,True,46,106,g-frameworks; f-aisec; g-secure; g-cua; sc-sec; a-secarch
 LangSmith tracing and evals,vendor docs,LangSmith docs,langsmith,covered,True,2,6,t-agentops; g-frameworks
 Streaming responses,vendor docs,OpenAI/Anthropic/LangGraph streaming,stream,covered,True,35,100,d-cdc; e-voice; e-prod; g-mcp; e-api; i-coldstart
 LlamaIndex workflows and query engines,vendor docs,LlamaIndex docs,llamaindex,covered,True,1,3,g-frameworks
 LlamaParse document parsing,vendor docs,LlamaIndex LlamaParse,llamaparse,covered,True,2,3,e-docrag; project:p-docrag
 Text-to-SQL agents,vendor docs,LlamaIndex/LangChain SQL agents; Databricks Genie,text-to-sql,covered,True,3,6,d-connect; d-model; g-frameworks
 Rate limits and quotas,vendor docs,All vendor API docs,rate limit|quota,covered,True,30,76,f-cloud; b-resilience; f-gpushare; a-scale; t-durable; f-finops
-Data residency / regional endpoints,vendor docs,Azure OpenAI; Bedrock; Vertex,residency|region,covered,True,29,68,a-pilot; a-privacy; a-scale; e-docrag; a-ref; a-bb
+Data residency / regional endpoints,vendor docs,Azure OpenAI; Bedrock; Vertex,residency|region,covered,True,30,69,a-pilot; a-privacy; a-scale; e-docrag; a-ref; a-bb
 Vector databases,roadmap repo,roadmap.sh AI Engineer,vector (db|database|store),covered,True,16,24,t-cloudsec; e-vector; g-mem; d-found; d-products; b-postgres
 Hybrid search (BM25 + vectors),roadmap repo,roadmap.sh AI Engineer,bm25|hybrid,covered,True,17,43,e-rag; a-bb; e-edge; e-vector; e-docrag; i-hw
 Chunking strategies,roadmap repo,roadmap.sh AI Engineer,chunk,covered,True,31,107,e-rag; d-unstruct; a-data; e-docrag; concept:permission-aware-rag; d-perm
 "Open-weight models (Llama, Qwen, Mistral)",roadmap repo,roadmap.sh AI Engineer,llama|qwen|mistral|open-weight,covered,True,18,40,i-engines; e-docrag; a-llm-arch; e-edge; g-frameworks; project:p-docrag
 "Running models locally (Ollama, llama.cpp)",roadmap repo,roadmap.sh AI Engineer; ai-engineering-hub,ollama|llama\.cpp|gguf,covered,True,4,20,i-engines; e-edge; i-quant; concept:quantization
-Hallucination detection and mitigation,roadmap repo,Chip Huyen AI Engineering; roadmap.sh,hallucinat,covered,False,5,5,sc-eval; a-gov; e-vision; t-evalfound; project:p-research-email
+Hallucination detection and mitigation,roadmap repo,Chip Huyen AI Engineering; roadmap.sh,hallucinat,covered,False,7,8,g-consensus; sc-eval; a-gov; e-vision; g-reflect; t-evalfound
 Synthetic data generation,roadmap repo,Chip Huyen AI Engineering,synthetic,covered,True,10,23,e-synth; e-ft; e-genmedia; t-evalfound; t-responsible; t-reg
 Model selection and benchmarks,roadmap repo,Chip Huyen AI Engineering,model selection|choose (a|the) model,covered,True,3,5,t-evalfound; a-llm-arch; a-data
 Inference optimization (speculative decoding),roadmap repo,Chip Huyen AI Engineering,speculative,covered,True,6,8,i-spec; sc-math; i-engines; i-struct; concept:speculative; capstone:inference
@@ -157,13 +157,13 @@ Text-to-speech,roadmap repo,roadmap.sh AI Engineer,text-to-speech|\btts\b,covere
 Image generation / diffusion models,roadmap repo,roadmap.sh AI Engineer,diffusion|image generation,covered,True,2,15,e-genmedia; i-spec
 Responsible AI / ethics,roadmap repo,roadmap.sh AI Engineer,responsible ai|ethic,covered,True,1,4,t-responsible
 Privacy and PII,roadmap repo,roadmap.sh AI Engineer,pii|privacy,covered,True,27,60,a-privacy; e-edge; t-audit; a-data; e-datafly; g-mem
-Cost optimization,roadmap repo,roadmap.sh AI Engineer,cost,covered,True,129,386,a-solarch; t-agentops; a-cost; a-roi; d-fleetdata; t-traj
+Cost optimization,roadmap repo,roadmap.sh AI Engineer,cost,covered,True,132,394,a-solarch; t-agentops; a-cost; a-roi; d-fleetdata; t-traj
 Agent frameworks comparison,roadmap repo,ai-engineering-hub; roadmap.sh AI Agents,framework,covered,True,17,42,g-frameworks; t-reg; e-rlenv; e-llmops; t-cloudsec; a-sys
-Browser agents,roadmap repo,roadmap.sh AI Agents,browser,covered,True,10,20,g-browser; g-secure; t-threat; concept:computer-use; sc-sec; b-python
+Browser agents,roadmap repo,roadmap.sh AI Agents,browser,covered,True,11,25,g-browser; g-cua; g-secure; t-threat; concept:computer-use; sc-sec
 Agent evaluation,roadmap repo,roadmap.sh AI Agents,agent eval|trajector,covered,True,15,38,t-traj; e-rlenv; g-mem; g-eval; g-frameworks; t-fleet
 "Planning (ReAct, plan-and-execute)",roadmap repo,roadmap.sh AI Agents,react|plan-and-execute|planner,covered,True,11,18,g-patterns; b-postgres; b-webhooks; b-apidesign; i-pd; i-coldstart
 Edge / on-device AI,roadmap repo,ai-engineering-hub,on-device|edge,covered,True,24,52,e-edge; a-llm-arch; e-rag; g-frameworks; t-evalfound; b-python
-Data labeling / annotation,roadmap repo,Chip Huyen AI Engineering,label,covered,True,24,41,t-judge; sc-eval; f-gpushare; d-perm; e-synth; e-datafly
+Data labeling / annotation,roadmap repo,Chip Huyen AI Engineering,label,covered,True,27,48,t-judge; sc-eval; f-gpushare; g-consensus; d-perm; e-synth
 Drift monitoring,roadmap repo,Chip Huyen AI Engineering; Full Stack LLM Bootcamp,drift,covered,True,23,44,a-mlsys; t-judge; sc-eval; e-tok; e-prod; d-quality
 A/B testing AI features,roadmap repo,Chip Huyen AI Engineering,a/b,covered,True,9,17,a-product; e-multi; sc-eval; a-roi; i-quant; g-tools
 Context assembly / token budgeting,practitioner roadmap,"Suraj Sharma, 6 months to become an AI Engineer in the Agentic Era (LinkedIn, 2026)",token budget|context assembly,covered,True,5,6,e-tok; e-reasoning; e-docrag; concept:context-budget; project:p-context
@@ -179,7 +179,7 @@ Graceful degradation fallback chains,practitioner roadmap,"Suraj Sharma, 6 month
 Cost kill switches,practitioner roadmap,"Suraj Sharma, 6 months to become an AI Engineer in the Agentic Era (LinkedIn, 2026)",kill switch,covered,True,13,31,t-runbook; g-org; e-prod; e-llmops; g-mental; t-threat
 DPO feedback flywheel end to end,practitioner roadmap,"Suraj Sharma, 6 months to become an AI Engineer in the Agentic Era (LinkedIn, 2026)",preference flywheel|dpo feedback flywheel|preference pairs,covered,True,2,10,e-datafly; project:p-flywheel
 ADRs and public teardowns,practitioner roadmap,"Suraj Sharma, 6 months to become an AI Engineer in the Agentic Era (LinkedIn, 2026)",architecture decision record|\badrs?\b|teardown,covered,True,4,24,a-sys; project:p-teardown; a-solarch; capstone:architect
-Three-tier memory with scoring/eviction,practitioner roadmap,"Suraj Sharma, 6 months to become an AI Engineer in the Agentic Era (LinkedIn, 2026)",episodic|eviction,covered,True,5,17,g-mem; i-batch; d-memory; project:p-memory; capstone:agentic
+Three-tier memory with scoring/eviction,practitioner roadmap,"Suraj Sharma, 6 months to become an AI Engineer in the Agentic Era (LinkedIn, 2026)",episodic|eviction,covered,True,6,18,g-mem; i-batch; d-memory; project:p-memory; g-reflect; capstone:agentic
 Durable orchestration with HITL waits,practitioner roadmap,"Suraj Sharma, 6 months to become an AI Engineer in the Agentic Era (LinkedIn, 2026)",temporal|checkpoint,covered,True,26,59,f-traininfra; g-frameworks; i-coldstart; e-ft; f-store; f-failops
 System-1 vs System-2 routing / cascades,practitioner roadmap,"Suraj Sharma, 6 months to become an AI Engineer in the Agentic Era (LinkedIn, 2026)",cascade|confidence scor,covered,True,9,22,e-voice; e-multi; e-vision; concept:model-router; e-prod; g-a2a
 Trajectory evals as CI gates / shadow routing,practitioner roadmap,"Suraj Sharma, 6 months to become an AI Engineer in the Agentic Era (LinkedIn, 2026)",trajectory|shadow,covered,True,21,45,t-traj; g-eval; a-mlsys; a-plat; e-datafly; f-mlops
@@ -216,5 +216,15 @@ VPN / on-prem connectivity,practitioner roadmap,"Dhanush N, 'Forward Deployed En
 Change management and adoption,practitioner roadmap,"Dhanush N, 'Forward Deployed Engineer: The Ultimate Roadmap'",change management|adoption|adkar,covered,True,5,21,a-adoption; a-fde; a-product; a-plat; e-llmops
 Stakeholder communication,practitioner roadmap,"Dhanush N, 'Forward Deployed Engineer: The Ultimate Roadmap'",stakeholder,covered,True,3,9,a-adoption; a-discovery; g-org
 Business impact / ROI baseline,practitioner roadmap,"Dhanush N, 'Forward Deployed Engineer: The Ultimate Roadmap'",\broi\b|baseline|payback,covered,True,17,49,a-roi; a-discovery; capstone:backend; a-fde; e-llmops; project:p-fde
-Evals for FDE deliverables,practitioner roadmap,"Dhanush N, 'Forward Deployed Engineer: The Ultimate Roadmap'",\bevals?\b,covered,True,101,307,e-llmops; e-eval; a-solarch; a-product; e-datafly; f-mlops
+Evals for FDE deliverables,practitioner roadmap,"Dhanush N, 'Forward Deployed Engineer: The Ultimate Roadmap'",\bevals?\b,covered,True,102,310,e-llmops; e-eval; a-solarch; a-product; e-datafly; f-mlops
 Real-world FDE capstone project,practitioner roadmap,"Dhanush N, 'Forward Deployed Engineer: The Ultimate Roadmap'",capstone,covered,True,2,2,project:p-fde; capstone:backend
+Computer-use / GUI agents,practitioner roadmap,"Suraj Sharma, '12 stages of AI agent engineering' (X post, https://x.com/suraj_sharma14/status/2111789399176335412)",computer[- ]use|gui agent,covered,True,5,10,g-cua; e-reasoning; concept:computer-use; e-multimodal-app; g-browser
+Set-of-Mark visual grounding,practitioner roadmap,"Suraj Sharma, '12 stages of AI agent engineering' (X post, https://x.com/suraj_sharma14/status/2111789399176335412)",set-of-mark,covered,True,1,7,g-cua
+Screenshot diffing / action verification,practitioner roadmap,"Suraj Sharma, '12 stages of AI agent engineering' (X post, https://x.com/suraj_sharma14/status/2111789399176335412)",screenshot diff,covered,True,1,3,g-cua
+API-to-browser fallback routing,practitioner roadmap,"Suraj Sharma, '12 stages of AI agent engineering' (X post, https://x.com/suraj_sharma14/status/2111789399176335412)",fallback routing|api-first,covered,True,1,6,g-cua
+Reflection / self-correction loops,practitioner roadmap,"Suraj Sharma, '12 stages of AI agent engineering' (X post, https://x.com/suraj_sharma14/status/2111789399176335412)",reflexion|self-refine|self-correct,covered,True,6,23,g-reflect; concept:signal-driven-correction; e-rag; e-tools; concept:agentic-rag-loop; project:p-agentic-rag
+Bounded retries with escalation,practitioner roadmap,"Suraj Sharma, '12 stages of AI agent engineering' (X post, https://x.com/suraj_sharma14/status/2111789399176335412)",bounded retr|escalat,covered,True,25,44,g-reflect; concept:model-router; a-product; t-agentops; e-agents; e-multi
+Self-consistency voting,practitioner roadmap,"Suraj Sharma, '12 stages of AI agent engineering' (X post, https://x.com/suraj_sharma14/status/2111789399176335412)",self-consistency,covered,True,2,8,g-consensus; e-prompt
+Multi-agent debate,practitioner roadmap,"Suraj Sharma, '12 stages of AI agent engineering' (X post, https://x.com/suraj_sharma14/status/2111789399176335412)",multi-?agent debate,covered,True,2,4,g-consensus; g-patterns
+Judge aggregation / weighted voting,practitioner roadmap,"Suraj Sharma, '12 stages of AI agent engineering' (X post, https://x.com/suraj_sharma14/status/2111789399176335412)",weighted vot|judge aggregation,covered,True,1,7,g-consensus
+Typed state handoffs between agents,practitioner roadmap,"Suraj Sharma, '12 stages of AI agent engineering' (X post, https://x.com/suraj_sharma14/status/2111789399176335412)",typed (state )?handoff,covered,True,1,2,g-consensus
