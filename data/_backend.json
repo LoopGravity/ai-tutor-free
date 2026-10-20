@@ -195,7 +195,7 @@
           "resources": [
             {
               "title": "Python wiki: TimeComplexity",
-              "url": "https://wiki.python.org/moin/TimeComplexity",
+              "url": "https://wiki.python.org/python/language/TimeComplexity.html",
               "kind": "reference",
               "level": "reference",
               "why": "Archived python.org page listing the big-O cost of operations on list, deque, set and dict in CPython. Keep it open when choosing containers."

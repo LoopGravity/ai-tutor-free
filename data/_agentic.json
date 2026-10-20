@@ -1544,6 +1544,13 @@
               "kind": "docs",
               "level": "intermediate",
               "why": "Hugging Face smolagents: minimal agents that write Python code as actions (CodeAgent), with sandboxed executors and Hub tools."
+            },
+            {
+              "title": "Hugging Face AI Agents Course (free)",
+              "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+              "kind": "course",
+              "level": "intro",
+              "why": "Free certified course on agent fundamentals, tools and frameworks (smolagents, LlamaIndex, LangGraph), ending with an agent you evaluate on a benchmark."
             }
           ],
           "project": "Build one support agent (two tools, one MCP server, human approval for refunds) in three stacks: plain Python, LangGraph, and one of OpenAI Agents SDK / Claude Agent SDK / Google ADK. Deploy one version on a managed platform (Bedrock AgentCore, Vertex AI Agent Engine or Azure AI Foundry Agent Service). Compare lines of code, tracing, state persistence, identity integration and eval results.",

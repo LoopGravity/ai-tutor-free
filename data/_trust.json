@@ -1899,6 +1899,13 @@
               "kind": "paper",
               "level": "intermediate",
               "why": "Model Cards paper (Mitchell et al.): a standard short document reporting intended use, evaluation across groups and limitations."
+            },
+            {
+              "title": "AI Alignment Forum",
+              "url": "https://www.alignmentforum.org/",
+              "kind": "community",
+              "level": "advanced",
+              "why": "Research forum (not a course) where alignment researchers post and debate work on interpretability, evaluations, deception and oversight; read for depth, not basics."
             }
           ],
           "project": "For a resume-screening assistant, build a fairness eval with synthetic resumes varied only by name and gender cues, measure selection-rate differences, and mitigate. Add content safety filtering with a moderation API, tune thresholds on 100 labeled examples, and write a transparency note and model card.",

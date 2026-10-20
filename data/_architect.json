@@ -3953,6 +3953,20 @@
               "kind": "standard",
               "level": "intermediate",
               "why": "NIST's AI Risk Management Framework hub: the Govern/Map/Measure/Manage core, the playbook, translations and the Generative AI profile."
+            },
+            {
+              "title": "AI For Everyone (DeepLearning.AI, free to audit)",
+              "url": "https://www.coursera.org/learn/ai-for-everyone",
+              "kind": "course",
+              "level": "intro",
+              "why": "Andrew Ng's non-technical course on what AI can do, how to pick feasible projects, and how to build an AI strategy and team; ideal for leaders."
+            },
+            {
+              "title": "Elements of AI (University of Helsinki, free)",
+              "url": "https://www.elementsofai.com/",
+              "kind": "course",
+              "level": "intro",
+              "why": "Free course for non-specialists on AI basics and societal impact; a common way organisations build baseline AI literacy across staff."
             }
           ],
           "project": "Propose CoE plus federated squads for a 2,000-person company adopting agents.",

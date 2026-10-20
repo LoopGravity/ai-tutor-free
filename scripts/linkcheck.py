@@ -12,6 +12,8 @@ for t in cur["tracks"]:
         for s in l["subjects"]:
             for r in s["resources"]:
                 urls[r["url"]] = r["title"]
+for f in cur.get("freeCourses", []):   # v12: free-course catalogue
+    urls.setdefault(f["url"], f["title"])
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 def _curl(url, head):
     args=["curl","-sL","--max-time","20","-A",UA,"-o","/dev/null","-w","%{http_code}|%{url_effective}"]

@@ -183,3 +183,6 @@ ITEMS+= [(t,rx,"practitioner roadmap",_SRC10) for t,rx in _A10]
 _s.path.insert(0,str(_P(__file__).resolve().parents[1]/"v11"))
 from agentic11 import AUDIT as _A11, SRC as _SRC11
 ITEMS+= [(t,rx,"practitioner roadmap",_SRC11) for t,rx in _A11]
+_s.path.insert(0,str(_P(__file__).resolve().parents[1]/"v12"))
+from extras12 import AUDIT as _A12, SRC as _SRC12
+ITEMS+= [(t,rx,"practitioner roadmap",_SRC12) for t,rx in _A12]

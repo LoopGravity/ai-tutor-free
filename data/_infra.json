@@ -1996,6 +1996,27 @@
               "kind": "framework",
               "level": "intro",
               "why": "FinOps Foundation: framework, personas and maturity model for cloud financial management (inform, optimize, operate). The base vocabulary for AI cost work."
+            },
+            {
+              "title": "AWS Training: AI learning resources",
+              "url": "https://aws.amazon.com/training/learn-about/ai/",
+              "kind": "course",
+              "level": "intro",
+              "why": "AWS's AI and ML learning hub with free digital courses and learning plans on Skill Builder covering Bedrock, SageMaker and generative AI foundations."
+            },
+            {
+              "title": "Microsoft Learn: Get started with AI applications and agents on Azure",
+              "url": "https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/",
+              "kind": "course",
+              "level": "intro",
+              "why": "Free seven-module Microsoft Learn path on generative AI and agents, text, speech, vision, extraction and retrieval in Microsoft Foundry."
+            },
+            {
+              "title": "Google Skills: learning paths",
+              "url": "https://www.skills.google/paths",
+              "kind": "course",
+              "level": "intro",
+              "why": "Google Cloud's training catalogue (formerly Cloud Skills Boost) with generative AI and ML engineer learning paths and hands-on labs."
             }
           ],
           "project": "Private inference endpoint with VPC, logging, quota alerts.",

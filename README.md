@@ -1,14 +1,14 @@
-# Sapient Edge — AI Learning Atlas (v10)
+# Sapient Edge — AI Learning Atlas (v12)
 
-**A free, offline "Khan Academy for AI engineering", centered on agentic AI.** 129 full lessons, each with an intuition, a step-by-step walkthrough, a diagram, a worked example, runnable code (or a note that it is conceptual), common mistakes, a real sourced case study where one exists (otherwise a labelled illustrative scenario), key takeaways, a quiz with explanations, and annotated resources. There are 11 interactive explainers. Mastery levels go Familiar → Proficient → Mastered.
+**A free, offline "Khan Academy for AI engineering", centered on agentic AI.** 156 full lessons, each with an intuition, a step-by-step walkthrough, a diagram, a worked example, runnable code (or a note that it is conceptual), common mistakes, a real sourced case study where one exists (otherwise a labelled illustrative scenario), key takeaways, a quiz with explanations, and annotated resources. There are 11 interactive explainers. Mastery levels go Familiar → Proficient → Mastered.
 
-**0→100 expert learning paths for 13 enterprise agentic-AI roles**, organized as 7 tracks plus a Shared Core.
+**0→100 expert learning paths for 13 enterprise agentic-AI roles**, organized as 9 tracks plus a Shared Core.
 
 **Roles (new in v4).** The 8 core roles are AI Engineer · Forward Deployed Engineer · Agent Ops Engineer · AI Security Engineer · AI Infrastructure Engineer · Cloud Security Engineer (AI) · AI Governance Engineer · AI Evals Engineer. The other 5 are roles most lists miss: **AI-Ready Data Engineer** · ML / Post-training Engineer · AI Platform / LLMOps Engineer · AI Solutions Architect · AI Product Engineer / Manager.
 
-**Tracks:** AI Architect · AI Engineer · AI Inference Engineer · AI Infrastructure · Agentic AI · **AI-Ready Data Engineering** (new) · **AgentOps, Evals, Security & Governance** (new).
+**Tracks:** AI Architect · AI Engineer · AI Inference Engineer · AI Infrastructure · Agentic AI · **AI-Ready Data Engineering** (new) · **AgentOps, Evals, Security & Governance** · **Backend & Software Foundations** (v10) · **ML & Deep Learning Foundations** (v12).
 
-Everything is centered on agentic AI and on the data engineering agents depend on. It's an atlas, not a link dump. Every subject and every topic has an original explainer. There are 57 concept cards with diagrams and worked examples (the math is checked), plus quizzes, hands-on labs, capstones, learning paths (including a **Universal Agentic Path** that covers all 13 roles in order) and a glossary. Current as of October 2026.
+Everything is centered on agentic AI and on the data engineering agents depend on. It's an atlas, not a link dump. Every subject and every topic has an original explainer. There are 62 concept cards with diagrams and worked examples (the math is checked), plus quizzes, hands-on labs, capstones, learning paths (including a **Universal Agentic Path** that covers all 13 roles in order) a glossary and a catalogue of 30 verified free courses. Current as of October 2026.
 
 ![Home course map](docs/screenshots/16-desktop-home.png)
 
@@ -16,29 +16,57 @@ Everything is centered on agentic AI and on the data engineering agents depend o
 
 ## At a glance
 
-| | v3 | v7 | v8 | v9 | v10 |
-|---|---|---|---|---|---|
-| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** |
-| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** |
-| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 |
-| Subtopic explanations | – | 0 | **782** | 782 | **918** |
-| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) |
-| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** |
-| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) |
-| Lessons with code (v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** |
-| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** |
-| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 |
-| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** |
-| Subjects | 91 | **129** | 129 | 129 | **146** |
-| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** |
-| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** |
-| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** |
-| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** |
-| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** |
-| Capstone projects | 6 | **8** | 8 | 8 | **9** |
-| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 |
-| Learning paths | 5 | **7** | 7 | 7 | **8** |
-| Glossary terms | 104 | **143** | 143 | 143 | **159** |
+| | v3 | v7 | v8 | v9 | v10 | v12 |
+|---|---|---|---|---|---|---|
+| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** | **156** |
+| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** | **156** |
+| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 | 11 |
+| Subtopic explanations | – | 0 | **782** | 782 | **918** | **1,054** |
+| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) | **426** unique (685 entries) |
+| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** | **217,073** |
+| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) | **62** (47 sources) |
+| Lessons with code (v12: Python 119, YAML 13, bash 6, SQL 2, Rego 1; v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** | **141** |
+| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** | 15 |
+| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 | 13 |
+| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** | **9** |
+| Subjects | 91 | **129** | 129 | 129 | **146** | **156** |
+| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** | **396** |
+| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** | **1,916** |
+| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** | **503** |
+| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** | **426** (430 incl. free courses) |
+| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** | **62** |
+| Capstone projects | 6 | **8** | 8 | 8 | **9** | **10** |
+| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 | 28 |
+| Learning paths | 5 | **7** | 7 | 7 | **8** | **9** |
+| Glossary terms | 104 | **143** | 143 | 143 | **159** | **199** |
+
+## What's new in v12: ML & Deep Learning Foundations, an AI Engineer roadmap path and free courses
+
+Source: Dhanush N, "AI Engineer: The Ultimate Learning Roadmap" (X post). Every one of its 13 sections is mapped in `docs/coverage_audit.csv` (65 rows, all "covered").
+
+- **New track: ML & Deep Learning Foundations** (`#/track/ml`). It has 7 lessons at the full lesson bar, and every snippet runs under numpy / pandas / scikit-learn / PyTorch / FastAPI:
+  1. Math for ML (vectors, gradients, gradient descent, Adam)
+  2. Data wrangling and leakage
+  3. Classical ML with scikit-learn
+  4. Evaluating models (precision/recall, PR-AUC, calibration)
+  5. PyTorch training loops
+  6. A transformer from scratch (attention widget)
+  7. Shipping an AI service (FastAPI, Pydantic, tests, drift/PSI)
+- **Sourced case studies** for these lessons:
+  - Kapoor & Narayanan on leakage (arXiv 2207.07048)
+  - Uber Michelangelo
+  - The Epic Sepsis Model external validation (JAMA Intern Med 2021, PubMed 34152373)
+  - nanoGPT
+  - Booking.com's "150 successful ML models" (KDD 2019)
+- **New path:** "AI Engineer (Dhanush N roadmap)", untimed. The ML lessons are also on the Universal Agentic Path, after the backend foundations.
+- **New content:** an ML capstone ("Churn Model to Monitored Production Service"), 2 new concept cards (precision-recall trade-off, bias-variance) and 31 new glossary terms. The AI Engineer, ML/Post-training and Data Engineer roles now include the new lessons.
+- **Free courses** (`#/free`): 30 free courses and docs from a "LEARN AI FOR FREE" list. Each was checked live, uses its canonical URL, is deduplicated, and is paired with lessons. 14 of them were also added as annotated resources on existing lessons. buildwithai.com was dropped because it returns 404.
+- **Fixes:**
+  - Glossary entries added in v10/v11 used a `definition` key and rendered as "undefined". They are now normalised to `def`.
+  - The v11 agent lessons on the universal path now sit next to agent frameworks rather than after the capstones.
+  - Two moved links were updated: Python wiki TimeComplexity and Stanford CS336.
+
+Build: `python3 scripts/build_v12.py` (applies on top of the committed v11 data and is idempotent).
 
 ## What's new in v10: backend foundations and FDE engagement craft
 
@@ -166,11 +194,11 @@ Progress, XP, rank and streaks are saved in your browser (`localStorage`). Use *
 
 ## Link check
 
-All 349 unique resource URLs were re-checked on 2026-10-14 for v10, and 346 passed the automated check. None of the 3 exceptions is a dead link:
+All 430 unique URLs (lesson resources plus the free-course catalogue) were re-checked on 2026-10-20 for v12, and 427 passed the automated curl check. None of the 3 exceptions is a dead link:
 
 - ISO/IEC 42001 (iso.org) returns 403 to scripted clients.
-- openai.com/index/morgan-stanley returns 403 to curl. Its content was verified with a browser-style fetch.
-- The Stanford CS336 Spring 2025 site timed out (it has answered on retry before).
+- openai.com/index/morgan-stanley returns 403 to curl and was verified earlier with a browser-style fetch.
+- alignmentforum.org returns 403 to curl and 200 in a headless browser.
 
 The case-study source URLs were checked when the cases were written. Sources that block curl (Uber, OpenAI, DoorDash) were verified with a browser-style fetch.
 

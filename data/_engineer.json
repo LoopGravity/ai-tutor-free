@@ -48,6 +48,27 @@
               "kind": "docs",
               "level": "reference",
               "why": "Docker docs: images, Dockerfiles, Compose, BuildKit and GPU access (--gpus). The container basics behind every inference deployment."
+            },
+            {
+              "title": "Kaggle & Google: 5-Day Gen AI Intensive (self-paced)",
+              "url": "https://www.kaggle.com/learn-guide/5-day-genai",
+              "kind": "course",
+              "level": "intro",
+              "why": "Free self-paced course with whitepapers, podcasts and Kaggle codelabs on foundation models, prompting, embeddings, agents and MLOps for generative AI."
+            },
+            {
+              "title": "OpenAI API documentation (home)",
+              "url": "https://developers.openai.com/api/docs",
+              "kind": "docs",
+              "level": "intro",
+              "why": "Entry point to the official API docs (platform.openai.com/docs redirects here): quickstart, models, text generation, structured outputs, tools and evals."
+            },
+            {
+              "title": "Hugging Face documentation hub",
+              "url": "https://huggingface.co/docs",
+              "kind": "docs",
+              "level": "intro",
+              "why": "Index of Hugging Face library docs (Transformers, Datasets, PEFT, TRL, Inference) for running and adapting open models instead of only calling hosted APIs."
             }
           ],
           "project": "FastAPI service with streaming chat, retries, timeouts, token accounting, JSON schema mode.",
@@ -209,6 +230,13 @@
               "kind": "course",
               "level": "advanced",
               "why": "Stanford CS224N (NLP with Deep Learning): lectures and assignments from word2vec through Transformers and LLMs. The classic foundation course."
+            },
+            {
+              "title": "Learn Prompting (free open-source guide)",
+              "url": "https://learnprompting.org/",
+              "kind": "course",
+              "level": "intro",
+              "why": "Free open-source prompting guide that runs from basic instructions to few-shot, chain-of-thought, self-consistency and prompt-injection defences."
             }
           ],
           "project": "Take a flaky prompt; add schema, examples, failure modes; measure on 30 cases before/after.",
@@ -803,6 +831,13 @@
               "kind": "docs",
               "level": "intermediate",
               "why": "LangGraph's agentic RAG tutorial (now redirected to the new docs site): build a graph that decides whether to retrieve, grades documents and rewrites queries."
+            },
+            {
+              "title": "Microsoft Learn: RAG and generative AI with Azure AI Search",
+              "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
+              "kind": "docs",
+              "level": "intermediate",
+              "why": "Vendor overview of classic and agentic RAG patterns, chunking, hybrid and semantic ranking, and grounding answers with citations on Azure AI Search."
             }
           ],
           "project": "Hybrid BM25+vector RAG with citations, refusal, ACL filters, and a Ragas-style report.",
@@ -1414,6 +1449,13 @@
               "kind": "code",
               "level": "intermediate",
               "why": "pgvector README: vector types, distance operators, HNSW and IVFFlat indexes, and filtering in Postgres. Often all the vector database you need."
+            },
+            {
+              "title": "Zilliz Learn",
+              "url": "https://zilliz.com/learn",
+              "kind": "article",
+              "level": "intermediate",
+              "why": "Free tutorials from the Milvus team on embeddings, ANN index types (HNSW, IVF, PQ), filtering and RAG patterns, useful alongside the papers here."
             }
           ],
           "project": "Index 1M vectors with HNSW and IVF-PQ in Faiss. Plot recall@10 vs latency for several efSearch and nprobe values, measure memory, then add a tenant filter and observe recall with pre- vs post-filtering.",
@@ -4351,6 +4393,13 @@
               "kind": "code",
               "level": "intermediate",
               "why": "mergekit: merge pretrained LLMs (linear, SLERP, TIES, DARE and more) without training. Useful for combining fine-tunes."
+            },
+            {
+              "title": "Hugging Face Deep Reinforcement Learning Course (free)",
+              "url": "https://huggingface.co/learn/deep-rl-course/unit0/introduction",
+              "kind": "course",
+              "level": "intermediate",
+              "why": "Free hands-on RL course from Q-learning and policy gradients to PPO, with trained agents on the Hub; the foundations behind reward design for LLMs."
             }
           ],
           "project": "Build a sandboxed tool-use environment with 200 verifiable tasks. First optimize the prompt with DSPy or GEPA and record the gain. Then run GRPO on a small open model with verl or TRL, add one deliberate reward loophole, detect the reward hacking from trajectories, close it, and compare held-out results.",

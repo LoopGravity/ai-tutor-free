@@ -721,5 +721,30 @@
       "agentic",
       "trust"
     ]
+  },
+  {
+    "id": "precision-recall",
+    "title": "Precision vs recall",
+    "summary": "Precision is how many of your alerts were real; recall is how many real cases you caught. Moving the threshold trades one for the other.",
+    "body": "At any threshold, predictions fall into true positives, false positives, false negatives and true negatives. Precision = TP / (TP + FP) measures alert quality; recall = TP / (TP + FN) measures coverage. Lowering the threshold raises recall and usually lowers precision. On rare classes, accuracy and even ROC-AUC can look excellent while precision is poor, so use precision-recall curves and choose the operating point from the cost of each error and the capacity of whoever handles the alerts. The same trade-off applies to LLM guardrails, judges and retrieval.",
+    "example": "A fraud model at threshold 0.3 catches 99% of fraud (recall) but only 5% of its alerts are fraud (precision); at 0.7, precision is 75% and recall 23%. The right threshold depends on analyst capacity and fraud losses.",
+    "mermaid": "flowchart LR\n  T[\"Threshold\"] -- lower --> R1[\"Recall up, precision down: more alerts\"]\n  T -- higher --> P1[\"Precision up, recall down: fewer, cleaner alerts\"]\n  R1 --> C{\"Pick by error costs and reviewer capacity\"}\n  P1 --> C",
+    "trackHints": [
+      "ml",
+      "trust",
+      "engineer"
+    ]
+  },
+  {
+    "id": "bias-variance",
+    "title": "Bias-variance trade-off",
+    "summary": "Error comes from models that are too simple (bias), too sensitive to the training sample (variance), and noise. Diagnose which before fixing.",
+    "body": "High bias shows as high training and validation error: the model can't capture the pattern, so add features or capacity. High variance shows as low training error with a large validation gap: the model memorised the sample, so add data, regularise, simplify or ensemble. Learning curves (error against training-set size) and validation curves (error against a hyperparameter such as tree depth) make the diagnosis visible. Random forests reduce variance by averaging; boosting reduces bias by adding learners step by step.",
+    "example": "A depth-20 decision tree scores 99% on training data and 74% on validation (variance); a depth-2 tree scores 78% and 77% (bias); depth 6 or a random forest finds the middle.",
+    "mermaid": "flowchart LR\n  S[\"Simple model\"] --> B[\"High bias: underfit\"]\n  X[\"Complex model\"] --> V[\"High variance: overfit\"]\n  B --> F1[\"Fix: features, capacity\"]\n  V --> F2[\"Fix: data, regularisation, ensembling, early stopping\"]",
+    "trackHints": [
+      "ml",
+      "shared"
+    ]
   }
 ]

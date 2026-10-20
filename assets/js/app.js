@@ -8,7 +8,7 @@
   const RANKS=[[0,'Curious Novice 🌱'],[200,'Apprentice ⚙️'],[600,'Practitioner 🧩'],[1500,'Engineer 🚀'],[3000,'Architect 🏔️'],[6000,'Atlas Master 🌌']];
   function rank(xp){let r=RANKS[0][1];for(const [m,n] of RANKS) if(xp>=m) r=n; return r;}
   const HERO = new Proxy({}, {get:(_,k)=>`<img class="svg-hero" src="assets/img/hero-${k}.svg" alt="${k} illustration" loading="lazy"/>`});
-  const ICONS={shared:'◎',architect:'✦',engineer:'⚒',inference:'⚡',infra:'▣',agentic:'✶',data:'⛁',trust:'⛨',backend:'⌘'};
+  const ICONS={shared:'◎',architect:'✦',engineer:'⚒',inference:'⚡',infra:'▣',agentic:'✶',data:'⛁',trust:'⛨',backend:'⌘',ml:'∑'};
 
   function load(){try{return JSON.parse(localStorage.getItem(LS)||'{"done":{},"xp":0,"streak":0,"last":null}');}catch(e){return {done:{},xp:0,streak:0,last:null};}}
   function save(){localStorage.setItem(LS,JSON.stringify(state.progress));}
@@ -83,7 +83,7 @@
   function route(){const p=(location.hash||'#/').replace(/^#\/?/,'').split('/');const v=p[0]||'';
     if(v==='track'&&p[1]){state.mode='track';state.track=p[1];state.openSubject=p[2]||null;}
     else if(v==='lesson'&&p[1]&&ORDER.some(o=>o.s.id===p[1])){state.mode='lesson';state.lesson=p[1];state.progress.seen=state.progress.seen||{};state.progress.seen[p[1]]=1;state.progress.lastLesson=p[1];save();}
-    else if(['roles','projects','paths','capstones','concepts','glossary','playground'].includes(v)){state.mode=v;}
+    else if(['roles','projects','paths','capstones','concepts','glossary','playground','free'].includes(v)){state.mode=v;}
     else state.mode='home';
     render(); if(!(v==='track'&&p[2])) window.scrollTo(0,0);
     if(state.mode==='track'&&p[2]) setTimeout(()=>{const el=document.getElementById('subj-'+p[2]);if(el)el.scrollIntoView({block:'start'});},40);
@@ -147,7 +147,7 @@
       h+=`<a class="nav-btn ${state.track===it.id&&(state.mode==='track'||state.mode==='lesson')?'active':''}" href="#/track/${it.id}"><span class="mascot">${ICONS[it.id]||'•'}</span><span style="flex:1;min-width:0"><div>${esc(it.name)}</div><div class="mini"><i style="width:${st.pct}%"></i></div></span><span class="meta">${st.pct}%</span></a>`;
     }
     h+=`<div class="nav-label">Explore</div>`;
-    for(const [m,ic,label] of [['roles','🧑‍🚀','Roles ('+(DATA.roles||[]).length+')'],['projects','🪜','Project ladder ('+(DATA.projects||[]).length+')'],['paths','🧭','Learning paths'],['capstones','🏆','Capstone projects'],['concepts','💡','Concept cards ('+CONCEPTS.length+')'],['glossary','📖','Glossary ('+DATA.glossary.length+')'],['playground','🧪','Interactive explainers']]){
+    for(const [m,ic,label] of [['roles','🧑‍🚀','Roles ('+(DATA.roles||[]).length+')'],['projects','🪜','Project ladder ('+(DATA.projects||[]).length+')'],['paths','🧭','Learning paths'],['capstones','🏆','Capstone projects'],['concepts','💡','Concept cards ('+CONCEPTS.length+')'],['glossary','📖','Glossary ('+DATA.glossary.length+')'],['free','🎁','Free courses ('+(DATA.freeCourses||[]).length+')'],['playground','🧪','Interactive explainers']]){
       h+=`<a class="nav-btn ${state.mode===m?'active':''}" href="#/${m}"><span class="mascot">${ic}</span><span style="flex:1">${label}</span></a>`;
     }
     h+=`<div class="side-actions"><button type="button" id="exportProg">Export progress</button><button type="button" id="importProg">Import progress</button></div>`;
@@ -295,6 +295,17 @@
     return h+`</dl>`;
   }
 
+  function renderFree(){
+    const q=state.query.trim().toLowerCase(), F=(DATA.freeCourses||[]).filter(f=>!q||[f.title,f.provider,f.topic,f.why].join(' ').toLowerCase().includes(q));
+    const topics=[...new Set(F.map(f=>f.topic))];
+    let h=`<section class="hero"><div class="hero-grid"><div><h2>Free courses <span class="badge">${F.length}</span></h2><p class="role">Free, high-quality courses and docs from AI labs, cloud providers and universities, each checked live and linked at its canonical address. Use them alongside the lessons: every entry says why it is worth your time and which lesson it pairs with.</p><div class="role-chips">${topics.map(t=>`<a href="#" class="chip" data-free-jump="${esc(t)}">${esc(t)}</a>`).join('')}</div></div><div>${HERO.paths}</div></div></section>`;
+    for(const t of topics){h+=`<section class="card free-topic" data-free-topic="${esc(t)}"><h3>${esc(t)}</h3><ul class="res">`;
+      for(const f of F.filter(x=>x.topic===t)){const ls=(f.lessons||[]).map(id=>findSubject(id)).filter(Boolean);
+        h+=`<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${highlight(f.title)}</a> <small class="muted">${esc(f.provider)} · ${esc(f.level)}</small><p class="why">${highlight(f.why)}</p>${ls.length?`<p class="deep">Pairs with: ${ls.map(o=>`<a href="#/lesson/${o.s.id}">${esc(o.s.title)}</a>`).join(' · ')}</p>`:''}</li>`;}
+      h+=`</ul></section>`;}
+    if(!F.length) h+=`<p class="why">No free courses match “${esc(state.query)}”.</p>`;
+    return h;
+  }
   function renderConcepts(){
     let list=CONCEPTS;
     const q=state.query.trim().toLowerCase();
@@ -317,6 +328,7 @@
       else res.innerHTML=`<span class="qbad">Not quite — ${esc(btn.dataset.why)}</span>`;
     });
     content.querySelectorAll('[data-jump-concept]').forEach(a=>a.onclick=e=>{e.preventDefault();state.query='';document.getElementById('search').value='';go('#/concepts'); setTimeout(()=>{const el=document.getElementById('concept-'+a.dataset.jumpConcept); if(el) el.scrollIntoView({behavior:'smooth'});},50);});
+    content.querySelectorAll('[data-free-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=[...content.querySelectorAll('[data-free-topic]')].find(x=>x.dataset.freeTopic===a.dataset.freeJump);if(el)el.scrollIntoView({behavior:'smooth'});});
     content.querySelectorAll('[data-jump-subject]').forEach(a=>a.onclick=e=>{e.preventDefault();state.query='';document.getElementById('search').value='';go('#/lesson/'+a.dataset.jumpSubject);});
     content.querySelectorAll('[data-jump-cap]').forEach(a=>a.onclick=e=>{e.preventDefault();go('#/capstones');setTimeout(()=>{const el=document.getElementById('cap-'+a.dataset.jumpCap);if(el)el.scrollIntoView({behavior:'smooth'});},60);});
     content.querySelectorAll('[data-role-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById('role-'+a.dataset.roleJump);if(el)el.scrollIntoView({behavior:'smooth'});});
@@ -346,7 +358,7 @@
   function render(){
     renderSidebar();
     const searching=state.query.trim()&&['home','lesson'].includes(state.mode);
-    content.innerHTML = searching?renderSearch():({home:renderHome,lesson:renderLesson,playground:renderPlayground,roles:renderRoles,projects:renderProjects,concepts:renderConcepts,paths:renderPaths,capstones:renderCapstones,glossary:renderGlossary}[state.mode]||renderTrack)();
+    content.innerHTML = searching?renderSearch():({home:renderHome,lesson:renderLesson,playground:renderPlayground,roles:renderRoles,projects:renderProjects,concepts:renderConcepts,paths:renderPaths,capstones:renderCapstones,glossary:renderGlossary,free:renderFree}[state.mode]||renderTrack)();
     document.title=(state.mode==='lesson'&&!searching?ORDER.find(o=>o.s.id===state.lesson).s.title+' · ':'')+'AI Learning Atlas';
     bind();
   }

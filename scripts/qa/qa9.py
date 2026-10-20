@@ -19,7 +19,7 @@ async def run(b,vp,label,full):
         v9=await pg.evaluate("({code:!!document.querySelector('#sec-code pre.code code')||!!document.querySelector('#sec-code .conceptual'),scen:!!document.querySelector('#sec-enterprise .badge.illus'),case:!!document.querySelector('#sec-enterprise .case a[href^=\\'https\\']')})")
         if not (v9['code'] and v9['scen']): v9bad.append(i)
         ncase+=v9['case']
-    for r in ["#/","#/track/agentic","#/roles","#/projects","#/paths","#/capstones","#/glossary","#/playground","#/concepts"]:
+    for r in ["#/","#/track/agentic","#/track/ml","#/track/backend","#/free","#/roles","#/projects","#/paths","#/capstones","#/glossary","#/playground","#/concepts"]:
         await pg.evaluate(f"location.hash='{r}'"); await pg.wait_for_timeout(300 if r!="#/concepts" else 5000)
     cbad=await pg.eval_on_selector_all("pre.mermaid","els=>els.filter(e=>!e.querySelector('svg')).length")
     pw=await pg.eval_on_selector_all("#content [data-widget]","els=>els.filter(e=>!e.querySelector('svg')).length") 
