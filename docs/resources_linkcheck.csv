@@ -12,11 +12,13 @@ https://arize.com/docs/phoenix,200,https://arize.com/docs/phoenix,Arize Phoenix 
 https://artificialintelligenceact.eu/,200,https://artificialintelligenceact.eu/,EU AI Act
 https://artificialintelligenceact.eu/ai-act-explorer/,200,https://artificialintelligenceact.eu/ai-act-explorer/,EU AI Act explorer
 https://artificialintelligenceact.eu/article/12/,200,https://artificialintelligenceact.eu/article/12/,EU AI Act Article 12: Record-keeping
+https://arxiv.org/abs/1406.2294,200,https://arxiv.org/abs/1406.2294,"A Fast, Minimal Memory, Consistent Hash Algorithm (Lamping and Veach) — jump hash"
 https://arxiv.org/abs/1412.6980,200,https://arxiv.org/abs/1412.6980,Adam: A Method for Stochastic Optimization (Kingma and Ba)
 https://arxiv.org/abs/1603.02754,200,https://arxiv.org/abs/1603.02754,XGBoost: A Scalable Tree Boosting System (Chen and Guestrin)
 https://arxiv.org/abs/1603.09320,200,https://arxiv.org/abs/1603.09320,HNSW paper (Malkov & Yashunin)
 https://arxiv.org/abs/1609.02943,200,https://arxiv.org/abs/1609.02943,Stealing machine learning models via prediction APIs (arXiv)
 https://arxiv.org/abs/1701.06538,200,https://arxiv.org/abs/1701.06538,Mixture of Experts (Shazeer et al.)
+https://arxiv.org/abs/1702.08734,200,https://arxiv.org/abs/1702.08734,Billion-scale similarity search with GPUs (Faiss GPU paper)
 https://arxiv.org/abs/1706.03762,200,https://arxiv.org/abs/1706.03762,"Attention Is All You Need (Vaswani et al., 2017)"
 https://arxiv.org/abs/1711.05101,200,https://arxiv.org/abs/1711.05101,Decoupled Weight Decay Regularization (Loshchilov and Hutter) — AdamW
 https://arxiv.org/abs/1810.03993,200,https://arxiv.org/abs/1810.03993,Model Cards for Model Reporting (arXiv)
@@ -30,6 +32,7 @@ https://arxiv.org/abs/2203.02155,200,https://arxiv.org/abs/2203.02155,InstructGP
 https://arxiv.org/abs/2203.11171,200,https://arxiv.org/abs/2203.11171,"Self-Consistency Improves Chain of Thought Reasoning in Language Models (Wang et al., 2022)"
 https://arxiv.org/abs/2203.15556,200,https://arxiv.org/abs/2203.15556,Chinchilla scaling laws
 https://arxiv.org/abs/2205.14135,200,https://arxiv.org/abs/2205.14135,FlashAttention
+https://arxiv.org/abs/2206.02127,200,https://arxiv.org/abs/2206.02127,DeeprETA: An ETA Post-processing System at Scale (arXiv)
 https://arxiv.org/abs/2207.08815,200,https://arxiv.org/abs/2207.08815,Why do tree-based models still outperform deep learning on tabular data? (Grinsztajn et al.)
 https://arxiv.org/abs/2210.03629,200,https://arxiv.org/abs/2210.03629,ReAct paper (arXiv)
 https://arxiv.org/abs/2210.17323,200,https://arxiv.org/abs/2210.17323,GPTQ
@@ -53,16 +56,22 @@ https://arxiv.org/abs/2310.06770,200,https://arxiv.org/abs/2310.06770,SWE-bench
 https://arxiv.org/abs/2310.08560,200,https://arxiv.org/abs/2310.08560,MemGPT
 https://arxiv.org/abs/2310.11441,200,https://arxiv.org/abs/2310.11441,"Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V (Yang et al., 2023)"
 https://arxiv.org/abs/2310.11511,200,https://arxiv.org/abs/2310.11511,Self-RAG paper (arXiv)
+https://arxiv.org/abs/2312.07104,200,https://arxiv.org/abs/2312.07104,SGLang: Efficient Execution of Structured Language Model Programs
+https://arxiv.org/abs/2401.08281,200,https://arxiv.org/abs/2401.08281,The Faiss library (arXiv 2024)
 https://arxiv.org/abs/2401.09670,200,https://arxiv.org/abs/2401.09670,DistServe Prefill/Decode Disaggregation
 https://arxiv.org/abs/2401.15884,200,https://arxiv.org/abs/2401.15884,Corrective RAG (CRAG) paper (arXiv)
+https://arxiv.org/abs/2402.03239,200,https://arxiv.org/abs/2402.03239,Bluesky and the AT Protocol: Usable Decentralized Social Media (arXiv)
 https://arxiv.org/abs/2402.03300,200,https://arxiv.org/abs/2402.03300,DeepSeekMath / GRPO
 https://arxiv.org/abs/2404.07972,200,https://arxiv.org/abs/2404.07972,"OSWorld benchmark (Xie et al., 2024)"
 https://arxiv.org/abs/2407.01449,200,https://arxiv.org/abs/2407.01449,ColPali paper (arXiv)
 https://arxiv.org/abs/2507.19457,200,https://arxiv.org/abs/2507.19457,GEPA: Reflective prompt evolution (arXiv)
 https://arxiv.org/html/2309.06180,200,https://arxiv.org/html/2309.06180,PagedAttention paper (HTML)
 https://atlas.mitre.org/,200,https://atlas.mitre.org/,MITRE ATLAS
+https://atproto.com/guides/overview,200,https://atproto.com/guides/overview,AT Protocol overview
+https://automerge.org/,200,https://automerge.org/,Automerge
 https://aws.amazon.com/bedrock/agentcore/,200,https://aws.amazon.com/bedrock/agentcore/,Amazon Bedrock AgentCore
 https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/,200,https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/,AWS Architecture Blog: Exponential Backoff and Jitter
+https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/,200,https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/,AWS Builders' Library: Making retries safe with idempotent APIs
 https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/,200,https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter,"AWS Builders' Library: Timeouts, retries, and backoff with jitter"
 https://aws.amazon.com/training/learn-about/ai/,200,https://aws.amazon.com/training/learn-about/ai/,AWS Training: AI learning resources
 https://backstage.io/docs/overview/what-is-backstage,200,https://backstage.io/docs/overview/what-is-backstage/,Backstage (developer portal)
@@ -70,7 +79,11 @@ https://bitol-io.github.io/open-data-contract-standard/latest/,200,https://bitol
 https://bitol-io.github.io/open-data-product-standard/latest/,200,https://bitol-io.github.io/open-data-product-standard/latest/,Open Data Product Standard (Bitol)
 https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/,200,https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/,"Cloudflare: Details of the outage on July 2, 2019"
 https://blog.vllm.ai/2026/09/29/disaggregated-serving-guide.html,200,https://vllm.ai/blog/2026-09-29-disaggregated-serving-guide,vLLM disaggregated serving guide
+https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter,200,https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter,"AWS Builders' Library: timeouts, retries and backoff with jitter"
+https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding,200,https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding,AWS Builders' Library: workload isolation using shuffle sharding
+https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies,200,https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies,AWS Builders' Library: Caching challenges and strategies
 https://c2pa.org/,200,https://c2pa.org/,C2PA content provenance
+https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html,200,https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html,Apache Cassandra: Dynamo-style architecture
 https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html,200,https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html,OWASP SAML Security Cheat Sheet
 https://cloud.google.com/apis/design,200,https://docs.cloud.google.com/apis/design,Google Cloud API Design Guide
 https://cloud.google.com/architecture/ai-ml,200,https://docs.cloud.google.com/architecture/ai-ml,Google Cloud architecture: generative AI
@@ -83,8 +96,10 @@ https://cloudevents.io/,200,https://cloudevents.io/,CloudEvents
 https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro,200,https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro,CSA: Agentic AI threat modeling (MAESTRO)
 https://cloudsecurityalliance.org/research/cloud-controls-matrix,200,https://cloudsecurityalliance.org/research/cloud-controls-matrix,CSA Cloud Controls Matrix (CCM)
 https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions,200,https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions,Michael Nygard: Documenting architecture decisions
+https://colin-scott.github.io/personal_website/research/interactive_latency.html,200,https://colin-scott.github.io/personal_website/research/interactive_latency.html,Interactive latency numbers by year (Colin Scott)
 https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc_en,200,https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc_en,European Commission: Standard Contractual Clauses
 https://course.fast.ai/,200,https://course.fast.ai/,"Practical Deep Learning for Coders (fast.ai, free)"
+https://crdt.tech/,200,https://crdt.tech/,crdt.tech
 https://crfm.stanford.edu/helm/,200,https://crfm.stanford.edu/helm/,Stanford HELM
 https://cs229.stanford.edu/,200,https://cs229.stanford.edu/,Stanford CS229
 https://cs336.stanford.edu/,200,https://cs336.stanford.edu/,Stanford CS336
@@ -94,11 +109,16 @@ https://csrc.nist.gov/projects/attribute-based-access-control,200,https://csrc.n
 https://csrc.nist.gov/pubs/sp/800/92/final,200,https://csrc.nist.gov/pubs/sp/800/92/final,NIST SP 800-92: Log management
 https://cube.dev/docs/product/introduction,200,https://docs.cube.dev/docs/introduction,Cube semantic layer docs
 https://d2l.ai/,200,https://d2l.ai/,Dive into Deep Learning
+https://dataintensive.net/,200,https://dataintensive.net/,Designing Data-Intensive Applications (Martin Kleppmann) — book site
 https://datatracker.ietf.org/doc/html/rfc9700,200,https://datatracker.ietf.org/doc/html/rfc9700,RFC 9700: Best Current Practice for OAuth 2.0 Security
 https://debezium.io/documentation/reference/stable/index.html,200,https://debezium.io/documentation/reference/stable/index.html,Debezium documentation
+https://dev.bitly.com/,200,https://dev.bitly.com/,Bitly developer documentation
+https://developer.apple.com/streaming/,200,https://developer.apple.com/streaming/,Apple HTTP Live Streaming (HLS) overview
 https://developer.chrome.com/docs/devtools/javascript,200,https://developer.chrome.com/docs/devtools/javascript,Chrome DevTools: Debug JavaScript
 https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events,200,https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events,MDN: Using server-sent events
 https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API,200,https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API,MDN: WebSockets API
+https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching,200,https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching,MDN: HTTP caching
+https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections,200,https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections,MDN: HTTP redirections (301 vs 302)
 https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods,200,https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods,MDN: HTTP request methods
 https://developers.google.com/machine-learning/crash-course,200,https://developers.google.com/machine-learning/crash-course,Machine Learning Crash Course
 https://developers.google.com/machine-learning/crash-course/classification,200,https://developers.google.com/machine-learning/crash-course/classification,Google ML Crash Course: Classification
@@ -107,12 +127,15 @@ https://developers.google.com/machine-learning/guides/rules-of-ml,200,https://de
 https://developers.llamaindex.ai/python/framework/,200,https://developers.llamaindex.ai/python/framework/,LlamaIndex
 https://developers.openai.com/api/docs,200,https://developers.openai.com/api/docs,OpenAI API documentation (home)
 https://developers.openai.com/api/docs/guides/prompt-engineering,200,https://developers.openai.com/api/docs/guides/prompt-engineering,OpenAI prompt engineering
+https://developers.openai.com/api/docs/guides/rate-limits,200,https://developers.openai.com/api/docs/guides/rate-limits,OpenAI API: rate limits guide
 https://discord.com/blog/how-discord-stores-billions-of-messages,200,https://discord.com/blog/how-discord-stores-billions-of-messages,Discord: How Discord stores billions of messages
+https://discord.com/blog/how-discord-stores-trillions-of-messages,200,https://discord.com/blog/how-discord-stores-trillions-of-messages,How Discord Stores Trillions of Messages
 https://distill.pub/2017/momentum/,200,https://distill.pub/2017/momentum/,Distill: Why Momentum Really Works
 https://docs.anthropic.com/en/docs/agents-and-tools/computer-use,200,https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool,Anthropic: Computer use tool documentation
 https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching,200,https://platform.claude.com/docs/en/build-with-claude/prompt-caching,Anthropic prompt caching docs
 https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview,200,https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview,Anthropic prompt engineering
 https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html,200,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html,Amazon SQS: dead-letter queues
+https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html,200,https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html,AWS ElastiCache: caching strategies
 https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html,200,https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html,AWS S3 Object Lock
 https://docs.aws.amazon.com/bedrock/,200,https://docs.aws.amazon.com/bedrock/,AWS Bedrock
 https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html,200,https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html,Amazon Bedrock model evaluation
@@ -123,6 +146,8 @@ https://docs.aws.amazon.com/textract/latest/dg/analyzing-document-expense.html,2
 https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/,200,https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/,AWS Well-Architected Generative AI Lens
 https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html,200,https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html,AWS Well-Architected Generative AI Lens
 https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html,200,https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html,AWS Well-Architected: graceful degradation
+https://docs.bsky.app/docs/advanced-guides/federation-architecture,200,https://bsky.network/docs/advanced-guides/federation-architecture/,Bluesky docs: federation architecture
+https://docs.bsky.app/docs/advanced-guides/firehose,200,https://bsky.network/docs/advanced-guides/firehose/,Bluesky docs: firehose
 https://docs.cedarpolicy.com/,200,https://docs.cedarpolicy.com/,Cedar policy language
 https://docs.celeryq.dev/en/stable/getting-started/introduction.html,200,https://docs.celeryq.dev/en/stable/getting-started/introduction.html,Celery: Introduction
 https://docs.claude.com/en/api/agent-sdk/overview,200,https://code.claude.com/docs/en/agent-sdk/overview,Claude Agent SDK overview
@@ -170,16 +195,22 @@ https://docs.ray.io/en/latest/,200,https://docs.ray.io/en/latest/,Ray docs
 https://docs.restate.dev/,200,https://docs.restate.dev/,Restate docs
 https://docs.sglang.io/,200,https://docs.sglang.io/,SGLang documentation
 https://docs.soda.io/,200,https://docs.soda.io/,Soda documentation
+https://docs.stripe.com/api/idempotent_requests,200,https://docs.stripe.com/api/idempotent_requests,Stripe API: idempotent requests
 https://docs.stripe.com/webhooks,200,https://docs.stripe.com/webhooks,Stripe: Receive Stripe events in your webhook endpoint
 https://docs.temporal.io/,200,https://docs.temporal.io/,Temporal documentation
+https://docs.temporal.io/workflows,200,https://docs.temporal.io/workflows,Temporal documentation: workflows
 https://docs.unitycatalog.io/,200,https://docs.unitycatalog.io/,Unity Catalog (open source)
 https://docs.unstructured.io/open-source/introduction/overview,200,https://docs.unstructured.io/open-source/introduction/overview,Unstructured open-source docs
 https://docs.vllm.ai/en/latest/,200,https://docs.vllm.ai/en/latest/,vLLM documentation
 https://docs.vllm.ai/en/latest/contributing/benchmarks.html,200,https://docs.vllm.ai/en/latest/contributing/,vLLM benchmarking docs
 https://docs.vllm.ai/en/latest/models/extensions/runai_model_streamer.html,200,https://docs.vllm.ai/en/latest/models/extensions/runai_model_streamer/,vLLM Run:ai Model Streamer
+https://docs.yjs.dev/,200,https://docs.yjs.dev/,Yjs documentation
+https://drive.googleblog.com/2010/09/whats-different-about-new-google-docs.html,200,https://drive.googleblog.com/2010/09/whats-different-about-new-google-docs.html,Google Drive Blog: What's different about the new Google Docs (part 1)
+https://drive.googleblog.com/2010/09/whats-different-about-new-google-docs_22.html,200,https://drive.googleblog.com/2010/09/whats-different-about-new-google-docs_22.html,Google Drive Blog: What's different about the new Google Docs — conflict resolution
 https://dropbox.tech/application/our-journey-to-type-checking-4-million-lines-of-python,200,https://dropbox.tech/application/our-journey-to-type-checking-4-million-lines-of-python,Dropbox: Our journey to type checking 4 million lines of Python
 https://dspy.ai/,200,https://dspy.ai/,DSPy
 https://e2b.dev/docs,200,https://docs.e2b.dev/,E2B
+https://engineering.atspotify.com/2016/02/spotifys-event-delivery-the-road-to-the-cloud-part-i,200,https://engineering.atspotify.com/2016/02/spotifys-event-delivery-the-road-to-the-cloud-part-i,Spotify's event delivery: the road to the cloud (part I)
 https://eugeneyan.com/writing/llm-evaluators/,200,https://eugeneyan.com/writing/llm-evaluators/,Eugene Yan: Evaluating LLM-evaluators
 https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744,202,https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744,"Digital Omnibus on AI, Regulation (EU) 2026/1744 (EUR-Lex)"
 https://experimentguide.com/,200,https://experimentguide.com/,"Trustworthy Online Controlled Experiments (Kohavi, Tang, Xu)"
@@ -204,6 +235,9 @@ https://github.com/ai-dynamo/dynamo,200,https://github.com/ai-dynamo/dynamo,NVID
 https://github.com/arcee-ai/mergekit,200,https://github.com/arcee-ai/mergekit,mergekit
 https://github.com/chiphuyen/machine-learning-systems-design,200,https://github.com/chiphuyen/machine-learning-systems-design,Chip Huyen ML Systems Design
 https://github.com/docling-project/docling,200,https://github.com/docling-project/docling,Docling (IBM) document conversion
+https://github.com/donnemartin/system-design-primer,200,https://github.com/donnemartin/system-design-primer,The System Design Primer (Donne Martin)
+https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/pastebin/README.md,200,https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/pastebin/README.md,System Design Primer: design Pastebin / a URL shortener
+https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/twitter/README.md,200,https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/twitter/README.md,System Design Primer: design the Twitter timeline and search
 https://github.com/facebookresearch/faiss/wiki,200,https://github.com/facebookresearch/faiss/wiki,Faiss wiki
 https://github.com/ggml-org/llama.cpp,200,https://github.com/ggml-org/llama.cpp,llama.cpp
 https://github.com/google/A2A,200,https://github.com/a2aproject/A2A,A2A GitHub
@@ -212,6 +246,7 @@ https://github.com/karpathy/micrograd,200,https://github.com/karpathy/micrograd,
 https://github.com/karpathy/minbpe,200,https://github.com/karpathy/minbpe,minbpe
 https://github.com/karpathy/nanoGPT,200,https://github.com/karpathy/nanoGPT,nanoGPT
 https://github.com/karpathy/ng-video-lecture,200,https://github.com/karpathy/ng-video-lecture,Karpathy: ng-video-lecture (code from 'Let's build GPT')
+https://github.com/lmax-exchange/disruptor,200,https://github.com/lmax-exchange/disruptor,LMAX Disruptor on GitHub
 https://github.com/meta-pytorch/openenv,200,https://github.com/huggingface/OpenEnv,OpenEnv
 https://github.com/microsoft/api-guidelines,200,https://github.com/microsoft/api-guidelines,Microsoft REST API Guidelines
 https://github.com/openai/evals,200,https://github.com/openai/evals,OpenAI Evals
@@ -225,6 +260,9 @@ https://graphql.org/learn/,200,https://graphql.org/learn/,GraphQL: Learn
 https://grpc.io/docs/what-is-grpc/introduction/,200,https://grpc.io/docs/what-is-grpc/introduction/,Introduction to gRPC
 https://gvisor.dev/,200,https://gvisor.dev/,gVisor
 https://gvisor.dev/docs/,200,https://gvisor.dev/docs/,gVisor documentation
+https://h3geo.org/docs/,200,https://h3geo.org/docs/,H3: hexagonal hierarchical geospatial indexing
+https://h3geo.org/docs/core-library/restable/,200,https://h3geo.org/docs/core-library/restable/,H3 documentation: tables of cell statistics across resolutions
+https://hal.science/hal-00932836/document,200,https://hal.science/hal-00932836/document,"Conflict-free Replicated Data Types (Shapiro, Preguiça, Baquero, Zawirski, 2011)"
 https://hamel.dev/blog/posts/evals/,200,https://hamel.dev/blog/posts/evals/,Hamel Husain: Your AI product needs evals
 https://hamel.dev/blog/posts/llm-judge/,200,https://hamel.dev/blog/posts/llm-judge/,Hamel Husain: Creating an LLM-as-a-judge
 https://hbr.org/2016/09/know-your-customers-jobs-to-be-done,200,https://hbr.org/2016/09/know-your-customers-jobs-to-be-done,HBR: Know Your Customers' 'Jobs to Be Done'
@@ -247,10 +285,13 @@ https://inspect.aisi.org.uk/,200,https://inspect.aisi.org.uk/,Inspect AI (UK AIS
 https://inspect.aisi.org.uk/agents.html,200,https://inspect.aisi.org.uk/agents.html,Inspect AI agents
 https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks,200,https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks,Invariant Labs: MCP tool poisoning attacks
 https://jalammar.github.io/illustrated-transformer/,200,https://jalammar.github.io/illustrated-transformer/,Jay Alammar: The Illustrated Transformer
+https://jepsen.io/consistency,200,https://jepsen.io/consistency,Jepsen: consistency models
 https://jmlr.org/papers/v15/srivastava14a.html,200,https://jmlr.org/papers/v15/srivastava14a.html,"Dropout: A Simple Way to Prevent Neural Networks from Overfitting (Srivastava et al., JMLR 2014)"
 https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432,200,https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432,"The Precision-Recall Plot Is More Informative than the ROC Plot on Imbalanced Datasets (Saito and Rehmsmeier, PLOS ONE 2015)"
 https://jvns.ca/blog/2022/12/08/a-debugging-manifesto/,200,https://jvns.ca/blog/2022/12/08/a-debugging-manifesto/,Julia Evans: A debugging manifesto
 https://kafka.apache.org/documentation/,200,https://kafka.apache.org/documentation/,Apache Kafka documentation
+https://kafka.apache.org/documentation/#design,200,https://kafka.apache.org/documentation/#design,Apache Kafka documentation: design
+https://kafka.apache.org/documentation/#semantics,200,https://kafka.apache.org/documentation/#semantics,Apache Kafka documentation: message delivery semantics
 https://karpathy.ai/zero-to-hero.html,200,https://karpathy.ai/zero-to-hero.html,Karpathy Zero to Hero
 https://karpathy.github.io/2019/04/25/recipe/,200,https://karpathy.github.io/2019/04/25/recipe/,Karpathy: A Recipe for Training Neural Networks
 https://knative.dev/docs/serving/autoscaling/scale-to-zero/,200,https://knative.dev/docs/serving/autoscaling/scale-to-zero/,Knative scale to zero
@@ -265,10 +306,10 @@ https://langchain-ai.github.io/langgraph/concepts/memory/,200,https://langchain-
 https://langchain-ai.github.io/langgraph/concepts/persistence/,200,https://langchain-ai.github.io/langgraph/concepts/persistence/,LangGraph persistence
 https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/,200,https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/,LangGraph agentic RAG tutorial
 https://langfuse.com/docs,200,https://langfuse.com/docs,Langfuse docs
-https://learn.microsoft.com/en-us/azure/ai-foundry/,200,https://learn.microsoft.com/en-us/azure/foundry/,Azure AI Foundry
+https://learn.microsoft.com/en-us/azure/ai-foundry/,200,https://learn.microsoft.com/en-us/azure/ai-foundry/,Azure AI Foundry
 https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview,200,https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview,Azure AI Content Safety
 https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview,200,https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview,Azure AI Document Intelligence
-https://learn.microsoft.com/en-us/azure/architecture/ai-ml/,200,https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-get-started,Azure AI architecture
+https://learn.microsoft.com/en-us/azure/architecture/ai-ml/,200,https://learn.microsoft.com/en-us/azure/architecture/ai-ml/,Azure AI architecture
 https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview,200,https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview,Microsoft Learn: RAG and generative AI with Azure AI Search
 https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways,200,https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways,Azure VPN Gateway overview
 https://learn.microsoft.com/en-us/entra/agent-id/,200,https://learn.microsoft.com/en-us/entra/agent-id/,Microsoft Entra Agent ID
@@ -280,8 +321,14 @@ https://learnprompting.org/,200,https://learnprompting.org/,Learn Prompting (fre
 https://lightgbm.readthedocs.io/en/stable/,200,https://lightgbm.readthedocs.io/en/stable/,LightGBM documentation
 https://llm-d.ai/,200,https://llm-d.ai/,llm-d
 https://madewithml.com/,200,https://madewithml.com/,Made With ML (free MLOps course)
+https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html,200,https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html,Please stop calling databases CP or AP (Martin Kleppmann)
+https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html,200,https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html,How to do distributed locking (Martin Kleppmann)
 https://martinfowler.com/articles/data-mesh-principles.html,200,https://martinfowler.com/articles/data-mesh-principles.html,Data Mesh principles (Zhamak Dehghani)
+https://martinfowler.com/articles/lmax.html,200,https://martinfowler.com/articles/lmax.html,The LMAX Architecture (Martin Fowler)
 https://martinfowler.com/bliki/CircuitBreaker.html,200,https://martinfowler.com/bliki/CircuitBreaker.html,Martin Fowler: Circuit Breaker
+https://microservices.io/patterns/data/event-sourcing.html,200,https://microservices.io/patterns/data/event-sourcing.html,microservices.io: event sourcing pattern
+https://microservices.io/patterns/data/saga.html,200,https://microservices.io/patterns/data/saga.html,Saga pattern (microservices.io)
+https://microservices.io/patterns/data/transactional-outbox.html,200,https://microservices.io/patterns/data/transactional-outbox.html,Transactional outbox pattern (microservices.io)
 https://missing.csail.mit.edu/,200,https://missing.csail.mit.edu/,The Missing Semester of Your CS Education (MIT)
 https://ml-ops.org/,200,https://ml-ops.org/,ml-ops.org
 https://mlflow.org/docs/latest,200,https://mlflow.org/docs/latest,MLflow documentation (latest)
@@ -294,8 +341,11 @@ https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization,200
 https://modelcontextprotocol.io/specification/2025-11-25,200,https://modelcontextprotocol.io/specification/2025-11-25,MCP specification
 https://modelcontextprotocol.io/specification/draft/basic/security_best_practices,200,https://modelcontextprotocol.io/docs/draft/tutorials/security/security_best_practices,MCP security best practices
 https://mypy.readthedocs.io/en/stable/,200,https://mypy.readthedocs.io/en/stable/,mypy documentation
+https://newsletter.systemdesign.one/,200,https://newsletter.systemdesign.one/,System Design Newsletter (Neo Kim)
+https://nginx.org/en/docs/http/load_balancing.html,200,https://nginx.org/en/docs/http/load_balancing.html,NGINX: HTTP load balancing
 https://nightlies.apache.org/flink/flink-docs-stable/,200,https://nightlies.apache.org/flink/flink-docs-stable/,Apache Flink documentation
 https://nlp.seas.harvard.edu/annotated-transformer/,200,https://nlp.seas.harvard.edu/annotated-transformer/,The Annotated Transformer (Harvard NLP)
+https://nlp.stanford.edu/IR-book/,200,https://nlp.stanford.edu/IR-book/,Introduction to Information Retrieval — web crawling and link analysis chapters
 https://numpy.org/doc/stable/user/absolute_beginners.html,200,https://numpy.org/doc/stable/user/absolute_beginners.html,NumPy: the absolute basics for beginners
 https://nvidia.github.io/TensorRT-LLM/,200,https://nvidia.github.io/TensorRT-LLM/,TensorRT-LLM docs
 https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf,200,https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf,NIST AI 600-1 Generative AI Profile
@@ -322,14 +372,22 @@ https://platform.openai.com/docs/guides/reinforcement-fine-tuning,200,https://de
 https://platform.openai.com/docs/guides/streaming-responses,200,https://developers.openai.com/api/docs/guides/streaming-responses,OpenAI streaming responses guide
 https://platform.openai.com/docs/guides/structured-outputs,200,https://developers.openai.com/api/docs/guides/structured-outputs,OpenAI structured outputs
 https://playwright.dev/python/docs/locators,200,https://playwright.dev/python/docs/locators,Playwright: Locators
+https://postgis.net/documentation/,200,https://postgis.net/documentation/,PostGIS documentation
+https://proceedings.neurips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html,200,https://proceedings.neurips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html,DiskANN (NeurIPS 2019)
 https://prometheus.io/docs/introduction/overview/,200,https://prometheus.io/docs/introduction/overview/,Prometheus
 https://pubmed.ncbi.nlm.nih.gov/34152373/,203,https://pubmed.ncbi.nlm.nih.gov/34152373/,"External Validation of the Epic Sepsis Model (Wong et al., JAMA Internal Medicine 2021)"
 https://pydantic.dev/docs/validation/latest/get-started/,200,https://pydantic.dev/docs/validation/latest/get-started/,Pydantic documentation
 https://pytorch.org/docs/stable/distributed.elastic.html,200,https://docs.pytorch.org/docs/stable/distributed.elastic.html,PyTorch distributed elastic
+https://raft.github.io/,200,https://raft.github.io/,The Raft Consensus Algorithm (site with visualisation)
+https://raft.github.io/raft.pdf,200,https://raft.github.io/raft.pdf,Raft paper: In Search of an Understandable Consensus Algorithm (Ongaro and Ousterhout)
+https://redditinc.com/news/how-we-built-rplace,200,https://redditinc.com/news/how-we-built-rplace,Reddit: How we built r/place
 https://redis.io/docs/latest/develop/,200,https://redis.io/docs/latest/develop/,Redis documentation: Develop with Redis
+https://redis.io/docs/latest/develop/data-types/geospatial/,200,https://redis.io/docs/latest/develop/data-types/geospatial/,Redis: geospatial indexes
 https://reproducible.cs.princeton.edu/,200,https://reproducible.cs.princeton.edu/,Leakage and the Reproducibility Crisis in ML-based Science (Kapoor and Narayanan)
+https://research.google/pubs/the-anatomy-of-a-large-scale-hypertextual-web-search-engine/,200,https://research.google/pubs/the-anatomy-of-a-large-scale-hypertextual-web-search-engine/,Google Research: publication page for the Anatomy paper
 https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/,200,https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/,Google Zanzibar paper
 https://response.pagerduty.com/,200,https://response.pagerduty.com/,PagerDuty incident response docs
+https://s2geometry.io/devguide/s2cell_hierarchy,200,https://s2geometry.io/devguide/s2cell_hierarchy,S2 Geometry: cell hierarchy
 https://safety.google/cybersecurity-advancements/saif/,200,https://safety.google/safety/saif/,Google SAIF
 https://scikit-learn.org/stable/common_pitfalls.html,200,https://scikit-learn.org/stable/common_pitfalls.html,scikit-learn: Common pitfalls and recommended practices
 https://scikit-learn.org/stable/modules/calibration.html,200,https://scikit-learn.org/stable/modules/calibration.html,scikit-learn: Probability calibration
@@ -339,22 +397,28 @@ https://scikit-learn.org/stable/modules/ensemble.html,200,https://scikit-learn.o
 https://scikit-learn.org/stable/modules/model_evaluation.html,200,https://scikit-learn.org/stable/modules/model_evaluation.html,scikit-learn: Metrics and scoring
 https://scikit-learn.org/stable/user_guide.html,200,https://scikit-learn.org/stable/user_guide.html,scikit-learn User Guide
 https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/,200,https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/,Simon Willison: The lethal trifecta
+https://slack.engineering/real-time-messaging/,200,https://slack.engineering/real-time-messaging/,Slack engineering: real-time messaging
 https://slack.engineering/scaling-slacks-job-queue/,200,https://slack.engineering/scaling-slacks-job-queue/,Slack: Scaling Slack's Job Queue
 https://slurm.schedmd.com/documentation.html,200,https://slurm.schedmd.com/documentation.html,Slurm docs
+https://snap.stanford.edu/class/cs224w-readings/Brin98Anatomy.pdf,200,https://snap.stanford.edu/class/cs224w-readings/Brin98Anatomy.pdf,The Anatomy of a Large-Scale Hypertextual Web Search Engine (Brin and Page) — paper PDF
 https://spec.openapis.org/oas/latest.html,200,https://spec.openapis.org/oas/latest.html,OpenAPI Specification
 https://sre.google/sre-book/managing-incidents/,200,https://sre.google/sre-book/managing-incidents/,Google SRE: Managing incidents
 https://sre.google/sre-book/monitoring-distributed-systems/,200,https://sre.google/sre-book/monitoring-distributed-systems/,Google SRE: Monitoring distributed systems
 https://sre.google/sre-book/service-level-objectives/,200,https://sre.google/sre-book/service-level-objectives/,Google SRE: Service Level Objectives
 https://sre.google/sre-book/table-of-contents/,200,https://sre.google/sre-book/table-of-contents/,Google SRE Book
+https://sre.google/workbook/non-abstract-design/,200,https://sre.google/workbook/non-abstract-design/,Google SRE Workbook: non-abstract large system design
 https://stripe.com/blog/api-versioning,200,https://stripe.com/blog/api-versioning,"Stripe: APIs as infrastructure, future-proofing Stripe with versioning"
 https://stripe.com/blog/idempotency,200,https://stripe.com/blog/idempotency,Stripe: Designing robust and predictable APIs with idempotency
 https://stripe.com/blog/rate-limiters,200,https://stripe.com/blog/rate-limiters,Stripe: Scaling your API with rate limiters
 https://teamtopologies.com/,200,https://teamtopologies.com/,Team Topologies
+https://thesecretlivesofdata.com/raft/,200,https://thesecretlivesofdata.com/raft/,The Secret Lives of Data: Raft
 https://tika.apache.org/,200,https://tika.apache.org/,Apache Tika
 https://transformer-circuits.pub/2023/monosemantic-features,200,https://transformer-circuits.pub/2023/monosemantic-features,Anthropic: Towards monosemanticity (sparse autoencoders)
 https://triton-lang.org/,200,https://triton-lang.org/,Triton language
 https://uptimeinstitute.com/resources/research-and-reports,200,https://uptimeinstitute.com/resources/research-and-reports,Uptime Institute research
 https://use-the-index-luke.com/,200,https://use-the-index-luke.com/,"Use The Index, Luke"
+https://vitess.io/docs/,200,https://vitess.io/docs/,Vitess documentation: sharding
+https://vitess.io/docs/overview/history/,200,https://vitess.io/docs/24.0/overview/history/,Vitess history (YouTube origins)
 https://volcano.sh/en/docs/,200,https://volcano.sh/docs/home/introduction/,Volcano docs
 https://web.stanford.edu/class/cs224n/,200,https://web.stanford.edu/class/cs224n/,Stanford CS224N
 https://wiki.python.org/python/language/TimeComplexity.html,200,https://wiki.python.org/python/language/TimeComplexity.html,Python wiki: TimeComplexity
@@ -362,30 +426,41 @@ https://www.3blue1brown.com/topics/calculus,200,https://www.3blue1brown.com/?top
 https://www.3blue1brown.com/topics/neural-networks,200,https://www.3blue1brown.com/?topic=neural-networks,3Blue1Brown: Neural networks series
 https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2,200,https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services,AICPA: SOC suite of services
 https://www.alignmentforum.org/,403,https://www.alignmentforum.org/,AI Alignment Forum
-https://www.anthropic.com/engineering/building-effective-agents,200,https://www.anthropic.com/engineering/building-effective-agents,Anthropic Building Effective Agents
-https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents,200,https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents,Anthropic: Demystifying evals for AI agents
-https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents,200,https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents,Anthropic: Effective context engineering for AI agents
-https://www.anthropic.com/engineering/multi-agent-research-system,200,https://www.anthropic.com/engineering/multi-agent-research-system,Anthropic: How we built our multi-agent research system
-https://www.anthropic.com/engineering/writing-tools-for-agents,200,https://www.anthropic.com/engineering/writing-tools-for-agents,Anthropic: Writing effective tools for agents
+https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf,200,https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf,"Dynamo: Amazon's Highly Available Key-value Store (DeCandia et al., SOSP 2007)"
+https://www.anthropic.com/engineering/building-effective-agents,200,https://www.anthropic.com/research/building-effective-agents,Anthropic Building Effective Agents
+https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents,200,https://www.anthropic.com/research/demystifying-evals-for-ai-agents,Anthropic: Demystifying evals for AI agents
+https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents,200,https://www.anthropic.com/research/effective-context-engineering-for-ai-agents,Anthropic: Effective context engineering for AI agents
+https://www.anthropic.com/engineering/multi-agent-research-system,200,https://www.anthropic.com/research/multi-agent-research-system,Anthropic: How we built our multi-agent research system
+https://www.anthropic.com/engineering/writing-tools-for-agents,200,https://www.anthropic.com/research/writing-tools-for-agents,Anthropic: Writing effective tools for agents
 https://www.anthropic.com/news/3-5-models-and-computer-use,200,https://www.anthropic.com/news/3-5-models-and-computer-use,Anthropic: Introducing computer use
-https://www.anthropic.com/news/contextual-retrieval,200,https://www.anthropic.com/engineering/contextual-retrieval,Anthropic: Introducing contextual retrieval
+https://www.anthropic.com/news/contextual-retrieval,200,https://www.anthropic.com/research/contextual-retrieval,Anthropic: Introducing contextual retrieval
 https://www.brendangregg.com/usemethod.html,200,https://www.brendangregg.com/usemethod.html,Brendan Gregg: The USE Method
 https://www.cisecurity.org/cis-benchmarks,200,https://www.cisecurity.org/cis-benchmarks,CIS Benchmarks
+https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/,200,https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/,Exactly-once semantics are possible: here's how Kafka does it (Confluent)
 https://www.conftest.dev/,200,https://www.conftest.dev/,Conftest
 https://www.coursera.org/learn/ai-for-everyone,200,https://www.coursera.org/learn/ai-for-everyone,"AI For Everyone (DeepLearning.AI, free to audit)"
+https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf,200,https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf,"Sagas (Garcia-Molina and Salem, SIGMOD 1987)"
+https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf,200,https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf,Consistency Tradeoffs in Modern Distributed Database System Design (Abadi) — PACELC
 https://www.cs.usfca.edu/~galles/visualization/Algorithms.html,200,https://www.cs.usfca.edu/~galles/visualization/Algorithms.html,USF Data Structure Visualizations
 https://www.databricks.com/glossary/data-lakehouse,200,https://www.databricks.com/blog/what-is-data-lakehouse,Databricks: What is a lakehouse
 https://www.databricks.com/product/machine-learning,200,https://www.databricks.com/product/artificial-intelligence,Databricks ML
 https://www.deeplearning.ai/courses/agentic-ai/,200,https://www.deeplearning.ai/courses/agentic-ai,DeepLearning.AI: Agentic AI (Andrew Ng)
 https://www.deeplearningbook.org/,200,https://www.deeplearningbook.org/,Deep Learning Book
+https://www.eecs.harvard.edu/~michaelm/postscripts/mythesis.pdf,200,https://www.eecs.harvard.edu/~michaelm/postscripts/mythesis.pdf,"The Power of Two Choices in Randomized Load Balancing (Mitzenmacher, PhD thesis)"
+https://www.elastic.co/blog/practical-bm25-part-2-the-bm25-algorithm-and-its-variables,200,https://www.elastic.co/blog/practical-bm25-part-2-the-bm25-algorithm-and-its-variables,"Practical BM25, part 2: the BM25 algorithm and its variables (Elastic)"
+https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity,200,https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity,Elasticsearch: similarity settings
 https://www.elementsofai.com/,200,https://www.elementsofai.com/,"Elements of AI (University of Helsinki, free)"
+https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/overview,200,https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/overview,Envoy: load balancing overview
+https://www.figma.com/blog/realtime-editing-of-ordered-sequences/,200,https://www.figma.com/blog/realtime-editing-of-ordered-sequences/,Figma: realtime editing of ordered sequences
 https://www.finops.org/,200,https://www.finops.org/,FinOps Foundation
 https://www.finops.org/wg/finops-for-ai-overview/,200,https://www.finops.org/wg/finops-for-ai-overview/,FinOps for AI (FinOps Foundation)
 https://www.freecodecamp.org/,200,https://www.freecodecamp.org/,freeCodeCamp
 https://www.freecodecamp.org/learn/machine-learning-with-python/,200,https://www.freecodecamp.org/learn/machine-learning-with-python,freeCodeCamp: Machine Learning with Python (free certification)
 https://www.gnu.org/software/bash/manual/bash.html,200,https://www.gnu.org/software/bash/manual/bash.html,GNU Bash Reference Manual
+https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/,200,https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/,"CAP Twelve Years Later (Eric Brewer, InfoQ / IEEE Computer)"
 https://www.infoq.com/articles/securing-mcp-production-gateway/,200,https://www.infoq.com/articles/securing-mcp-production-gateway/,Securing MCP (InfoQ)
-https://www.iso.org/standard/81230.html,403,https://www.iso.org/standard/81230.html,ISO/IEC 42001
+https://www.infoq.com/presentations/Twitter-Timeline-Scalability/,200,https://www.infoq.com/presentations/Twitter-Timeline-Scalability/,"InfoQ: Timelines at Scale (Raffi Krikorian, Twitter)"
+https://www.iso.org/standard/81230.html,200,https://www.iso.org/standard/42001,ISO/IEC 42001
 https://www.jsonrpc.org/specification,200,https://www.jsonrpc.org/specification,JSON-RPC 2.0 specification
 https://www.kaggle.com/learn,200,https://www.kaggle.com/learn,Kaggle Learn (all micro-courses)
 https://www.kaggle.com/learn-guide/5-day-genai,200,https://www.kaggle.com/learn-guide/5-day-genai,Kaggle & Google: 5-Day Gen AI Intensive (self-paced)
@@ -400,12 +475,15 @@ https://www.kotterinc.com/methodology/8-steps/,200,https://www.kotterinc.com/met
 https://www.lennysnewsletter.com/p/beyond-vibe-checks-a-pms-complete,200,https://www.lennysnewsletter.com/p/beyond-vibe-checks-a-pms-complete,Lenny's Newsletter: AI product evals
 https://www.microsoft.com/en-us/ai/principles-and-approach,200,https://www.microsoft.com/en-us/ai/principles-and-approach,Microsoft Responsible AI Standard
 https://www.microsoft.com/en-us/haxtoolkit/,200,https://www.microsoft.com/en-us/haxtoolkit/,Microsoft HAX Toolkit
+https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf,200,https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf,Kafka: a Distributed Messaging System for Log Processing (NetDB 2011)
+https://www.moderntreasury.com/journal/accounting-for-developers-part-i,200,https://www.moderntreasury.com/journal/accounting-for-developers-part-i,"Modern Treasury: accounting for developers, part I"
 https://www.momtestbook.com/,200,https://www.momtestbook.com/,The Mom Test
 https://www.mongodb.com/docs/atlas/atlas-vector-search/vector-search-overview/,200,https://www.mongodb.com/docs/vector-search/,MongoDB Vector Search overview
 https://www.mongodb.com/docs/manual/core/transactions/,200,https://www.mongodb.com/docs/manual/core/transactions/,MongoDB: Transactions
 https://www.mongodb.com/docs/manual/data-modeling/,200,https://www.mongodb.com/docs/manual/data-modeling/,MongoDB: Data Modeling
 https://www.montecarlodata.com/blog-what-is-data-observability/,200,https://montecarlo.ai/blog-what-is-data-observability,Monte Carlo: What is data observability
 https://www.nist.gov/itl/ai-risk-management-framework,200,https://www.nist.gov/itl/ai-risk-management-framework,NIST AI Risk Management Framework
+https://www.norvig.com/21-days.html,200,https://www.norvig.com/21-days.html,Teach Yourself Programming in Ten Years (Peter Norvig) — latency table
 https://www.notion.com/blog/sharding-postgres-at-notion,200,https://www.notion.com/blog/sharding-postgres-at-notion,"Notion: Herding elephants, lessons learned from sharding Postgres (2021)"
 https://www.openpolicyagent.org/docs/latest/,200,https://www.openpolicyagent.org/docs,Open Policy Agent docs
 https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/,200,https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/,Designing Data-Intensive Applications
@@ -413,19 +491,25 @@ https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/,2
 https://www.oreilly.com/library/view/fundamentals-of-data-engineering/9781098108298/,200,https://www.oreilly.com/library/view/fundamentals-of-data-engineering/9781098108298/,Fundamentals of Data Engineering (O'Reilly)
 https://www.postgresql.org/docs/current/indexes.html,200,https://www.postgresql.org/docs/current/indexes.html,"PostgreSQL docs: Chapter 11, Indexes"
 https://www.postgresql.org/docs/current/transaction-iso.html,200,https://www.postgresql.org/docs/current/transaction-iso.html,PostgreSQL docs: 13.2 Transaction Isolation
+https://www.postgresql.org/docs/current/warm-standby.html,200,https://www.postgresql.org/docs/current/warm-standby.html,PostgreSQL: log-shipping standby servers
 https://www.promptfoo.dev/docs/intro/,200,https://www.promptfoo.dev/docs/intro/,promptfoo docs
 https://www.promptingguide.ai/,200,https://www.promptingguide.ai/,Prompting Guide
 https://www.prosci.com/methodology/adkar,200,https://www.prosci.com/methodology/adkar,Prosci: The ADKAR Model
 https://www.rand.org/pubs/research_reports/RRA2849-1.html,200,https://www.rand.org/pubs/research_reports/RRA2849-1.html,RAND: Securing AI Model Weights
+https://www.rfc-editor.org/info/rfc6455/,200,https://www.rfc-editor.org/info/rfc6455/,RFC 6455: The WebSocket Protocol
 https://www.rfc-editor.org/rfc/rfc7644,200,https://www.rfc-editor.org/info/rfc7644/,RFC 7644: SCIM protocol
 https://www.rfc-editor.org/rfc/rfc8693,200,https://www.rfc-editor.org/info/rfc8693/,OAuth 2.0 Token Exchange (RFC 8693)
 https://www.rfc-editor.org/rfc/rfc9457,200,https://www.rfc-editor.org/info/rfc9457/,RFC 9457: Problem Details for HTTP APIs
 https://www.servicenow.com/docs/bundle/zurich-api-reference/page/integrate/inbound-rest/concept/c_TableAPI.html,200,https://www.servicenow.com/docs/r/zurich/api-reference/rest-apis/c_TableAPI.html,ServiceNow Table API (REST API reference)
 https://www.skills.google/paths,200,https://www.skills.google/paths,Google Skills: learning paths
+https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf,200,https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf,The Probabilistic Relevance Framework: BM25 and Beyond (Robertson and Zaragoza)
 https://www.standardwebhooks.com/,200,https://www.standardwebhooks.com/,Standard Webhooks
 https://www.statlearning.com/,200,https://www.statlearning.com/,"An Introduction to Statistical Learning (free book, Python edition)"
 https://www.swebench.com/,200,https://www.swebench.com/,SWE-bench
 https://www.twilio.com/docs/voice/media-streams,200,https://www.twilio.com/docs/voice/media-streams,Twilio Media Streams
 https://www.typescriptlang.org/docs/handbook/intro.html,200,https://www.typescriptlang.org/docs/handbook/intro.html,TypeScript Handbook
+https://www.usenix.org/conference/nsdi16/technical-sessions/presentation/eisenbud,200,https://www.usenix.org/conference/nsdi16/technical-sessions/presentation/eisenbud,"Maglev paper (Eisenbud et al., NSDI 2016)"
+https://www.usenix.org/conference/nsdi20/presentation/agache,200,https://www.usenix.org/conference/nsdi20/presentation/agache,Firecracker (NSDI 2020)
 https://www.usenix.org/conference/osdi22/presentation/yu,200,https://www.usenix.org/conference/osdi22/presentation/yu,Orca continuous batching (USENIX OSDI)
+https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf,200,https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf,"Scaling Memcache at Facebook (Nishtala et al., NSDI 2013)"
 https://zilliz.com/learn,200,https://zilliz.com/learn,Zilliz Learn

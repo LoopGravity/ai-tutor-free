@@ -746,5 +746,31 @@
       "ml",
       "shared"
     ]
+  },
+  {
+    "id": "cap-pacelc",
+    "title": "CAP and PACELC",
+    "summary": "During a network partition a replicated system must choose consistency or availability (CAP); when there is no partition it still trades latency against consistency (PACELC).",
+    "body": "CAP says that when a network partition separates replicas, a system cannot both answer every request (availability) and guarantee every read sees the latest write (consistency). Brewer's 2012 retrospective stresses that partitions are rare, the choice is made per operation rather than once for the whole system, and designers should plan how to detect partitions and recover. PACELC, proposed by Daniel Abadi, adds the everyday trade-off: Else, when the network is healthy, waiting for replicas to agree costs Latency, so systems choose between lower latency and stronger Consistency. Abadi classifies the default versions of Dynamo, Cassandra and Riak as PA/EL, and fully ACID systems such as VoltDB/H-Store and Megastore, as well as BigTable and HBase, as PC/EC.",
+    "example": "A shopping cart (Dynamo) stays writable during a partition and merges versions later (PA), and answers from the nearest replica normally (EL). A bank ledger refuses writes on the minority side of a partition (PC) and waits for a quorum on every commit (EC).",
+    "mermaid": "flowchart TD\n  P{\"Network partition?\"} -- yes --> A[\"Choose: Availability or Consistency\"]\n  P -- no --> L[\"Choose: Latency or Consistency\"]\n  A --> PA[\"PA: Dynamo-style carts\"]\n  A --> PC[\"PC: quorum ledgers\"]\n  L --> EL[\"EL: nearest-replica reads\"]\n  L --> EC[\"EC: wait for quorum\"]",
+    "trackHints": [
+      "sysdesign",
+      "architect",
+      "backend"
+    ]
+  },
+  {
+    "id": "fanout-write-read",
+    "title": "Fan-out on write vs fan-out on read",
+    "summary": "Push precomputes each reader's feed when something is posted; pull assembles it when someone reads; most large feeds use a hybrid keyed on follower count.",
+    "body": "Fan-out on write (push) appends a new post's ID to every follower's precomputed timeline, so a read is one cache lookup, but a post by an account with millions of followers causes millions of writes in a burst. Fan-out on read (pull) stores posts once and merges the followed accounts' recent posts at read time, so writes are cheap but each read touches many sources. The hybrid pushes for ordinary authors and pulls for the heavy tail of very popular accounts, bounding both write amplification and read cost. The same choice appears in notifications, recommendation candidate generation and caching LLM results versus generating per request.",
+    "example": "In this track's simulation of 20,000 users and 5,000 posts, push costs 1,728,235 timeline writes, pull costs 1,150,000 read fetches, and the hybrid costs 94,771 writes and 200,000 fetches.",
+    "mermaid": "flowchart LR\n  POST[\"New post\"] --> Q{\"Author followers > threshold?\"}\n  Q -- no --> PUSH[\"Push: append to each follower timeline\"]\n  Q -- yes --> STORE[\"Store once\"]\n  READ[\"Timeline read\"] --> TL[\"Precomputed list\"]\n  READ --> PULL[\"Pull celebrity posts and merge\"]\n  STORE --> PULL",
+    "trackHints": [
+      "sysdesign",
+      "backend",
+      "engineer"
+    ]
   }
 ]

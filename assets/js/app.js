@@ -8,7 +8,7 @@
   const RANKS=[[0,'Curious Novice 🌱'],[200,'Apprentice ⚙️'],[600,'Practitioner 🧩'],[1500,'Engineer 🚀'],[3000,'Architect 🏔️'],[6000,'Atlas Master 🌌']];
   function rank(xp){let r=RANKS[0][1];for(const [m,n] of RANKS) if(xp>=m) r=n; return r;}
   const HERO = new Proxy({}, {get:(_,k)=>`<img class="svg-hero" src="assets/img/hero-${k}.svg" alt="${k} illustration" loading="lazy"/>`});
-  const ICONS={shared:'◎',architect:'✦',engineer:'⚒',inference:'⚡',infra:'▣',agentic:'✶',data:'⛁',trust:'⛨',backend:'⌘',ml:'∑'};
+  const ICONS={shared:'◎',architect:'✦',engineer:'⚒',inference:'⚡',infra:'▣',agentic:'✶',data:'⛁',trust:'⛨',backend:'⌘',ml:'∑',sysdesign:'⇄'};
 
   function load(){try{return JSON.parse(localStorage.getItem(LS)||'{"done":{},"xp":0,"streak":0,"last":null}');}catch(e){return {done:{},xp:0,streak:0,last:null};}}
   function save(){localStorage.setItem(LS,JSON.stringify(state.progress));}
@@ -124,7 +124,7 @@
     <section id="sec-takeaways" class="box goodbox"><h3>✅ Key takeaways</h3>${list(L.takeaways)}</section>
     <section id="sec-quiz"><h3>📝 Quiz <small>(${q.ok}/${q.n} correct · 80% = Proficient, 100% + all topics ticked = Mastered)</small></h3>${quizHtml(s)}</section>
     <section id="sec-resources"><h3>🔗 Annotated resources</h3><ul class="res">${(s.resources||[]).map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a> <span class="lvl lvl-${esc(r.level||'')}">${esc(LV[r.level]||r.level||'')}</span><p>${esc(r.why||'')}</p></li>`).join('')}</ul>
-    <div class="card"><h4>Hands-on lab</h4><p>${esc(s.project||'')}</p></div>${s.conceptIds&&s.conceptIds.length?`<p class="deep">Deep dives: ${s.conceptIds.map(id=>{const c=CONCEPTS.find(x=>x.id===id);return `<a href="#/concepts" data-jump-concept="${id}">💡 ${esc(c?c.title:id)}</a>`;}).join(' · ')}</p>`:''}</section>
+    <div class="card"><h4>Hands-on lab</h4><p>${esc(s.project||'')}</p></div>${s.conceptIds&&s.conceptIds.length?`<p class="deep">Deep dives: ${s.conceptIds.map(id=>{const c=CONCEPTS.find(x=>x.id===id);return `<a href="#/concepts" data-jump-concept="${id}">💡 ${esc(c?c.title:id)}</a>`;}).join(' · ')}</p>`:''}${L.related&&L.related.length?`<p class="deep related">Related lessons: ${L.related.map(id=>{const r=ORDER.find(x=>x.s.id===id);return r?`<a href="#/lesson/${id}">🔗 ${esc(r.s.title)}</a>`:'';}).filter(Boolean).join(' · ')}</p>`:''}</section>
     <nav class="pn" aria-label="Lesson navigation">${prev?`<a href="#/lesson/${prev.s.id}" rel="prev">← ${esc(prev.s.title)}</a>`:'<span></span>'}${next?`<a href="#/lesson/${next.s.id}" rel="next">${esc(next.s.title)} →</a>`:''}</nav></article>`;
     return h;}
   function renderPlayground(){const W=window.AtlasWidgets?AtlasWidgets.list:{};
