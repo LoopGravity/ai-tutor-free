@@ -1,24 +1,24 @@
 {
   "subjects": 184,
   "topics": 480,
-  "subtopics": 2168,
+  "subtopics": 2170,
   "quiz": 615,
   "resources": 819,
   "concepts": 64,
   "glossary": 232,
-  "paths": 10,
+  "paths": 11,
   "capstones": 11,
   "roles": 13,
   "projects": 28,
   "tracks": 10,
-  "version": "14.0.0",
+  "version": "15.0.0",
   "words_before_v8": 82537,
-  "words": 272138,
-  "words_with_concepts": 285750,
+  "words": 281004,
+  "words_with_concepts": 294616,
   "lessons": 184,
   "lesson_diagrams": 184,
   "concept_diagrams": 64,
-  "subtopic_explanations": 1306,
+  "subtopic_explanations": 1308,
   "widgets": [
     "agentloop",
     "attention",
@@ -79,5 +79,16 @@
   "v14_label_mismatches": 8,
   "v14_deduped": 4,
   "v14_dropped": 0,
-  "v14_source": "Ansh Bhatnagar (@iansh04_), AI learning roadmap image (X post, https://x.com/iansh04_/status/2112424761221603800)"
+  "v14_source": "Ansh Bhatnagar (@iansh04_), AI learning roadmap image (X post, https://x.com/iansh04_/status/2112424761221603800)",
+  "interview_modules": 17,
+  "interview_questions": 103,
+  "interview_questions_by_level": {
+    "junior": 18,
+    "mid": 44,
+    "senior": 41
+  },
+  "interview_lesson_links": 108,
+  "interview_unique_lessons": 84,
+  "v15_path_steps": 35,
+  "v15_source": "diva (@divaagurlxw), '15 AI engineer interview concepts' (X post, https://x.com/divaagurlxw/status/2112462473412616559)"
 }

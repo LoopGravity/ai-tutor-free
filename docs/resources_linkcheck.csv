@@ -318,9 +318,9 @@ https://langchain-ai.github.io/langgraph/concepts/memory/,200,https://langchain-
 https://langchain-ai.github.io/langgraph/concepts/persistence/,200,https://langchain-ai.github.io/langgraph/concepts/persistence/,LangGraph persistence
 https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/,200,https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/,LangGraph agentic RAG tutorial
 https://langfuse.com/docs,200,https://langfuse.com/docs,Langfuse docs
-https://learn.microsoft.com/en-us/azure/ai-foundry/,200,https://learn.microsoft.com/en-us/azure/foundry/,Azure AI Foundry
+https://learn.microsoft.com/en-us/azure/ai-foundry/,200,https://learn.microsoft.com/en-us/azure/ai-foundry/,Azure AI Foundry
 https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview,200,https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview,Azure AI Content Safety
-https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview,200,https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-4.0.0,Azure AI Document Intelligence
+https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview,200,https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview,Azure AI Document Intelligence
 https://learn.microsoft.com/en-us/azure/architecture/ai-ml/,200,https://learn.microsoft.com/en-us/azure/architecture/ai-ml/,Azure AI architecture
 https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview,200,https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview,Microsoft Learn: RAG and generative AI with Azure AI Search
 https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways,200,https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways,Azure VPN Gateway overview
@@ -532,11 +532,11 @@ https://www.usenix.org/conference/nsdi20/presentation/agache,200,https://www.use
 https://www.usenix.org/conference/osdi22/presentation/yu,200,https://www.usenix.org/conference/osdi22/presentation/yu,Orca continuous batching (USENIX OSDI)
 https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf,200,https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf,"Scaling Memcache at Facebook (Nishtala et al., NSDI 2013)"
 https://www.youtube.com/playlist?list=PLacQJwuclt_sV-tfZmpT1Ov6jldHl30NR,200,https://www.youtube.com/playlist?list=PLacQJwuclt_sV-tfZmpT1Ov6jldHl30NR,PhiloAgents (playlist)
-https://www.youtube.com/watch?v=9vM4p9NN0Ts,200,https://www.youtube.com/watch?v=9vM4p9NN0Ts,Stanford CS229 I Machine Learning I Building Large Language Models (LLMs) — Stanford Online
-https://www.youtube.com/watch?v=D7_ipDqhtwk,200,https://www.youtube.com/watch?v=D7_ipDqhtwk,"How We Build Effective Agents: Barry Zhang, Anthropic"
-https://www.youtube.com/watch?v=d5EltXhbcfA,200,https://www.youtube.com/watch?v=d5EltXhbcfA,"Building and evaluating AI Agents — Sayash Kapoor, AI Snake Oil — AI Engineer"
-https://www.youtube.com/watch?v=kJLiOGle3Lw,200,https://www.youtube.com/watch?v=kJLiOGle3Lw,Stanford Webinar - Agentic AI: A Progression of Language Model Usage — Stanford Online
-https://www.youtube.com/watch?v=kQmXtrmQ5Zg,200,https://www.youtube.com/watch?v=kQmXtrmQ5Zg,Building Agents with Model Context Protocol - Full Workshop with Mahesh Murag of Anthropic — AI Engineer
-https://www.youtube.com/watch?v=xzXdLRUyjUg,200,https://www.youtube.com/watch?v=xzXdLRUyjUg,Lets Build An Agent from Scratch — Kam Lasater
-https://www.youtube.com/watch?v=zjkBMFhNj_g,200,https://www.youtube.com/watch?v=zjkBMFhNj_g,[1hr Talk] Intro to Large Language Models — Andrej Karpathy
+https://www.youtube.com/watch?v=9vM4p9NN0Ts,204,https://www.youtube.com/watch?v=9vM4p9NN0Ts,Stanford CS229 I Machine Learning I Building Large Language Models (LLMs) — Stanford Online
+https://www.youtube.com/watch?v=D7_ipDqhtwk,204,https://www.youtube.com/watch?v=D7_ipDqhtwk,"How We Build Effective Agents: Barry Zhang, Anthropic"
+https://www.youtube.com/watch?v=d5EltXhbcfA,204,https://www.youtube.com/watch?v=d5EltXhbcfA,"Building and evaluating AI Agents — Sayash Kapoor, AI Snake Oil — AI Engineer"
+https://www.youtube.com/watch?v=kJLiOGle3Lw,204,https://www.youtube.com/watch?v=kJLiOGle3Lw,Stanford Webinar - Agentic AI: A Progression of Language Model Usage — Stanford Online
+https://www.youtube.com/watch?v=kQmXtrmQ5Zg,204,https://www.youtube.com/watch?v=kQmXtrmQ5Zg,Building Agents with Model Context Protocol - Full Workshop with Mahesh Murag of Anthropic — AI Engineer
+https://www.youtube.com/watch?v=xzXdLRUyjUg,204,https://www.youtube.com/watch?v=xzXdLRUyjUg,Lets Build An Agent from Scratch — Kam Lasater
+https://www.youtube.com/watch?v=zjkBMFhNj_g,204,https://www.youtube.com/watch?v=zjkBMFhNj_g,[1hr Talk] Intro to Large Language Models — Andrej Karpathy
 https://zilliz.com/learn,200,https://zilliz.com/learn,Zilliz Learn

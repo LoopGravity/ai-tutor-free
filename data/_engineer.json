@@ -926,6 +926,11 @@
                 {
                   "id": "e-rag-fail-s5",
                   "title": "Eval blind spots"
+                },
+                {
+                  "id": "e-rag-vs-ft",
+                  "title": "RAG vs fine-tuning for fresh data",
+                  "text": "Fine-tuning bakes a snapshot of knowledge into the weights and is an unreliable way to add new facts. RAG picks up changes when you re-index, and it can cite sources and respect permissions. To prove the choice, build an eval set of questions about recently changed facts and compare accuracy, groundedness, cost and update latency. Fine-tuning can still help with format, tone or task behaviour on top of RAG."
                 }
               ],
               "explainer": "RAG fails in recognizable ways. The answer was split across two chunks and neither alone is enough. The index is stale. A document contains injected instructions that the model follows. Too many weak chunks drown the relevant one. Evals only test easy questions so problems stay hidden. Diagnose by logging retrieved chunks with every answer and labeling failures as retrieval misses versus generation errors; the fixes are completely different."

@@ -83,7 +83,7 @@
   function route(){const p=(location.hash||'#/').replace(/^#\/?/,'').split('/');const v=p[0]||'';
     if(v==='track'&&p[1]){state.mode='track';state.track=p[1];state.openSubject=p[2]||null;}
     else if(v==='lesson'&&p[1]&&ORDER.some(o=>o.s.id===p[1])){state.mode='lesson';state.lesson=p[1];state.progress.seen=state.progress.seen||{};state.progress.seen[p[1]]=1;state.progress.lastLesson=p[1];save();}
-    else if(['roles','projects','paths','capstones','concepts','glossary','playground','free'].includes(v)){state.mode=v;}
+    else if(['roles','projects','paths','capstones','concepts','glossary','playground','free','interview'].includes(v)){state.mode=v;}
     else state.mode='home';
     render(); if(!(v==='track'&&p[2])) window.scrollTo(0,0);
     if(state.mode==='track'&&p[2]) setTimeout(()=>{const el=document.getElementById('subj-'+p[2]);if(el)el.scrollIntoView({block:'start'});},40);
@@ -147,7 +147,7 @@
       h+=`<a class="nav-btn ${state.track===it.id&&(state.mode==='track'||state.mode==='lesson')?'active':''}" href="#/track/${it.id}"><span class="mascot">${ICONS[it.id]||'•'}</span><span style="flex:1;min-width:0"><div>${esc(it.name)}</div><div class="mini"><i style="width:${st.pct}%"></i></div></span><span class="meta">${st.pct}%</span></a>`;
     }
     h+=`<div class="nav-label">Explore</div>`;
-    for(const [m,ic,label] of [['roles','🧑‍🚀','Roles ('+(DATA.roles||[]).length+')'],['projects','🪜','Project ladder ('+(DATA.projects||[]).length+')'],['paths','🧭','Learning paths'],['capstones','🏆','Capstone projects'],['concepts','💡','Concept cards ('+CONCEPTS.length+')'],['glossary','📖','Glossary ('+DATA.glossary.length+')'],['free','🎁','Free courses ('+(DATA.freeCourses||[]).length+')'],['playground','🧪','Interactive explainers']]){
+    for(const [m,ic,label] of [['roles','🧑‍🚀','Roles ('+(DATA.roles||[]).length+')'],['projects','🪜','Project ladder ('+(DATA.projects||[]).length+')'],['paths','🧭','Learning paths'],['capstones','🏆','Capstone projects'],['concepts','💡','Concept cards ('+CONCEPTS.length+')'],['glossary','📖','Glossary ('+DATA.glossary.length+')'],['free','🎁','Free courses ('+(DATA.freeCourses||[]).length+')'],...(DATA.interview?[['interview','🎤','Interview prep ('+DATA.interview.modules.length+')']]:[]),['playground','🧪','Interactive explainers']]){
       h+=`<a class="nav-btn ${state.mode===m?'active':''}" href="#/${m}"><span class="mascot">${ic}</span><span style="flex:1">${label}</span></a>`;
     }
     h+=`<div class="side-actions"><button type="button" id="exportProg">Export progress</button><button type="button" id="importProg">Import progress</button></div>`;
@@ -316,6 +316,52 @@
     }
     return h;
   }
+
+  // v15: AI Engineer Interview Prep + mock-interview mode (self-ratings live in localStorage under progress.iv)
+  const IVR={1:['Weak','iv-weak'],2:['OK','iv-ok'],3:['Strong','iv-strong']};
+  function ivRatings(){state.progress.iv=state.progress.iv||{};return state.progress.iv;}
+  function ivModStatus(m){const r=ivRatings(),v=m.questions.map(q=>r[q.id]).filter(Boolean);if(!v.length)return {n:0,label:'Not practised',cls:'iv-none'};
+    const avg=v.reduce((a,b)=>a+b,0)/v.length,weak=v.includes(1)||avg<2;return {n:v.length,avg,weak,label:weak?'Needs work':(avg>=2.6&&v.length>=3?'Strong':'Practising'),cls:weak?'iv-weak':(avg>=2.6&&v.length>=3?'iv-strong':'iv-ok')};}
+  function ivQuestion(m,q,open){const r=ivRatings()[q.id];
+    return `<div class="iv-q" data-ivq="${q.id}"><div class="iv-qh"><span class="iv-lvl iv-${q.level}">${esc(q.level)}</span> ${highlight(q.q)}</div>
+      <details class="iv-ans" ${open?'open':''}><summary>Reveal strong answer</summary><div class="iv-cover"><h4>A strong answer covers</h4><ul>${q.covers.map(c=>`<li>${highlight(c)}</li>`).join('')}</ul><p class="iv-weakline"><strong>Common weak answer:</strong> ${highlight(q.weak)}</p></div></details>
+      <div class="iv-rate" role="group" aria-label="Rate your answer">Rate yourself: ${[1,2,3].map(v=>`<button type="button" class="iv-rbtn ${IVR[v][1]} ${r===v?'on':''}" data-iv-rate="${q.id}" data-iv-val="${v}" aria-pressed="${r===v}">${IVR[v][0]}</button>`).join('')}</div></div>`;}
+  function ivSummary(){const I=DATA.interview,st=I.modules.map(m=>[m,ivModStatus(m)]),weak=st.filter(([,x])=>x.weak),rated=st.reduce((a,[,x])=>a+x.n,0),total=I.modules.reduce((a,m)=>a+m.questions.length,0);
+    return `Practised ${rated} of ${total} questions. `+(weak.length?`Weak modules: ${weak.map(([m])=>`<a href="#" data-iv-jump="${m.id}">${m.n}. ${esc(m.title)}</a>`).join(' · ')}`:'No weak modules yet.');}
+  function renderInterview(){
+    const I=DATA.interview, q=state.query.trim().toLowerCase();
+    const mods=I.modules.filter(m=>!q||JSON.stringify(m).toLowerCase().includes(q));
+    const total=I.modules.reduce((a,m)=>a+m.questions.length,0);
+    const path=DATA.paths.find(p=>p.id===I.pathId);
+    let h=`<section class="hero"><div class="hero-grid"><div><h2>AI Engineer Interview Prep <span class="badge">${I.modules.length} modules · ${total} questions</span></h2><p class="role">${esc(I.intro)}</p><p class="deep">Source: ${esc(I.source).replace(/(https:\/\/[^\s)]+)/,'<a href="$1" target="_blank" rel="noopener">$1</a>')}${path?` · Untimed path: <a href="#/paths">${esc(path.title)}</a>`:''}</p><div class="role-chips"><a href="#" class="chip" data-iv-jump="iv-mock">🎲 Mock interview</a><a href="#" class="chip" data-iv-jump="iv-structure">How interviews are structured</a><a href="#" class="chip" data-iv-jump="iv-deepdive">Project deep-dive template</a></div></div><div>${HERO.roles}</div></div></section>`;
+    h+=`<section class="card" id="iv-structure"><h3>How AI engineer interviews are usually structured</h3><ol class="iv-stages">${I.structure.map(x=>`<li><strong>${esc(x.stage)}.</strong> ${esc(x.what)}</li>`).join('')}</ol><p class="deep">${esc(I.structureNote)}</p></section>`;
+    h+=`<section class="card iv-mock" id="iv-mock"><h3>🎲 Mock interview</h3><p class="why">Pick a module, or let the picker choose one at random. Answer the question out loud, then reveal the checklist and rate yourself honestly. Your ratings are stored only in this browser. A module is marked <span class="iv-tag iv-weak">Needs work</span> if you rated any of its questions Weak, or if its average rating is below OK.</p>
+      <div class="iv-mock-controls"><label for="iv-mod-sel">Module</label> <select id="iv-mod-sel"><option value="">Any module (random)</option><option value="__weak">My weak modules</option>${I.modules.map(m=>`<option value="${m.id}">${m.n}. ${esc(m.title)}</option>`).join('')}</select> <button type="button" class="tbtn" id="iv-pick">Pick a question</button> <button type="button" class="tbtn" id="iv-reset">Reset my ratings</button></div>
+      <div id="iv-stage" aria-live="polite"><p class="muted">Press “Pick a question” to start.</p></div>
+      <p class="deep" id="iv-summary">${ivSummary()}</p></section>`;
+    h+=`<div class="iv-grid">`;
+    for(const m of mods){const x=ivModStatus(m);const ls=m.lessons.map(id=>findSubject(id)).filter(Boolean);const pj=m.projects.map(id=>(DATA.projects||[]).find(p=>p.id===id)).filter(Boolean);
+      h+=`<section class="card iv-mod ${x.weak?'is-weak':''}" id="${m.id}" data-iv-mod="${m.id}"><div class="iv-mh"><span class="iv-num">${m.n}</span><div style="flex:1"><h3>${highlight(m.title)}</h3><p class="muted">${highlight(m.concepts)}</p></div><span class="iv-tag ${x.cls}">${x.label}${x.n?` · ${x.n}/${m.questions.length}`:''}</span></div>
+        <p class="deep">Learn it: ${ls.map(o=>`<a href="#/lesson/${o.s.id}">${esc(o.s.title)}</a>`).join(' · ')}</p>${pj.length?`<p class="deep">Build to prove it: ${pj.map(p=>`<a href="#/projects" data-mode-link="projects">${esc(p.emoji+' '+p.title)}</a>`).join(' · ')}</p>`:''}
+        <p class="iv-wb"><strong>2-minute whiteboard:</strong> ${highlight(m.whiteboard)}</p>
+        <div class="iv-mock-row"><button type="button" class="tbtn" data-iv-pickmod="${m.id}">🎲 Random question from this module</button></div><div class="iv-modstage" id="stage-${m.id}" aria-live="polite"></div>
+        <details class="iv-all"><summary>All ${m.questions.length} questions</summary>${m.questions.map(qq=>ivQuestion(m,qq,false)).join('')}</details></section>`;}
+    h+=`</div>`;
+    if(!mods.length) h+=`<p class="why">No modules match “${esc(state.query)}”.</p>`;
+    const D=I.deepDive;
+    h+=`<section class="card" id="iv-deepdive"><h3>Project deep-dive prep template</h3><p class="why">${esc(D.intro)}</p><ol class="iv-stages">${D.sections.map(x=>`<li><strong>${esc(x.title)}:</strong> ${esc(x.prompt)}</li>`).join('')}</ol><p class="deep">Good deep-dive candidates from the <a href="#/projects">Project Ladder</a>: ${D.projects.map(id=>(DATA.projects||[]).find(p=>p.id===id)).filter(Boolean).map(p=>`${esc(p.emoji+' '+p.title)} <small class="muted">(Tier ${p.tier})</small>`).join(' · ')}</p></section>`;
+    return h;
+  }
+  function ivPick(modId,target){const I=DATA.interview;let pool=I.modules;
+    if(modId==='__weak'){pool=I.modules.filter(m=>ivModStatus(m).weak);if(!pool.length){target.innerHTML='<p class="muted">No weak modules yet. Rate some answers first.</p>';return;}}
+    else if(modId) pool=I.modules.filter(m=>m.id===modId);
+    const m=pool[Math.floor(Math.random()*pool.length)], q=m.questions[Math.floor(Math.random()*m.questions.length)];
+    target.innerHTML=`<p class="muted">Module ${m.n}: ${esc(m.title)}</p>`+ivQuestion(m,q,false); bindIvRate(target);}
+  function bindIvRate(root){root.querySelectorAll('[data-iv-rate]').forEach(b=>b.onclick=()=>{const r=ivRatings(),id=b.dataset.ivRate,v=+b.dataset.ivVal;r[id]=v;save();
+    document.querySelectorAll(`[data-iv-rate="${id}"]`).forEach(x=>{const on=+x.dataset.ivVal===v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+    const mod=DATA.interview.modules.find(m=>m.questions.some(q=>q.id===id)),x=ivModStatus(mod),card=document.getElementById(mod.id);
+    const sm=document.getElementById('iv-summary');if(sm){sm.innerHTML=ivSummary();sm.querySelectorAll('[data-iv-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById(a.dataset.ivJump);if(el)el.scrollIntoView({behavior:'smooth'});});}
+    if(card){card.classList.toggle('is-weak',!!x.weak);const t=card.querySelector('.iv-mh .iv-tag');if(t){t.className='iv-tag '+x.cls;t.textContent=x.label+(x.n?` · ${x.n}/${mod.questions.length}`:'');}}});}
   function renderConcepts(){
     let list=CONCEPTS;
     const q=state.query.trim().toLowerCase();
@@ -346,6 +392,10 @@
     content.querySelectorAll('[data-tier-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById('tier-'+a.dataset.tierJump);if(el)el.scrollIntoView({behavior:'smooth'});});
     content.querySelectorAll('[data-az]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById('gl-'+a.dataset.az);if(el)el.scrollIntoView({behavior:'smooth'});});
     content.querySelectorAll('[data-sec]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById('sec-'+a.dataset.sec);if(el){el.scrollIntoView({behavior:'smooth'});el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}});
+    content.querySelectorAll('[data-iv-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById(a.dataset.ivJump);if(el)el.scrollIntoView({behavior:'smooth'});});
+    if(state.mode==='interview'){const pk=document.getElementById('iv-pick');if(pk)pk.onclick=()=>ivPick(document.getElementById('iv-mod-sel').value,document.getElementById('iv-stage'));
+      const rs=document.getElementById('iv-reset');if(rs)rs.onclick=()=>{if(confirm('Clear all your interview self-ratings?')){state.progress.iv={};save();render();}};
+      content.querySelectorAll('[data-iv-pickmod]').forEach(b=>b.onclick=()=>ivPick(b.dataset.ivPickmod,document.getElementById('stage-'+b.dataset.ivPickmod)));bindIvRate(content);}
     content.querySelectorAll('[data-widget]').forEach(el=>{if(window.AtlasWidgets)AtlasWidgets.mount(el,el.dataset.widget);});
     runMermaid();
   }
@@ -368,7 +418,7 @@
   function render(){
     renderSidebar();
     const searching=state.query.trim()&&['home','lesson'].includes(state.mode);
-    content.innerHTML = searching?renderSearch():({home:renderHome,lesson:renderLesson,playground:renderPlayground,roles:renderRoles,projects:renderProjects,concepts:renderConcepts,paths:renderPaths,capstones:renderCapstones,glossary:renderGlossary,free:renderFree}[state.mode]||renderTrack)();
+    content.innerHTML = searching?renderSearch():({home:renderHome,lesson:renderLesson,playground:renderPlayground,roles:renderRoles,projects:renderProjects,concepts:renderConcepts,paths:renderPaths,capstones:renderCapstones,glossary:renderGlossary,free:renderFree,interview:renderInterview}[state.mode]||renderTrack)();
     document.title=(state.mode==='lesson'&&!searching?ORDER.find(o=>o.s.id===state.lesson).s.title+' · ':'')+'AI Learning Atlas';
     bind();
   }

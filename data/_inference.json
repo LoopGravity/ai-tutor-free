@@ -746,6 +746,11 @@
                 {
                   "id": "i-quant-w-s5",
                   "title": "Per-channel issues"
+                },
+                {
+                  "id": "i-quant-w-prune",
+                  "title": "Pruning and structured sparsity",
+                  "text": "Pruning removes weights (unstructured) or whole heads, channels or layers (structured). Unstructured sparsity rarely speeds up dense GPU kernels. Fine-grained 2:4 structured sparsity is accelerated in hardware on some GPUs, such as NVIDIA's sparse tensor cores. Pruned models usually need fine-tuning to recover quality, so quantization is often the simpler first lever."
                 }
               ],
               "explainer": "Weight quantization stores weights in fewer bits. GPTQ and AWQ produce INT4 weights with small accuracy loss using a calibration set; GGUF is llama.cpp's format with many variants. FP8 on Hopper and newer GPUs keeps quality very close to BF16 with hardware support. Calibrate on data like your traffic. Per-channel or group scales handle outlier columns. Always re-run your evals after quantizing, because averages can hide broken edge cases."

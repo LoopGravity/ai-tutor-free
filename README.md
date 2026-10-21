@@ -1,4 +1,4 @@
-# Sapient Edge — AI Learning Atlas (v14)
+# Sapient Edge — AI Learning Atlas (v15)
 
 **A free, offline "Khan Academy for AI engineering", centered on agentic AI.** 184 full lessons, each with an intuition, a step-by-step walkthrough, a diagram, a worked example, runnable code (or a note that it is conceptual), common mistakes, a real sourced case study where one exists (otherwise a labelled illustrative scenario), key takeaways, a quiz with explanations, and annotated resources. There are 11 interactive explainers. Mastery levels go Familiar → Proficient → Mastered.
 
@@ -16,31 +16,55 @@ Everything is centered on agentic AI and on the data engineering agents depend o
 
 ## At a glance
 
-| | v3 | v7 | v8 | v9 | v10 | v12 | v13 | v14 |
-|---|---|---|---|---|---|---|---|---|
-| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** | **156** | **184** | 184 |
-| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** | **156** | **184** | 184 |
-| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 | 11 | 11 | 11 |
-| Subtopic explanations | – | 0 | **782** | 782 | **918** | **1,054** | **1,306** | 1,306 |
-| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) | **426** unique (685 entries) | **510** unique (801 entries) | **527** unique (819 entries) |
-| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** | **217,073** | **269,189** | **272,138** |
-| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) | **62** (47 sources) | **86** (70 sources) | 86 (70 sources) |
-| Lessons with code (v13: Python 146, YAML 13, bash 6, SQL 2, Rego 1; v12: Python 119, YAML 13, bash 6, SQL 2, Rego 1; v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** | **141** | **168** | 168 |
-| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** | 15 | **16** | 16 |
-| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 | 13 | 13 | 13 |
-| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 |
-| Subjects | 91 | **129** | 129 | 129 | **146** | **156** | **184** | 184 |
-| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** | **396** | **480** | 480 |
-| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** | **1,916** | **2,168** | 2,168 |
-| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** | **503** | **615** | 615 |
-| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** | **426** (430 incl. free courses) | **510** (514 incl. free courses) | **527** (541 incl. free courses and Library) |
-| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** | **62** | **64** | 64 |
-| Capstone projects | 6 | **8** | 8 | 8 | **9** | **10** | **11** | 11 |
-| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 | 28 | 28 | 28 |
-| Learning paths | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 |
-| Glossary terms | 104 | **143** | 143 | 143 | **159** | **199** | **232** | 232 |
+| | v3 | v7 | v8 | v9 | v10 | v12 | v13 | v14 | v15 |
+|---|---|---|---|---|---|---|---|---|---|
+| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** | **156** | **184** | 184 | 184 |
+| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** | **156** | **184** | 184 | 184 |
+| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 | 11 | 11 | 11 | 11 |
+| Subtopic explanations | – | 0 | **782** | 782 | **918** | **1,054** | **1,306** | 1,306 | **1,308** |
+| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) | **426** unique (685 entries) | **510** unique (801 entries) | **527** unique (819 entries) | 527 unique (819 entries) |
+| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** | **217,073** | **269,189** | **272,138** | **281,004** |
+| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) | **62** (47 sources) | **86** (70 sources) | 86 (70 sources) | 86 (70 sources) |
+| Lessons with code (v13: Python 146, YAML 13, bash 6, SQL 2, Rego 1; v12: Python 119, YAML 13, bash 6, SQL 2, Rego 1; v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** | **141** | **168** | 168 | 168 |
+| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** | 15 | **16** | 16 | 16 |
+| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
+| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | 10 |
+| Subjects | 91 | **129** | 129 | 129 | **146** | **156** | **184** | 184 | 184 |
+| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** | **396** | **480** | 480 | 480 |
+| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** | **1,916** | **2,168** | 2,168 | **2,170** |
+| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** | **503** | **615** | 615 | 615 |
+| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** | **426** (430 incl. free courses) | **510** (514 incl. free courses) | **527** (541 incl. free courses and Library) | 527 (541 incl. free courses and Library) |
+| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** | **62** | **64** | 64 | 64 |
+| Capstone projects | 6 | **8** | 8 | 8 | **9** | **10** | **11** | 11 | 11 |
+| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 | 28 | 28 | 28 | 28 |
+| Learning paths | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | **11** |
+| Glossary terms | 104 | **143** | 143 | 143 | **159** | **199** | **232** | 232 | 232 |
+| Library items (Videos / Repos / Guides / Books, free or paid tag) | – | – | – | – | – | – | – | **28** | 28 |
+| Interview-prep modules / practice questions | – | – | – | – | – | – | – | – | **17 / 103** |
 
-| Library items (Videos / Repos / Guides / Books, free or paid tag) | – | – | – | – | – | – | – | **28** |
+## What's new in v15: AI Engineer Interview Prep (`#/interview`)
+
+Source: diva (@divaagurlxw), "15 AI engineer interview concepts" (X post, https://x.com/divaagurlxw/status/2112462473412616559). The post says "90% of AI Engineer interviews" are these concepts. That figure is unsourced, so the Atlas treats the list as a checklist and does not repeat the figure.
+
+- **17 modules.** Modules 1–15 are diva's concepts. The Atlas added module 16 (coding round: DSA patterns, a streaming chat endpoint, retry and backoff, JSON-schema validation, simple retrieval) and module 17 (AI system design round, linked to the sd-* lessons including sd-interview).
+- **Every module includes:**
+  - links to the Atlas lessons that teach it (108 links to 84 distinct lessons);
+  - related Project Ladder builds;
+  - a 2-minute whiteboard prompt;
+  - 6 or 7 practice questions, each tagged junior, mid or senior, with a "strong answer covers" checklist and a common weak answer.
+- **103 questions:** 18 junior, 44 mid, 41 senior. RAG includes the refund-policy drill (retrieval failure vs generation failure). The questions are practice prompts written for the Atlas, not questions collected from real interviews.
+- **Mock-interview mode.** A random question picker works across all modules, per module, or on your weak modules only. You reveal the strong answer, then rate yourself Weak, OK or Strong. Ratings are stored in `localStorage` (`progress.iv`), and a module is marked "Needs work" if any of its answers is rated Weak or its average rating is below OK.
+- **Also on the page:**
+  - "How AI engineer interviews are usually structured" (recruiter screen, coding, ML/LLM fundamentals, system design, behavioral and project deep-dive), described as typical, not as statistics;
+  - a project deep-dive template tied to the Project Ladder.
+- **An untimed path,** "AI Engineer Interview Prep", with 35 lesson steps.
+- **Two gaps found while mapping were filled with one subtopic each:** pruning and structured sparsity (i-quant), and RAG vs fine-tuning for fresh data (e-rag).
+- **Audit.** 31 rows attributed to diva were added, and all 385 rows read "covered".
+
+Build: `python3 scripts/build_v15.py` (applies on top of the committed v14 data and is idempotent). QA: `scripts/qa/qa15.py` (desktop and mobile) takes screenshots 31 and 32.
+
+![Interview prep](docs/screenshots/31-desktop-interview-prep.png)
+![Mobile mock interview](docs/screenshots/32-mobile-mock-interview.png)
 
 ## What's new in v14: the Library (from Ansh Bhatnagar's roadmap)
 
@@ -265,7 +289,7 @@ Progress, XP, rank and streaks are saved in your browser (`localStorage`). Use *
 
 ## Link check
 
-All 541 unique URLs (lesson resources, the free-course catalogue and the v14 Library) were re-checked on 2026-10-20 for v14, and 538 passed the automated curl check. None of the 3 exceptions is a dead link:
+All 541 unique URLs (lesson resources, the free-course catalogue and the v14 Library) were re-checked on 2026-10-20 for v14 and again for v15 (v15 adds no new resource URLs), and 538 passed the automated curl check. None of the 3 exceptions is a dead link:
 
 - openai.com/index/morgan-stanley returns 403 to curl and was verified earlier with a browser-style fetch.
 - alignmentforum.org returns 403 to curl and 200 in a headless browser.
