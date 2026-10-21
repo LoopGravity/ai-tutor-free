@@ -298,12 +298,22 @@
   function renderFree(){
     const q=state.query.trim().toLowerCase(), F=(DATA.freeCourses||[]).filter(f=>!q||[f.title,f.provider,f.topic,f.why].join(' ').toLowerCase().includes(q));
     const topics=[...new Set(F.map(f=>f.topic))];
-    let h=`<section class="hero"><div class="hero-grid"><div><h2>Free courses <span class="badge">${F.length}</span></h2><p class="role">Free, high-quality courses and docs from AI labs, cloud providers and universities, each checked live and linked at its canonical address. Use them alongside the lessons: every entry says why it is worth your time and which lesson it pairs with.</p><div class="role-chips">${topics.map(t=>`<a href="#" class="chip" data-free-jump="${esc(t)}">${esc(t)}</a>`).join('')}</div></div><div>${HERO.paths}</div></div></section>`;
+    let h=`<section class="hero"><div class="hero-grid"><div><h2>Free courses <span class="badge">${F.length}</span></h2><p class="role">Free, high-quality courses and docs from AI labs, cloud providers and universities, each checked live and linked at its canonical address. Use them alongside the lessons: every entry says why it is worth your time and which lesson it pairs with.</p><div class="role-chips">${topics.map(t=>`<a href="#" class="chip" data-free-jump="${esc(t)}">${esc(t)}</a>`).join('')}${DATA.library?`<a href="#" class="chip chip-lib" data-free-jump="Library">Library: videos, repos, guides, books</a>`:''}</div></div><div>${HERO.paths}</div></div></section>`;
     for(const t of topics){h+=`<section class="card free-topic" data-free-topic="${esc(t)}"><h3>${esc(t)}</h3><ul class="res">`;
       for(const f of F.filter(x=>x.topic===t)){const ls=(f.lessons||[]).map(id=>findSubject(id)).filter(Boolean);
         h+=`<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${highlight(f.title)}</a> <small class="muted">${esc(f.provider)} · ${esc(f.level)}</small><p class="why">${highlight(f.why)}</p>${ls.length?`<p class="deep">Pairs with: ${ls.map(o=>`<a href="#/lesson/${o.s.id}">${esc(o.s.title)}</a>`).join(' · ')}</p>`:''}</li>`;}
       h+=`</ul></section>`;}
     if(!F.length) h+=`<p class="why">No free courses match “${esc(state.query)}”.</p>`;
+    const LB=DATA.library; if(LB){
+      const I=LB.items.filter(x=>!q||[x.title,x.by,x.group,x.note,x.cost,x.postLabel||'',x.labelNote||''].join(' ').toLowerCase().includes(q));
+      const gs=LB.groups.filter(g=>I.some(x=>x.group===g));
+      h+=`<section class="card library-intro" id="library" data-free-topic="Library"><h2>Library <span class="badge">${I.length}</span></h2><p class="role">${esc(LB.intro)}</p><p class="deep">Source: ${esc(LB.source).replace(/(https:\/\/[^\s)]+)/,'<a href="$1" target="_blank" rel="noopener">$1</a>')}. ${esc(LB.notVisible)}</p><div class="role-chips">${gs.map(g=>`<a href="#" class="chip" data-free-jump="Library · ${esc(g)}">${esc(g)}</a>`).join('')}</div></section>`;
+      for(const g of gs){h+=`<section class="card free-topic library-group" data-free-topic="Library · ${esc(g)}"><h3>Library · ${esc(g)}</h3><ul class="res">`;
+        for(const x of I.filter(y=>y.group===g)){const ls=(x.lessons||[]).map(id=>findSubject(id)).filter(Boolean), paid=/^paid/i.test(x.cost);
+          h+=`<li class="lib-item"><a href="${esc(x.url)}" target="_blank" rel="noopener">${highlight(x.title)}</a> <span class="cost ${paid?'cost-paid':'cost-free'}">${esc(x.cost)}</span> <small class="muted">${esc(x.by)} · ${esc(x.kind)}</small><p class="why">${highlight(x.note)}</p>${x.labelNote?`<p class="deep label-note">Post label: “${esc(x.postLabel)}”. ${esc(x.labelNote)}</p>`:''}${ls.length?`<p class="deep">Pairs with: ${ls.map(o=>`<a href="#/lesson/${o.s.id}">${esc(o.s.title)}</a>`).join(' · ')}</p>`:''}</li>`;}
+        h+=`</ul></section>`;}
+      if(q&&!I.length) h+=`<p class="why">No library items match “${esc(state.query)}”.</p>`;
+    }
     return h;
   }
   function renderConcepts(){

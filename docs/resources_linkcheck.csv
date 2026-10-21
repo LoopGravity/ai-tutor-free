@@ -84,6 +84,7 @@ https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-u
 https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies,200,https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies,AWS Builders' Library: Caching challenges and strategies
 https://c2pa.org/,200,https://c2pa.org/,C2PA content provenance
 https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html,200,https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html,Apache Cassandra: Dynamo-style architecture
+https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf,200,https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf,A practical guide to building agents
 https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html,200,https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html,OWASP SAML Security Cheat Sheet
 https://cloud.google.com/apis/design,200,https://docs.cloud.google.com/apis/design,Google Cloud API Design Guide
 https://cloud.google.com/architecture/ai-ml,200,https://docs.cloud.google.com/architecture/ai-ml,Google Cloud architecture: generative AI
@@ -95,6 +96,7 @@ https://cloud.google.com/vertex-ai/docs,200,https://docs.cloud.google.com/gemini
 https://cloudevents.io/,200,https://cloudevents.io/,CloudEvents
 https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro,200,https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro,CSA: Agentic AI threat modeling (MAESTRO)
 https://cloudsecurityalliance.org/research/cloud-controls-matrix,200,https://cloudsecurityalliance.org/research/cloud-controls-matrix,CSA Cloud Controls Matrix (CCM)
+https://code.claude.com/docs/en/best-practices,200,https://code.claude.com/docs/en/best-practices,Best practices for Claude Code
 https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions,200,https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions,Michael Nygard: Documenting architecture decisions
 https://colin-scott.github.io/personal_website/research/interactive_latency.html,200,https://colin-scott.github.io/personal_website/research/interactive_latency.html,Interactive latency numbers by year (Colin Scott)
 https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc_en,200,https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc_en,European Commission: Standard Contractual Clauses
@@ -228,12 +230,19 @@ https://github.com/AnswerDotAI/byaldi,200,https://github.com/AnswerDotAI/byaldi,
 https://github.com/Azure/PyRIT,200,https://github.com/Azure/PyRIT,Microsoft PyRIT
 https://github.com/Dao-AILab/flash-attention,200,https://github.com/Dao-AILab/flash-attention,FlashAttention GitHub
 https://github.com/EleutherAI/lm-evaluation-harness,200,https://github.com/EleutherAI/lm-evaluation-harness,lm-evaluation-harness
+https://github.com/GokuMohandas/Made-With-ML,200,https://github.com/GokuMohandas/Made-With-ML,GokuMohandas/Made-With-ML
+https://github.com/HandsOnLLM/Hands-On-Large-Language-Models,200,https://github.com/HandsOnLLM/Hands-On-Large-Language-Models,HandsOnLLM/Hands-On-Large-Language-Models
 https://github.com/NVIDIA/TensorRT-LLM,200,https://github.com/NVIDIA/TensorRT-LLM,TensorRT-LLM GitHub
 https://github.com/NVIDIA/nccl-tests,200,https://github.com/NVIDIA/nccl-tests,nccl-tests (GitHub)
+https://github.com/NirDiamant/GenAI_Agents,200,https://github.com/NirDiamant/GenAI_Agents,NirDiamant/GenAI_Agents
 https://github.com/PaddlePaddle/PaddleOCR,200,https://github.com/PaddlePaddle/PaddleOCR,PaddleOCR
+https://github.com/Sumanth077/Hands-On-AI-Engineering,200,https://github.com/Sumanth077/Hands-On-AI-Engineering,Sumanth077/Hands-On-AI-Engineering
 https://github.com/ai-dynamo/dynamo,200,https://github.com/ai-dynamo/dynamo,NVIDIA Dynamo (GitHub)
+https://github.com/aishwaryanr/awesome-generative-ai-guide,200,https://github.com/aishwaryanr/awesome-generative-ai-guide,aishwaryanr/awesome-generative-ai-guide
 https://github.com/arcee-ai/mergekit,200,https://github.com/arcee-ai/mergekit,mergekit
+https://github.com/chiphuyen/dmls-book,200,https://github.com/chiphuyen/dmls-book,chiphuyen/dmls-book
 https://github.com/chiphuyen/machine-learning-systems-design,200,https://github.com/chiphuyen/machine-learning-systems-design,Chip Huyen ML Systems Design
+https://github.com/dair-ai/Prompt-Engineering-Guide,200,https://github.com/dair-ai/Prompt-Engineering-Guide,dair-ai/Prompt-Engineering-Guide
 https://github.com/docling-project/docling,200,https://github.com/docling-project/docling,Docling (IBM) document conversion
 https://github.com/donnemartin/system-design-primer,200,https://github.com/donnemartin/system-design-primer,The System Design Primer (Donne Martin)
 https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/pastebin/README.md,200,https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/pastebin/README.md,System Design Primer: design Pastebin / a URL shortener
@@ -248,7 +257,10 @@ https://github.com/karpathy/nanoGPT,200,https://github.com/karpathy/nanoGPT,nano
 https://github.com/karpathy/ng-video-lecture,200,https://github.com/karpathy/ng-video-lecture,Karpathy: ng-video-lecture (code from 'Let's build GPT')
 https://github.com/lmax-exchange/disruptor,200,https://github.com/lmax-exchange/disruptor,LMAX Disruptor on GitHub
 https://github.com/meta-pytorch/openenv,200,https://github.com/huggingface/OpenEnv,OpenEnv
+https://github.com/microsoft/ML-For-Beginners,200,https://github.com/microsoft/ML-For-Beginners,microsoft/ML-For-Beginners
+https://github.com/microsoft/ai-agents-for-beginners,200,https://github.com/microsoft/ai-agents-for-beginners,microsoft/ai-agents-for-beginners
 https://github.com/microsoft/api-guidelines,200,https://github.com/microsoft/api-guidelines,Microsoft REST API Guidelines
+https://github.com/mlabonne/llm-course,200,https://github.com/mlabonne/llm-course,mlabonne/llm-course
 https://github.com/openai/evals,200,https://github.com/openai/evals,OpenAI Evals
 https://github.com/pgvector/pgvector,200,https://github.com/pgvector/pgvector,pgvector
 https://github.com/pipecat-ai/pipecat,200,https://github.com/pipecat-ai/pipecat,Pipecat (open-source voice agent framework)
@@ -306,9 +318,9 @@ https://langchain-ai.github.io/langgraph/concepts/memory/,200,https://langchain-
 https://langchain-ai.github.io/langgraph/concepts/persistence/,200,https://langchain-ai.github.io/langgraph/concepts/persistence/,LangGraph persistence
 https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/,200,https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/,LangGraph agentic RAG tutorial
 https://langfuse.com/docs,200,https://langfuse.com/docs,Langfuse docs
-https://learn.microsoft.com/en-us/azure/ai-foundry/,200,https://learn.microsoft.com/en-us/azure/ai-foundry/,Azure AI Foundry
+https://learn.microsoft.com/en-us/azure/ai-foundry/,200,https://learn.microsoft.com/en-us/azure/foundry/,Azure AI Foundry
 https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview,200,https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview,Azure AI Content Safety
-https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview,200,https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview,Azure AI Document Intelligence
+https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview,200,https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-4.0.0,Azure AI Document Intelligence
 https://learn.microsoft.com/en-us/azure/architecture/ai-ml/,200,https://learn.microsoft.com/en-us/azure/architecture/ai-ml/,Azure AI architecture
 https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview,200,https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview,Microsoft Learn: RAG and generative AI with Azure AI Search
 https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways,200,https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways,Azure VPN Gateway overview
@@ -415,6 +427,7 @@ https://thesecretlivesofdata.com/raft/,200,https://thesecretlivesofdata.com/raft
 https://tika.apache.org/,200,https://tika.apache.org/,Apache Tika
 https://transformer-circuits.pub/2023/monosemantic-features,200,https://transformer-circuits.pub/2023/monosemantic-features,Anthropic: Towards monosemanticity (sparse autoencoders)
 https://triton-lang.org/,200,https://triton-lang.org/,Triton language
+https://udlbook.github.io/udlbook/,200,https://udlbook.github.io/udlbook/,"Understanding Deep Learning (Simon J.D. Prince (MIT Press, 2023))"
 https://uptimeinstitute.com/resources/research-and-reports,200,https://uptimeinstitute.com/resources/research-and-reports,Uptime Institute research
 https://use-the-index-luke.com/,200,https://use-the-index-luke.com/,"Use The Index, Luke"
 https://vitess.io/docs/,200,https://vitess.io/docs/,Vitess documentation: sharding
@@ -460,7 +473,7 @@ https://www.gnu.org/software/bash/manual/bash.html,200,https://www.gnu.org/softw
 https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/,200,https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/,"CAP Twelve Years Later (Eric Brewer, InfoQ / IEEE Computer)"
 https://www.infoq.com/articles/securing-mcp-production-gateway/,200,https://www.infoq.com/articles/securing-mcp-production-gateway/,Securing MCP (InfoQ)
 https://www.infoq.com/presentations/Twitter-Timeline-Scalability/,200,https://www.infoq.com/presentations/Twitter-Timeline-Scalability/,"InfoQ: Timelines at Scale (Raffi Krikorian, Twitter)"
-https://www.iso.org/standard/81230.html,200,https://www.iso.org/standard/42001,ISO/IEC 42001
+https://www.iso.org/standard/81230.html,403,https://www.iso.org/standard/81230.html,ISO/IEC 42001
 https://www.jsonrpc.org/specification,200,https://www.jsonrpc.org/specification,JSON-RPC 2.0 specification
 https://www.kaggle.com/learn,200,https://www.kaggle.com/learn,Kaggle Learn (all micro-courses)
 https://www.kaggle.com/learn-guide/5-day-genai,200,https://www.kaggle.com/learn-guide/5-day-genai,Kaggle & Google: 5-Day Gen AI Intensive (self-paced)
@@ -469,10 +482,13 @@ https://www.kaggle.com/learn/intro-to-deep-learning,200,https://www.kaggle.com/l
 https://www.kaggle.com/learn/intro-to-machine-learning,200,https://www.kaggle.com/learn/intro-to-machine-learning,Kaggle Learn: Intro to Machine Learning (free)
 https://www.kaggle.com/learn/pandas,200,https://www.kaggle.com/learn/pandas,Kaggle Learn: Pandas (free micro-course)
 https://www.kaggle.com/learn/python,200,https://www.kaggle.com/learn/python,Kaggle Learn: Python (free micro-course)
+https://www.kaggle.com/whitepaper-agent-companion,200,https://www.kaggle.com/whitepaper-agent-companion,Agents Companion (Google whitepaper on Kaggle)
+https://www.kaggle.com/whitepaper-agents,200,https://www.kaggle.com/whitepaper-agents,Agents (Google whitepaper on Kaggle)
 https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/,200,https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/,Kimball dimensional modeling techniques
 https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/,200,https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/,Klarna: AI assistant handles two-thirds of customer service chats
 https://www.kotterinc.com/methodology/8-steps/,200,https://www.kotterinc.com/methodology/8-steps/,Kotter: The 8-Step Process for Leading Change
 https://www.lennysnewsletter.com/p/beyond-vibe-checks-a-pms-complete,200,https://www.lennysnewsletter.com/p/beyond-vibe-checks-a-pms-complete,Lenny's Newsletter: AI product evals
+https://www.manning.com/books/build-a-large-language-model-from-scratch,200,https://www.manning.com/books/build-a-large-language-model-from-scratch,Build a Large Language Model (From Scratch) (Sebastian Raschka (Manning))
 https://www.microsoft.com/en-us/ai/principles-and-approach,200,https://www.microsoft.com/en-us/ai/principles-and-approach,Microsoft Responsible AI Standard
 https://www.microsoft.com/en-us/haxtoolkit/,200,https://www.microsoft.com/en-us/haxtoolkit/,Microsoft HAX Toolkit
 https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf,200,https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf,Kafka: a Distributed Messaging System for Log Processing (NetDB 2011)
@@ -486,9 +502,12 @@ https://www.nist.gov/itl/ai-risk-management-framework,200,https://www.nist.gov/i
 https://www.norvig.com/21-days.html,200,https://www.norvig.com/21-days.html,Teach Yourself Programming in Ten Years (Peter Norvig) — latency table
 https://www.notion.com/blog/sharding-postgres-at-notion,200,https://www.notion.com/blog/sharding-postgres-at-notion,"Notion: Herding elephants, lessons learned from sharding Postgres (2021)"
 https://www.openpolicyagent.org/docs/latest/,200,https://www.openpolicyagent.org/docs,Open Policy Agent docs
+https://www.oreilly.com/library/view/ai-agents-the/0642572247775/,200,https://www.oreilly.com/library/view/ai-agents-the/0642572247775/,AI Agents: The Definitive Guide
+https://www.oreilly.com/library/view/building-applications-with/9781098176495/,200,https://www.oreilly.com/library/view/building-applications-with/9781098176495/,Building Applications with AI Agents
 https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/,200,https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/,Designing Data-Intensive Applications
 https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/,200,https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/,Designing Machine Learning Systems
 https://www.oreilly.com/library/view/fundamentals-of-data-engineering/9781098108298/,200,https://www.oreilly.com/library/view/fundamentals-of-data-engineering/9781098108298/,Fundamentals of Data Engineering (O'Reilly)
+https://www.oreilly.com/library/view/llm-engineers-handbook/9781836200079/,200,https://www.oreilly.com/library/view/llm-engineers-handbook/9781836200079/,"LLM Engineer's Handbook (Paul Iusztin and Maxime Labonne (Packt, October 2024))"
 https://www.postgresql.org/docs/current/indexes.html,200,https://www.postgresql.org/docs/current/indexes.html,"PostgreSQL docs: Chapter 11, Indexes"
 https://www.postgresql.org/docs/current/transaction-iso.html,200,https://www.postgresql.org/docs/current/transaction-iso.html,PostgreSQL docs: 13.2 Transaction Isolation
 https://www.postgresql.org/docs/current/warm-standby.html,200,https://www.postgresql.org/docs/current/warm-standby.html,PostgreSQL: log-shipping standby servers
@@ -512,4 +531,12 @@ https://www.usenix.org/conference/nsdi16/technical-sessions/presentation/eisenbu
 https://www.usenix.org/conference/nsdi20/presentation/agache,200,https://www.usenix.org/conference/nsdi20/presentation/agache,Firecracker (NSDI 2020)
 https://www.usenix.org/conference/osdi22/presentation/yu,200,https://www.usenix.org/conference/osdi22/presentation/yu,Orca continuous batching (USENIX OSDI)
 https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf,200,https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf,"Scaling Memcache at Facebook (Nishtala et al., NSDI 2013)"
+https://www.youtube.com/playlist?list=PLacQJwuclt_sV-tfZmpT1Ov6jldHl30NR,200,https://www.youtube.com/playlist?list=PLacQJwuclt_sV-tfZmpT1Ov6jldHl30NR,PhiloAgents (playlist)
+https://www.youtube.com/watch?v=9vM4p9NN0Ts,200,https://www.youtube.com/watch?v=9vM4p9NN0Ts,Stanford CS229 I Machine Learning I Building Large Language Models (LLMs) — Stanford Online
+https://www.youtube.com/watch?v=D7_ipDqhtwk,200,https://www.youtube.com/watch?v=D7_ipDqhtwk,"How We Build Effective Agents: Barry Zhang, Anthropic"
+https://www.youtube.com/watch?v=d5EltXhbcfA,200,https://www.youtube.com/watch?v=d5EltXhbcfA,"Building and evaluating AI Agents — Sayash Kapoor, AI Snake Oil — AI Engineer"
+https://www.youtube.com/watch?v=kJLiOGle3Lw,200,https://www.youtube.com/watch?v=kJLiOGle3Lw,Stanford Webinar - Agentic AI: A Progression of Language Model Usage — Stanford Online
+https://www.youtube.com/watch?v=kQmXtrmQ5Zg,200,https://www.youtube.com/watch?v=kQmXtrmQ5Zg,Building Agents with Model Context Protocol - Full Workshop with Mahesh Murag of Anthropic — AI Engineer
+https://www.youtube.com/watch?v=xzXdLRUyjUg,200,https://www.youtube.com/watch?v=xzXdLRUyjUg,Lets Build An Agent from Scratch — Kam Lasater
+https://www.youtube.com/watch?v=zjkBMFhNj_g,200,https://www.youtube.com/watch?v=zjkBMFhNj_g,[1hr Talk] Intro to Large Language Models — Andrej Karpathy
 https://zilliz.com/learn,200,https://zilliz.com/learn,Zilliz Learn

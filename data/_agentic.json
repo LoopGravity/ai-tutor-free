@@ -34,6 +34,20 @@
               "kind": "code",
               "level": "intermediate",
               "why": "OpenEnv: an interface library (Meta PyTorch and Hugging Face) for RL post-training environments with a standard step/reset API."
+            },
+            {
+              "title": "Agents (Google whitepaper on Kaggle)",
+              "url": "https://www.kaggle.com/whitepaper-agents",
+              "kind": "guide",
+              "level": "intermediate",
+              "why": "Google's free agents whitepaper, which frames an agent as a model plus tools plus an orchestration layer that plans and executes tasks on its own; a second mental model to compare with this lesson's."
+            },
+            {
+              "title": "Stanford Webinar - Agentic AI: A Progression of Language Model Usage — Stanford Online",
+              "url": "https://www.youtube.com/watch?v=kJLiOGle3Lw",
+              "kind": "video",
+              "level": "intro",
+              "why": "Stanford webinar by Insop Song on language-model limitations, RAG, tool use and agentic design patterns such as reflection and planning, a compact version of this lesson's progression."
             }
           ],
           "project": "40-line agent loop with max_steps and hard timeout; log every turn.",
@@ -522,6 +536,20 @@
               "kind": "guide",
               "level": "intermediate",
               "why": "Anthropic's multi-agent Research system write-up: orchestrator-worker design, a 90.2% gain over single-agent, roughly 15× token cost, prompting and eval lessons."
+            },
+            {
+              "title": "Agents Companion (Google whitepaper on Kaggle)",
+              "url": "https://www.kaggle.com/whitepaper-agent-companion",
+              "kind": "guide",
+              "level": "advanced",
+              "why": "Google's '102' follow-up whitepaper on agent evaluation, Agent Ops and multi-agent coordination patterns (hierarchical, collaborative, peer-to-peer), extending the patterns in this lesson."
+            },
+            {
+              "title": "NirDiamant/GenAI_Agents",
+              "url": "https://github.com/NirDiamant/GenAI_Agents",
+              "kind": "repo",
+              "level": "intermediate",
+              "why": "Notebook implementations of 50+ agent techniques from simple bots to multi-agent systems, useful as runnable examples of each pattern in this lesson."
             }
           ],
           "project": "Implement the same research task four ways: single prompt, prompt chain, ReAct agent with web search, and orchestrator plus parallel research sub-agents with a reflection step. Compare citation accuracy, coverage, cost and latency on 15 questions.",
@@ -1112,6 +1140,13 @@
               "kind": "guide",
               "level": "reference",
               "why": "JSON-RPC 2.0 spec: request/response/notification objects and error codes. The wire format under MCP and A2A."
+            },
+            {
+              "title": "Building Agents with Model Context Protocol - Full Workshop with Mahesh Murag of Anthropic — AI Engineer",
+              "url": "https://www.youtube.com/watch?v=kQmXtrmQ5Zg",
+              "kind": "video",
+              "level": "intermediate",
+              "why": "Full Anthropic workshop on what MCP is, building with MCP, MCP and agents, and the protocol's roadmap, a long-form companion to this lesson's protocol walkthrough."
             }
           ],
           "project": "Expose one internal API as MCP server with OAuth; connect two hosts.",
@@ -1551,6 +1586,13 @@
               "kind": "course",
               "level": "intro",
               "why": "Free certified course on agent fundamentals, tools and frameworks (smolagents, LlamaIndex, LangGraph), ending with an agent you evaluate on a benchmark."
+            },
+            {
+              "title": "Best practices for Claude Code",
+              "url": "https://code.claude.com/docs/en/best-practices",
+              "kind": "docs",
+              "level": "intermediate",
+              "why": "Anthropic's official best practices for agentic coding with Claude Code (verification, explore-plan-code, specific context, environment setup, session management and scaling), the practitioner side of this lesson's coding-agent section."
             }
           ],
           "project": "Build one support agent (two tools, one MCP server, human approval for refunds) in three stacks: plain Python, LangGraph, and one of OpenAI Agents SDK / Claude Agent SDK / Google ADK. Deploy one version on a managed platform (Bedrock AgentCore, Vertex AI Agent Engine or Azure AI Foundry Agent Service). Compare lines of code, tracing, state persistence, identity integration and eval results.",
@@ -2097,6 +2139,13 @@
               "kind": "code",
               "level": "intermediate",
               "why": "OpenEnv: an interface library (Meta PyTorch and Hugging Face) for RL post-training environments with a standard step/reset API."
+            },
+            {
+              "title": "Building and evaluating AI Agents — Sayash Kapoor, AI Snake Oil — AI Engineer",
+              "url": "https://www.youtube.com/watch?v=d5EltXhbcfA",
+              "kind": "video",
+              "level": "intermediate",
+              "why": "Sayash Kapoor's AI Engineer Summit talk on how agents fall short of claimed real-world performance and on best practices for agent evaluation, complementing this lesson's evaluation methods."
             }
           ],
           "project": "Eval with outcome + tool-trace checks including forbidden-call detection.",

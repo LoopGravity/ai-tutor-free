@@ -1830,6 +1830,20 @@
               "kind": "spec",
               "level": "intro",
               "why": "MCP home: what the Model Context Protocol is (an open standard connecting AI apps to tools and data), what it enables, and links to the spec and SDKs."
+            },
+            {
+              "title": "A practical guide to building agents",
+              "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
+              "kind": "guide",
+              "level": "intermediate",
+              "why": "OpenAI's free guide to when to build an agent, the model-tools-instructions foundation, single- vs multi-agent orchestration and layered guardrails, a vendor view to compare with this lesson's patterns."
+            },
+            {
+              "title": "microsoft/ai-agents-for-beginners",
+              "url": "https://github.com/microsoft/ai-agents-for-beginners",
+              "kind": "repo",
+              "level": "intro",
+              "why": "Microsoft's free 18-lesson agent course with code samples; a structured, hands-on path through the agent concepts this lesson introduces."
             }
           ],
           "project": "Replace a brittle chain with one agent plus tools and stop conditions; compare evals and cost.",
@@ -2290,6 +2304,13 @@
               "kind": "docs",
               "level": "reference",
               "why": "Hugging Face TRL docs: SFT, DPO, GRPO, PPO and reward-model trainers for post-training language models."
+            },
+            {
+              "title": "mlabonne/llm-course",
+              "url": "https://github.com/mlabonne/llm-course",
+              "kind": "repo",
+              "level": "intermediate",
+              "why": "Maxime Labonne's free LLM course with Colab notebooks for supervised fine-tuning, preference alignment and quantisation, a practical complement to this lesson."
             }
           ],
           "project": "LoRA-tune a small open model on 500 curated examples; compare to prompt+RAG on the same eval.",
@@ -3586,6 +3607,13 @@
               "kind": "docs",
               "level": "intermediate",
               "why": "AWS reliability best practice on graceful degradation: keep core functions working with stale data or reduced features when dependencies fail."
+            },
+            {
+              "title": "LLM Engineer's Handbook (Paul Iusztin and Maxime Labonne (Packt, October 2024))",
+              "url": "https://www.oreilly.com/library/view/llm-engineers-handbook/9781836200079/",
+              "kind": "book",
+              "level": "advanced",
+              "why": "Paid Packt book (on O'Reilly) that builds an LLM application end to end with data pipelines, RAG, fine-tuning, evaluation, inference optimisation and LLMOps, mirroring this lesson's platform concerns."
             }
           ],
           "project": "Stand up a mini platform: LiteLLM gateway with per-team keys and budgets, a Git-based prompt and agent manifest registry, a CI pipeline that runs evals and blocks regressions, OpenTelemetry tracing with cost attribution, and a cookiecutter/Backstage template that creates a new compliant agent repo. Time how long a new agent takes to reach staging.",

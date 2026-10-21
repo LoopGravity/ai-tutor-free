@@ -4,7 +4,7 @@
     "subtitle": "0→100 expert paths for 13 agentic AI roles: explainers, diagrams, labs, capstones and learning paths",
     "audience": "Working engineers leveling into any of 13 enterprise agentic-AI roles",
     "as_of": "2026-10",
-    "version": "13.0.0",
+    "version": "14.0.0",
     "credit": "Sapient Edge",
     "license_content": "CC BY 4.0",
     "license_code": "MIT"
@@ -261,6 +261,13 @@
             "kind": "paper",
             "level": "advanced",
             "why": "The Chinchilla paper: for a fixed compute budget, model size and training tokens should scale roughly equally. This is why 'compute-optimal' replaced 'just make it bigger'."
+          },
+          {
+            "title": "Understanding Deep Learning (Simon J.D. Prince (MIT Press, 2023))",
+            "url": "https://udlbook.github.io/udlbook/",
+            "kind": "book",
+            "level": "intermediate",
+            "why": "Free full-PDF textbook by Simon Prince with 68 Python notebooks; its early chapters on shallow and deep networks, loss functions and backpropagation are the rigorous companion to this lesson."
           }
         ],
         "project": "Train a tiny MLP and a nano-scale LM; ablate width, depth, and learning rate.",
@@ -444,6 +451,20 @@
             "kind": "paper",
             "level": "advanced",
             "why": "RoFormer introduced Rotary Position Embedding, which encodes position by rotating query/key vectors. It is the basis of most long-context extensions (NTK and YaRN scaling)."
+          },
+          {
+            "title": "[1hr Talk] Intro to Large Language Models — Andrej Karpathy",
+            "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+            "kind": "video",
+            "level": "intro",
+            "why": "Karpathy's one-hour general-audience introduction to what LLMs are, where they are headed, the LLM-as-operating-system analogy and LLM security challenges (as of November 2023); a clear overview to watch before this lesson."
+          },
+          {
+            "title": "Stanford CS229 I Machine Learning I Building Large Language Models (LLMs) — Stanford Online",
+            "url": "https://www.youtube.com/watch?v=9vM4p9NN0Ts",
+            "kind": "video",
+            "level": "intermediate",
+            "why": "Yann Dubois's Stanford CS229 guest lecture on building a ChatGPT-like model, covering pre-training and post-training (SFT and RLHF) with their data, algorithms and evaluation, which ties this lesson's mechanics to how assistants are made."
           }
         ],
         "project": "Implement BPE (minbpe-style) and train a tiny GPT; inspect attention on a short prompt.",
@@ -3987,6 +4008,13 @@
                   "kind": "course",
                   "level": "intro",
                   "why": "Free Harvard course with lectures and projects on search, knowledge, uncertainty, optimisation, learning and neural networks, implemented in Python."
+                },
+                {
+                  "title": "microsoft/ML-For-Beginners",
+                  "url": "https://github.com/microsoft/ML-For-Beginners",
+                  "kind": "repo",
+                  "level": "intro",
+                  "why": "Microsoft's free 26-lesson classic ML curriculum with quizzes, built mostly on scikit-learn: extra guided practice for regression, classification and clustering."
                 }
               ],
               "project": "Build a churn predictor on a public telecom dataset: logistic regression baseline, random forest and a gradient-boosted model, compared with cross-validated ROC-AUC and PR-AUC. Then expose the best model as a typed tool that an LLM agent calls to explain at-risk accounts, and log every call.",
@@ -4241,6 +4269,13 @@
                   "kind": "paper",
                   "level": "intro",
                   "why": "Real-world external validation showing AUC 0.63, poor calibration and 18% alert rate; a model evaluation case study every engineer should read."
+                },
+                {
+                  "title": "chiphuyen/dmls-book",
+                  "url": "https://github.com/chiphuyen/dmls-book",
+                  "kind": "repo",
+                  "level": "intermediate",
+                  "why": "Free summary of the 'Model Development and Offline Evaluation' chapter of Designing Machine Learning Systems, plus the rest of the book's chapter summaries, a production-minded companion to this lesson's evaluation checklist."
                 }
               ],
               "project": "Evaluate a fraud or churn model end to end: stratified (or time-based) splits, 5-fold cross-validation with confidence intervals, a cost-weighted threshold choice, ROC and PR curves, a reliability diagram before and after calibration, and a one-page model card with metrics by segment.",
@@ -4761,6 +4796,13 @@
                   "kind": "docs",
                   "level": "intro",
                   "why": "Docs for the library that loads, runs and fine-tunes thousands of pre-trained transformer models in PyTorch, with task guides and model internals."
+                },
+                {
+                  "title": "Build a Large Language Model (From Scratch) (Sebastian Raschka (Manning))",
+                  "url": "https://www.manning.com/books/build-a-large-language-model-from-scratch",
+                  "kind": "book",
+                  "level": "advanced",
+                  "why": "Paid Manning book in which you code a base LLM without existing LLM libraries, adapt it into a text classifier and then an instruction-following chatbot; the natural next step after this lesson's tiny GPT."
                 }
               ],
               "project": "Follow Karpathy's 'Let's build GPT' lecture code (ng-video-lecture) or nanoGPT's Shakespeare character-level quick start. Train on CPU or a free GPU, then change one thing at a time (heads, context length, positional scheme, dropout) and record its effect on validation loss and samples.",
@@ -5034,6 +5076,13 @@
                   "kind": "docs",
                   "level": "intermediate",
                   "why": "Open-source library for data drift, prediction drift and model quality reports and tests on tabular and LLM data, usable in batch jobs or dashboards."
+                },
+                {
+                  "title": "chiphuyen/dmls-book",
+                  "url": "https://github.com/chiphuyen/dmls-book",
+                  "kind": "repo",
+                  "level": "intermediate",
+                  "why": "Free chapter summaries and an MLOps tools list for Chip Huyen's Designing Machine Learning Systems, including feature engineering, data distribution shifts and monitoring, and continual learning: the system-design view behind shipping a model."
                 }
               ],
               "project": "Ship your m-classic churn model as a FastAPI service: Pydantic schemas, unit and API tests, a slim Dockerfile, a GitHub Actions workflow that tests, builds and deploys to a free or low-cost container host, model loading by MLflow alias, structured logs, and a scheduled drift job that alerts on PSI above 0.25.",
@@ -16654,6 +16703,20 @@
                   "kind": "spec",
                   "level": "intro",
                   "why": "MCP home: what the Model Context Protocol is (an open standard connecting AI apps to tools and data), what it enables, and links to the spec and SDKs."
+                },
+                {
+                  "title": "A practical guide to building agents",
+                  "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
+                  "kind": "guide",
+                  "level": "intermediate",
+                  "why": "OpenAI's free guide to when to build an agent, the model-tools-instructions foundation, single- vs multi-agent orchestration and layered guardrails, a vendor view to compare with this lesson's patterns."
+                },
+                {
+                  "title": "microsoft/ai-agents-for-beginners",
+                  "url": "https://github.com/microsoft/ai-agents-for-beginners",
+                  "kind": "repo",
+                  "level": "intro",
+                  "why": "Microsoft's free 18-lesson agent course with code samples; a structured, hands-on path through the agent concepts this lesson introduces."
                 }
               ],
               "project": "Replace a brittle chain with one agent plus tools and stop conditions; compare evals and cost.",
@@ -17114,6 +17177,13 @@
                   "kind": "docs",
                   "level": "reference",
                   "why": "Hugging Face TRL docs: SFT, DPO, GRPO, PPO and reward-model trainers for post-training language models."
+                },
+                {
+                  "title": "mlabonne/llm-course",
+                  "url": "https://github.com/mlabonne/llm-course",
+                  "kind": "repo",
+                  "level": "intermediate",
+                  "why": "Maxime Labonne's free LLM course with Colab notebooks for supervised fine-tuning, preference alignment and quantisation, a practical complement to this lesson."
                 }
               ],
               "project": "LoRA-tune a small open model on 500 curated examples; compare to prompt+RAG on the same eval.",
@@ -18410,6 +18480,13 @@
                   "kind": "docs",
                   "level": "intermediate",
                   "why": "AWS reliability best practice on graceful degradation: keep core functions working with stale data or reduced features when dependencies fail."
+                },
+                {
+                  "title": "LLM Engineer's Handbook (Paul Iusztin and Maxime Labonne (Packt, October 2024))",
+                  "url": "https://www.oreilly.com/library/view/llm-engineers-handbook/9781836200079/",
+                  "kind": "book",
+                  "level": "advanced",
+                  "why": "Paid Packt book (on O'Reilly) that builds an LLM application end to end with data pipelines, RAG, fine-tuning, evaluation, inference optimisation and LLMOps, mirroring this lesson's platform concerns."
                 }
               ],
               "project": "Stand up a mini platform: LiteLLM gateway with per-team keys and budgets, a Git-based prompt and agent manifest registry, a CI pipeline that runs evals and blocks regressions, OpenTelemetry tracing with cost attribution, and a cookiecutter/Backstage template that creates a new compliant agent repo. Time how long a new agent takes to reach staging.",
@@ -26026,6 +26103,20 @@
                   "kind": "code",
                   "level": "intermediate",
                   "why": "OpenEnv: an interface library (Meta PyTorch and Hugging Face) for RL post-training environments with a standard step/reset API."
+                },
+                {
+                  "title": "Agents (Google whitepaper on Kaggle)",
+                  "url": "https://www.kaggle.com/whitepaper-agents",
+                  "kind": "guide",
+                  "level": "intermediate",
+                  "why": "Google's free agents whitepaper, which frames an agent as a model plus tools plus an orchestration layer that plans and executes tasks on its own; a second mental model to compare with this lesson's."
+                },
+                {
+                  "title": "Stanford Webinar - Agentic AI: A Progression of Language Model Usage — Stanford Online",
+                  "url": "https://www.youtube.com/watch?v=kJLiOGle3Lw",
+                  "kind": "video",
+                  "level": "intro",
+                  "why": "Stanford webinar by Insop Song on language-model limitations, RAG, tool use and agentic design patterns such as reflection and planning, a compact version of this lesson's progression."
                 }
               ],
               "project": "40-line agent loop with max_steps and hard timeout; log every turn.",
@@ -26514,6 +26605,20 @@
                   "kind": "guide",
                   "level": "intermediate",
                   "why": "Anthropic's multi-agent Research system write-up: orchestrator-worker design, a 90.2% gain over single-agent, roughly 15× token cost, prompting and eval lessons."
+                },
+                {
+                  "title": "Agents Companion (Google whitepaper on Kaggle)",
+                  "url": "https://www.kaggle.com/whitepaper-agent-companion",
+                  "kind": "guide",
+                  "level": "advanced",
+                  "why": "Google's '102' follow-up whitepaper on agent evaluation, Agent Ops and multi-agent coordination patterns (hierarchical, collaborative, peer-to-peer), extending the patterns in this lesson."
+                },
+                {
+                  "title": "NirDiamant/GenAI_Agents",
+                  "url": "https://github.com/NirDiamant/GenAI_Agents",
+                  "kind": "repo",
+                  "level": "intermediate",
+                  "why": "Notebook implementations of 50+ agent techniques from simple bots to multi-agent systems, useful as runnable examples of each pattern in this lesson."
                 }
               ],
               "project": "Implement the same research task four ways: single prompt, prompt chain, ReAct agent with web search, and orchestrator plus parallel research sub-agents with a reflection step. Compare citation accuracy, coverage, cost and latency on 15 questions.",
@@ -27104,6 +27209,13 @@
                   "kind": "guide",
                   "level": "reference",
                   "why": "JSON-RPC 2.0 spec: request/response/notification objects and error codes. The wire format under MCP and A2A."
+                },
+                {
+                  "title": "Building Agents with Model Context Protocol - Full Workshop with Mahesh Murag of Anthropic — AI Engineer",
+                  "url": "https://www.youtube.com/watch?v=kQmXtrmQ5Zg",
+                  "kind": "video",
+                  "level": "intermediate",
+                  "why": "Full Anthropic workshop on what MCP is, building with MCP, MCP and agents, and the protocol's roadmap, a long-form companion to this lesson's protocol walkthrough."
                 }
               ],
               "project": "Expose one internal API as MCP server with OAuth; connect two hosts.",
@@ -27543,6 +27655,13 @@
                   "kind": "course",
                   "level": "intro",
                   "why": "Free certified course on agent fundamentals, tools and frameworks (smolagents, LlamaIndex, LangGraph), ending with an agent you evaluate on a benchmark."
+                },
+                {
+                  "title": "Best practices for Claude Code",
+                  "url": "https://code.claude.com/docs/en/best-practices",
+                  "kind": "docs",
+                  "level": "intermediate",
+                  "why": "Anthropic's official best practices for agentic coding with Claude Code (verification, explore-plan-code, specific context, environment setup, session management and scaling), the practitioner side of this lesson's coding-agent section."
                 }
               ],
               "project": "Build one support agent (two tools, one MCP server, human approval for refunds) in three stacks: plain Python, LangGraph, and one of OpenAI Agents SDK / Claude Agent SDK / Google ADK. Deploy one version on a managed platform (Bedrock AgentCore, Vertex AI Agent Engine or Azure AI Foundry Agent Service). Compare lines of code, tracing, state persistence, identity integration and eval results.",
@@ -28089,6 +28208,13 @@
                   "kind": "code",
                   "level": "intermediate",
                   "why": "OpenEnv: an interface library (Meta PyTorch and Hugging Face) for RL post-training environments with a standard step/reset API."
+                },
+                {
+                  "title": "Building and evaluating AI Agents — Sayash Kapoor, AI Snake Oil — AI Engineer",
+                  "url": "https://www.youtube.com/watch?v=d5EltXhbcfA",
+                  "kind": "video",
+                  "level": "intermediate",
+                  "why": "Sayash Kapoor's AI Engineer Summit talk on how agents fall short of claimed real-world performance and on best practices for agent evaluation, complementing this lesson's evaluation methods."
                 }
               ],
               "project": "Eval with outcome + tool-trace checks including forbidden-call detection.",
@@ -39754,5 +39880,471 @@
       "url": "https://buildwithai.com/",
       "reason": "Returns HTTP 404 (a Wix 'ConnectYourDomain' error page): no live course to link."
     }
-  ]
+  ],
+  "library": {
+    "intro": "A short, verified reading-and-watching list. It is based on the visible part of Ansh Bhatnagar's AI learning roadmap image (the image is cut off partway through its Books list). Every link was checked live, and titles are the real ones from YouTube, GitHub or the publisher, not the post's labels. Free means you can read or watch the whole thing at no cost. Paid means a commercial book: some have free sample chapters or companion code.",
+    "groups": [
+      "Videos",
+      "Repos",
+      "Guides",
+      "Books"
+    ],
+    "source": "Ansh Bhatnagar (@iansh04_), AI learning roadmap image (X post, https://x.com/iansh04_/status/2112424761221603800)",
+    "items": [
+      {
+        "group": "Videos",
+        "title": "[1hr Talk] Intro to Large Language Models",
+        "by": "Andrej Karpathy",
+        "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+        "kind": "video",
+        "cost": "Free",
+        "note": "Karpathy's one-hour general-audience introduction to LLMs: what they are, where they are headed, the analogy to an operating system, and the security challenges they bring. It reflects the field as of November 2023 and is a good first watch before the LLM Mechanics lesson.",
+        "lessons": [
+          "sc-llm",
+          "e-api"
+        ],
+        "postLabel": "LLM Introduction",
+        "labelNote": ""
+      },
+      {
+        "group": "Videos",
+        "title": "Stanford CS229 I Machine Learning I Building Large Language Models (LLMs)",
+        "by": "Stanford Online",
+        "url": "https://www.youtube.com/watch?v=9vM4p9NN0Ts",
+        "kind": "video",
+        "cost": "Free",
+        "note": "Yann Dubois's guest lecture in Stanford CS229 (Summer 2024) on building a ChatGPT-like model. It covers pre-training (language modelling) and post-training (SFT and RLHF), with the data, algorithms and evaluation for each. It's a survey lecture, not a code-along.",
+        "lessons": [
+          "sc-llm",
+          "m-transformer",
+          "e-ft"
+        ],
+        "postLabel": "LLMs from Scratch",
+        "labelNote": "The post calls it 'LLMs from Scratch', but the real title is a CS229 lecture on building LLMs, an overview rather than a from-scratch coding session. The video's oEmbed returns 401 because embedding is disabled, so it was verified on its watch page."
+      },
+      {
+        "group": "Videos",
+        "title": "Stanford Webinar - Agentic AI: A Progression of Language Model Usage",
+        "by": "Stanford Online",
+        "url": "https://www.youtube.com/watch?v=kJLiOGle3Lw",
+        "kind": "video",
+        "cost": "Free",
+        "note": "A Stanford webinar by Insop Song covering language-model limitations, RAG, tool use and agentic design patterns (reflection, planning, tool use, iterative use). It's a compact conceptual overview to pair with the Agent Mental Model lesson.",
+        "lessons": [
+          "g-mental",
+          "g-patterns"
+        ],
+        "postLabel": "Agentic AI Overview (Stanford)",
+        "labelNote": ""
+      },
+      {
+        "group": "Videos",
+        "title": "Building and evaluating AI Agents — Sayash Kapoor, AI Snake Oil",
+        "by": "AI Engineer",
+        "url": "https://www.youtube.com/watch?v=d5EltXhbcfA",
+        "kind": "video",
+        "cost": "Free",
+        "note": "Sayash Kapoor (AI Snake Oil) at the AI Engineer Summit 2025 on how current agents fall short of their claimed real-world performance, and on best practices for evaluating agents more rigorously.",
+        "lessons": [
+          "g-eval",
+          "t-evalfound"
+        ],
+        "postLabel": "Building & Evaluating Agents",
+        "labelNote": ""
+      },
+      {
+        "group": "Videos",
+        "title": "How We Build Effective Agents: Barry Zhang, Anthropic",
+        "by": "AI Engineer",
+        "url": "https://www.youtube.com/watch?v=D7_ipDqhtwk",
+        "kind": "video",
+        "cost": "Free",
+        "note": "A talk by Barry Zhang of Anthropic's Applied AI team at the AI Engineer Summit 2025 on how Anthropic builds effective agents. It's the spoken companion to Anthropic's 'Building effective agents' essay.",
+        "lessons": [
+          "e-agents",
+          "g-patterns"
+        ],
+        "postLabel": "Building Effective Agents",
+        "labelNote": ""
+      },
+      {
+        "group": "Videos",
+        "title": "Building Agents with Model Context Protocol - Full Workshop with Mahesh Murag of Anthropic",
+        "by": "AI Engineer",
+        "url": "https://www.youtube.com/watch?v=kQmXtrmQ5Zg",
+        "kind": "video",
+        "cost": "Free",
+        "note": "A full workshop from Anthropic at the AI Engineer Summit 2025, chaptered as: what MCP is, building with MCP, MCP and agents, and what's next for MCP.",
+        "lessons": [
+          "g-mcp",
+          "g-tools"
+        ],
+        "postLabel": "Building Agents with MCP",
+        "labelNote": ""
+      },
+      {
+        "group": "Videos",
+        "title": "Lets Build An Agent from Scratch — Kam Lasater",
+        "by": "AI Engineer",
+        "url": "https://www.youtube.com/watch?v=xzXdLRUyjUg",
+        "kind": "video",
+        "cost": "Free",
+        "note": "A talk that builds, step by step, the minimal system that counts as an agent: planning, memory and tool calling in a while loop. It's useful for seeing exactly what frameworks hide.",
+        "lessons": [
+          "g-mental",
+          "g-harness-intro"
+        ],
+        "postLabel": "Building an Agent from Scratch",
+        "labelNote": ""
+      },
+      {
+        "group": "Videos",
+        "title": "PhiloAgents (playlist)",
+        "by": "The Neural Maze",
+        "url": "https://www.youtube.com/playlist?list=PLacQJwuclt_sV-tfZmpT1Ov6jldHl30NR",
+        "kind": "video",
+        "cost": "Free",
+        "note": "A six-lesson YouTube course from The Neural Maze that builds a game simulation of AI philosopher agents. Episodes cover LangGraph agents, agent memory with MongoDB, real-time apps with WebSockets and FastAPI, and observability with Opik.",
+        "lessons": [
+          "g-frameworks",
+          "e-agents"
+        ],
+        "postLabel": "Philo Agents",
+        "labelNote": ""
+      },
+      {
+        "group": "Repos",
+        "title": "NirDiamant/GenAI_Agents",
+        "by": "Nir Diamant",
+        "url": "https://github.com/NirDiamant/GenAI_Agents",
+        "kind": "repo",
+        "cost": "Free",
+        "note": "Repository of 50+ tutorials and implementations of generative-AI agent techniques, from basic conversational bots to multi-agent systems (its own description). Use it as a notebook cookbook alongside the agent pattern lessons.",
+        "lessons": [
+          "g-patterns",
+          "g-multi"
+        ],
+        "postLabel": "GenAI Agents (listed twice)",
+        "labelNote": "Listed twice in the post (items 1 and 5, with different capitalisation); kept once."
+      },
+      {
+        "group": "Repos",
+        "title": "microsoft/ai-agents-for-beginners",
+        "by": "Microsoft",
+        "url": "https://github.com/microsoft/ai-agents-for-beginners",
+        "kind": "repo",
+        "cost": "Free",
+        "note": "Microsoft's MIT-licensed course of 18 lessons for getting started building AI agents, with code samples. It's a structured beginner track.",
+        "lessons": [
+          "e-agents",
+          "g-frameworks"
+        ],
+        "postLabel": "Microsoft AI Agents for Beginners",
+        "labelNote": ""
+      },
+      {
+        "group": "Repos",
+        "title": "dair-ai/Prompt-Engineering-Guide",
+        "by": "DAIR.AI",
+        "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+        "kind": "repo",
+        "cost": "Free",
+        "note": "Source repository of the Prompt Engineering Guide: guides, papers, lessons and notebooks on prompt and context engineering, RAG and agents. The rendered site (promptingguide.ai) is already a resource on the Prompt & Context Engineering lesson.",
+        "lessons": [
+          "e-prompt"
+        ],
+        "postLabel": "Prompt Engineering Guide",
+        "labelNote": ""
+      },
+      {
+        "group": "Repos",
+        "title": "HandsOnLLM/Hands-On-Large-Language-Models",
+        "by": "Jay Alammar and Maarten Grootendorst",
+        "url": "https://github.com/HandsOnLLM/Hands-On-Large-Language-Models",
+        "kind": "repo",
+        "cost": "Free (code); book is paid",
+        "note": "The official Apache-2.0 code repository for the O'Reilly book 'Hands-On Large Language Models', with notebooks for its 12 chapters, including tokens and embeddings, inside transformer LLMs, prompt engineering, semantic search and RAG, multimodal LLMs and fine-tuning. The notebooks are free; the book itself is a paid O'Reilly title.",
+        "lessons": [
+          "sc-llm",
+          "e-tok",
+          "e-rag"
+        ],
+        "postLabel": "Hands-On Large Language Models",
+        "labelNote": ""
+      },
+      {
+        "group": "Repos",
+        "title": "GokuMohandas/Made-With-ML",
+        "by": "Goku Mohandas",
+        "url": "https://github.com/GokuMohandas/Made-With-ML",
+        "kind": "repo",
+        "cost": "Free",
+        "note": "An MIT-licensed course repo on developing, deploying and iterating on production-grade ML applications. Its companion site madewithml.com is already a resource on the Shipping an AI Service lesson.",
+        "lessons": [
+          "m-ship",
+          "e-llmops"
+        ],
+        "postLabel": "Made with ML",
+        "labelNote": ""
+      },
+      {
+        "group": "Repos",
+        "title": "Sumanth077/Hands-On-AI-Engineering",
+        "by": "Sumanth (Sumanth077)",
+        "url": "https://github.com/Sumanth077/Hands-On-AI-Engineering",
+        "kind": "repo",
+        "cost": "Free",
+        "note": "A curated collection of practical AI projects (OCR systems, RAG pipelines, AI agents and more); the README says each comes with code, setup instructions and documentation. It's good for project ideas. The README shows an MIT badge, but GitHub detects no license file, so check before reusing code.",
+        "lessons": [
+          "e-rag",
+          "e-vision",
+          "e-agents"
+        ],
+        "postLabel": "Hands-On AI Engineering",
+        "labelNote": ""
+      },
+      {
+        "group": "Repos",
+        "title": "aishwaryanr/awesome-generative-ai-guide",
+        "by": "aishwaryanr",
+        "url": "https://github.com/aishwaryanr/awesome-generative-ai-guide",
+        "kind": "repo",
+        "cost": "Free",
+        "note": "An MIT-licensed hub of generative-AI research updates, interview resources, notebooks and course listings. It's a link collection rather than a course, so use it to find material, not as a syllabus.",
+        "lessons": [
+          "e-api"
+        ],
+        "postLabel": "Awesome Generative AI Guide",
+        "labelNote": ""
+      },
+      {
+        "group": "Repos",
+        "title": "chiphuyen/dmls-book",
+        "by": "Chip Huyen",
+        "url": "https://github.com/chiphuyen/dmls-book",
+        "kind": "repo",
+        "cost": "Free (summaries); book is paid",
+        "note": "Companion repo for Chip Huyen's 'Designing Machine Learning Systems' (O'Reilly, 2022), with the table of contents, chapter summaries, a list of MLOps tools and further resources. The repo is free; the book itself is paid, and the README says it is not a code tutorial.",
+        "lessons": [
+          "m-ship",
+          "m-eval",
+          "m-data"
+        ],
+        "postLabel": "Designing Machine Learning Systems",
+        "labelNote": "The post labels it as the book 'Designing Machine Learning Systems', but the link is the book's companion repo of summaries and resources, not the book itself."
+      },
+      {
+        "group": "Repos",
+        "title": "microsoft/ML-For-Beginners",
+        "by": "Microsoft",
+        "url": "https://github.com/microsoft/ML-For-Beginners",
+        "kind": "repo",
+        "cost": "Free",
+        "note": "Microsoft's MIT-licensed curriculum of classic machine learning: 12 weeks, 26 lessons and 52 quizzes (its own description), mostly with scikit-learn. It's a gentle companion to the Classical ML lesson.",
+        "lessons": [
+          "m-classic",
+          "m-data"
+        ],
+        "postLabel": "Machine Learning for Beginners",
+        "labelNote": ""
+      },
+      {
+        "group": "Repos",
+        "title": "mlabonne/llm-course",
+        "by": "Maxime Labonne",
+        "url": "https://github.com/mlabonne/llm-course",
+        "kind": "repo",
+        "cost": "Free",
+        "note": "An Apache-2.0 course to get into LLMs, with roadmaps and Colab notebooks covering LLM fundamentals, the LLM scientist track (pre-training, fine-tuning, preference alignment, quantisation) and the LLM engineer track.",
+        "lessons": [
+          "e-ft",
+          "e-post",
+          "sc-llm"
+        ],
+        "postLabel": "LLM Course",
+        "labelNote": "Not the same as the Hugging Face 'LLM Course' that the Atlas already lists; this is Maxime Labonne's separate GitHub course, so it is added."
+      },
+      {
+        "group": "Guides",
+        "title": "Agents (Google whitepaper on Kaggle)",
+        "by": "Julia Wiesinger, Patrick Marlow and Vladimir Vuskovic (Google)",
+        "url": "https://www.kaggle.com/whitepaper-agents",
+        "kind": "guide",
+        "cost": "Free",
+        "note": "Google's whitepaper introducing generative-AI agents as models that use tools and plan and execute tasks themselves; its follow-up recaps it as defining an agent by its model, tools and orchestration layer. It's free to read on Kaggle.",
+        "lessons": [
+          "g-mental",
+          "e-tools",
+          "e-agents"
+        ],
+        "postLabel": "Google's Agent Whitepaper",
+        "labelNote": ""
+      },
+      {
+        "group": "Guides",
+        "title": "Agents Companion (Google whitepaper on Kaggle)",
+        "by": "Antonio Gulli, Lavi Nigam, Julia Wiesinger, Vladimir Vuskovic and others (Google)",
+        "url": "https://www.kaggle.com/whitepaper-agent-companion",
+        "kind": "guide",
+        "cost": "Free",
+        "note": "The '102' follow-up to Google's Agents whitepaper: agent evaluation methods, 'Agent Ops' for getting to production, and multi-agent coordination patterns, with automotive AI as a case study. It's free on Kaggle.",
+        "lessons": [
+          "g-multi",
+          "g-eval",
+          "t-agentops"
+        ],
+        "postLabel": "Google's Agent Companion",
+        "labelNote": ""
+      },
+      {
+        "group": "Guides",
+        "title": "Building effective AI agents",
+        "by": "Anthropic",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "kind": "guide",
+        "cost": "Free",
+        "note": "Anthropic's guidance on composable agent patterns (prompt chaining, routing, parallelisation, orchestrator-workers, evaluator-optimizer) and on when autonomous agents are worth it. It's already a resource on 18 Atlas lessons.",
+        "lessons": [
+          "e-agents",
+          "g-patterns"
+        ],
+        "postLabel": "Building Effective Agents by Anthropic",
+        "labelNote": "Already in the Atlas; the URL now redirects to anthropic.com/research/building-effective-agents."
+      },
+      {
+        "group": "Guides",
+        "title": "Best practices for Claude Code",
+        "by": "Anthropic (Claude Code Docs)",
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "kind": "docs",
+        "cost": "Free",
+        "note": "Anthropic's official tips for agentic coding with Claude Code: give it a way to verify its work, explore before planning and coding, give specific context, configure your environment, manage sessions, and automate and scale. It's the practical side of the coding-agent material in the frameworks lesson.",
+        "lessons": [
+          "g-frameworks",
+          "g-harness"
+        ],
+        "postLabel": "Claude Code Agentic Coding Practices",
+        "labelNote": ""
+      },
+      {
+        "group": "Guides",
+        "title": "A practical guide to building agents",
+        "by": "OpenAI",
+        "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
+        "kind": "guide",
+        "cost": "Free",
+        "note": "OpenAI's free PDF guide for product and engineering teams: what an agent is, when to build one, agent design foundations (models, tools, instructions, orchestration) and guardrails.",
+        "lessons": [
+          "e-agents",
+          "g-patterns",
+          "sc-sec"
+        ],
+        "postLabel": "OpenAI's Practical Guide to Building Agents",
+        "labelNote": ""
+      },
+      {
+        "group": "Books",
+        "title": "Understanding Deep Learning",
+        "by": "Simon J.D. Prince (MIT Press, 2023)",
+        "url": "https://udlbook.github.io/udlbook/",
+        "kind": "book",
+        "cost": "Free (PDF); print is paid",
+        "note": "A modern deep-learning textbook. The author's site offers the full PDF for free download plus 68 Python notebook exercises; the print edition from MIT Press is paid.",
+        "lessons": [
+          "sc-nn",
+          "m-pytorch",
+          "m-math"
+        ],
+        "postLabel": "Understanding Deep Learning",
+        "labelNote": ""
+      },
+      {
+        "group": "Books",
+        "title": "Build a Large Language Model (From Scratch)",
+        "by": "Sebastian Raschka (Manning)",
+        "url": "https://www.manning.com/books/build-a-large-language-model-from-scratch",
+        "kind": "book",
+        "cost": "Paid",
+        "note": "Raschka's paid Manning book in which you code a base model without existing LLM libraries, turn it into a text classifier, and then build a chatbot that follows instructions. It goes deeper than the Atlas's tiny-GPT lesson.",
+        "lessons": [
+          "m-transformer",
+          "e-ft"
+        ],
+        "postLabel": "Building an LLM from Scratch",
+        "labelNote": "The post's label is 'Building an LLM from Scratch'; the real title is 'Build a Large Language Model (From Scratch)'."
+      },
+      {
+        "group": "Books",
+        "title": "LLM Engineer's Handbook",
+        "by": "Paul Iusztin and Maxime Labonne (Packt, October 2024)",
+        "url": "https://www.oreilly.com/library/view/llm-engineers-handbook/9781836200079/",
+        "kind": "book",
+        "cost": "Paid",
+        "note": "A paid Packt book, listed on O'Reilly's platform, that builds an 'LLM Twin' end to end: data engineering, a RAG feature pipeline, supervised fine-tuning, preference alignment, evaluation, inference optimisation and, in chapter 11, adding LLMOps (per its code repo).",
+        "lessons": [
+          "e-llmops",
+          "e-ft",
+          "e-rag"
+        ],
+        "postLabel": "The LLM Engineering Handbook",
+        "labelNote": "The real title is 'LLM Engineer's Handbook', not 'The LLM Engineering Handbook'. It's published by Packt; the link is its O'Reilly platform listing."
+      },
+      {
+        "group": "Books",
+        "title": "AI Agents: The Definitive Guide",
+        "by": "Nicole Koenigstein (O'Reilly, September 2026)",
+        "url": "https://www.oreilly.com/library/view/ai-agents-the/0642572247775/",
+        "kind": "book",
+        "cost": "Paid",
+        "note": "A paid O'Reilly book (intermediate to advanced) covering agent architectures and planning, reliable tool execution, secure execution and tool governance, deployment, and evaluation and operations.",
+        "lessons": [
+          "g-patterns",
+          "g-secure",
+          "g-eval"
+        ],
+        "postLabel": "AI Agents: The Definitive Guide",
+        "labelNote": ""
+      },
+      {
+        "group": "Books",
+        "title": "Building Applications with AI Agents",
+        "by": "Michael Albada (O'Reilly, September 2025)",
+        "url": "https://www.oreilly.com/library/view/building-applications-with/9781098176495/",
+        "kind": "book",
+        "cost": "Paid",
+        "note": "A paid O'Reilly book (beginner to intermediate) on designing single- and multi-agent systems: tools and MCP, orchestration, memory, learning, evaluation, production monitoring and security. The author's companion code is on GitHub.",
+        "lessons": [
+          "g-multi",
+          "g-mem",
+          "g-eval"
+        ],
+        "postLabel": "Building Applications with AI Agents (no URL in the image)",
+        "labelNote": "The image is cut off here, so it gives no URL. The canonical O'Reilly page was found and verified: it names Michael Albada as author, and his GitHub companion repo links to it."
+      }
+    ],
+    "deduped": [
+      {
+        "title": "GenAI Agents (item 5)",
+        "url": "https://github.com/NirDiamant/GenAI_Agents",
+        "reason": "Same repository as item 1 (different capitalisation of the owner name)."
+      },
+      {
+        "title": "Building Effective Agents by Anthropic",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents",
+        "reason": "Already an annotated resource on 18 lessons; listed in the Library but not re-added to lessons."
+      },
+      {
+        "title": "Made with ML (as an m-ship resource)",
+        "url": "https://github.com/GokuMohandas/Made-With-ML",
+        "reason": "m-ship already links its companion site madewithml.com, so the repo goes in the Library only."
+      },
+      {
+        "title": "Prompt Engineering Guide (as an e-prompt resource)",
+        "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+        "reason": "e-prompt already links promptingguide.ai, the rendered version of the same guide, so the repo goes in the Library only."
+      }
+    ],
+    "dropped": [],
+    "notVisible": "The image is cut off after Books item 5; any papers or courses sections below it are not visible and were not guessed."
+  }
 }

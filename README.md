@@ -1,4 +1,4 @@
-# Sapient Edge — AI Learning Atlas (v13)
+# Sapient Edge — AI Learning Atlas (v14)
 
 **A free, offline "Khan Academy for AI engineering", centered on agentic AI.** 184 full lessons, each with an intuition, a step-by-step walkthrough, a diagram, a worked example, runnable code (or a note that it is conceptual), common mistakes, a real sourced case study where one exists (otherwise a labelled illustrative scenario), key takeaways, a quiz with explanations, and annotated resources. There are 11 interactive explainers. Mastery levels go Familiar → Proficient → Mastered.
 
@@ -16,29 +16,46 @@ Everything is centered on agentic AI and on the data engineering agents depend o
 
 ## At a glance
 
-| | v3 | v7 | v8 | v9 | v10 | v12 | v13 |
-|---|---|---|---|---|---|---|---|
-| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** | **156** | **184** |
-| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** | **156** | **184** |
-| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 | 11 | 11 |
-| Subtopic explanations | – | 0 | **782** | 782 | **918** | **1,054** | **1,306** |
-| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) | **426** unique (685 entries) | **510** unique (801 entries) |
-| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** | **217,073** | **269,189** |
-| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) | **62** (47 sources) | **86** (70 sources) |
-| Lessons with code (v13: Python 146, YAML 13, bash 6, SQL 2, Rego 1; v12: Python 119, YAML 13, bash 6, SQL 2, Rego 1; v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** | **141** | **168** |
-| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** | 15 | **16** |
-| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 | 13 | 13 |
-| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** | **9** | **10** |
-| Subjects | 91 | **129** | 129 | 129 | **146** | **156** | **184** |
-| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** | **396** | **480** |
-| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** | **1,916** | **2,168** |
-| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** | **503** | **615** |
-| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** | **426** (430 incl. free courses) | **510** (514 incl. free courses) |
-| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** | **62** | **64** |
-| Capstone projects | 6 | **8** | 8 | 8 | **9** | **10** | **11** |
-| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 | 28 | 28 |
-| Learning paths | 5 | **7** | 7 | 7 | **8** | **9** | **10** |
-| Glossary terms | 104 | **143** | 143 | 143 | **159** | **199** | **232** |
+| | v3 | v7 | v8 | v9 | v10 | v12 | v13 | v14 |
+|---|---|---|---|---|---|---|---|---|
+| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** | **156** | **184** | 184 |
+| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** | **156** | **184** | 184 |
+| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 | 11 | 11 | 11 |
+| Subtopic explanations | – | 0 | **782** | 782 | **918** | **1,054** | **1,306** | 1,306 |
+| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) | **426** unique (685 entries) | **510** unique (801 entries) | **527** unique (819 entries) |
+| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** | **217,073** | **269,189** | **272,138** |
+| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) | **62** (47 sources) | **86** (70 sources) | 86 (70 sources) |
+| Lessons with code (v13: Python 146, YAML 13, bash 6, SQL 2, Rego 1; v12: Python 119, YAML 13, bash 6, SQL 2, Rego 1; v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** | **141** | **168** | 168 |
+| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** | 15 | **16** | 16 |
+| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 | 13 | 13 | 13 |
+| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 |
+| Subjects | 91 | **129** | 129 | 129 | **146** | **156** | **184** | 184 |
+| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** | **396** | **480** | 480 |
+| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** | **1,916** | **2,168** | 2,168 |
+| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** | **503** | **615** | 615 |
+| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** | **426** (430 incl. free courses) | **510** (514 incl. free courses) | **527** (541 incl. free courses and Library) |
+| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** | **62** | **64** | 64 |
+| Capstone projects | 6 | **8** | 8 | 8 | **9** | **10** | **11** | 11 |
+| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 | 28 | 28 | 28 |
+| Learning paths | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 |
+| Glossary terms | 104 | **143** | 143 | 143 | **159** | **199** | **232** | 232 |
+
+| Library items (Videos / Repos / Guides / Books, free or paid tag) | – | – | – | – | – | – | – | **28** |
+
+## What's new in v14: the Library (from Ansh Bhatnagar's roadmap)
+
+Source: Ansh Bhatnagar (@iansh04_), AI learning roadmap image (X post, https://x.com/iansh04_/status/2112424761221603800). The image is cut off partway through its Books list, so only the visible items were used and nothing below the cut was guessed.
+
+- **Library on `#/free`.** 28 items, grouped as Videos (8), Repos (10), Guides (5) and Books (5). Each has its real title (from YouTube oEmbed or the watch page, the GitHub API, or the publisher page), a one-line note, a Free or Paid tag, and links to related lessons. Where the post's label differs from the real title, the item shows a "Post label" note (8 items). 24 items are free and 4 are paid books. "Free (PDF); print is paid" and "Free (code/summaries); book is paid" count as free.
+- **18 annotated resources on 14 lessons**, each added only if the lesson did not already have that URL. Examples: dmls-book on m-ship and m-eval, Understanding Deep Learning on sc-nn, Raschka on m-transformer, and the OpenAI and Google agent guides on the agentic lessons.
+- **Deduped (4).** GenAI_Agents was listed twice. Anthropic's "Building effective agents" was already on 18 lessons. The Made With ML and Prompt Engineering Guide repos were not attached to lessons because those lessons already link the rendered sites.
+- **Book 5** has no URL in the image. It is Michael Albada's "Building Applications with AI Agents" (O'Reilly, 2025). The O'Reilly page was verified, and the author's GitHub repo links to it.
+- **Dropped:** none, because every visible link was live.
+- **Audit.** 28 rows attributed to Ansh Bhatnagar were added to `docs/coverage_audit.csv`, and all 354 rows read "covered".
+
+Build: `python3 scripts/build_v14.py` (applies on top of the committed v13 data and is idempotent). QA: `scripts/qa/qa14.py` checks the Library and takes screenshot 30.
+
+![Library](docs/screenshots/30-desktop-library.png)
 
 ## What's new in v13: System Design & Distributed Systems (Neo Kim's 15 case studies)
 
@@ -236,6 +253,7 @@ Progress, XP, rank and streaks are saved in your browser (`localStorage`). Use *
 | `scripts/v9/test_snippets.py` | Syntax-checks and runs the lesson code snippets |
 | `scripts/qa/qa9.py` | Headless-Chrome QA of all lessons (desktop + mobile) |
 | `scripts/build_v13.py`, `scripts/v13/` | v13 build: System Design track (28 lessons, snippets in `scripts/v13/code/`), extras, cross-links; `scripts/qa/qa13.py` checks it and takes screenshots 28–29 |
+| `scripts/build_v14.py`, `scripts/v14/` | v14 build: Library (28 items) and 18 lesson resources from `scripts/v14/extras14.py`; `scripts/qa/qa14.py` checks it and takes screenshot 30 |
 | `scripts/build_v8.py` | v8 build: runs the v7→v3 chain, merges `scripts/v8/lessons/*` and resource notes, validates the lesson bar, re-embeds `index.html` |
 | `docs/pedagogy.md` | Lesson design and rationale |
 | `assets/img/` | SVG illustrations (track heroes, level art) |
@@ -247,10 +265,13 @@ Progress, XP, rank and streaks are saved in your browser (`localStorage`). Use *
 
 ## Link check
 
-All 514 unique URLs (lesson resources plus the free-course catalogue) were re-checked on 2026-10-20 for v13, and 512 passed the automated curl check. Neither exception is a dead link:
+All 541 unique URLs (lesson resources, the free-course catalogue and the v14 Library) were re-checked on 2026-10-20 for v14, and 538 passed the automated curl check. None of the 3 exceptions is a dead link:
 
 - openai.com/index/morgan-stanley returns 403 to curl and was verified earlier with a browser-style fetch.
 - alignmentforum.org returns 403 to curl and 200 in a headless browser.
+- iso.org/standard/81230 (ISO/IEC 42001) passed in v13 but now returns 403 to curl. A browser-style fetch loads the page.
+
+There are also two Library caveats. The Kaggle whitepaper pages return 200 to curl but serve a reCAPTCHA page, so their content was verified in a headless browser. The O'Reilly book pages sometimes return 403 (Akamai) and were verified by retrying in a browser or with a browser-style fetch. Both passed in this run. The Stanford CS229 video has embedding disabled (oEmbed returns 401), so its title comes from the watch page.
 
 The case-study source URLs were checked when the cases were written. Some sources block curl, so they are used only as case links and were verified with a browser-style fetch: Uber, OpenAI, DoorDash, and in v13 the WhatsApp blog, blog.x.com and Airbnb's Medium post.
 

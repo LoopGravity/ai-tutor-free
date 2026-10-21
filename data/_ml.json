@@ -572,6 +572,13 @@
               "kind": "course",
               "level": "intro",
               "why": "Free Harvard course with lectures and projects on search, knowledge, uncertainty, optimisation, learning and neural networks, implemented in Python."
+            },
+            {
+              "title": "microsoft/ML-For-Beginners",
+              "url": "https://github.com/microsoft/ML-For-Beginners",
+              "kind": "repo",
+              "level": "intro",
+              "why": "Microsoft's free 26-lesson classic ML curriculum with quizzes, built mostly on scikit-learn: extra guided practice for regression, classification and clustering."
             }
           ],
           "project": "Build a churn predictor on a public telecom dataset: logistic regression baseline, random forest and a gradient-boosted model, compared with cross-validated ROC-AUC and PR-AUC. Then expose the best model as a typed tool that an LLM agent calls to explain at-risk accounts, and log every call.",
@@ -826,6 +833,13 @@
               "kind": "paper",
               "level": "intro",
               "why": "Real-world external validation showing AUC 0.63, poor calibration and 18% alert rate; a model evaluation case study every engineer should read."
+            },
+            {
+              "title": "chiphuyen/dmls-book",
+              "url": "https://github.com/chiphuyen/dmls-book",
+              "kind": "repo",
+              "level": "intermediate",
+              "why": "Free summary of the 'Model Development and Offline Evaluation' chapter of Designing Machine Learning Systems, plus the rest of the book's chapter summaries, a production-minded companion to this lesson's evaluation checklist."
             }
           ],
           "project": "Evaluate a fraud or churn model end to end: stratified (or time-based) splits, 5-fold cross-validation with confidence intervals, a cost-weighted threshold choice, ROC and PR curves, a reliability diagram before and after calibration, and a one-page model card with metrics by segment.",
@@ -1346,6 +1360,13 @@
               "kind": "docs",
               "level": "intro",
               "why": "Docs for the library that loads, runs and fine-tunes thousands of pre-trained transformer models in PyTorch, with task guides and model internals."
+            },
+            {
+              "title": "Build a Large Language Model (From Scratch) (Sebastian Raschka (Manning))",
+              "url": "https://www.manning.com/books/build-a-large-language-model-from-scratch",
+              "kind": "book",
+              "level": "advanced",
+              "why": "Paid Manning book in which you code a base LLM without existing LLM libraries, adapt it into a text classifier and then an instruction-following chatbot; the natural next step after this lesson's tiny GPT."
             }
           ],
           "project": "Follow Karpathy's 'Let's build GPT' lecture code (ng-video-lecture) or nanoGPT's Shakespeare character-level quick start. Train on CPU or a free GPU, then change one thing at a time (heads, context length, positional scheme, dropout) and record its effect on validation loss and samples.",
@@ -1619,6 +1640,13 @@
               "kind": "docs",
               "level": "intermediate",
               "why": "Open-source library for data drift, prediction drift and model quality reports and tests on tabular and LLM data, usable in batch jobs or dashboards."
+            },
+            {
+              "title": "chiphuyen/dmls-book",
+              "url": "https://github.com/chiphuyen/dmls-book",
+              "kind": "repo",
+              "level": "intermediate",
+              "why": "Free chapter summaries and an MLOps tools list for Chip Huyen's Designing Machine Learning Systems, including feature engineering, data distribution shifts and monitoring, and continual learning: the system-design view behind shipping a model."
             }
           ],
           "project": "Ship your m-classic churn model as a FastAPI service: Pydantic schemas, unit and API tests, a slim Dockerfile, a GitHub Actions workflow that tests, builds and deploys to a free or low-cost container host, model loading by MLflow alias, structured logs, and a scheduled drift job that alerts on PSI above 0.25.",
