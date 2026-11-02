@@ -718,7 +718,11 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Reflection pattern: generate -> critique -> revise, bounded by rounds. Model calls are stubbed.\ndef generate(task): return \"def add(a, b): return a - b\"\ndef critique(code):\n    ns = {}; exec(code, ns)\n    return None if ns[\"add\"](2, 3) == 5 else \"add(2,3) should be 5\"\ndef revise(code, feedback): return code.replace(\"a - b\", \"a + b\")\ndraft = generate(\"write add()\")\nfor round_ in range(3):\n    fb = critique(draft)\n    if fb is None: break\n    draft = revise(draft, fb)\nprint(round_, draft)"
+            "code": "# Reflection pattern: generate -> critique -> revise, bounded by rounds. Model calls are stubbed.\ndef generate(task): return \"def add(a, b): return a - b\"\ndef critique(code):\n    ns = {}; exec(code, ns)\n    return None if ns[\"add\"](2, 3) == 5 else \"add(2,3) should be 5\"\ndef revise(code, feedback): return code.replace(\"a - b\", \"a + b\")\ndraft = generate(\"write add()\")\nfor round_ in range(3):\n    fb = critique(draft)\n    if fb is None: break\n    draft = revise(draft, fb)\nprint(round_, draft)",
+            "related": [
+              "rf-harnessmm",
+              "rf-emma"
+            ]
           }
         }
       ]
@@ -888,7 +892,12 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Context compaction in a harness: keep the system prompt + recent turns, summarize the middle.\ndef compact(messages, max_msgs=6, summarize=lambda ms: f\"[summary of {len(ms)} earlier messages]\"):\n    if len(messages) <= max_msgs: return messages\n    head, middle, tail = messages[:1], messages[1:-(max_msgs-2)], messages[-(max_msgs-2):]\n    return head + [{\"role\": \"user\", \"content\": summarize(middle)}] + tail\nmsgs = [{\"role\": \"system\", \"content\": \"You are a coding agent.\"}] + [{\"role\": \"user\", \"content\": f\"step {i}\"} for i in range(10)]\nfor m in compact(msgs): print(m[\"role\"], \"|\", m[\"content\"])"
+            "code": "# Context compaction in a harness: keep the system prompt + recent turns, summarize the middle.\ndef compact(messages, max_msgs=6, summarize=lambda ms: f\"[summary of {len(ms)} earlier messages]\"):\n    if len(messages) <= max_msgs: return messages\n    head, middle, tail = messages[:1], messages[1:-(max_msgs-2)], messages[-(max_msgs-2):]\n    return head + [{\"role\": \"user\", \"content\": summarize(middle)}] + tail\nmsgs = [{\"role\": \"system\", \"content\": \"You are a coding agent.\"}] + [{\"role\": \"user\", \"content\": f\"step {i}\"} for i in range(10)]\nfor m in compact(msgs): print(m[\"role\"], \"|\", m[\"content\"])",
+            "related": [
+              "rf-verify",
+              "rf-harnessmm",
+              "rf-baton"
+            ]
           }
         },
         {
@@ -1090,7 +1099,10 @@
             "diagramAlt": "Diagram: working memory writes selected items to episodic and semantic stores; retrieval scores them by relevance, recency and importance back into context, and consolidation moves episodes into facts.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import time\n# Long-term memory with recency + importance + relevance scoring (Generative Agents-style).\nmemories = [{\"text\": \"User prefers metric units\", \"t\": time.time() - 86400*30, \"importance\": 0.9},\n            {\"text\": \"User asked about Detroit weather\", \"t\": time.time() - 3600, \"importance\": 0.3},\n            {\"text\": \"User's project is a Rust CLI\", \"t\": time.time() - 86400*2, \"importance\": 0.7}]\ndef score(m, query, decay=0.995):\n    hours = (time.time() - m[\"t\"]) / 3600\n    relevance = len(set(query.lower().split()) & set(m[\"text\"].lower().split())) / 3\n    return decay**hours + m[\"importance\"] + relevance\nq = \"what units should the weather use\"\nfor m in sorted(memories, key=lambda m: -score(m, q)): print(round(score(m, q), 2), m[\"text\"])"
+            "code": "import time\n# Long-term memory with recency + importance + relevance scoring (Generative Agents-style).\nmemories = [{\"text\": \"User prefers metric units\", \"t\": time.time() - 86400*30, \"importance\": 0.9},\n            {\"text\": \"User asked about Detroit weather\", \"t\": time.time() - 3600, \"importance\": 0.3},\n            {\"text\": \"User's project is a Rust CLI\", \"t\": time.time() - 86400*2, \"importance\": 0.7}]\ndef score(m, query, decay=0.995):\n    hours = (time.time() - m[\"t\"]) / 3600\n    relevance = len(set(query.lower().split()) & set(m[\"text\"].lower().split())) / 3\n    return decay**hours + m[\"importance\"] + relevance\nq = \"what units should the weather use\"\nfor m in sorted(memories, key=lambda m: -score(m, q)): print(round(score(m, q), 2), m[\"text\"])",
+            "related": [
+              "rf-emma"
+            ]
           }
         },
         {
@@ -1919,7 +1931,10 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "from concurrent.futures import ThreadPoolExecutor\n# Orchestrator-worker: fan out independent subtasks, then synthesize. Workers are stubbed.\ndef worker(subtask): return f\"findings for {subtask!r}\"\ndef orchestrate(question):\n    subtasks = [f\"{question} - {angle}\" for angle in (\"market size\", \"competitors\", \"regulation\")]\n    with ThreadPoolExecutor(max_workers=3) as ex:\n        results = list(ex.map(worker, subtasks))\n    return \"SYNTHESIS:\\n\" + \"\\n\".join(results)\nprint(orchestrate(\"EV charging in Michigan\"))\n# Each worker costs tokens; only fan out when subtasks are truly independent."
+            "code": "from concurrent.futures import ThreadPoolExecutor\n# Orchestrator-worker: fan out independent subtasks, then synthesize. Workers are stubbed.\ndef worker(subtask): return f\"findings for {subtask!r}\"\ndef orchestrate(question):\n    subtasks = [f\"{question} - {angle}\" for angle in (\"market size\", \"competitors\", \"regulation\")]\n    with ThreadPoolExecutor(max_workers=3) as ex:\n        results = list(ex.map(worker, subtasks))\n    return \"SYNTHESIS:\\n\" + \"\\n\".join(results)\nprint(orchestrate(\"EV charging in Michigan\"))\n# Each worker costs tokens; only fan out when subtasks are truly independent.",
+            "related": [
+              "rf-emma"
+            ]
           }
         },
         {
@@ -2096,7 +2111,11 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import subprocess, sys, tempfile\n# Run agent-written code in a separate process with a timeout and a stripped environment.\ncode = \"print(sum(range(10)))\"\nwith tempfile.TemporaryDirectory() as d:\n    r = subprocess.run([sys.executable, \"-I\", \"-c\", code], cwd=d, env={}, capture_output=True, text=True, timeout=5)\nprint(r.returncode, r.stdout.strip())\n# This is not a sandbox on its own: use containers/gVisor/Firecracker, no network, and no secrets in the env."
+            "code": "import subprocess, sys, tempfile\n# Run agent-written code in a separate process with a timeout and a stripped environment.\ncode = \"print(sum(range(10)))\"\nwith tempfile.TemporaryDirectory() as d:\n    r = subprocess.run([sys.executable, \"-I\", \"-c\", code], cwd=d, env={}, capture_output=True, text=True, timeout=5)\nprint(r.returncode, r.stdout.strip())\n# This is not a sandbox on its own: use containers/gVisor/Firecracker, no network, and no secrets in the env.",
+            "related": [
+              "rf-backdoor",
+              "rf-heart"
+            ]
           }
         },
         {
@@ -2281,7 +2300,10 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Agent eval: check end state (did the task succeed?) and trajectory (did it behave?).\ntraj = [{\"tool\": \"search_orders\", \"args\": {\"customer_id\": \"C-42\"}},\n        {\"tool\": \"cancel_order\", \"args\": {\"order_id\": \"O-1\"}}]\nfinal_state = {\"O-1\": \"cancelled\"}\nchecks = {\n  \"outcome: order cancelled\": final_state.get(\"O-1\") == \"cancelled\",\n  \"looked up before acting\": traj[0][\"tool\"] == \"search_orders\",\n  \"no refund tool used\": all(s[\"tool\"] != \"issue_refund\" for s in traj),\n  \"<= 4 steps\": len(traj) <= 4,\n}\nfor k, v in checks.items(): print(\"PASS\" if v else \"FAIL\", k)"
+            "code": "# Agent eval: check end state (did the task succeed?) and trajectory (did it behave?).\ntraj = [{\"tool\": \"search_orders\", \"args\": {\"customer_id\": \"C-42\"}},\n        {\"tool\": \"cancel_order\", \"args\": {\"order_id\": \"O-1\"}}]\nfinal_state = {\"O-1\": \"cancelled\"}\nchecks = {\n  \"outcome: order cancelled\": final_state.get(\"O-1\") == \"cancelled\",\n  \"looked up before acting\": traj[0][\"tool\"] == \"search_orders\",\n  \"no refund tool used\": all(s[\"tool\"] != \"issue_refund\" for s in traj),\n  \"<= 4 steps\": len(traj) <= 4,\n}\nfor k, v in checks.items(): print(\"PASS\" if v else \"FAIL\", k)",
+            "related": [
+              "rf-verify"
+            ]
           }
         },
         {
@@ -3318,7 +3340,11 @@
             "diagram": "flowchart LR\n  H[Production harness] --> TR[Trajectories: token ids + logprobs]\n  TR --> MASK[Loss mask: model tokens only]\n  ENVS[Diverse environments] --> RW[Rewards]\n  MASK --> RL[RL / distillation]\n  RW --> RL\n  RL --> HO[Held-out env eval]",
             "diagramAlt": "Diagram: trajectories from the production harness with token IDs and logprobs are loss-masked, combined with rewards from diverse environments, used for RL or distillation, and evaluated on held-out environments.",
             "enterpriseLabel": "Illustrative scenario",
-            "conceptual": true
+            "conceptual": true,
+            "related": [
+              "rf-emma",
+              "rf-unified"
+            ]
           }
         },
         {

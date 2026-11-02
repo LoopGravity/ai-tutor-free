@@ -597,7 +597,10 @@
             "widget": "tokenizer",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "from collections import Counter\n# Byte-pair encoding: repeatedly merge the most frequent adjacent pair.\nwords = Counter({\"l o w\": 5, \"l o w e r\": 2, \"n e w e s t\": 6, \"w i d e s t\": 3})\ndef merge_once(words):\n    pairs = Counter()\n    for w, f in words.items():\n        s = w.split()\n        for a, b in zip(s, s[1:]): pairs[a, b] += f\n    (a, b), _ = pairs.most_common(1)[0]\n    new = Counter({w.replace(f\"{a} {b}\", a + b): f for w, f in words.items()})\n    return (a, b), new\nfor _ in range(4):\n    pair, words = merge_once(words)\n    print(\"merge\", pair, \"->\", list(words))"
+            "code": "from collections import Counter\n# Byte-pair encoding: repeatedly merge the most frequent adjacent pair.\nwords = Counter({\"l o w\": 5, \"l o w e r\": 2, \"n e w e s t\": 6, \"w i d e s t\": 3})\ndef merge_once(words):\n    pairs = Counter()\n    for w, f in words.items():\n        s = w.split()\n        for a, b in zip(s, s[1:]): pairs[a, b] += f\n    (a, b), _ = pairs.most_common(1)[0]\n    new = Counter({w.replace(f\"{a} {b}\", a + b): f for w, f in words.items()})\n    return (a, b), new\nfor _ in range(4):\n    pair, words = merge_once(words)\n    print(\"merge\", pair, \"->\", list(words))",
+            "related": [
+              "rf-embgemma"
+            ]
           }
         }
       ]
@@ -1092,7 +1095,11 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import math, re\nfrom collections import Counter\n# Hybrid retrieval: BM25 + a toy \"dense\" score, fused with Reciprocal Rank Fusion.\ndocs = {\"d1\": \"refund policy for bereavement fares\", \"d2\": \"baggage allowance and fees\",\n        \"d3\": \"how to request a refund after travel\", \"d4\": \"loyalty points expiry\"}\ntok = lambda s: re.findall(r\"\\w+\", s.lower())\nN, avgdl = len(docs), sum(len(tok(d)) for d in docs.values()) / len(docs)\ndf = Counter(t for d in docs.values() for t in set(tok(d)))\ndef bm25(q, d, k1=1.5, b=0.75):\n    tf, dl = Counter(tok(d)), len(tok(d))\n    return sum(math.log(1 + (N - df[t] + .5) / (df[t] + .5)) * tf[t]*(k1+1) / (tf[t] + k1*(1-b+b*dl/avgdl))\n               for t in tok(q) if t in tf)\ndef dense(q, d): return len(set(tok(q)) & set(tok(d))) / math.sqrt(len(tok(d)))   # stand-in for embeddings\ndef rrf(rankings, k=60):\n    s = Counter()\n    for r in rankings:\n        for i, d in enumerate(r): s[d] += 1 / (k + i + 1)\n    return [d for d, _ in s.most_common()]\nq = \"refund bereavement\"\nr1 = sorted(docs, key=lambda d: -bm25(q, docs[d])); r2 = sorted(docs, key=lambda d: -dense(q, docs[d]))\nprint(rrf([r1, r2])[:2])"
+            "code": "import math, re\nfrom collections import Counter\n# Hybrid retrieval: BM25 + a toy \"dense\" score, fused with Reciprocal Rank Fusion.\ndocs = {\"d1\": \"refund policy for bereavement fares\", \"d2\": \"baggage allowance and fees\",\n        \"d3\": \"how to request a refund after travel\", \"d4\": \"loyalty points expiry\"}\ntok = lambda s: re.findall(r\"\\w+\", s.lower())\nN, avgdl = len(docs), sum(len(tok(d)) for d in docs.values()) / len(docs)\ndf = Counter(t for d in docs.values() for t in set(tok(d)))\ndef bm25(q, d, k1=1.5, b=0.75):\n    tf, dl = Counter(tok(d)), len(tok(d))\n    return sum(math.log(1 + (N - df[t] + .5) / (df[t] + .5)) * tf[t]*(k1+1) / (tf[t] + k1*(1-b+b*dl/avgdl))\n               for t in tok(q) if t in tf)\ndef dense(q, d): return len(set(tok(q)) & set(tok(d))) / math.sqrt(len(tok(d)))   # stand-in for embeddings\ndef rrf(rankings, k=60):\n    s = Counter()\n    for r in rankings:\n        for i, d in enumerate(r): s[d] += 1 / (k + i + 1)\n    return [d for d, _ in s.most_common()]\nq = \"refund bereavement\"\nr1 = sorted(docs, key=lambda d: -bm25(q, docs[d])); r2 = sorted(docs, key=lambda d: -dense(q, docs[d]))\nprint(rrf([r1, r2])[:2])",
+            "related": [
+              "rf-decisionrag",
+              "rf-sysone"
+            ]
           }
         },
         {
@@ -1248,7 +1255,11 @@
             "diagramAlt": "Diagram: a request builds a key with tenant and versions, checks an exact cache, then a semantic cache, and otherwise calls the model and stores the answer with a TTL.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import math\n# Semantic cache: return a stored answer when a new query is close enough in embedding space.\ndef embed(text):            # toy bag-of-letters embedding; use a real embedding model in practice\n    v = [0]*26\n    for ch in text.lower():\n        if ch.isalpha(): v[ord(ch)-97] += 1\n    n = math.sqrt(sum(x*x for x in v)) or 1\n    return [x/n for x in v]\ncache = []\ndef lookup(q, threshold=0.95):\n    e = embed(q)\n    best = max(cache, key=lambda it: sum(a*b for a, b in zip(e, it[0])), default=None)\n    if best and sum(a*b for a, b in zip(e, best[0])) >= threshold: return best[1]\ndef store(q, answer): cache.append((embed(q), answer))\nstore(\"What is your refund policy?\", \"Refunds within 30 days.\")\nprint(lookup(\"what's your refund policy\"))     # hit\nprint(lookup(\"How do I reset my password?\"))   # miss -> None\n# Tune the threshold on real paraphrase pairs; false hits are worse than misses."
+            "code": "import math\n# Semantic cache: return a stored answer when a new query is close enough in embedding space.\ndef embed(text):            # toy bag-of-letters embedding; use a real embedding model in practice\n    v = [0]*26\n    for ch in text.lower():\n        if ch.isalpha(): v[ord(ch)-97] += 1\n    n = math.sqrt(sum(x*x for x in v)) or 1\n    return [x/n for x in v]\ncache = []\ndef lookup(q, threshold=0.95):\n    e = embed(q)\n    best = max(cache, key=lambda it: sum(a*b for a, b in zip(e, it[0])), default=None)\n    if best and sum(a*b for a, b in zip(e, best[0])) >= threshold: return best[1]\ndef store(q, answer): cache.append((embed(q), answer))\nstore(\"What is your refund policy?\", \"Refunds within 30 days.\")\nprint(lookup(\"what's your refund policy\"))     # hit\nprint(lookup(\"How do I reset my password?\"))   # miss -> None\n# Tune the threshold on real paraphrase pairs; false hits are worse than misses.",
+            "related": [
+              "rf-harnessmm",
+              "rf-baton"
+            ]
           }
         },
         {
@@ -1600,7 +1611,12 @@
             "diagramAlt": "Diagram: an HNSW search starts at a sparse top layer, descends through a middle layer to the base layer containing all nodes, keeps a candidate list of size ef and returns the top-k results.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import random, math\n# Why ANN indexes exist: exact search is O(N); IVF searches only the nearest clusters.\nrng = random.Random(1); D = 8\nvecs = [[rng.gauss(0, 1) for _ in range(D)] for _ in range(2000)]\ndist = lambda a, b: sum((x-y)**2 for x, y in zip(a, b))\ncents = rng.sample(vecs, 16)\nfor _ in range(5):                                   # a few k-means iterations\n    buckets = [[] for _ in cents]\n    for v in vecs: buckets[min(range(len(cents)), key=lambda i: dist(v, cents[i]))].append(v)\n    cents = [[sum(c)/len(b) for c in zip(*b)] if b else cents[i] for i, b in enumerate(buckets)]\nq = [rng.gauss(0, 1) for _ in range(D)]\nexact = min(vecs, key=lambda v: dist(q, v))\nprobe = sorted(range(len(cents)), key=lambda i: dist(q, cents[i]))[:3]   # nprobe=3\ncand = [v for i in probe for v in buckets[i]]\napprox = min(cand, key=lambda v: dist(q, v))\nprint(f\"scanned {len(cand)}/{len(vecs)} vectors; found exact NN: {approx == exact}\")"
+            "code": "import random, math\n# Why ANN indexes exist: exact search is O(N); IVF searches only the nearest clusters.\nrng = random.Random(1); D = 8\nvecs = [[rng.gauss(0, 1) for _ in range(D)] for _ in range(2000)]\ndist = lambda a, b: sum((x-y)**2 for x, y in zip(a, b))\ncents = rng.sample(vecs, 16)\nfor _ in range(5):                                   # a few k-means iterations\n    buckets = [[] for _ in cents]\n    for v in vecs: buckets[min(range(len(cents)), key=lambda i: dist(v, cents[i]))].append(v)\n    cents = [[sum(c)/len(b) for c in zip(*b)] if b else cents[i] for i, b in enumerate(buckets)]\nq = [rng.gauss(0, 1) for _ in range(D)]\nexact = min(vecs, key=lambda v: dist(q, v))\nprobe = sorted(range(len(cents)), key=lambda i: dist(q, cents[i]))[:3]   # nprobe=3\ncand = [v for i in probe for v in buckets[i]]\napprox = min(cand, key=lambda v: dist(q, v))\nprint(f\"scanned {len(cand)}/{len(vecs)} vectors; found exact NN: {approx == exact}\")",
+            "related": [
+              "rf-decisionrag",
+              "rf-sysone",
+              "rf-embgemma"
+            ]
           }
         },
         {
@@ -1800,7 +1816,10 @@
             "widget": "routing",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import random\nfrom collections import Counter\n# Test-time compute in its simplest form: self-consistency (sample N, majority vote).\ndef noisy_solver(rng):                      # stand-in for a model that is right 60% of the time\n    return \"42\" if rng.random() < 0.6 else rng.choice([\"41\", \"43\", \"24\"])\ndef accuracy(n_samples, trials=2000, rng=random.Random(0)):\n    ok = 0\n    for _ in range(trials):\n        votes = Counter(noisy_solver(rng) for _ in range(n_samples))\n        ok += votes.most_common(1)[0][0] == \"42\"\n    return ok / trials\nfor n in (1, 5, 15):\n    print(f\"{n:>2} samples -> {accuracy(n):.2f}\")    # more compute, higher accuracy, higher cost"
+            "code": "import random\nfrom collections import Counter\n# Test-time compute in its simplest form: self-consistency (sample N, majority vote).\ndef noisy_solver(rng):                      # stand-in for a model that is right 60% of the time\n    return \"42\" if rng.random() < 0.6 else rng.choice([\"41\", \"43\", \"24\"])\ndef accuracy(n_samples, trials=2000, rng=random.Random(0)):\n    ok = 0\n    for _ in range(trials):\n        votes = Counter(noisy_solver(rng) for _ in range(n_samples))\n        ok += votes.most_common(1)[0][0] == \"42\"\n    return ok / trials\nfor n in (1, 5, 15):\n    print(f\"{n:>2} samples -> {accuracy(n):.2f}\")    # more compute, higher accuracy, higher cost",
+            "related": [
+              "rf-unified"
+            ]
           }
         }
       ]
@@ -2473,7 +2492,11 @@
             "widget": "quant",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import json\n# Prepare chat-format SFT data and hold out an eval split before any fine-tuning job.\nexamples = [(\"Classify: 'refund not received'\", \"billing\"), (\"Classify: 'app crashes on login'\", \"bug\"),\n            (\"Classify: 'how do I export data'\", \"how-to\"), (\"Classify: 'charged twice'\", \"billing\")]\nrows = [{\"messages\": [{\"role\": \"system\", \"content\": \"Label the ticket.\"},\n                      {\"role\": \"user\", \"content\": q}, {\"role\": \"assistant\", \"content\": a}]} for q, a in examples]\ntrain, held_out = rows[:-1], rows[-1:]\nwith open(\"/tmp/train.jsonl\", \"w\") as f:\n    for r in train: f.write(json.dumps(r) + \"\\n\")\nprint(len(train), \"train rows;\", len(held_out), \"held out. First row:\", json.dumps(train[0])[:90], \"...\")"
+            "code": "import json\n# Prepare chat-format SFT data and hold out an eval split before any fine-tuning job.\nexamples = [(\"Classify: 'refund not received'\", \"billing\"), (\"Classify: 'app crashes on login'\", \"bug\"),\n            (\"Classify: 'how do I export data'\", \"how-to\"), (\"Classify: 'charged twice'\", \"billing\")]\nrows = [{\"messages\": [{\"role\": \"system\", \"content\": \"Label the ticket.\"},\n                      {\"role\": \"user\", \"content\": q}, {\"role\": \"assistant\", \"content\": a}]} for q, a in examples]\ntrain, held_out = rows[:-1], rows[-1:]\nwith open(\"/tmp/train.jsonl\", \"w\") as f:\n    for r in train: f.write(json.dumps(r) + \"\\n\")\nprint(len(train), \"train rows;\", len(held_out), \"held out. First row:\", json.dumps(train[0])[:90], \"...\")",
+            "related": [
+              "rf-sysone",
+              "rf-unified"
+            ]
           }
         },
         {
@@ -2629,7 +2652,10 @@
             "diagramAlt": "Diagram: real gold examples guide varied teacher prompts; generated candidates pass deduplication, critique and human checks; a student is trained and evaluated on held-out real data.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import random\n# Template-based synthetic data with dedup and a quality filter (an LLM would generate; a judge would filter).\nrng = random.Random(5)\nintents = {\"billing\": [\"I was charged {n} times\", \"refund my {item}\"], \"bug\": [\"{item} crashes on start\", \"error {code} when saving\"]}\nfill = lambda t: t.format(n=rng.randint(2, 3), item=rng.choice([\"app\", \"order\", \"plugin\"]), code=rng.randint(400, 599))\ndata = {(fill(t), label) for label, ts in intents.items() for t in ts for _ in range(5)}\ndata = [d for d in data if len(d[0].split()) >= 3]           # trivial quality filter\nprint(len(data), \"unique examples, e.g.\", sorted(data)[:3])"
+            "code": "import random\n# Template-based synthetic data with dedup and a quality filter (an LLM would generate; a judge would filter).\nrng = random.Random(5)\nintents = {\"billing\": [\"I was charged {n} times\", \"refund my {item}\"], \"bug\": [\"{item} crashes on start\", \"error {code} when saving\"]}\nfill = lambda t: t.format(n=rng.randint(2, 3), item=rng.choice([\"app\", \"order\", \"plugin\"]), code=rng.randint(400, 599))\ndata = {(fill(t), label) for label, ts in intents.items() for t in ts for _ in range(5)}\ndata = [d for d in data if len(d[0].split()) >= 3]           # trivial quality filter\nprint(len(data), \"unique examples, e.g.\", sorted(data)[:3])",
+            "related": [
+              "rf-unified"
+            ]
           }
         },
         {
@@ -2825,7 +2851,11 @@
             "diagramAlt": "Diagram: a PDF is parsed into text, tables and chart descriptions for a text index, page images go to a visual index, results are fused and reranked, and answers cite page and box.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Keep tables intact when chunking documents: one table = one chunk, with its caption as context.\ndoc = [(\"h\", \"Q3 results\"), (\"p\", \"Revenue grew in all regions.\"),\n       (\"table\", \"| region | revenue |\\n| EU | 10 |\\n| US | 14 |\"), (\"caption\", \"Table 1: Revenue by region ($M)\"),\n       (\"p\", \"Costs were flat.\")]\nchunks, cur, heading = [], [], \"\"\nfor kind, text in doc:\n    if kind == \"h\": heading = text; continue\n    if kind == \"table\": chunks.append(f\"[{heading}] TABLE\\n{text}\"); continue\n    if kind == \"caption\": chunks[-1] += f\"\\n{text}\"; continue\n    chunks.append(f\"[{heading}] {text}\")\nfor c in chunks: print(\"---\\n\" + c)"
+            "code": "# Keep tables intact when chunking documents: one table = one chunk, with its caption as context.\ndoc = [(\"h\", \"Q3 results\"), (\"p\", \"Revenue grew in all regions.\"),\n       (\"table\", \"| region | revenue |\\n| EU | 10 |\\n| US | 14 |\"), (\"caption\", \"Table 1: Revenue by region ($M)\"),\n       (\"p\", \"Costs were flat.\")]\nchunks, cur, heading = [], [], \"\"\nfor kind, text in doc:\n    if kind == \"h\": heading = text; continue\n    if kind == \"table\": chunks.append(f\"[{heading}] TABLE\\n{text}\"); continue\n    if kind == \"caption\": chunks[-1] += f\"\\n{text}\"; continue\n    chunks.append(f\"[{heading}] {text}\")\nfor c in chunks: print(\"---\\n\" + c)",
+            "related": [
+              "rf-decisionrag",
+              "rf-embgemma"
+            ]
           }
         },
         {
@@ -3017,7 +3047,10 @@
             "diagramAlt": "Diagram: a photo is preprocessed and extracted by OCR, a prebuilt processor or a VLM; results are validated and either saved or sent to human review.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import json\n# Validate VLM/OCR extraction output against a schema and cross-check totals before trusting it.\nraw = '{\"invoice_no\": \"INV-881\", \"lines\": [{\"desc\": \"GPU hours\", \"qty\": 10, \"unit\": 2.5}], \"total\": 25.0}'\ndef validate_invoice(d):\n    errs = []\n    if not str(d.get(\"invoice_no\", \"\")).startswith(\"INV-\"): errs.append(\"invoice_no\")\n    calc = round(sum(l[\"qty\"] * l[\"unit\"] for l in d.get(\"lines\", [])), 2)\n    if abs(calc - d.get(\"total\", -1)) > 0.01: errs.append(f\"total mismatch {calc} != {d.get('total')}\")\n    return errs\nerrs = validate_invoice(json.loads(raw))\nprint(\"accept\" if not errs else f\"send to human review: {errs}\")"
+            "code": "import json\n# Validate VLM/OCR extraction output against a schema and cross-check totals before trusting it.\nraw = '{\"invoice_no\": \"INV-881\", \"lines\": [{\"desc\": \"GPU hours\", \"qty\": 10, \"unit\": 2.5}], \"total\": 25.0}'\ndef validate_invoice(d):\n    errs = []\n    if not str(d.get(\"invoice_no\", \"\")).startswith(\"INV-\"): errs.append(\"invoice_no\")\n    calc = round(sum(l[\"qty\"] * l[\"unit\"] for l in d.get(\"lines\", [])), 2)\n    if abs(calc - d.get(\"total\", -1)) > 0.01: errs.append(f\"total mismatch {calc} != {d.get('total')}\")\n    return errs\nerrs = validate_invoice(json.loads(raw))\nprint(\"accept\" if not errs else f\"send to human review: {errs}\")",
+            "related": [
+              "rf-heart"
+            ]
           }
         }
       ]
@@ -3180,7 +3213,10 @@
             "widget": "routing",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Cascade routing: try the cheap model; escalate when its confidence is low.\ndef small(q): return (\"Paris\", 0.97) if \"capital of France\" in q else (\"not sure\", 0.40)\ndef large(q): return (\"A detailed answer\", 0.90)\nCOST = {\"small\": 0.1, \"large\": 1.0}\ndef route(q, threshold=0.8):\n    ans, conf = small(q)\n    if conf >= threshold: return ans, COST[\"small\"]\n    return large(q)[0], COST[\"small\"] + COST[\"large\"]\nfor q in [\"capital of France?\", \"explain our Q3 churn drivers\"]:\n    print(q, \"->\", route(q))"
+            "code": "# Cascade routing: try the cheap model; escalate when its confidence is low.\ndef small(q): return (\"Paris\", 0.97) if \"capital of France\" in q else (\"not sure\", 0.40)\ndef large(q): return (\"A detailed answer\", 0.90)\nCOST = {\"small\": 0.1, \"large\": 1.0}\ndef route(q, threshold=0.8):\n    ans, conf = small(q)\n    if conf >= threshold: return ans, COST[\"small\"]\n    return large(q)[0], COST[\"small\"] + COST[\"large\"]\nfor q in [\"capital of France?\", \"explain our Q3 churn drivers\"]:\n    print(q, \"->\", route(q))",
+            "related": [
+              "rf-baton"
+            ]
           }
         },
         {
@@ -4227,7 +4263,10 @@
             "diagramAlt": "Diagram: a pretrained model goes through supervised fine-tuning, preference optimization, reinforcement learning with verifiable rewards, evaluation and release.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import json\n# Preference pairs for DPO-style post-training: prompt, chosen, rejected, plus provenance.\npairs = [{\"prompt\": \"Summarize the refund policy.\",\n          \"chosen\": \"Refunds are available within 30 days with a receipt.\",\n          \"rejected\": \"Refunds are always available, no questions asked.\",\n          \"labeler\": \"policy-team\", \"reason\": \"rejected is factually wrong\"}]\nfor p in pairs:\n    assert p[\"chosen\"] != p[\"rejected\"] and p[\"reason\"]\nprint(json.dumps(pairs[0], indent=1))"
+            "code": "import json\n# Preference pairs for DPO-style post-training: prompt, chosen, rejected, plus provenance.\npairs = [{\"prompt\": \"Summarize the refund policy.\",\n          \"chosen\": \"Refunds are available within 30 days with a receipt.\",\n          \"rejected\": \"Refunds are always available, no questions asked.\",\n          \"labeler\": \"policy-team\", \"reason\": \"rejected is factually wrong\"}]\nfor p in pairs:\n    assert p[\"chosen\"] != p[\"rejected\"] and p[\"reason\"]\nprint(json.dumps(pairs[0], indent=1))",
+            "related": [
+              "rf-unified"
+            ]
           }
         },
         {
@@ -4383,7 +4422,11 @@
             "diagramAlt": "Diagram: uploads pass size, type and malware gates, then are routed by modality to text extraction with VLM fallback, a VLM or speech-to-text, and the results enter the app as untrusted content.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import base64, json\n# Build a multimodal chat message (OpenAI-style content parts) from local image bytes.\npng_1x1 = base64.b64decode(\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==\")\nmsg = {\"role\": \"user\", \"content\": [\n    {\"type\": \"text\", \"text\": \"Describe any damage visible in this photo.\"},\n    {\"type\": \"image_url\", \"image_url\": {\"url\": \"data:image/png;base64,\" + base64.b64encode(png_1x1).decode()}}]}\nprint(json.dumps(msg)[:140], \"...\")\n# Downscale images before sending: image tokens scale with resolution and dominate cost."
+            "code": "import base64, json\n# Build a multimodal chat message (OpenAI-style content parts) from local image bytes.\npng_1x1 = base64.b64decode(\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==\")\nmsg = {\"role\": \"user\", \"content\": [\n    {\"type\": \"text\", \"text\": \"Describe any damage visible in this photo.\"},\n    {\"type\": \"image_url\", \"image_url\": {\"url\": \"data:image/png;base64,\" + base64.b64encode(png_1x1).decode()}}]}\nprint(json.dumps(msg)[:140], \"...\")\n# Downscale images before sending: image tokens scale with resolution and dominate cost.",
+            "related": [
+              "rf-heart",
+              "rf-embgemma"
+            ]
           }
         },
         {
@@ -4588,7 +4631,11 @@
             "diagramAlt": "Diagram: an environment provides tasks and tools, the policy rolls out actions, rewards come from tests or graders, an RL update produces a new policy, with trajectory audits and held-out evals alongside.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import random\n# A tiny RL environment with a verifiable reward, plus a reward-hacking check.\nclass MathEnv:\n    def reset(self, rng=random.Random(0)):\n        self.a, self.b = rng.randint(1, 50), rng.randint(1, 50)\n        return f\"What is {self.a}+{self.b}? Answer with a number.\"\n    def step(self, answer: str):\n        try: ok = int(answer.strip()) == self.a + self.b\n        except ValueError: ok = False\n        return (1.0 if ok else 0.0), True\nenv = MathEnv(); obs = env.reset(); print(obs)\nprint(\"correct:\", env.step(str(env.a + env.b)), \" hack attempt:\", env.step(\"the answer is correct\"))"
+            "code": "import random\n# A tiny RL environment with a verifiable reward, plus a reward-hacking check.\nclass MathEnv:\n    def reset(self, rng=random.Random(0)):\n        self.a, self.b = rng.randint(1, 50), rng.randint(1, 50)\n        return f\"What is {self.a}+{self.b}? Answer with a number.\"\n    def step(self, answer: str):\n        try: ok = int(answer.strip()) == self.a + self.b\n        except ValueError: ok = False\n        return (1.0 if ok else 0.0), True\nenv = MathEnv(); obs = env.reset(); print(obs)\nprint(\"correct:\", env.step(str(env.a + env.b)), \" hack attempt:\", env.step(\"the answer is correct\"))",
+            "related": [
+              "rf-emma",
+              "rf-unified"
+            ]
           }
         },
         {

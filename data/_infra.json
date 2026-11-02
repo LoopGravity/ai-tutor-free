@@ -2718,7 +2718,10 @@
             "diagramAlt": "Diagram: the lethal trifecta of private data, untrusted content and an exfiltration channel meeting in an agent, with gateway policy blocking egress and an approved MCP registry and scoped tokens limiting the agent.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import hashlib, pathlib, tempfile\n# Verify model artifacts against pinned digests before loading (supply-chain control).\nd = pathlib.Path(tempfile.mkdtemp()); (d / \"model.safetensors\").write_bytes(b\"fake weights\")\nPINNED = {\"model.safetensors\": hashlib.sha256(b\"fake weights\").hexdigest()}\ndef verify(dirpath):\n    for name, digest in PINNED.items():\n        h = hashlib.sha256((dirpath / name).read_bytes()).hexdigest()\n        if h != digest: raise RuntimeError(f\"digest mismatch for {name}\")\n    bad = [p.name for p in dirpath.iterdir() if p.suffix in {\".pkl\", \".bin\", \".pt\"}]\n    if bad: raise RuntimeError(f\"pickle-based files not allowed: {bad}\")\n    return \"ok\"\nprint(verify(d))"
+            "code": "import hashlib, pathlib, tempfile\n# Verify model artifacts against pinned digests before loading (supply-chain control).\nd = pathlib.Path(tempfile.mkdtemp()); (d / \"model.safetensors\").write_bytes(b\"fake weights\")\nPINNED = {\"model.safetensors\": hashlib.sha256(b\"fake weights\").hexdigest()}\ndef verify(dirpath):\n    for name, digest in PINNED.items():\n        h = hashlib.sha256((dirpath / name).read_bytes()).hexdigest()\n        if h != digest: raise RuntimeError(f\"digest mismatch for {name}\")\n    bad = [p.name for p in dirpath.iterdir() if p.suffix in {\".pkl\", \".bin\", \".pt\"}]\n    if bad: raise RuntimeError(f\"pickle-based files not allowed: {bad}\")\n    return \"ok\"\nprint(verify(d))",
+            "related": [
+              "rf-backdoor"
+            ]
           }
         }
       ]

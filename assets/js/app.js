@@ -8,7 +8,7 @@
   const RANKS=[[0,'Curious Novice 🌱'],[200,'Apprentice ⚙️'],[600,'Practitioner 🧩'],[1500,'Engineer 🚀'],[3000,'Architect 🏔️'],[6000,'Atlas Master 🌌']];
   function rank(xp){let r=RANKS[0][1];for(const [m,n] of RANKS) if(xp>=m) r=n; return r;}
   const HERO = new Proxy({}, {get:(_,k)=>`<img class="svg-hero" src="assets/img/hero-${k}.svg" alt="${k} illustration" loading="lazy"/>`});
-  const ICONS={shared:'◎',architect:'✦',engineer:'⚒',inference:'⚡',infra:'▣',agentic:'✶',data:'⛁',trust:'⛨',backend:'⌘',ml:'∑',sysdesign:'⇄'};
+  const ICONS={shared:'◎',architect:'✦',engineer:'⚒',inference:'⚡',infra:'▣',agentic:'✶',data:'⛁',trust:'⛨',backend:'⌘',ml:'∑',sysdesign:'⇄',research:'⚗'};
 
   function load(){try{return JSON.parse(localStorage.getItem(LS)||'{"done":{},"xp":0,"streak":0,"last":null}');}catch(e){return {done:{},xp:0,streak:0,last:null};}}
   function save(){localStorage.setItem(LS,JSON.stringify(state.progress));}
@@ -83,7 +83,7 @@
   function route(){const p=(location.hash||'#/').replace(/^#\/?/,'').split('/');const v=p[0]||'';
     if(v==='track'&&p[1]){state.mode='track';state.track=p[1];state.openSubject=p[2]||null;}
     else if(v==='lesson'&&p[1]&&ORDER.some(o=>o.s.id===p[1])){state.mode='lesson';state.lesson=p[1];state.progress.seen=state.progress.seen||{};state.progress.seen[p[1]]=1;state.progress.lastLesson=p[1];save();}
-    else if(['roles','projects','paths','capstones','concepts','glossary','playground','free','interview'].includes(v)){state.mode=v;}
+    else if(['roles','projects','paths','capstones','concepts','glossary','playground','free','interview','research'].includes(v)){state.mode=v;}
     else state.mode='home';
     render(); if(!(v==='track'&&p[2])) window.scrollTo(0,0);
     if(state.mode==='track'&&p[2]) setTimeout(()=>{const el=document.getElementById('subj-'+p[2]);if(el)el.scrollIntoView({block:'start'});},40);
@@ -103,12 +103,35 @@
     return h+`</div>`;}
   function renderSearch(){const q=state.query.trim().toLowerCase();const hits=ORDER.filter(o=>matches(o.s)||JSON.stringify(o.s.lesson||{}).toLowerCase().includes(q));
     return `<section class="hero"><h2>Search <span class="badge">${hits.length} lessons</span></h2><p class="role">Lessons matching “${esc(state.query)}”.</p></section><ul class="search-list">`+hits.map(o=>`<li><a href="#/lesson/${o.s.id}">${highlight(o.s.title)}</a> <small>${esc(TRACKNAME(o.track))} · ${readMin(o.s)} min</small> ${mchip(o.s)}<p>${highlight(o.s.why)}</p></li>`).join('')+`</ul>`;}
+
+  // v16: Research Frontier (active research, verified against arXiv; see docs/research_verification.json)
+  const secLabel=x=>{x=String(x);const m=x.match(/^A(\d+)(?:\.SS(\d+))?$/);return m?'App. '+String.fromCharCode(64+(+m[1]))+(m[2]?'.'+m[2]:''):'§'+x.replace(/^S/,'').replace(/\.SS/g,'.');};
+  function tocList(L){const a=[['intuition','Intuition'],['how','How it works'],['diagram','Diagram'],['example','Worked example'],['code','Code'],['topics','Topics'],['mistakes','Common mistakes']];
+    if(L.results&&L.results.length) a.push(['results','Real results'],['epistemic','Established vs claimed']);
+    a.push(['enterprise','In the enterprise'],['takeaways','Key takeaways'],['quiz','Quiz'],['resources','Resources']); if(L.club) a.push(['club','Paper club']); return a;}
+  function paperHead(s,L){const P=L.paper; if(!P) return '';
+    return `<aside class="paperbox" aria-label="Paper and verification status"><p class="rf-badges"><span class="rtag">ACTIVE RESEARCH · not established practice</span>${L.studyOnly?' <span class="rtag rtag-study">STUDY ONLY · no Google model is run</span>':''} <span class="vchip">${esc(P.verification)}</span></p>
+      <p><strong>Paper:</strong> <a href="${esc(P.abs)}" target="_blank" rel="noopener noreferrer">${esc(P.title)}</a> · arXiv ${esc(P.id)} · v1 ${esc(P.submitted)}</p><p class="rf-auth"><strong>Authors:</strong> ${esc(P.authors)}</p>
+      <p><a href="${esc(P.abs)}" target="_blank" rel="noopener noreferrer">Abstract</a> · <a href="${esc(P.html)}" target="_blank" rel="noopener noreferrer">HTML full text</a> · <a href="${esc(P.pdf)}" target="_blank" rel="noopener noreferrer">PDF</a> · <a href="#/research">Research Frontier overview</a></p>
+      <p class="vstatus"><strong>Checked against the paper on ${esc((DATA.research||{}).verifiedOn||'')}:</strong> ${esc(P.notes)}</p></aside>`;}
+  function researchBlocks(L){if(!L.results) return '';let h=`<section id="sec-results" class="box"><h3>📊 The real results <small>(as reported by the paper; each links to its section)</small></h3><ul class="rf-results">${L.results.map(r=>`<li>${esc(r.t)} <a class="rf-sec" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" title="Open the paper at this section">[paper ${esc(secLabel(r.sec))}]</a></li>`).join('')}</ul></section>`;
+    const E=L.epistemic; if(E){const col=(cls,t,a)=>`<div class="rf-col ${cls}"><h4>${t}</h4><ul>${(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+      h+=`<section id="sec-epistemic" class="box"><h3>🧭 What's established vs claimed vs my opinion</h3><div class="rf-epi">${col('rf-est','Established (shown in the paper)',E.established)}${col('rf-clm','Claimed (needs more evidence)',E.claimed)}${col('rf-op','Opinion (Atlas editors)',E.opinion)}</div></section>`;}
+    return h;}
+  function clubHtml(L){return L.club?`<section id="sec-club" class="box rf-club"><h3>🎓 Paper club drill</h3><p>${esc(String(L.club).replace(/^Paper club drill:\s*/,''))}</p></section>`:'';}
+  function renderResearch(){const R=DATA.research, path=DATA.paths.find(p=>p.id===R.pathId), q=state.query.trim().toLowerCase();
+    const papers=R.papers.filter(p=>!q||JSON.stringify(p).toLowerCase().includes(q));
+    let h=`<section class="hero"><div class="hero-grid"><div><h2>Research Frontier <span class="badge">${R.papers.length} papers</span></h2><div class="rf-warn" role="note"><strong>⚠ Active research, not established practice.</strong> ${esc(R.intro)}</div><p class="deep">Source: ${esc(R.source).replace(/(https:\/\/[^\s)]+)/,'<a href="$1" target="_blank" rel="noopener">$1</a>')} · Verified on ${esc(R.verifiedOn)}${path?` · Untimed path: <a href="#/paths">${esc(path.title)}</a>`:''}</p><div class="role-chips"><a href="#" class="chip" data-iv-jump="rf-guide">How to read a paper critically</a><a href="#" class="chip" data-iv-jump="rf-papers">The ${R.papers.length} papers</a><a href="#" class="chip" data-iv-jump="rf-log">Verification log</a></div></div><div>${HERO.research}</div></div></section>`;
+    h+=`<section class="card" id="rf-guide"><h3>How to read a paper critically</h3><ol class="rf-how">${R.how.map(x=>`<li><strong>${esc(x.title)}.</strong> ${esc(x.text)}</li>`).join('')}</ol><h4>Three questions to ask every time</h4><ul>${R.questions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`;
+    h+=`<section id="rf-papers"><h3>The papers <small>(${papers.length} shown)</small></h3><div class="rf-grid">${papers.map(p=>`<article class="card rf-paper" id="paper-${esc(p.sid)}"><div class="iv-mh"><span class="iv-num">${p.n}</span><div><h3><a href="#/lesson/${esc(p.sid)}">${esc(p.short)}</a> ${p.studyOnly?'<span class="rtag rtag-study">study only</span>':'<span class="rtag">active research</span>'} <span class="vchip">${esc(p.status)}</span></h3><p>${esc(p.title)} · arXiv ${esc(p.id)} · v1 ${esc(p.submitted)}</p></div></div><p class="rf-auth">${esc(p.authors)}</p><p class="why"><strong>Checked:</strong> ${p.claimsFound}/${p.claimsChecked} results and numbers found in the paper's own sections. ${esc(p.notes)}</p><p><a class="cta" href="#/lesson/${esc(p.sid)}">Open lesson →</a> <a href="${esc(p.abs)}" target="_blank" rel="noopener noreferrer">Abstract</a> · <a href="${esc(p.html)}" target="_blank" rel="noopener noreferrer">HTML</a> · <a href="${esc(p.pdf)}" target="_blank" rel="noopener noreferrer">PDF</a></p></article>`).join('')}</div></section>`;
+    h+=`<section class="card" id="rf-log"><h3>Verification log</h3><p class="why">The source study pack was checked paper by paper against arXiv (${esc(R.checkedAgainst)}). The saved record is <a href="docs/research_verification.json" target="_blank" rel="noopener">docs/research_verification.json</a>, re-checked by <code>scripts/v16/verify_papers.py</code>.</p><ul class="rf-log">${R.log.map(x=>`<li><strong>${esc(x.item)}:</strong> ${esc(x.text)}</li>`).join('')}</ul></section>`;
+    return h;}
   function renderLesson(){
     const i=ORDER.findIndex(o=>o.s.id===state.lesson),o=ORDER[i],s=o.s,L=s.lesson||{};const prev=ORDER[i-1],next=ORDER[i+1];const q=qScore(s);
     const list=(a,tag)=>`<${tag||'ul'}>${(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</${tag||'ul'}>`;
     let h=`<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a> › <a href="#/track/${o.track}">${esc(TRACKNAME(o.track))}</a> › <span>${esc(o.level)}</span></nav>
-    <article class="lesson" aria-labelledby="lt"><header class="l-head"><h2 id="lt">${esc(s.title)}</h2><p class="l-meta">⏱ ${readMin(s)} min read · ${s.topics.length} topics · ${q.n} quiz questions · ${mchip(s)}</p><p class="why"><strong>Why it matters:</strong> ${esc(s.why)}</p>
-    <nav class="toc" aria-label="On this page">${[['intuition','Intuition'],['how','How it works'],['diagram','Diagram'],['example','Worked example'],['code','Code'],['topics','Topics'],['mistakes','Common mistakes'],['enterprise','In the enterprise'],['takeaways','Key takeaways'],['quiz','Quiz'],['resources','Resources']].map(([a,b])=>`<a href="#/lesson/${s.id}" data-sec="${a}">${b}</a>`).join('')}</nav></header>
+    <article class="lesson" aria-labelledby="lt"><header class="l-head"><h2 id="lt">${esc(s.title)}</h2><p class="l-meta">⏱ ${readMin(s)} min read · ${s.topics.length} topics · ${q.n} quiz questions · ${mchip(s)}</p><p class="why"><strong>Why it matters:</strong> ${esc(s.why)}</p>${paperHead(s,L)}
+    <nav class="toc" aria-label="On this page">${tocList(L).map(([a,b])=>`<a href="#/lesson/${s.id}" data-sec="${a}">${b}</a>`).join('')}</nav></header>
     <section id="sec-intuition"><h3>💡 Intuition</h3><p class="lead">${esc(L.intuition||'')}</p></section>
     <section id="sec-how"><h3>⚙️ How it works</h3>${s.explainer?`<p>${esc(s.explainer)}</p>`:''}${list(L.how,'ol')}</section>
     <section id="sec-diagram"><h3>🗺️ Diagram</h3><figure class="ldiagram" role="group" aria-label="${esc(L.diagramAlt||'')}"><div class="mermaid-wrap light" role="img" aria-label="${esc(L.diagramAlt||'')}"><pre class="mermaid">${esc(L.diagram||'')}</pre><pre class="mermaid-fallback">${esc(L.diagram||'')}</pre></div><figcaption>${esc(L.diagramAlt||'')}</figcaption></figure></section>`;
@@ -119,12 +142,12 @@
     for(const t of s.topics){h+=`<div class="ltopic"><h4>${esc(t.title)}</h4><p>${esc(t.explainer||'')}</p><ul class="subs">`;
       for(const st of t.subtopics){const d=isDone(st.id);h+=`<li class="sub ${d?'done':''}"><input type="checkbox" id="${esc(st.id)}" data-sub="${esc(st.id)}" ${d?'checked':''}/><label for="${esc(st.id)}"><strong>${esc(st.title)}</strong>${st.text?` — <span class="stext">${esc(st.text)}</span>`:''}</label></li>`;}
       h+=`</ul></div>`;}
-    h+=`</section><section id="sec-mistakes" class="box warnbox"><h3>⚠️ Common mistakes</h3>${list(L.mistakes)}</section>
+    h+=`</section><section id="sec-mistakes" class="box warnbox"><h3>⚠️ Common mistakes</h3>${list(L.mistakes)}</section>${researchBlocks(L)}
     <section id="sec-enterprise" class="box"><h3>🏢 In the enterprise</h3>${L.case?`<div class="case"><span class="badge real">Real case study</span><h4>${esc(L.case.org)}: <a href="${esc(L.case.url)}" target="_blank" rel="noopener noreferrer">${esc(L.case.title)}</a></h4><p>${esc(L.case.summary)}</p><p class="caselesson"><strong>Lesson:</strong> ${esc(L.case.lesson)}</p></div>`:''}<div class="scenario"><span class="badge illus">${esc(L.enterpriseLabel||'Illustrative scenario')}</span><p>${esc(L.enterprise||'')}</p></div></section>
     <section id="sec-takeaways" class="box goodbox"><h3>✅ Key takeaways</h3>${list(L.takeaways)}</section>
     <section id="sec-quiz"><h3>📝 Quiz <small>(${q.ok}/${q.n} correct · 80% = Proficient, 100% + all topics ticked = Mastered)</small></h3>${quizHtml(s)}</section>
     <section id="sec-resources"><h3>🔗 Annotated resources</h3><ul class="res">${(s.resources||[]).map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a> <span class="lvl lvl-${esc(r.level||'')}">${esc(LV[r.level]||r.level||'')}</span><p>${esc(r.why||'')}</p></li>`).join('')}</ul>
-    <div class="card"><h4>Hands-on lab</h4><p>${esc(s.project||'')}</p></div>${s.conceptIds&&s.conceptIds.length?`<p class="deep">Deep dives: ${s.conceptIds.map(id=>{const c=CONCEPTS.find(x=>x.id===id);return `<a href="#/concepts" data-jump-concept="${id}">💡 ${esc(c?c.title:id)}</a>`;}).join(' · ')}</p>`:''}${L.related&&L.related.length?`<p class="deep related">Related lessons: ${L.related.map(id=>{const r=ORDER.find(x=>x.s.id===id);return r?`<a href="#/lesson/${id}">🔗 ${esc(r.s.title)}</a>`:'';}).filter(Boolean).join(' · ')}</p>`:''}</section>
+    <div class="card"><h4>Hands-on lab</h4><p>${esc(s.project||'')}</p></div>${s.conceptIds&&s.conceptIds.length?`<p class="deep">Deep dives: ${s.conceptIds.map(id=>{const c=CONCEPTS.find(x=>x.id===id);return `<a href="#/concepts" data-jump-concept="${id}">💡 ${esc(c?c.title:id)}</a>`;}).join(' · ')}</p>`:''}${L.related&&L.related.length?`<p class="deep related">Related lessons: ${L.related.map(id=>{const r=ORDER.find(x=>x.s.id===id);return r?`<a href="#/lesson/${id}">🔗 ${esc(r.s.title)}</a>`:'';}).filter(Boolean).join(' · ')}</p>`:''}</section>${clubHtml(L)}
     <nav class="pn" aria-label="Lesson navigation">${prev?`<a href="#/lesson/${prev.s.id}" rel="prev">← ${esc(prev.s.title)}</a>`:'<span></span>'}${next?`<a href="#/lesson/${next.s.id}" rel="next">${esc(next.s.title)} →</a>`:''}</nav></article>`;
     return h;}
   function renderPlayground(){const W=window.AtlasWidgets?AtlasWidgets.list:{};
@@ -147,7 +170,7 @@
       h+=`<a class="nav-btn ${state.track===it.id&&(state.mode==='track'||state.mode==='lesson')?'active':''}" href="#/track/${it.id}"><span class="mascot">${ICONS[it.id]||'•'}</span><span style="flex:1;min-width:0"><div>${esc(it.name)}</div><div class="mini"><i style="width:${st.pct}%"></i></div></span><span class="meta">${st.pct}%</span></a>`;
     }
     h+=`<div class="nav-label">Explore</div>`;
-    for(const [m,ic,label] of [['roles','🧑‍🚀','Roles ('+(DATA.roles||[]).length+')'],['projects','🪜','Project ladder ('+(DATA.projects||[]).length+')'],['paths','🧭','Learning paths'],['capstones','🏆','Capstone projects'],['concepts','💡','Concept cards ('+CONCEPTS.length+')'],['glossary','📖','Glossary ('+DATA.glossary.length+')'],['free','🎁','Free courses ('+(DATA.freeCourses||[]).length+')'],...(DATA.interview?[['interview','🎤','Interview prep ('+DATA.interview.modules.length+')']]:[]),['playground','🧪','Interactive explainers']]){
+    for(const [m,ic,label] of [['roles','🧑‍🚀','Roles ('+(DATA.roles||[]).length+')'],['projects','🪜','Project ladder ('+(DATA.projects||[]).length+')'],['paths','🧭','Learning paths'],['capstones','🏆','Capstone projects'],['concepts','💡','Concept cards ('+CONCEPTS.length+')'],['glossary','📖','Glossary ('+DATA.glossary.length+')'],['free','🎁','Free courses ('+(DATA.freeCourses||[]).length+')'],...(DATA.research?[['research','🔬','Research Frontier ('+DATA.research.papers.length+')']]:[]),...(DATA.interview?[['interview','🎤','Interview prep ('+DATA.interview.modules.length+')']]:[]),['playground','🧪','Interactive explainers']]){
       h+=`<a class="nav-btn ${state.mode===m?'active':''}" href="#/${m}"><span class="mascot">${ic}</span><span style="flex:1">${label}</span></a>`;
     }
     h+=`<div class="side-actions"><button type="button" id="exportProg">Export progress</button><button type="button" id="importProg">Import progress</button></div>`;
@@ -174,7 +197,7 @@
   function renderSubject(subject, forceOpen){
     if(!matches(subject)) return '';
     const st=subStats(subject); const open=forceOpen||!!state.query||state.openSubject===subject.id;
-    let h=`<div class="subject ${open?'open':''}" id="subj-${esc(subject.id)}"><button type="button" class="subject-h" data-toggle="subject"><span class="chev">▶</span><span><strong>${highlight(subject.title)}</strong></span><span class="sp">${mchip(subject)} ${st.done}/${st.total}</span></button><div class="subject-body"><p><a class="cta" href="#/lesson/${esc(subject.id)}">Open full lesson →</a> <small class="muted">⏱ ${readMin(subject)} min</small></p>`;
+    let h=`<div class="subject ${open?'open':''}" id="subj-${esc(subject.id)}"><button type="button" class="subject-h" data-toggle="subject"><span class="chev">▶</span><span><strong>${highlight(subject.title)}</strong>${subject.lesson&&subject.lesson.research?` <span class="rtag ${subject.lesson.studyOnly?'rtag-study':''}">${subject.lesson.studyOnly?'study only':'active research'}</span>`:''}</span><span class="sp">${mchip(subject)} ${st.done}/${st.total}</span></button><div class="subject-body"><p><a class="cta" href="#/lesson/${esc(subject.id)}">Open full lesson →</a> <small class="muted">⏱ ${readMin(subject)} min</small></p>`;
     h+=`<p class="why"><strong>Why it matters:</strong> ${highlight(subject.why)}</p>`;
     if(subject.explainer) h+=`<div class="explainer">${highlight(subject.explainer)}</div>`;
     h+=`<div class="meta-box"><div class="card"><h4>Resources</h4>${resourcesHtml(subject.resources)}</div><div class="card"><h4>Hands-on lab</h4><p>${highlight(subject.project)}</p></div></div>`;
@@ -418,7 +441,7 @@
   function render(){
     renderSidebar();
     const searching=state.query.trim()&&['home','lesson'].includes(state.mode);
-    content.innerHTML = searching?renderSearch():({home:renderHome,lesson:renderLesson,playground:renderPlayground,roles:renderRoles,projects:renderProjects,concepts:renderConcepts,paths:renderPaths,capstones:renderCapstones,glossary:renderGlossary,free:renderFree,interview:renderInterview}[state.mode]||renderTrack)();
+    content.innerHTML = searching?renderSearch():({home:renderHome,lesson:renderLesson,playground:renderPlayground,roles:renderRoles,projects:renderProjects,concepts:renderConcepts,paths:renderPaths,capstones:renderCapstones,glossary:renderGlossary,free:renderFree,interview:renderInterview,research:renderResearch}[state.mode]||renderTrack)();
     document.title=(state.mode==='lesson'&&!searching?ORDER.find(o=>o.s.id===state.lesson).s.title+' · ':'')+'AI Learning Atlas';
     bind();
   }

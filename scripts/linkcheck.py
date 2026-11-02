@@ -16,6 +16,12 @@ for f in cur.get("freeCourses", []):   # v12: free-course catalogue
     urls.setdefault(f["url"], f["title"])
 for x in cur.get("library", {}).get("items", []):   # v14: practitioner library
     urls.setdefault(x["url"], x["title"])
+for t in cur["tracks"]:   # v16: each research lesson's paper header links (section links share the HTML URL; anchors are verified by scripts/v16/verify_papers.py)
+    for l in t["levels"]:
+        for s in l["subjects"]:
+            P = s["lesson"].get("paper")
+            if P:
+                for k in ("abs", "html", "pdf"): urls.setdefault(P[k], f"{P['short']} ({P['id']}) {k}")
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 def _curl(url, head):
     args=["curl","-sL","--max-time","20","-A",UA,"-o","/dev/null","-w","%{http_code}|%{url_effective}"]

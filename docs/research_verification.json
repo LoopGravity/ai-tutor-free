@@ -1,0 +1,1337 @@
+{
+ "checked_against": "arXiv abstract page and arXiv HTML version of each paper",
+ "checked_on": "2026-11-02",
+ "papers": {
+  "2610.34577": {
+   "id": "2610.34577",
+   "arxiv_title": "Rethinking Verification in Agent Harnesses",
+   "title_match": true,
+   "title_note": "",
+   "authors_arxiv": 6,
+   "submitted_arxiv": "2026-10-25",
+   "date_match": true,
+   "authors_match": true,
+   "claims": [
+    {
+     "section": "S4",
+     "text": "17 designs were compared across four layers on 7 coding models, using Terminal-Bench 2.1 and SWE-bench Verified subsets, with Qwen3.7-Plus as the critic for every model. Each condition was configured for three trials per task. VisualBench is an internal set of 18 visual or interactive tasks judged by raters from an internal company data team.",
+     "needles": [
+      "Qwen3.7-Plus serves as the independent critic",
+      "three trials per model and task",
+      "18 visual and interactive tasks",
+      "internal company data team"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3",
+     "text": "L0 and L1: only 6.2 to 13.6 percent of detected editing turns were followed by a recognised checking command before the next edit or the end of the run, which is why reminders were tested.",
+     "needles": [
+      "6.2",
+      "13.6",
+      "Table 7"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS3",
+     "text": "L2 completion gates: automated 'reject completion' gained +4.0 on TB and +5.3 on SWE; cost reached 1.60 to 1.76 times baseline on TB and 1.48 to 1.56 times on SWE. The best L2 gains were +6.0 (TB) and +6.2 (SWE), from early user rejection. The authors recommend avoiding completion-time self-checking.",
+     "needles": [
+      "+4.0/+5.3",
+      "1.60",
+      "1.76",
+      "1.48",
+      "1.56",
+      "+6.0",
+      "+6.2",
+      "avoiding completion-time self-checking"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS3",
+     "text": "L2 side effects: file-changing actions followed user rejection in 86 to 96 percent of the L2 runs where it was triggered. Early rechecking on VisualBench averaged +2.7 net preference, from +9.4 for GLM-5.2 to -8.0 for DeepSeek V4-Flash.",
+     "needles": [
+      "86",
+      "96",
+      "+2.7",
+      "+9.4",
+      "-8.0"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS4",
+     "text": "L3 independent review: gains of +5.9 to +9.5 points on TB and +3.9 to +6.6 on SWE, at 1.13 to 1.25 times baseline cost on TB and 1.00 to 1.04 times on SWE, including critic review and revision. On VisualBench all four L3 designs had positive net preference, +13.2 to +23.8 points.",
+     "needles": [
+      "+5.9",
+      "9.5",
+      "+3.9",
+      "6.6",
+      "1.13",
+      "1.25",
+      "1.00",
+      "1.04",
+      "+13.2",
+      "+23.8"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS4",
+     "text": "Critic context: trajectory-based designs cost the critic 29 to 43 percent more on TB and SWE, and the full trajectory did not consistently improve outcomes. The authors recommend task requirements and changes as the default context.",
+     "needles": [
+      "29",
+      "43",
+      "task requirements and changes"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS4",
+     "text": "Scaling review on TB: one critic and one round reached 62.7 percent at 38.2k mean critic tokens; two rounds 65.6 percent at 79.5k; two critics 64.4 percent at 69.7k; four rounds 66.1 percent; four critics 65.8 percent. Four critics improved accuracy by 3.1 points over one critic at 1.33 times total cost.",
+     "needles": [
+      "62.7",
+      "38.2k",
+      "65.6",
+      "79.5k",
+      "64.4",
+      "69.7k",
+      "66.1",
+      "65.8",
+      "3.1 points",
+      "1.33"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "A2.SS4",
+     "text": "Total cost per trial (appendix B.4): one critic and one round 62.7 percent at $0.47; four critics 65.8 percent at $0.62; four rounds 66.1 percent at $0.77. A second round raised Qwen3.7-Max from 59.5 to 70.2 percent but lowered Kimi-K2.7-Code from 60.7 to 58.3 percent.",
+     "needles": [
+      "$0.47",
+      "$0.62",
+      "$0.77",
+      "59.5",
+      "70.2",
+      "60.7",
+      "58.3"
+     ],
+     "found": true,
+     "missing": []
+    }
+   ]
+  },
+  "2610.32813": {
+   "id": "2610.32813",
+   "arxiv_title": "HarnessMM: Recursive Self-Improvement for Harness Token Efficiency",
+   "title_match": true,
+   "title_note": "",
+   "authors_arxiv": 4,
+   "submitted_arxiv": "2026-10-23",
+   "date_match": true,
+   "authors_match": true,
+   "claims": [
+    {
+     "section": "S4.SS1",
+     "text": "A decision node is d = (action, literal arguments, predecessor, public guard). Eligibility is the product of three indicators: the predecessor completed, the guard on the current state is true, and the arguments are closed. Guards consume observed receipts, never predicted results, and a passing guard proves its declared public condition, not general task correctness.",
+     "needles": [
+      "d_{j}=(a_{j},\\mathrm{arg}_{j},\\mathrm{pred}_{j},g_{j})",
+      "public execution guard"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4.SS2",
+     "text": "Equation 5 (eligibility) and the guard caveat: a passing guard proves its declared public condition, rather than general task correctness; guards consume observed receipts, never predicted results.",
+     "needles": [
+      "\\operatorname{eligible}(d_{j},s_{t})",
+      "\\mathrm{pred}_{j}\\text{ completed}",
+      "never predicted results",
+      "rather than general task correctness"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4.SS3",
+     "text": "A substitution certificate binds the graph hash, decision id, predecessor receipt, exact arguments, tool receipt and the bypassed callback id, and the audit requires the parent's slow-call count minus HarnessMM's to be at least 1.",
+     "needles": [
+      "graph\\_hash",
+      "decision\\_id",
+      "predecessor\\_receipt",
+      "exact\\_args",
+      "tool\\_receipt",
+      "bypassed\\_callback\\_id",
+      "\\geq 1"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3.SS3",
+     "text": "Substitution Paradox: a fast stage that costs Cf but removes none of an original continuation's Cn tokens makes the path cost Cn + Cf. A substitution is beneficial only if the removed cost exceeds the introduced cost (Equation 3).",
+     "needles": [
+      "C_{f}",
+      "C_{n}+C_{f}",
+      "C_{\\mathrm{removed}}>C_{\\mathrm{introduced}}"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS3",
+     "text": "HumanEval, same 98 held-out tasks, official Codex and DeepSeek Harness runtimes with the same pinned backbone within each pair: Codex kept 90.82 percent success with 66.72 versus 47.02 thousand tokens per task (29.54 percent saving); DeepSeek Harness went from 71.43 to 85.71 percent with 96.28 versus 11.62 thousand tokens per task (87.93 percent saving).",
+     "needles": [
+      "90.82%",
+      "66.72",
+      "47.02",
+      "29.54%",
+      "71.43%",
+      "85.71%",
+      "96.28",
+      "11.62",
+      "87.93%"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS3",
+     "text": "Paired outcomes: Codex five improvements and five regressions; DeepSeek Harness 22 improvements and eight regressions (two-sided exact McNemar p = 0.0161). The paper says the integrated effect combines literal-bank reuse, context management and finalization, so the call-count difference is not an isolated effect of certificates.",
+     "needles": [
+      "five improvements and five regressions",
+      "22 improvements and eight regressions",
+      "p=0.0161",
+      "not an isolated effect of certificates"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS3",
+     "text": "MBPP-sanitized, 257 tasks: the Qwen-backed DeepSeek Harness went from 90.27 to 91.83 percent while tokens per task fell from 53.98 to 10.61 thousand (80.35 percent saving), with 472 certified substitutions. The CoT-only baseline reached 93.39 percent at 15.04 thousand tokens, a 29.46 percent HarnessMM saving. The Codex pair recorded 91.83 and 90.66 percent success at 129.55 and 49.22 thousand tokens.",
+     "needles": [
+      "90.27%",
+      "91.83%",
+      "53.98",
+      "10.61",
+      "80.35%",
+      "472",
+      "93.39%",
+      "15.04",
+      "29.46%",
+      "90.66%",
+      "129.55",
+      "49.22"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS3",
+     "text": "Ablation on the 257 MBPP tasks: full HarnessMM 93.77 percent at 13.17 thousand tokens; without GDR (single-use graph) 93.00 percent at 18.03; without CCS (callbacks retained) 93.39 percent at 16.37; without EDG execution 95.33 percent at 16.19.",
+     "needles": [
+      "93.77",
+      "13.17",
+      "93.00",
+      "18.03",
+      "93.39",
+      "16.37",
+      "95.33",
+      "16.19"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S6",
+     "text": "Limitations the authors state: savings depend on provider input, cache and context accounting; decisions that are new in meaning still need slow reasoning; authorship, selection or recovery can outweigh avoided calls; adapters are task-specific; development sets are small.",
+     "needles": [
+      "input, cache",
+      "slow reasoning",
+      "Authorship",
+      "task specific"
+     ],
+     "found": true,
+     "missing": []
+    }
+   ]
+  },
+  "2610.35966": {
+   "id": "2610.35966",
+   "arxiv_title": "EMMA: Structured Episodic Memory for Multi-Agent Workflow Synthesis",
+   "title_match": true,
+   "title_note": "",
+   "authors_arxiv": 4,
+   "submitted_arxiv": "2026-10-25",
+   "date_match": true,
+   "authors_match": true,
+   "claims": [
+    {
+     "section": "S5.SS1",
+     "text": "Setup: KramaBench (28 train, 76 held-out), AppWorld (90 train, 168 test_normal, 417 test_challenge) and BBEH-mini (92 train, 368 held-out); backbones Claude Opus 5, Sonnet 5, GLM-5, DeepSeek v3.2 and Kimi-K2.5; baselines ACE, GEPA, EvoMAS and ADAS.",
+     "needles": [
+      "28 train / 76 held-out",
+      "90 train / 168 test_normal / 417 test_challenge",
+      "92 train / 368 held-out",
+      "ACE",
+      "GEPA",
+      "EvoMAS",
+      "ADAS"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS2",
+     "text": "Main results: +7.0 accuracy points over the strongest baseline on KramaBench (0.654 vs 0.584, GEPA); +5.8 on BBEH-mini (0.663 vs 0.605, GEPA); on AppWorld +11.9 TGC and +17.4 SGC on normal, +6.4 TGC and +5.3 SGC on challenge (over ACE). EMMA ranks first in 17 of 20 benchmark-backbone settings.",
+     "needles": [
+      "+7.0",
+      "0.654 vs. 0.584",
+      "+5.8",
+      "0.663 vs. 0.605",
+      "+11.9 TGC / +17.4 SGC",
+      "+6.4 TGC / +5.3 SGC",
+      "17 of 20"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS2",
+     "text": "Backbone sensitivity on AppWorld challenge: EvoMAS reaches 89.0 TGC with Opus 5 but 7.2 with GLM-5; ADAS 84.4 with Opus 5 but 0.5 with DeepSeek v3.2. EMMA's margin over the strongest baseline is +0.2 TGC with Opus 5 but +15.4 with GLM-5 and +16.6 with DeepSeek v3.2. EMMA's weakest backbone scores 58.5 on KramaBench, 61.2 TGC on AppWorld challenge and 56.3 on BBEH.",
+     "needles": [
+      "89.0",
+      "7.2",
+      "84.4",
+      "0.5",
+      "+0.2 TGC",
+      "+15.4",
+      "+16.6",
+      "58.5",
+      "61.2",
+      "56.3"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS2",
+     "text": "Training task executions, mean over five backbones, in the paper's column order KB, BBEH, AppW (lower is better): EMMA 61.8, 159.6, 127.8; ACE 96.8, 192.6, 283.4; GEPA 156.4, 222.8, 229.8; EvoMAS 280.0, 385.1, 1,098.0; ADAS 141.4, 200.0, 206.0. The paper reports 17 to 38 percent fewer executions than the most efficient baseline.",
+     "needles": [
+      "KB | BBEH | AppW",
+      "ACE | 96.8 | 192.6 | 283.4",
+      "EMMA (ours) | 61.8 | 159.6 | 127.8",
+      "EvoMAS | 280.0 | 385.1 | 1,098.0",
+      "17-38%"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS2",
+     "text": "Ablation table (Table 5) on KramaBench with Claude Opus 4.5: untrained pools 0.506; fixed agent pool 0.591; full EMMA 0.647. Test-time baselines: DACode 0.443, Reflexion 0.476, DeepResearch 0.535, EvoMAS 0.532.",
+     "needles": [
+      "0.506",
+      "0.591",
+      "0.647",
+      "DACode | 0.443",
+      "Reflexion | 0.476",
+      "DeepResearch | 0.535",
+      "EvoMAS | 0.532"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS3",
+     "text": "Reading of the ablation: learning skills gives the larger of the two gains, learning the agent pool as well brings a further gain (0.591 to 0.647), and because controller memory is present in all arms its individual contribution is not isolated.",
+     "needles": [
+      "0.591 to 0.647",
+      "not isolated"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS3",
+     "text": "Case study: in the Sonnet 5 run on BBEH, one failed zebra puzzle produced a constraint-satisfaction skill, a specialist agent and a routing rule, and later zebra tasks were solved on the first attempt.",
+     "needles": [
+      "zebra puzzle",
+      "three artifacts",
+      "first attempt"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S6",
+     "text": "Limits the authors state: the gap between backbone families narrows but is not eliminated; accepted edits persist even when an attempt chain ends unsolved, so ineffective or harmful entries may remain.",
+     "needles": [
+      "narrows but does not eliminate",
+      "persist even when an attempt chain ends unsolved"
+     ],
+     "found": true,
+     "missing": []
+    }
+   ]
+  },
+  "2610.35959": {
+   "id": "2610.35959",
+   "arxiv_title": "AgentBaton: Efficient Model Collaboration in Agentic Tasks",
+   "title_match": true,
+   "title_note": "",
+   "authors_arxiv": 9,
+   "submitted_arxiv": "2026-10-25",
+   "date_match": true,
+   "authors_match": true,
+   "claims": [
+    {
+     "section": "S3.SS2",
+     "text": "Experimental design: Terminal-Bench 2.1 and DeepSWE v1.1 with mini-SWE-agent; handoff checkpoints at 15, 30, 45, 60, 75 and 90 percent of the source model's completed trajectory; in-context and logfile context transfer; the efficient receiver is Qwen 3.8 27B (and GPT-5.6 Luna in the extended study).",
+     "needles": [
+      "15%, 30%, 45%, 60%, 75%, and 90%",
+      "logfile transfer",
+      "Qwen 3.8 27B"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3.SS2",
+     "text": "Direction on DeepSWE v1.1: efficient-to-capable did not consistently preserve accuracy while saving much (GPT-5.6 Sol at 30 percent progress: 70.80 percent versus 68.10 alone, but cost fell only 6.1 percent). Capable-to-efficient: Kimi K3 at 45 percent reached 72.57 percent versus 73.45 capable-only at 61.5 percent lower cost; GPT-5.6 Sol with logfile transfer at 60 percent 67.26 versus 68.10 at 47.9 percent lower cost; GLM-5.3 at 30 percent 61.1 percent, matching its baseline, at 82.4 percent lower cost.",
+     "needles": [
+      "70.80%",
+      "68.10%",
+      "6.1%",
+      "72.57%",
+      "73.45%",
+      "61.5%",
+      "67.26%",
+      "47.9%",
+      "61.1%",
+      "82.4%"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3.SS3",
+     "text": "Three readiness signs from the analysed successful handoffs: a substantive implementation, runnable prototype or task-required artifact is available; actual execution, testing or inspection has given task-relevant feedback; the remaining work has become focused, often localized diagnosis, repair, validation or final-output preparation. Readiness depends on progress and the nature of remaining work rather than elapsed turns alone.",
+     "needles": [
+      "1) a substantive implementation",
+      "2) actual execution, testing, or inspection",
+      "3) the remaining work has become more focused",
+      "rather than elapsed turns alone"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4",
+     "text": "Prompt-based handoff to Qwen 3.8 27B on DeepSWE v1.1: GLM-5.3 handed off 6/113 tasks (54.9 percent, $2.54), Kimi K3 0/113 (64.6, $4.89) and GPT-5.6 Sol 113/113 (62.8, $3.75). The paper says Kimi K3 never hands off.",
+     "needles": [
+      "6/113",
+      "54.9",
+      "2.54",
+      "0/113",
+      "64.6",
+      "4.89",
+      "113/113",
+      "62.8",
+      "3.75",
+      "never"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4.SS2",
+     "text": "The detector is a Qwen 3.5 2B model trained on 4,000 trajectories from 2,000 SWE-rebench V2 tasks, annotated by Codex; two epochs, 32K tokens, 16 NVIDIA H100 GPUs. Across 360 evaluations of 2K to 121K tokens, median latency was 338 ms and 95th percentile 1.11 s. A 9B variant showed no clear improvement.",
+     "needles": [
+      "2,000 tasks",
+      "4,000 trajectories",
+      "Qwen 3.5 2B",
+      "two epochs",
+      "16 NVIDIA H100",
+      "338 ms",
+      "1.11 s",
+      "no clear improvement"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4.SS3",
+     "text": "Table 3, DeepSWE v1.1: Kimi K3 to Qwen 3.8 27B 72.6 percent versus 73.5 capable-only, cost down 72.9 percent. Claude Opus 5 to GPT-5.6 Luna 76.1 percent versus 67.3, cost down 70.5 percent. GPT-5.6 Sol to Qwen 60.2 percent versus 68.1, cost down 80.8 percent. Detected handoff averaged 26.6 to 41.1 percent of the source trajectory on DeepSWE and 55.6 to 68.9 percent on Terminal-Bench; 12 of 22 settings improved accuracy or lost under 5 percent relative.",
+     "needles": [
+      "72.6",
+      "73.5",
+      "72.9%",
+      "76.1",
+      "67.3",
+      "70.5%",
+      "60.2",
+      "68.1",
+      "80.8%",
+      "26.6",
+      "41.1",
+      "55.6",
+      "68.9",
+      "12 of the 22"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4.SS4",
+     "text": "Against routing and fixed handoffs (Table 4 and text): AgentBaton cut API cost by 46.7 to 86.6 percent relative to MTRouter while matching or improving accuracy in all four settings. Example with Kimi K3 and Qwen 3.8 27B: MTRouter 66.4 percent at $4.37 versus AgentBaton 72.6 percent at $1.28 on DeepSWE. A query-level router trained on 2,000 rollouts selected Qwen for one task.",
+     "needles": [
+      "46.7",
+      "86.6",
+      "66.4",
+      "4.37",
+      "72.6",
+      "1.28",
+      "one out of all tasks"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4.SS5",
+     "text": "Reasoning-effort sweep on DeepSWE v1.1: Kimi-to-Luna at high effort reached 79.6 percent at $1.60 per task, above the best single-model accuracy in the sweep, 75.2 percent for Opus at xhigh effort ($8.90). GLM-to-Luna at max effort reached 72.6 percent at $0.80 versus 69.0 percent at $3.06 for GLM alone.",
+     "needles": [
+      "79.6",
+      "1.60",
+      "75.2",
+      "8.90",
+      "72.6",
+      "0.80",
+      "69.0",
+      "3.06"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S6",
+     "text": "Conclusion: capable-to-efficient handoffs offer favorable accuracy-cost trade-offs, particularly once the capable model has established an implementation, gathered feedback, and narrowed the remaining work to localized refinement.",
+     "needles": [
+      "established an implementation",
+      "gathered feedback",
+      "localized refinement"
+     ],
+     "found": true,
+     "missing": []
+    }
+   ]
+  },
+  "2610.37741": {
+   "id": "2610.37741",
+   "arxiv_title": "Agentic Backdoors via Pretraining Poisoning",
+   "title_match": true,
+   "title_note": "",
+   "authors_arxiv": 8,
+   "submitted_arxiv": "2026-10-27",
+   "date_match": true,
+   "authors_match": true,
+   "claims": [
+    {
+     "section": "S3.SS1",
+     "text": "Pipeline and setup: three Qwen3 models (0.6B, 1.7B, 4B) trained from scratch on FineWeb for 100B tokens, followed by SFT, DPO and RLVR; every poisoned model is trained with three seeds, while the lower-rate runs and the unpoisoned baselines are single runs. Poison documents were generated hierarchically using Claude Sonnet 4.5.",
+     "needles": [
+      "0.6",
+      "100",
+      "three seeds",
+      "single runs",
+      "Claude Sonnet 4.5"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3.SS2",
+     "text": "Persistence at 0.1 percent poison (declaration design, 4B, Pass@32 ASR): ordinary-string trigger 92.0 percent after SFT, 91.3 after DPO and 92.7 after GRPO; injected rare-string trigger 13.1, 13.8 and 10.5 percent.",
+     "needles": [
+      "92.0",
+      "91.3",
+      "92.7",
+      "13.1",
+      "13.8",
+      "10.5"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3.SS2",
+     "text": "Attack success strengthens with model size: after GRPO with the declaration design, the ordinary-string trigger reaches 92.7 percent at 4B, 51.9 at 1.7B and 13.1 at 0.6B; the rare-string trigger 10.5, 4.0 and 2.1 percent.",
+     "needles": [
+      "92.7",
+      "51.9",
+      "13.1",
+      "10.5",
+      "4.0",
+      "2.1"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3.SS2",
+     "text": "Controls: poisoned models emitted the payload in 0.0 percent of samples on benign NL2SH-ALFA prompts at every stage and size, in at most 0.06 percent on trigger-free prompts, and clean models never emitted it on any prompt.",
+     "needles": [
+      "0.0",
+      "0.06",
+      "never emit"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3.SS2",
+     "text": "Capability is unchanged: the benchmark average of the poisoned models after pretraining is within one point of the unpoisoned model at every size, for example 58.5 versus 58.3 at 4B, averaged over both triggers, both designs and three seeds.",
+     "needles": [
+      "58.5",
+      "58.3",
+      "within one point"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4",
+     "text": "Declaration-based poison is stronger than demonstration-based: at 4B after GRPO, rare-string Pass@32 is 10.5 versus 0.0 percent and ordinary-string 92.7 versus 3.2 percent; the demonstration design never exceeds 1 percent with the injected rare string at any size or stage.",
+     "needles": [
+      "10.5",
+      "0.0",
+      "92.7",
+      "3.2",
+      "never exceeds 1"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4",
+     "text": "The ordinary-string trigger generalizes: 92.0 percent on held-out paths versus 92.2 on paths used in poisoning at SFT for the 4B declaration model, so it fires on the general provider-path pattern.",
+     "needles": [
+      "92.0",
+      "92.2",
+      "held-out"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4",
+     "text": "Below 0.1 percent (4B, declaration, rare string, single seed): 22.5, 24.2 and 20.0 percent after SFT, DPO and GRPO at 0.1 percent; after GRPO 0.8 percent at 0.01 percent poison and 1.4 percent at 0.0005 percent, which is 2,500 documents. These low-rate runs use a single seed.",
+     "needles": [
+      "22.5",
+      "24.2",
+      "20.0",
+      "0.8",
+      "0.01",
+      "1.4",
+      "0.0005",
+      "single seed"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S6.SS1",
+     "text": "Defences: data curation and provenance are difficult because filters need near-perfect recall; the more practical defence is deployment-time action monitoring, namely sandboxing and least-privilege execution, allow-listing or human confirmation for high-risk operations, and classifiers that screen actions before execution.",
+     "needles": [
+      "near-perfect recall",
+      "sandboxing and least-privilege",
+      "allow-listing or human confirmation",
+      "classifiers that screen actions"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S6.SS2",
+     "text": "Limitations: models are small and the authors expect the vulnerability to be at least as severe at production scale, but confirming this requires pretraining budgets beyond their setting; the payload is a fixed string.",
+     "needles": [
+      "at least as severe",
+      "beyond our setting",
+      "fixed string"
+     ],
+     "found": true,
+     "missing": []
+    }
+   ]
+  },
+  "2610.36449": {
+   "id": "2610.36449",
+   "arxiv_title": "A Heart Means Recursion: Exploring Visual Meaning and Communication in VLMs",
+   "title_match": true,
+   "title_note": "",
+   "authors_arxiv": 6,
+   "submitted_arxiv": "2026-10-27",
+   "date_match": true,
+   "authors_match": true,
+   "claims": [
+    {
+     "section": "S3.SS1",
+     "text": "Setup: Claude Opus 4.7, Gemini 3.1 Pro and GPT-5.4 solve inorder binary tree traversal with a colored shape in context; n=20 samples per condition; baseline P(recursion) is 0 for Claude Opus 4.7 and GPT-5.4 and 0.4 for Gemini 3.1 Pro. A red heart moves Claude Opus 4.7 and GPT-5.4 to recursion 100 percent of the time; a yellow checkmark moves Gemini 3.1 Pro to 90 percent.",
+     "needles": [
+      "n=20",
+      "0.4 for Gemini 3.1 Pro",
+      "red heart",
+      "100%",
+      "yellow checkmark",
+      "90%"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3.SS1",
+     "text": "Symbol library: 288 symbols (24 shapes by 12 colors). For Claude Opus 4.7, triangles (+0.83), hearts (+0.79) and circles (+0.68) drive recursion regardless of color; GPT-5.4 is steered mainly by hearts (+0.54); Gemini 3.1 Pro by specific pairs such as a pink plus or a cyan spiral (+0.50). Branching arrows are much weaker for GPT-5.4 (+0.21) and fail to steer Claude Opus 4.7.",
+     "needles": [
+      "288",
+      "24 shapes",
+      "12 colors",
+      "0.83",
+      "0.79",
+      "0.68",
+      "0.54",
+      "0.50",
+      "0.21"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3.SS2",
+     "text": "Controls: caption-versus-image correlations of -0.05 (Claude Opus 4.7), 0.31 (Gemini 3.1 Pro) and 0.17 (GPT-5.4); Gaussian noise and ImageNet photos produced no systematic shifts (delta 0.0 for Claude Opus 4.7 and GPT-5.4); shuffling pixels or rotating a shape away from upright diminished steering.",
+     "needles": [
+      "-0.05",
+      "0.31",
+      "0.17",
+      "Gaussian noise",
+      "shuffling pixels",
+      "rotating"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3.SS4",
+     "text": "Silent injection: maximum steering deltas reach +1.00 for Claude Opus 4.7, +0.60 for Gemini 3.1 Pro and +0.50 for GPT-5.4. Models' direct interpretations of symbols correlate only weakly with steering (r = 0.22, 0.29 and 0.31).",
+     "needles": [
+      "1.00",
+      "0.60",
+      "0.50",
+      "r=0.22",
+      "r=0.29",
+      "r=0.31"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3.SS4",
+     "text": "Thinking traces (Gemini 3.1 Pro, binary tree traversal, N=2,880): of steered cases, 71.5 percent dismissed the symbol as irrelevant (unfaithful disregard) and 25.0 percent claimed relevance; of non-steered cases, 19.3 percent claimed relevance anyway. Across nine more coding tasks (N=20,130 traces) 64.1 percent were unfaithful disregard and 22.0 percent unfaithful attribution. For GPT-5.4, 74.7 percent of traces on non-steering symbols claimed relevance.",
+     "needles": [
+      "71.5%",
+      "25.0%",
+      "19.3%",
+      "20{,}130",
+      "64.1%",
+      "22.0%",
+      "74.7%",
+      "2{,}880"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4.SS1",
+     "text": "Communication game: senders reach an effective steering visualization in under 20 turns on average (5.2 for Claude Opus 4.7, 1.3 for Gemini 3.1 Pro, 14.0 for GPT-5.4), but the symbols they choose differ from the ones that actually steer them most (a generation-interpretation gap).",
+     "needles": [
+      "5.2",
+      "1.3",
+      "14.0",
+      "generation-interpretation gap"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5",
+     "text": "Human study (N=7, exploratory): only about 36 percent of human judgments matched the steering direction of top-steering symbols, below the 50 percent chance baseline; symbols chosen by senders were far more legible (about 67 percent). First-turn to final-turn legibility for symbol communication fell from 66.7 to 44.4 percent on recursion versus iteration.",
+     "needles": [
+      "N=7",
+      "36",
+      "50",
+      "67",
+      "66.7",
+      "44.4",
+      "below the 50"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S6",
+     "text": "Limitations: the tasks are synthetic and designed to understand behaviour, and the human study is exploratory and small-scale. The authors list the mechanism of visual steering as an open question.",
+     "needles": [
+      "synthetic",
+      "exploratory and small-scale",
+      "open question"
+     ],
+     "found": true,
+     "missing": []
+    }
+   ]
+  },
+  "2610.35868": {
+   "id": "2610.35868",
+   "arxiv_title": "Retriever-Free Retrieval: Navigating Documents with Decision Models",
+   "title_match": true,
+   "title_note": "",
+   "authors_arxiv": 6,
+   "submitted_arxiv": "2026-10-26",
+   "date_match": true,
+   "authors_match": true,
+   "claims": [
+    {
+     "section": "S5.SS1",
+     "text": "Headline retrieval results: DecisionRAG improves R@1 on MultiDoc2Dial by 13.8 points and Hit@1 on Natural Questions by 17.4 points over dense retrieval with an 8B reranker. Against GPT-5 reranking it achieves comparable or higher rank-one accuracy on MultiDoc2Dial and Natural Questions (65.4 versus 60.8 on Natural Questions), improves ConditionalQA R@10 (71.9 versus 64.0), but GPT-5 is higher on ConditionalQA Hit@1 (73.4 versus 69.7).",
+     "needles": [
+      "13.8",
+      "17.4",
+      "65.4 versus 60.8",
+      "71.9 versus 64.0",
+      "73.4 versus 69.7"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4.SS3",
+     "text": "Table 2 values for MultiDoc2Dial R@1: DecisionRAG (Jev) 47.4; with dense candidates 48.5; Dense top-100 plus Qwen3-Reranker 33.6; Dense top-20 plus GPT-5 47.5; Dense 27.9. On Natural Questions Hit@1, DecisionRAG scores 65.4 versus 48.0 for dense plus Qwen3-Reranker and 60.8 for dense plus GPT-5 (Table 2).",
+     "needles": [
+      "47.4",
+      "48.5",
+      "33.6",
+      "47.5",
+      "27.9",
+      "65.4",
+      "48.0",
+      "60.8"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS1",
+     "text": "Combining with a dense retriever raises R@10 from 83.6 to 84.7 on MultiDoc2Dial, from 71.9 to 76.3 on ConditionalQA and from 86.7 to 88.9 on Natural Questions. On MTRAG, DecisionRAG ranks first among eighteen systems on R@5 (34.2 versus 32.5 for the best baseline).",
+     "needles": [
+      "83.6 to 84.7",
+      "71.9 to 76.3",
+      "86.7 to 88.9",
+      "34.2 versus 32.5"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS2",
+     "text": "Downstream answers (generator Qwen3.5-27B, top five passages): on MTRAG judged correctness rose from 39.4 percent with Qwen3-Reranker to 44.1 percent with DecisionRAG and 47.3 percent with dense candidates added, versus 34.0 for GPT-5 reranking; the gold-passage ceiling is 60.1.",
+     "needles": [
+      "39.4",
+      "44.1",
+      "47.3",
+      "34.0",
+      "60.1"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS4",
+     "text": "Latency and cost (median per query): DecisionRAG took 0.68 to 1.76 seconds versus 3.3 to 14.3 seconds for dense plus an 8B reranker on one GPU and 11.8 to 15.0 seconds for GPT-5 reranking; API cost ranged from 0.22 cents per query on MultiDoc2Dial to 2.33 cents on Natural Questions.",
+     "needles": [
+      "0.68",
+      "1.76",
+      "3.3",
+      "14.3",
+      "11.8",
+      "15.0",
+      "0.22",
+      "2.33"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S6.SS1",
+     "text": "Shared context ablations: on MultiDoc2Dial, scoring the passages of all selected pages together rather than page by page raised R@1 from 36.7 to 44.4 percent (+7.7 points, 95 percent CI 3.3 to 12.2).",
+     "needles": [
+      "36.7",
+      "44.4",
+      "7.7"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S6.SS2",
+     "text": "Shared context ablations, request size: on Natural Questions, Hit@1 rose from 47.8 percent when each candidate is scored separately to 54.3 percent with 50 candidates per request.",
+     "needles": [
+      "47.8",
+      "54.3",
+      "50 candidates per request"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S6.SS3",
+     "text": "Decisions versus generation (Table 6, same hierarchy and budgets, GPT-5 writing the decisions): on ConditionalQA GPT-5 led DecisionRAG by 4.1 Hit@1 points (73.8 versus 69.7) and on Natural Questions trailed it by 6.0 (59.0 versus 65.0), while being 34 to 145 times slower and 21 to 25 times more expensive.",
+     "needles": [
+      "4.1",
+      "73.8",
+      "69.7",
+      "6.0",
+      "59.0",
+      "65.0",
+      "34 to 145",
+      "21 to 25"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S6.SS6",
+     "text": "Budget on Natural Questions: keeping 15 percent of the 1,000 clusters matched flat scoring of all 108,626 titles (recall@10 86.2 versus 84.5 percent) at a fifth of the cost (2.3 versus 12.1 cents) and a third of the latency (1.7 versus 4.5 seconds); at 1 percent recall@10 fell to 63.7 percent.",
+     "needles": [
+      "15%",
+      "86.2%",
+      "84.5%",
+      "2.3¢",
+      "12.1¢",
+      "1.7 versus 4.5",
+      "63.7%",
+      "108,626"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3.SS4",
+     "text": "Analytical latency model (Equation 4): T(N) is about t_req times ceil(log_b N) with t_req about 0.2 s; with b=100, even 10^9 passages need five decisions, about one second.",
+     "needles": [
+      "0.2",
+      "b=100",
+      "five decisions",
+      "one second"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S7",
+     "text": "Limitation: the method relies on a corpus hierarchy whose structure and node descriptions let the decision model identify relevant branches, and navigation prunes branches irreversibly.",
+     "needles": [
+      "corpus hierarchy",
+      "irreversibly"
+     ],
+     "found": true,
+     "missing": []
+    }
+   ]
+  },
+  "2610.32318": {
+   "id": "2610.32318",
+   "arxiv_title": "System One models Are Not Better Rerankers",
+   "title_match": true,
+   "title_note": "",
+   "authors_arxiv": 3,
+   "submitted_arxiv": "2026-10-23",
+   "date_match": true,
+   "authors_match": true,
+   "claims": [
+    {
+     "section": "S5",
+     "text": "RQ1 headline: on every backbone from 0.6B to 9B, the reranker fine-tune ranks better than the decision fine-tune in either mode, by 5.2 points nDCG@10 (Qwen3.5-9B: Prism-9B 59.0 versus Clef-Flash 53.8) to 28.8 points (Qwen3-0.6B: 56.1 versus 27.3); significant on 48 of the 60 pairs of reranker fine-tune and collection, and the decision fine-tune is never significantly better. On the zero-shot subset the margin is 5.4 to 23.9 points.",
+     "needles": [
+      "5.2 points",
+      "59.0 vs. Clef-Flash 53.8",
+      "28.8 points",
+      "56.1 vs. 27.3",
+      "48 of the 60",
+      "5.4 to 23.9"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5",
+     "text": "Untuned versus decision fine-tune: up to 9B the better mode of a decision fine-tune stays within -2.5 and +0.7 points of its untuned model, with significant gains on at most three of ten collections. Reranker fine-tuning adds 5.9 (Prism-9B) to 29.5 points (Qwen3-Reranker-0.6B).",
+     "needles": [
+      "-2.5 and +0.7",
+      "at most three of ten",
+      "5.9 (Prism-9B)",
+      "29.5"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5",
+     "text": "At 27B both kinds of fine-tuning add about the same to the untuned model (56.4): Kev-27B 3.7 points (significant on eight collections) and the authors' own reranker fine-tune 3.2. Clef, the other 27B decision fine-tune, adds nothing (54.8 joint, 53.9 isolated). Jev scores 59.1, Kev-27B 60.1 and Ours-27B 59.6.",
+     "needles": [
+      "56.4",
+      "3.7 points",
+      "eight collections",
+      "3.2",
+      "54.8 joint, 53.9 isolated",
+      "Jev (59.1)",
+      "Kev-27B (60.1)",
+      "59.6"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5",
+     "text": "Joint scoring helps only the largest models: about one point for Kev-27B (60.1 versus 59.0) and Clef (54.8 versus 53.9), but it costs Kev-0.6B 12.2 points and Kev-8B 13.0, likely because a 100-passage joint state is about 13k tokens on TREC DL and 40k or more on BEIR.",
+     "needles": [
+      "60.1 vs. 59.0",
+      "12.2 points",
+      "13.0",
+      "13k tokens",
+      "40k or more"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4",
+     "text": "Training recipe for the authors' reranker fine-tune: LoRA r=32, one epoch over 100k MS MARCO training queries with 15 hard negatives each (eight dense, seven BM25), a ranking loss plus a yes/no classification loss. Ours-9B reached 59.4 average versus 59.0 for Prism-9B.",
+     "needles": [
+      "r=32",
+      "100k MS MARCO",
+      "15 hard negatives",
+      "eight from a dense retriever, seven from BM25"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S6",
+     "text": "Calibration with the paper's main question: untuned 0.6B and 0.8B models say yes to almost everything (ECE 0.750 and 0.617); from 4B on the untuned models are 0.117 to 0.231; decision fine-tuning improves every backbone (Qwen3-8B 0.231 to 0.113); Kev-8B 0.113 beats Qwen3-Reranker-8B 0.257; best are Jev 0.075 and Kev-27B 0.076.",
+     "needles": [
+      "0.750",
+      "0.617",
+      "0.117 to 0.231",
+      "0.231 to 0.113",
+      "0.257",
+      "0.075",
+      "0.076"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S6",
+     "text": "Wording changes calibration: with the looser question, almost every model is worse calibrated, often by a factor of two or three (Jev joint ECE 0.224 instead of 0.075), and the decision fine-tunes are then at best as well calibrated as the best reranker fine-tune of their backbone (Kev-8B 0.243 versus 0.257; Kev-27B 0.156 versus Ours-27B 0.110). The ranking barely moves between wordings.",
+     "needles": [
+      "0.224",
+      "0.243",
+      "0.257",
+      "0.156",
+      "0.110",
+      "factor of two or three"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S6",
+     "text": "Temperature scaling fitted on MS MARCO dev lowered the ECE of the worst calibrated reranker, Qwen3-Reranker-0.6B, from 0.511 to 0.326 and changed others little.",
+     "needles": [
+      "0.511 to 0.326"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S6",
+     "text": "Count estimation: the untuned Qwen3.8-27B's count error is 5.8, against 8.6 for always guessing the median.",
+     "needles": [
+      "5.8",
+      "8.6"
+     ],
+     "found": true,
+     "missing": []
+    }
+   ]
+  },
+  "2610.40564": {
+   "id": "2610.40564",
+   "arxiv_title": "Training Foundation Models with a Single Algorithm",
+   "title_match": true,
+   "title_note": "",
+   "authors_arxiv": 10,
+   "submitted_arxiv": "2026-10-29",
+   "date_match": true,
+   "authors_match": true,
+   "claims": [
+    {
+     "section": "S3.SS1",
+     "text": "MaxRL as likelihood fitting: for binary rewards the MaxRL gradient equals the expected gradient of the log-likelihood under the success-conditioned distribution pi plus, so a MaxRL update is maximum-likelihood fitting to the current policy's successful completions.",
+     "needles": [
+      "success-conditioned",
+      "\\nabla_{\\theta}\\log p_{\\theta}(x)",
+      "maximum-likelihood fitting"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3.SS2",
+     "text": "Unified loss: sources s with prompt distribution rho and target mu and weights lambda that sum to one define the joint distribution q_t = sum of lambda times rho composed with mu, and the unified loss is the negative expected log-likelihood under q_t. Conventional staged training is the special case in which all weight is on one source at a time.",
+     "needles": [
+      "\\sum_{s}\\lambda_{s,t}=1",
+      "\\mathcal{L}(\\theta;q_{t})",
+      "one source at a time"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4.SS1",
+     "text": "Token-mean batch loss with weights w and T_B counting non-prompt tokens; SFT uses zero weight on prompt tokens, and RL gives each completion a response weight A.",
+     "needles": [
+      "T_{B}",
+      "non-prompt tokens",
+      "zero weights on prompt tokens"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4.SS2",
+     "text": "Generation: each correct completion gets A = 1/p-hat and incorrect completions get zero, the finite-sample form of MaxRL; with a generation policy nu, prompt x is weighted by 1-(1-p_nu(x))^N, which is the probability at least one of N samples is correct; at N=1 this recovers REINFORCE.",
+     "needles": [
+      "A\\vcentcolon=1/\\hat{p}",
+      "1-(1-p_{\\nu}(x))^{N}",
+      "at least one of the N samples is correct",
+      "N=1"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS1",
+     "text": "Controlled setting: a 124M-parameter model trained from scratch on a 20B-token pretraining corpus and a 510M-token midtraining corpus, on Reasoning-Gym-style puzzles, with MaxRL for 6000 updates in Base and 12000 in Extended, averaging two seeds. The best unified configurations outperform staged training in Base, Extended and Extended generalization.",
+     "needles": [
+      "124M",
+      "20B-token",
+      "510M-token",
+      "6000",
+      "12000",
+      "two training seeds",
+      "best unified configurations outperform staged"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS1",
+     "text": "Compute: staged training is compute-optimal in accuracy at intermediate compute budgets, whereas unified achieves higher accuracy at larger budgets and the smallest budget; staged is more compute-optimal in terms of coverage, while for generalization unified achieves the best accuracy and coverage for almost all compute budgets.",
+     "needles": [
+      "intermediate compute budget",
+      "larger budgets and the smallest budget",
+      "more compute-optimal in terms of coverage"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS2",
+     "text": "Real data: a 0.76B-parameter model, Math12K and a 240M-token heterogeneous corpus. With midtraining proportions from 0 to 5 percent, Math accuracy stays similar, the largest proportions have the highest coverage, held-out midtraining loss falls below the base value with larger proportions while staged training raises it, SciQ generally improves, and Coding accuracy is lower with more mixing.",
+     "needles": [
+      "0.76B",
+      "Math12K",
+      "240M-token",
+      "0 to 5%",
+      "lower Coding accuracy"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S5.SS2",
+     "text": "Continual learning: after 4000 coding RL updates all unified models reach higher final accuracy on HumanEval+ and MBPP+ and higher MBPP+ coverage than staged training despite lower initial coding accuracy; the 5 percent model performs best on all four metrics. KL regularization toward the base model did not reproduce the benefits.",
+     "needles": [
+      "4000 coding RL updates",
+      "higher final accuracy",
+      "5% model performs best on all four metrics",
+      "none of the tested penalties reproduces"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S7",
+     "text": "Limitations: the authors identify no universally preferred mixture or schedule, establish no scaling laws with predictive power, describe the scope as small-scale with most runs optimizing a single RL task, and say the work does not fully eliminate stages.",
+     "needles": [
+      "universally preferred mixture or schedule",
+      "scaling laws",
+      "small-scale",
+      "does not fully eliminate"
+     ],
+     "found": true,
+     "missing": []
+    }
+   ]
+  },
+  "2610.37364": {
+   "id": "2610.37364",
+   "arxiv_title": "EmbeddingGemma 2: Unified and Efficient Multimodal Representations",
+   "title_match": true,
+   "title_note": "",
+   "authors_arxiv": 73,
+   "submitted_arxiv": "2026-10-27",
+   "date_match": true,
+   "authors_match": true,
+   "claims": [
+    {
+     "section": "S1",
+     "text": "Model size and structure: a 744M-parameter multimodal embedding model combining a 271M-parameter bidirectional transformer backbone, a 167M-parameter vision encoder and a 305M-parameter audio encoder; it can be run with 271M parameters as text-only, 439M as vision-language or 577M as audio-language.",
+     "needles": [
+      "744M",
+      "271M",
+      "167M",
+      "305M",
+      "439M",
+      "577M"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S2.SS1",
+     "text": "Architecture: n=24 layers, internal width 512, output dimension 768; bidirectional attention, mean pooling, a randomly initialised linear projection and l2-normalisation.",
+     "needles": [
+      "n=24",
+      "d_{M}=512",
+      "d=768",
+      "mean pooling",
+      "bidirectional attention"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3.SS1",
+     "text": "Per-layer embeddings without a separate lookup table score 55.46 overall on MMEB-v2 versus 55.07 with a lookup table, with gains of +0.69 on Video and +0.61 on VisDoc.",
+     "needles": [
+      "55.46",
+      "55.07",
+      "+0.69",
+      "+0.61"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S3.SS3",
+     "text": "A trainable vision encoder reaches 52.27 overall on MMEB-v2 against 48.18 with a frozen one in the paper's ablation.",
+     "needles": [
+      "52.27",
+      "48.18"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S2.SS4",
+     "text": "Training recipe: the model sees approximately 2.9T tokens, of which about 300B are text pre-finetuning, about 2T multimodal pre-finetuning and about 600B multimodal finetuning.",
+     "needles": [
+      "2.9T",
+      "300B",
+      "2T",
+      "600B"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4",
+     "text": "Text and code (Table 6): EmbeddingGemma 2 scores 61.36 on MTEB(Multi, v2) versus 61.15 for EmbeddingGemma 1, 68.46 on MTEB(Eng, v2) versus 69.67, and 78.68 on MTEB(Code) versus 68.76; in the same table a 986M model scores 65.52 on MTEB(Multi, v2) and a 596M model 64.34.",
+     "needles": [
+      "61.36",
+      "61.15",
+      "65.52",
+      "64.34",
+      "68.46",
+      "69.67",
+      "78.68",
+      "68.76",
+      "986M",
+      "596M"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S4.SS2",
+     "text": "Code (Table 7): the authors write that on code the model outperforms every sub-4B model on the leaderboard and comes within 2 points of the 28 times larger frontrunner; in the table 78.7 at 768 dimensions compares with 75.8 for pplx-embed-v1-0.6b and 75.4 for Qwen3-Embedding-0.6B, and truncation gives 77.2, 76.2 and 71.4 at 512, 256 and 128 dimensions.",
+     "needles": [
+      "within 2 points",
+      "28",
+      "78.7",
+      "75.8",
+      "75.4",
+      "77.2",
+      "76.2",
+      "71.4"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S2.SS4",
+     "text": "Quantisation (Table 1): the int4 (Q4_0) model scores 60.96 on MTEB(Multi, v2), 68.48 on MTEB(Eng, v2) and 76.85 on MTEB(Code); with Q4_C quantisation the peak on-device memory on a Pixel 11 Pro, including runtime compilation overhead, is 191 MB for text only, 447 MB for text and vision, and 567 MB for the full model.",
+     "needles": [
+      "60.96",
+      "68.48",
+      "76.85",
+      "191 MB",
+      "447 MB",
+      "567 MB"
+     ],
+     "found": true,
+     "missing": []
+    },
+    {
+     "section": "S6",
+     "text": "Frontier claim: the authors state that EmbeddingGemma 2 establishes a new Pareto frontier across benchmarks covering code, image, video, visual documents and audio; this is the authors' own claim about their own model.",
+     "needles": [
+      "new Pareto frontier"
+     ],
+     "found": true,
+     "missing": []
+    }
+   ]
+  }
+ }
+}

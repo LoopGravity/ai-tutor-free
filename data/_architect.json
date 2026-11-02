@@ -1212,7 +1212,10 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import hashlib, time\n# Gateway core: auth -> budget -> exact cache -> route -> log. Provider calls are stubbed.\nBUDGET = {\"team-a\": 5.00}; SPENT = {\"team-a\": 0.0}; CACHE = {}\nROUTES = {\"cheap\": (\"small-model\", 0.0002), \"smart\": (\"large-model\", 0.003)}\ndef call_provider(model, prompt): return f\"[{model}] answer to: {prompt[:30]}\"\ndef handle(team, prompt, tier=\"cheap\"):\n    if SPENT.get(team, 0) >= BUDGET.get(team, 0): return {\"error\": \"budget_exceeded\"}\n    key = hashlib.sha256(f\"{tier}|{prompt}\".encode()).hexdigest()\n    if key in CACHE: return {\"text\": CACHE[key], \"cached\": True}\n    model, usd_per_ktok = ROUTES[tier]; t0 = time.perf_counter()\n    text = call_provider(model, prompt)\n    SPENT[team] += usd_per_ktok * (len(prompt) + len(text)) / 4 / 1000   # ~4 chars/token\n    CACHE[key] = text\n    print({\"team\": team, \"model\": model, \"ms\": round((time.perf_counter()-t0)*1000, 2)})\n    return {\"text\": text, \"cached\": False}\nprint(handle(\"team-a\", \"Summarize ticket 123\"))\nprint(handle(\"team-a\", \"Summarize ticket 123\"))   # served from cache"
+            "code": "import hashlib, time\n# Gateway core: auth -> budget -> exact cache -> route -> log. Provider calls are stubbed.\nBUDGET = {\"team-a\": 5.00}; SPENT = {\"team-a\": 0.0}; CACHE = {}\nROUTES = {\"cheap\": (\"small-model\", 0.0002), \"smart\": (\"large-model\", 0.003)}\ndef call_provider(model, prompt): return f\"[{model}] answer to: {prompt[:30]}\"\ndef handle(team, prompt, tier=\"cheap\"):\n    if SPENT.get(team, 0) >= BUDGET.get(team, 0): return {\"error\": \"budget_exceeded\"}\n    key = hashlib.sha256(f\"{tier}|{prompt}\".encode()).hexdigest()\n    if key in CACHE: return {\"text\": CACHE[key], \"cached\": True}\n    model, usd_per_ktok = ROUTES[tier]; t0 = time.perf_counter()\n    text = call_provider(model, prompt)\n    SPENT[team] += usd_per_ktok * (len(prompt) + len(text)) / 4 / 1000   # ~4 chars/token\n    CACHE[key] = text\n    print({\"team\": team, \"model\": model, \"ms\": round((time.perf_counter()-t0)*1000, 2)})\n    return {\"text\": text, \"cached\": False}\nprint(handle(\"team-a\", \"Summarize ticket 123\"))\nprint(handle(\"team-a\", \"Summarize ticket 123\"))   # served from cache",
+            "related": [
+              "rf-baton"
+            ]
           }
         },
         {
@@ -1751,7 +1754,10 @@
             "diagramAlt": "Diagram: untrusted inputs reach the agent, which uses read tools and write tools; write tools pass an allowlist and approval gate before external systems, with scoped secrets and an immutable audit log.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Lightweight STRIDE-style threat register for an agent, scored likelihood x impact.\nthreats = [\n  (\"Prompt injection via retrieved docs\", \"Tampering\", 4, 4, \"treat as data; no tool choice from docs\"),\n  (\"Over-scoped API token\",               \"Elevation\", 3, 5, \"per-task scoped tokens\"),\n  (\"PII in logs\",                          \"Info disclosure\", 3, 4, \"redact before logging\"),\n  (\"Runaway tool loop\",                    \"DoS\", 3, 3, \"step and cost caps\"),\n]\nfor name, cat, l, i, ctl in sorted(threats, key=lambda t: t[2]*t[3], reverse=True):\n    print(f\"{l*i:>2}  {cat:<16} {name:<38} -> {ctl}\")"
+            "code": "# Lightweight STRIDE-style threat register for an agent, scored likelihood x impact.\nthreats = [\n  (\"Prompt injection via retrieved docs\", \"Tampering\", 4, 4, \"treat as data; no tool choice from docs\"),\n  (\"Over-scoped API token\",               \"Elevation\", 3, 5, \"per-task scoped tokens\"),\n  (\"PII in logs\",                          \"Info disclosure\", 3, 4, \"redact before logging\"),\n  (\"Runaway tool loop\",                    \"DoS\", 3, 3, \"step and cost caps\"),\n]\nfor name, cat, l, i, ctl in sorted(threats, key=lambda t: t[2]*t[3], reverse=True):\n    print(f\"{l*i:>2}  {cat:<16} {name:<38} -> {ctl}\")",
+            "related": [
+              "rf-backdoor"
+            ]
           }
         },
         {
@@ -2070,7 +2076,12 @@
             "widget": "budget",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Cost per resolved task, not cost per token.\nprice_in, price_out = 3.00, 15.00          # $ per million tokens (placeholder list prices)\ncalls_per_task, tok_in, tok_out = 4, 6_000, 700\ncache_hit_rate, cached_discount = 0.5, 0.9 # share of input served from prompt cache, discount on it\neff_in = tok_in * (1 - cache_hit_rate * cached_discount)\nper_call = (eff_in * price_in + tok_out * price_out) / 1e6\nsuccess_rate = 0.80\nprint(f\"per call ${per_call:.4f}; per task ${per_call*calls_per_task:.4f}; \"\n      f\"per SUCCESSFUL task ${per_call*calls_per_task/success_rate:.4f}\")"
+            "code": "# Cost per resolved task, not cost per token.\nprice_in, price_out = 3.00, 15.00          # $ per million tokens (placeholder list prices)\ncalls_per_task, tok_in, tok_out = 4, 6_000, 700\ncache_hit_rate, cached_discount = 0.5, 0.9 # share of input served from prompt cache, discount on it\neff_in = tok_in * (1 - cache_hit_rate * cached_discount)\nper_call = (eff_in * price_in + tok_out * price_out) / 1e6\nsuccess_rate = 0.80\nprint(f\"per call ${per_call:.4f}; per task ${per_call*calls_per_task:.4f}; \"\n      f\"per SUCCESSFUL task ${per_call*calls_per_task/success_rate:.4f}\")",
+            "related": [
+              "rf-verify",
+              "rf-harnessmm",
+              "rf-baton"
+            ]
           }
         },
         {

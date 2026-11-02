@@ -772,5 +772,18 @@
       "backend",
       "engineer"
     ]
+  },
+  {
+    "id": "reading-ai-papers",
+    "title": "Reading an AI paper critically: active research vs established practice",
+    "summary": "A preprint is a claim, not a standard. Read what was run, who ran the baselines, how many samples and seeds, what it cost, and whether the result transfers, then label each finding established, claimed or opinion.",
+    "body": "Established practice has been replicated by several groups, survives changes of model and data, and usually has tooling and failure reports behind it. Active research is a recent result, often a single arXiv preprint, run on a few models by the authors who built the method. To read one critically, first write down the claim in one sentence. Then find the setup: the models, tasks, number of seeds and samples, and the baselines, and who tuned them. Check that costs include everything, such as building the method and calling a helper model, not just the final calls. Look for confidence intervals or significance tests, and treat differences of a point or two on small test sets as noise. Read the limitations early, because authors often state where the result stops applying. Separate what the tables show from the adjectives in the text, and from vendor charts about the vendor's own model. Finally, run the smallest offline experiment you can on your own system before changing anything in production. Each Research Frontier lesson ends with a paper club question that does exactly that.",
+    "example": "A paper reports a 6 point gain over a baseline. You find that it used three seeds on one model family, that the baseline was run with default settings, and that the method needs a second model call per step. The honest label is: claimed gain, worth a small offline test, not yet practice.",
+    "mermaid": "flowchart TD\n  P[\"New preprint\"] --> C[\"Write the claim in one sentence\"]\n  C --> S[\"Find the setup: models, tasks, seeds, baselines\"]\n  S --> K[\"Check cost, intervals and limitations\"]\n  K --> L{\"Replicated and transferable?\"}\n  L -- \"no\" --> R[\"Active research: label it, run a small offline test\"]\n  L -- \"yes\" --> E[\"Established practice: adopt with the usual care\"]",
+    "trackHints": [
+      "research",
+      "trust",
+      "engineer"
+    ]
   }
 ]

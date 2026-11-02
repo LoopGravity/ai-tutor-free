@@ -856,7 +856,10 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import random\n# Symmetric per-channel int8 quantization and its reconstruction error.\nrng = random.Random(0)\nW = [[rng.gauss(0, 0.02) for _ in range(64)] for _ in range(4)]\ndef quant_row(row, bits=8):\n    qmax = 2**(bits-1) - 1; scale = max(abs(x) for x in row) / qmax\n    q = [round(x / scale) for x in row]; return q, scale\nfor bits in (8, 4):\n    err = 0\n    for row in W:\n        q, s = quant_row(row, bits); err += sum((x - qi*s)**2 for x, qi in zip(row, q))\n    print(f\"int{bits}: mean sq error {err/(4*64):.2e}, size {bits/16:.0%} of fp16\")"
+            "code": "import random\n# Symmetric per-channel int8 quantization and its reconstruction error.\nrng = random.Random(0)\nW = [[rng.gauss(0, 0.02) for _ in range(64)] for _ in range(4)]\ndef quant_row(row, bits=8):\n    qmax = 2**(bits-1) - 1; scale = max(abs(x) for x in row) / qmax\n    q = [round(x / scale) for x in row]; return q, scale\nfor bits in (8, 4):\n    err = 0\n    for row in W:\n        q, s = quant_row(row, bits); err += sum((x - qi*s)**2 for x, qi in zip(row, q))\n    print(f\"int{bits}: mean sq error {err/(4*64):.2e}, size {bits/16:.0%} of fp16\")",
+            "related": [
+              "rf-embgemma"
+            ]
           }
         },
         {
@@ -2171,7 +2174,11 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import random\n# Least-outstanding-requests routing with health checks across inference replicas.\nreplicas = {\"r1\": {\"inflight\": 3, \"healthy\": True}, \"r2\": {\"inflight\": 1, \"healthy\": True},\n            \"r3\": {\"inflight\": 0, \"healthy\": False}}\ndef pick():\n    healthy = [k for k, v in replicas.items() if v[\"healthy\"]]\n    low = min(replicas[k][\"inflight\"] for k in healthy)\n    return random.choice([k for k in healthy if replicas[k][\"inflight\"] == low])\nchosen = pick(); replicas[chosen][\"inflight\"] += 1\nprint(\"routed to\", chosen)\n# Prefix-aware routing goes further: send requests sharing a prompt prefix to the replica holding its KV cache."
+            "code": "import random\n# Least-outstanding-requests routing with health checks across inference replicas.\nreplicas = {\"r1\": {\"inflight\": 3, \"healthy\": True}, \"r2\": {\"inflight\": 1, \"healthy\": True},\n            \"r3\": {\"inflight\": 0, \"healthy\": False}}\ndef pick():\n    healthy = [k for k, v in replicas.items() if v[\"healthy\"]]\n    low = min(replicas[k][\"inflight\"] for k in healthy)\n    return random.choice([k for k in healthy if replicas[k][\"inflight\"] == low])\nchosen = pick(); replicas[chosen][\"inflight\"] += 1\nprint(\"routed to\", chosen)\n# Prefix-aware routing goes further: send requests sharing a prompt prefix to the replica holding its KV cache.",
+            "related": [
+              "rf-harnessmm",
+              "rf-baton"
+            ]
           }
         }
       ]

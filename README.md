@@ -1,14 +1,14 @@
-# Sapient Edge — AI Learning Atlas (v15)
+# Sapient Edge — AI Learning Atlas (v16)
 
-**A free, offline "Khan Academy for AI engineering", centered on agentic AI.** 184 full lessons, each with an intuition, a step-by-step walkthrough, a diagram, a worked example, runnable code (or a note that it is conceptual), common mistakes, a real sourced case study where one exists (otherwise a labelled illustrative scenario), key takeaways, a quiz with explanations, and annotated resources. There are 11 interactive explainers. Mastery levels go Familiar → Proficient → Mastered.
+**A free, offline "Khan Academy for AI engineering", centered on agentic AI.** 194 full lessons, each with an intuition, a step-by-step walkthrough, a diagram, a worked example, runnable code (or a note that it is conceptual), common mistakes, a real sourced case study where one exists (otherwise a labelled illustrative scenario), key takeaways, a quiz with explanations, and annotated resources. There are 11 interactive explainers. Mastery levels go Familiar → Proficient → Mastered.
 
-**0→100 expert learning paths for 13 enterprise agentic-AI roles**, organized as 10 tracks plus a Shared Core.
+**0→100 expert learning paths for 13 enterprise agentic-AI roles**, organized as 11 tracks plus a Shared Core.
 
 **Roles (new in v4).** The 8 core roles are AI Engineer · Forward Deployed Engineer · Agent Ops Engineer · AI Security Engineer · AI Infrastructure Engineer · Cloud Security Engineer (AI) · AI Governance Engineer · AI Evals Engineer. The other 5 are roles most lists miss: **AI-Ready Data Engineer** · ML / Post-training Engineer · AI Platform / LLMOps Engineer · AI Solutions Architect · AI Product Engineer / Manager.
 
-**Tracks:** AI Architect · AI Engineer · AI Inference Engineer · AI Infrastructure · Agentic AI · **AI-Ready Data Engineering** (new) · **AgentOps, Evals, Security & Governance** · **Backend & Software Foundations** (v10) · **ML & Deep Learning Foundations** (v12) · **System Design & Distributed Systems** (v13).
+**Tracks:** AI Architect · AI Engineer · AI Inference Engineer · AI Infrastructure · Agentic AI · **AI-Ready Data Engineering** (new) · **AgentOps, Evals, Security & Governance** · **Backend & Software Foundations** (v10) · **ML & Deep Learning Foundations** (v12) · **System Design & Distributed Systems** (v13) · **Research Frontier** (v16: ten recent arXiv papers, labelled active research and verified against the papers).
 
-Everything is centered on agentic AI and on the data engineering agents depend on. It's an atlas, not a link dump. Every subject and every topic has an original explainer. There are 64 concept cards with diagrams and worked examples (the math is checked), plus quizzes, hands-on labs, capstones, learning paths (including a **Universal Agentic Path** that covers all 13 roles in order) a glossary and a catalogue of 30 verified free courses. Current as of October 2026.
+Everything is centered on agentic AI and on the data engineering agents depend on. It's an atlas, not a link dump. Every subject and every topic has an original explainer. There are 65 concept cards with diagrams and worked examples (the math is checked), plus quizzes, hands-on labs, capstones, learning paths (including a **Universal Agentic Path** that covers all 13 roles in order) a glossary and a catalogue of 30 verified free courses. Current as of October 2026.
 
 ![Home course map](docs/screenshots/16-desktop-home.png)
 
@@ -16,31 +16,63 @@ Everything is centered on agentic AI and on the data engineering agents depend o
 
 ## At a glance
 
-| | v3 | v7 | v8 | v9 | v10 | v12 | v13 | v14 | v15 |
-|---|---|---|---|---|---|---|---|---|---|
-| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** | **156** | **184** | 184 | 184 |
-| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** | **156** | **184** | 184 | 184 |
-| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 | 11 | 11 | 11 | 11 |
-| Subtopic explanations | – | 0 | **782** | 782 | **918** | **1,054** | **1,306** | 1,306 | **1,308** |
-| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) | **426** unique (685 entries) | **510** unique (801 entries) | **527** unique (819 entries) | 527 unique (819 entries) |
-| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** | **217,073** | **269,189** | **272,138** | **281,004** |
-| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) | **62** (47 sources) | **86** (70 sources) | 86 (70 sources) | 86 (70 sources) |
-| Lessons with code (v13: Python 146, YAML 13, bash 6, SQL 2, Rego 1; v12: Python 119, YAML 13, bash 6, SQL 2, Rego 1; v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** | **141** | **168** | 168 | 168 |
-| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** | 15 | **16** | 16 | 16 |
-| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
-| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | 10 |
-| Subjects | 91 | **129** | 129 | 129 | **146** | **156** | **184** | 184 | 184 |
-| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** | **396** | **480** | 480 | 480 |
-| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** | **1,916** | **2,168** | 2,168 | **2,170** |
-| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** | **503** | **615** | 615 | 615 |
-| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** | **426** (430 incl. free courses) | **510** (514 incl. free courses) | **527** (541 incl. free courses and Library) | 527 (541 incl. free courses and Library) |
-| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** | **62** | **64** | 64 | 64 |
-| Capstone projects | 6 | **8** | 8 | 8 | **9** | **10** | **11** | 11 | 11 |
-| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 | 28 | 28 | 28 | 28 |
-| Learning paths | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | **11** |
-| Glossary terms | 104 | **143** | 143 | 143 | **159** | **199** | **232** | 232 | 232 |
-| Library items (Videos / Repos / Guides / Books, free or paid tag) | – | – | – | – | – | – | – | **28** | 28 |
-| Interview-prep modules / practice questions | – | – | – | – | – | – | – | – | **17 / 103** |
+| | v3 | v7 | v8 | v9 | v10 | v12 | v13 | v14 | v15 | v16 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** |
+| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** |
+| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 | 11 | 11 | 11 | 11 | 11 |
+| Subtopic explanations | – | 0 | **782** | 782 | **918** | **1,054** | **1,306** | 1,306 | **1,308** | **1,368** |
+| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) | **426** unique (685 entries) | **510** unique (801 entries) | **527** unique (819 entries) | 527 unique (819 entries) | **559** unique (859 entries) |
+| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** | **217,073** | **269,189** | **272,138** | **281,004** | **311,222** |
+| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) | **62** (47 sources) | **86** (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) |
+| Lessons with code (v13: Python 146, YAML 13, bash 6, SQL 2, Rego 1; v12: Python 119, YAML 13, bash 6, SQL 2, Rego 1; v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** | **141** | **168** | 168 | 168 | **178** |
+| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** | 15 | **16** | 16 | 16 | 16 |
+| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
+| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | 10 | **11** |
+| Subjects | 91 | **129** | 129 | 129 | **146** | **156** | **184** | 184 | 184 | **194** |
+| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** | **396** | **480** | 480 | 480 | **500** |
+| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** | **1,916** | **2,168** | 2,168 | **2,170** | **2,230** |
+| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** | **503** | **615** | 615 | 615 | **655** |
+| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** | **426** (430 incl. free courses) | **510** (514 incl. free courses) | **527** (541 incl. free courses and Library) | 527 (541 incl. free courses and Library) | **559** (593 incl. free courses, Library and paper links) |
+| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** | **62** | **64** | 64 | 64 | **65** |
+| Capstone projects | 6 | **8** | 8 | 8 | **9** | **10** | **11** | 11 | 11 | 11 |
+| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 |
+| Learning paths | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | **11** | **12** |
+| Glossary terms | 104 | **143** | 143 | 143 | **159** | **199** | **232** | 232 | 232 | 232 |
+| Library items (Videos / Repos / Guides / Books, free or paid tag) | – | – | – | – | – | – | – | **28** | 28 | 28 |
+| Interview-prep modules / practice questions | – | – | – | – | – | – | – | – | **17 / 103** | 17 / 103 |
+| Research Frontier lessons (papers verified against arXiv; numbers cross-checked) | – | – | – | – | – | – | – | – | – | **10** (90 checked results) |
+
+## What's new in v16: Research Frontier (`#/research`, track `research`)
+
+Source: DAIR.AI, "Top AI Papers of the Week (Oct 26 – Nov 1, 2026)" (https://x.com/dair_ai/status/2116949404934406295), taken from a study pack another bot wrote. The pack was **not trusted as written**: every paper was re-read on arXiv, and the lessons use only figures found in the papers themselves.
+
+**Everything in this section is active research, not established practice.** The page explains that, gives an 8-step guide to reading a paper critically (plus a concept card), and every lesson separates what the paper established, what it claimed and what is opinion.
+
+- **Ten lessons, in this order:** (1) Verification in Agent Harnesses 2610.34577, (2) HarnessMM 2610.32813, (3) EMMA 2610.35966, (4) AgentBaton 2610.35959, (5) Agentic Backdoors 2610.37741, (6) A Heart Means Recursion 2610.36449, (7) DecisionRAG 2610.35868, (8) System One Rerankers 2610.32318, (9) Unified Training 2610.40564, (10) EmbeddingGemma 2 2610.37364 (**study only**: the user does not use Google AI models, so its exercise runs no Gemma or Google model).
+- **Each lesson** has an intuition, how it works, a Mermaid diagram, a worked example, runnable code, common mistakes, "the real results" (exact numbers, each linked to its section of the paper), an established / claimed / opinion box, takeaways, a quiz, resources and a **paper club drill** (one design question that applies the paper to a real system). A paper header shows the arXiv title, authors, v1 date, abstract / HTML / PDF links, and the verification status with notes. Each lesson links both ways to related existing lessons (agent evals, memory, routing, security, RAG and reranking, post-training, embeddings).
+- **Exercises** use only pure Python in mock mode (`scripts/v16/code/`, standard library only, offline, no network and no model). Where a real model would go, the comments name Claude, Codex (OpenAI) or Grok clients. Toy numbers are labelled as toys and are not the papers' numbers.
+- **Untimed path:** "Research Frontier (DAIR.AI Oct 26 – Nov 1 2026)" (each paper is preceded by the established lesson it builds on).
+- **Verification record:** `docs/research_verification.json` is written by `python3 scripts/v16/verify_papers.py --write`. It checks each paper's arXiv abstract page (title, all authors, v1 date) and that every figure in every lesson result occurs in the stated section of the paper's arXiv HTML. The build refuses to run if the lessons and that record disagree.
+
+| # | Paper | arXiv | Result of checking the pack against the paper |
+|---|-------|-------|-----------------------------------------------|
+| 1 | Rethinking Verification in Agent Harnesses | 2610.34577 | Confirmed. Caveat: only Qwen, GLM, DeepSeek, Kimi and MiniMax coding models were tested. |
+| 2 | HarnessMM (Recursive Self-Improvement for Harness Token Efficiency) | 2610.32813 | Confirmed with notes: "Codex" and "DeepSeek Harness" are runtimes with a pinned backbone, not evidence about OpenAI Codex models. |
+| 3 | EMMA (Structured Episodic Memory for Multi-Agent Workflow Synthesis) | 2610.35966 | **Mismatch found:** the pack read the Table 4 columns in the wrong order (AppWorld, KramaBench, BBEH); the paper's order is KB, BBEH, AppW. The paper's text says "Table 5" where Table 4 is meant. |
+| 4 | AgentBaton (Efficient Model Collaboration in Agentic Tasks) | 2610.35959 | Confirmed (0/113, 6/113, 113/113 match Table 2). |
+| 5 | Agentic Backdoors via Pretraining Poisoning | 2610.37741 | Confirmed with notes: small models (0.6B to 4B), fixed-string payload; production-scale severity is the authors' expectation. Defender's view only. |
+| 6 | A Heart Means Recursion (Exploring Visual Meaning and Communication in VLMs) | 2610.36449 | Confirmed. Synthetic tasks; the human study has 7 participants. |
+| 7 | DecisionRAG (Retriever-Free Retrieval: Navigating Documents with Decision Models) | 2610.35868 | Confirmed with notes: GPT-5 reranking is level (47.5 vs 47.4 R@1) or ahead (ConditionalQA Hit@1 73.4 vs 69.7) in the paper's own Table 2. The honest claim is "comparable". |
+| 8 | System One models Are Not Better Rerankers | 2610.32318 | Confirmed (arXiv writes a lowercase "models"). Released Qwen-based models only. |
+| 9 | Training Foundation Models with a Single Algorithm (Unified Training) | 2610.40564 | Confirmed with notes: 124M and 0.76B models, no universally best mixture. |
+| 10 | EmbeddingGemma 2: Unified and Efficient Multimodal Representations | 2610.37364 | Confirmed with notes: the "new Pareto frontier" is the vendor's own chart; larger models score higher on MTEB multilingual in the same table. |
+
+Also found: the pack's author affiliations are not in arXiv metadata, so they are not used; the roundup's short names (DecisionRAG, Unified Training, ...) differ from the arXiv titles, which each lesson shows.
+
+Build: `python3 scripts/build_v16.py` (applies on top of the committed v15 data and is idempotent). QA: `scripts/qa/qa16.py` (desktop and mobile) takes screenshots 33 to 36. Audit: 12 new rows (397 rows, all covered).
+
+![Research Frontier](docs/screenshots/33-desktop-research-frontier.png)
 
 ## What's new in v15: AI Engineer Interview Prep (`#/interview`)
 
@@ -277,6 +309,7 @@ Progress, XP, rank and streaks are saved in your browser (`localStorage`). Use *
 | `scripts/v9/test_snippets.py` | Syntax-checks and runs the lesson code snippets |
 | `scripts/qa/qa9.py` | Headless-Chrome QA of all lessons (desktop + mobile) |
 | `scripts/build_v13.py`, `scripts/v13/` | v13 build: System Design track (28 lessons, snippets in `scripts/v13/code/`), extras, cross-links; `scripts/qa/qa13.py` checks it and takes screenshots 28–29 |
+| `scripts/build_v16.py`, `scripts/v16/` | v16 build: Research Frontier (10 paper lessons in `rf16a/b5/b/c.py`, exercises in `scripts/v16/code/`, extras in `extras16.py`); `scripts/v16/verify_papers.py` re-checks every lesson figure against arXiv and writes `docs/research_verification.json`; `scripts/qa/qa16.py` checks it and takes screenshots 33–36 |
 | `scripts/build_v14.py`, `scripts/v14/` | v14 build: Library (28 items) and 18 lesson resources from `scripts/v14/extras14.py`; `scripts/qa/qa14.py` checks it and takes screenshot 30 |
 | `scripts/build_v8.py` | v8 build: runs the v7→v3 chain, merges `scripts/v8/lessons/*` and resource notes, validates the lesson bar, re-embeds `index.html` |
 | `docs/pedagogy.md` | Lesson design and rationale |
@@ -289,7 +322,7 @@ Progress, XP, rank and streaks are saved in your browser (`localStorage`). Use *
 
 ## Link check
 
-All 541 unique URLs (lesson resources, the free-course catalogue and the v14 Library) were re-checked on 2026-10-20 for v14 and again for v15 (v15 adds no new resource URLs), and 538 passed the automated curl check. None of the 3 exceptions is a dead link:
+All 593 unique URLs (lesson resources, the free-course catalogue, the v14 Library and, new in v16, each research lesson's paper abstract, HTML and PDF links) were re-checked on 2026-11-02 for v16, and 589 passed the automated curl check. v16 adds 52 URLs (all arXiv or well-known sites; every arXiv link returned 200). Three of the four exceptions are the known bot-blocked ones. The fourth, nlp.stanford.edu/IR-book (an older link, not a v16 one), timed out from this box and returned a 500 through a second fetcher, so it looks like a temporary server outage (it passed in v15); it should be re-checked. None is a link added by v16.
 
 - openai.com/index/morgan-stanley returns 403 to curl and was verified earlier with a browser-style fetch.
 - alignmentforum.org returns 403 to curl and 200 in a headless browser.

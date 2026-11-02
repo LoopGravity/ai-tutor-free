@@ -1038,7 +1038,10 @@
               "url": "https://pubmed.ncbi.nlm.nih.gov/34152373/",
               "summary": "University of Michigan researchers externally validated the Epic Sepsis Model on 38,455 hospitalisations, of which 7% involved sepsis. They measured a hospitalisation-level ROC-AUC of 0.63 and reported poor calibration. At an alert threshold of 6 the model fired for 18% of all hospitalised patients yet missed 67% of sepsis cases, so the authors warned about alert fatigue.",
               "lesson": "Validate on your own population before trusting a vendor's metrics, and evaluate at the operating threshold you will actually use: recall, precision, alert volume and calibration, not just one headline number."
-            }
+            },
+            "related": [
+              "rf-sysone"
+            ]
           }
         }
       ]

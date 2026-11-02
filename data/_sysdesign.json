@@ -2332,7 +2332,9 @@
             "related": [
               "e-vector",
               "e-rag",
-              "sd-websearch"
+              "sd-websearch",
+              "rf-decisionrag",
+              "rf-sysone"
             ]
           }
         },
@@ -5072,7 +5074,9 @@
             "related": [
               "e-rag",
               "e-vector",
-              "d-cdc"
+              "d-cdc",
+              "rf-decisionrag",
+              "rf-embgemma"
             ]
           }
         },
