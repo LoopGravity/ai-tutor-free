@@ -5,6 +5,11 @@ https://a16z.com/services-led-growth/,200,https://a16z.com/services-led-growth/,
 https://a2a-protocol.org/latest/,200,https://a2a-protocol.org/latest/,Google A2A protocol
 https://a2aproject.github.io/A2A/,200,https://a2a-protocol.org/,A2A protocol
 https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/,200,https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/,GitLab: Postmortem of database outage of January 31 (2017)
+https://academy.claude.com/courses,200,https://academy.claude.com/courses,Claude Academy course catalog
+https://academy.claude.com/courses/building-with-the-claude-api,200,https://academy.claude.com/courses/building-with-the-claude-api,Building with the Claude API (Claude Academy)
+https://academy.claude.com/courses/claude-code-101,200,https://academy.claude.com/courses/claude-code-101,Claude Code 101 (Claude Academy)
+https://academy.claude.com/courses/introduction-to-model-context-protocol,200,https://academy.claude.com/courses/introduction-to-model-context-protocol,Introduction to Model Context Protocol (Claude Academy)
+https://academy.claude.com/courses/model-context-protocol-advanced-topics,200,https://academy.claude.com/courses/model-context-protocol-advanced-topics,Model Context Protocol: Advanced topics (Claude Academy)
 https://adr.github.io/,200,https://adr.github.io/,ADR GitHub organization
 https://aigateway.envoyproxy.io/,200,https://theagentrouter.ai/,Envoy AI Gateway
 https://api.sap.com/,200,https://api.sap.com/,SAP Business Accelerator Hub
@@ -208,7 +213,7 @@ https://docs.claude.com/en/docs/build-with-claude/extended-thinking,200,https://
 https://docs.datahub.com/docs/,200,https://docs.datahub.com/docs/,DataHub documentation
 https://docs.delta.io/latest/index.html,200,https://docs.delta.io/index.html,Delta Lake documentation
 https://docs.docker.com/,200,https://docs.docker.com/,Docker docs
-https://docs.docker.com/get-started/,200,https://docs.docker.com/get-started/,Docker: Get started
+https://docs.docker.com/get-started/,200,https://docs.docker.com/learn/,Docker: Get started
 https://docs.evidentlyai.com/,200,https://docs.evidentlyai.com/introduction,Evidently documentation
 https://docs.getdbt.com/docs/introduction,200,https://docs.getdbt.com/docs/introduction,dbt documentation
 https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl,200,https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl,dbt Semantic Layer
@@ -252,7 +257,7 @@ https://docs.stripe.com/api/idempotent_requests,200,https://docs.stripe.com/api/
 https://docs.stripe.com/webhooks,200,https://docs.stripe.com/webhooks,Stripe: Receive Stripe events in your webhook endpoint
 https://docs.temporal.io/,200,https://docs.temporal.io/,Temporal documentation
 https://docs.temporal.io/workflows,200,https://docs.temporal.io/workflows,Temporal documentation: workflows
-https://docs.unitycatalog.io/,200,https://docs.unitycatalog.io/,Unity Catalog (open source)
+https://docs.unitycatalog.io/,200,https://unitycatalog.io/docs/,Unity Catalog (open source)
 https://docs.unstructured.io/open-source/introduction/overview,200,https://docs.unstructured.io/open-source/introduction/overview,Unstructured open-source docs
 https://docs.vllm.ai/en/latest/,200,https://docs.vllm.ai/en/latest/,vLLM documentation
 https://docs.vllm.ai/en/latest/contributing/benchmarks.html,200,https://docs.vllm.ai/en/latest/contributing/,vLLM benchmarking docs
@@ -264,7 +269,7 @@ https://dropbox.tech/application/our-journey-to-type-checking-4-million-lines-of
 https://dspy.ai/,200,https://dspy.ai/current/,DSPy
 https://e2b.dev/docs,200,https://docs.e2b.dev/,E2B
 https://engineering.atspotify.com/2016/02/spotifys-event-delivery-the-road-to-the-cloud-part-i,200,https://engineering.atspotify.com/2016/02/spotifys-event-delivery-the-road-to-the-cloud-part-i,Spotify's event delivery: the road to the cloud (part I)
-https://eugeneyan.com/writing/llm-evaluators/,200,https://eugeneyan.com/writing/llm-evaluators/,Eugene Yan: Evaluating LLM-evaluators
+https://eugeneyan.com/writing/llm-evaluators/,200,https://eugeneyan.com/writing/llm-evaluators,Eugene Yan: Evaluating LLM-evaluators
 https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744,202,https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744,"Digital Omnibus on AI, Regulation (EU) 2026/1744 (EUR-Lex)"
 https://experimentguide.com/,200,https://experimentguide.com/,"Trustworthy Online Controlled Experiments (Kohavi, Tang, Xu)"
 https://fairlearn.org/,200,https://fairlearn.org/,Fairlearn
@@ -282,17 +287,22 @@ https://github.com/Azure/PyRIT,200,https://github.com/Azure/PyRIT,Microsoft PyRI
 https://github.com/Dao-AILab/flash-attention,200,https://github.com/Dao-AILab/flash-attention,FlashAttention GitHub
 https://github.com/EleutherAI/lm-evaluation-harness,200,https://github.com/EleutherAI/lm-evaluation-harness,lm-evaluation-harness
 https://github.com/GokuMohandas/Made-With-ML,200,https://github.com/GokuMohandas/Made-With-ML,GokuMohandas/Made-With-ML
+https://github.com/GoogleCloudPlatform/generative-ai,200,https://github.com/GoogleCloudPlatform/generative-ai,Google Cloud generative-ai samples (study only)
 https://github.com/HandsOnLLM/Hands-On-Large-Language-Models,200,https://github.com/HandsOnLLM/Hands-On-Large-Language-Models,HandsOnLLM/Hands-On-Large-Language-Models
 https://github.com/NVIDIA/TensorRT-LLM,200,https://github.com/NVIDIA/TensorRT-LLM,TensorRT-LLM GitHub
 https://github.com/NVIDIA/nccl-tests,200,https://github.com/NVIDIA/nccl-tests,nccl-tests (GitHub)
 https://github.com/NirDiamant/GenAI_Agents,200,https://github.com/NirDiamant/GenAI_Agents,NirDiamant/GenAI_Agents
 https://github.com/PaddlePaddle/PaddleOCR,200,https://github.com/PaddlePaddle/PaddleOCR,PaddleOCR
+https://github.com/Shubhamsaboo/awesome-llm-apps,200,https://github.com/Shubhamsaboo/awesome-llm-apps,Awesome LLM Apps (project templates)
 https://github.com/Sumanth077/Hands-On-AI-Engineering,200,https://github.com/Sumanth077/Hands-On-AI-Engineering,Sumanth077/Hands-On-AI-Engineering
 https://github.com/ai-dynamo/dynamo,200,https://github.com/ai-dynamo/dynamo,NVIDIA Dynamo (GitHub)
 https://github.com/aishwaryanr/awesome-generative-ai-guide,200,https://github.com/aishwaryanr/awesome-generative-ai-guide,aishwaryanr/awesome-generative-ai-guide
+https://github.com/anthropics/claude-cookbooks,200,https://github.com/anthropics/claude-cookbooks,Claude Cookbooks (Anthropic)
+https://github.com/anthropics/prompt-eng-interactive-tutorial,200,https://github.com/anthropics/prompt-eng-interactive-tutorial,Anthropic prompt engineering interactive tutorial
 https://github.com/arcee-ai/mergekit,200,https://github.com/arcee-ai/mergekit,mergekit
 https://github.com/chiphuyen/dmls-book,200,https://github.com/chiphuyen/dmls-book,chiphuyen/dmls-book
 https://github.com/chiphuyen/machine-learning-systems-design,200,https://github.com/chiphuyen/machine-learning-systems-design,Chip Huyen ML Systems Design
+https://github.com/crewAIInc/crewAI,200,https://github.com/crewAIInc/crewAI,CrewAI (framework repository)
 https://github.com/dair-ai/Prompt-Engineering-Guide,200,https://github.com/dair-ai/Prompt-Engineering-Guide,dair-ai/Prompt-Engineering-Guide
 https://github.com/docling-project/docling,200,https://github.com/docling-project/docling,Docling (IBM) document conversion
 https://github.com/donnemartin/system-design-primer,200,https://github.com/donnemartin/system-design-primer,The System Design Primer (Donne Martin)
@@ -306,13 +316,17 @@ https://github.com/karpathy/micrograd,200,https://github.com/karpathy/micrograd,
 https://github.com/karpathy/minbpe,200,https://github.com/karpathy/minbpe,minbpe
 https://github.com/karpathy/nanoGPT,200,https://github.com/karpathy/nanoGPT,nanoGPT
 https://github.com/karpathy/ng-video-lecture,200,https://github.com/karpathy/ng-video-lecture,Karpathy: ng-video-lecture (code from 'Let's build GPT')
+https://github.com/karpathy/nn-zero-to-hero,200,https://github.com/karpathy/nn-zero-to-hero,Neural Networks: Zero to Hero (Karpathy)
 https://github.com/lmax-exchange/disruptor,200,https://github.com/lmax-exchange/disruptor,LMAX Disruptor on GitHub
 https://github.com/meta-pytorch/openenv,200,https://github.com/openenv/OpenEnv,OpenEnv
 https://github.com/microsoft/ML-For-Beginners,200,https://github.com/microsoft/ML-For-Beginners,microsoft/ML-For-Beginners
 https://github.com/microsoft/ai-agents-for-beginners,200,https://github.com/microsoft/ai-agents-for-beginners,microsoft/ai-agents-for-beginners
 https://github.com/microsoft/api-guidelines,200,https://github.com/microsoft/api-guidelines,Microsoft REST API Guidelines
+https://github.com/microsoft/autogen,200,https://github.com/microsoft/autogen,microsoft/autogen
+https://github.com/microsoft/generative-ai-for-beginners,200,https://github.com/microsoft/generative-ai-for-beginners,"Generative AI for Beginners (Microsoft, 21 lessons)"
 https://github.com/mlabonne/llm-course,200,https://github.com/mlabonne/llm-course,mlabonne/llm-course
 https://github.com/openai/evals,200,https://github.com/openai/evals,OpenAI Evals
+https://github.com/openai/openai-cookbook,200,https://github.com/openai/openai-cookbook,OpenAI Cookbook
 https://github.com/pgvector/pgvector,200,https://github.com/pgvector/pgvector,pgvector
 https://github.com/pipecat-ai/pipecat,200,https://github.com/pipecat-ai/pipecat,Pipecat (open-source voice agent framework)
 https://github.com/sgl-project/sglang,200,https://github.com/sgl-project/sglang,SGLang GitHub
@@ -369,7 +383,8 @@ https://langchain-ai.github.io/langgraph/concepts/memory/,200,https://langchain-
 https://langchain-ai.github.io/langgraph/concepts/persistence/,200,https://langchain-ai.github.io/langgraph/concepts/persistence/,LangGraph persistence
 https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/,200,https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/,LangGraph agentic RAG tutorial
 https://langfuse.com/docs,200,https://langfuse.com/docs,Langfuse docs
-https://learn.microsoft.com/en-us/azure/ai-foundry/,200,https://learn.microsoft.com/en-us/azure/ai-foundry/,Azure AI Foundry
+https://learn.microsoft.com/en-us/agent-framework/overview/,200,https://learn.microsoft.com/en-us/agent-framework/overview/,Microsoft Agent Framework overview
+https://learn.microsoft.com/en-us/azure/ai-foundry/,200,https://learn.microsoft.com/en-us/azure/foundry/,Azure AI Foundry
 https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview,200,https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview,Azure AI Content Safety
 https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview,200,https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview,Azure AI Document Intelligence
 https://learn.microsoft.com/en-us/azure/architecture/ai-ml/,200,https://learn.microsoft.com/en-us/azure/architecture/ai-ml/,Azure AI architecture
@@ -414,7 +429,7 @@ https://nvidia.github.io/TensorRT-LLM/,200,https://nvidia.github.io/TensorRT-LLM
 https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf,200,https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf,NIST AI 600-1 Generative AI Profile
 https://oauth.net/2/,200,https://oauth.net/2/,OAuth 2.0 (oauth.net)
 https://open-policy-agent.github.io/gatekeeper/website/docs/,200,https://open-policy-agent.github.io/gatekeeper/website/docs/,OPA Gatekeeper
-https://openai.com/index/morgan-stanley/,403,https://openai.com/index/morgan-stanley/,OpenAI: Morgan Stanley customer story
+https://openai.com/index/morgan-stanley/,200,https://openai.com/index/morgan-stanley/,OpenAI: Morgan Stanley customer story
 https://openai.github.io/openai-agents-python/,200,https://openai.github.io/openai-agents-python/,OpenAI Agents SDK
 https://openfeature.dev/docs/reference/intro/,200,https://openfeature.dev/docs/reference/intro/,OpenFeature (feature flags standard)
 https://openfga.dev/docs/fga,200,https://openfga.dev/docs/fga,OpenFGA (relationship-based access control)
@@ -431,14 +446,14 @@ https://platform.openai.com/docs/guides/batch,200,https://developers.openai.com/
 https://platform.openai.com/docs/guides/evals,200,https://developers.openai.com/api/docs/guides/evals,OpenAI Evals guide
 https://platform.openai.com/docs/guides/realtime,200,https://developers.openai.com/api/docs/guides/realtime,OpenAI Realtime API guide
 https://platform.openai.com/docs/guides/reasoning,200,https://developers.openai.com/api/docs/guides/reasoning,OpenAI reasoning models guide
-https://platform.openai.com/docs/guides/reinforcement-fine-tuning,200,https://developers.openai.com/api/docs/guides/reinforcement-fine-tuning,OpenAI reinforcement fine-tuning
+https://platform.openai.com/docs/guides/reinforcement-fine-tuning,200,https://developers.openai.com/api/reference/resources/fine_tuning,OpenAI reinforcement fine-tuning
 https://platform.openai.com/docs/guides/streaming-responses,200,https://developers.openai.com/api/docs/guides/streaming-responses,OpenAI streaming responses guide
 https://platform.openai.com/docs/guides/structured-outputs,200,https://developers.openai.com/api/docs/guides/structured-outputs,OpenAI structured outputs
 https://playwright.dev/python/docs/locators,200,https://playwright.dev/python/docs/locators,Playwright: Locators
 https://postgis.net/documentation/,200,https://postgis.net/documentation/,PostGIS documentation
 https://proceedings.neurips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html,200,https://proceedings.neurips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html,DiskANN (NeurIPS 2019)
 https://prometheus.io/docs/introduction/overview/,200,https://prometheus.io/docs/introduction/overview/,Prometheus
-https://pubmed.ncbi.nlm.nih.gov/34152373/,200,https://pubmed.ncbi.nlm.nih.gov/34152373/,"External Validation of the Epic Sepsis Model (Wong et al., JAMA Internal Medicine 2021)"
+https://pubmed.ncbi.nlm.nih.gov/34152373/,203,https://pubmed.ncbi.nlm.nih.gov/34152373/,"External Validation of the Epic Sepsis Model (Wong et al., JAMA Internal Medicine 2021)"
 https://pydantic.dev/docs/validation/latest/get-started/,200,https://pydantic.dev/docs/validation/latest/get-started/,Pydantic documentation
 https://pytorch.org/docs/stable/distributed.elastic.html,200,https://docs.pytorch.org/docs/stable/distributed.elastic.html,PyTorch distributed elastic
 https://raft.github.io/,200,https://raft.github.io/,The Raft Consensus Algorithm (site with visualisation)
@@ -449,7 +464,7 @@ https://redis.io/docs/latest/develop/data-types/geospatial/,200,https://redis.io
 https://reproducible.cs.princeton.edu/,200,https://reproducible.cs.princeton.edu/,Leakage and the Reproducibility Crisis in ML-based Science (Kapoor and Narayanan)
 https://research.google/pubs/the-anatomy-of-a-large-scale-hypertextual-web-search-engine/,200,https://research.google/pubs/the-anatomy-of-a-large-scale-hypertextual-web-search-engine/,Google Research: publication page for the Anatomy paper
 https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/,200,https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/,Google Zanzibar paper
-https://response.pagerduty.com/,200,https://response.pagerduty.com/,PagerDuty incident response docs
+https://response.pagerduty.com/,200,https://docs.pagerduty.com/ops-guides/incident-response-guide,PagerDuty incident response docs
 https://s2geometry.io/devguide/s2cell_hierarchy,200,https://s2geometry.io/devguide/s2cell_hierarchy,S2 Geometry: cell hierarchy
 https://safety.google/cybersecurity-advancements/saif/,200,https://safety.google/safety/saif/,Google SAIF
 https://scikit-learn.org/stable/common_pitfalls.html,200,https://scikit-learn.org/stable/common_pitfalls.html,scikit-learn: Common pitfalls and recommended practices
@@ -504,12 +519,14 @@ https://www.cisecurity.org/cis-benchmarks,200,https://www.cisecurity.org/cis-ben
 https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/,200,https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/,Exactly-once semantics are possible: here's how Kafka does it (Confluent)
 https://www.conftest.dev/,200,https://www.conftest.dev/,Conftest
 https://www.coursera.org/learn/ai-for-everyone,200,https://www.coursera.org/learn/ai-for-everyone,"AI For Everyone (DeepLearning.AI, free to audit)"
+https://www.coursera.org/learn/claude-code,200,https://www.coursera.org/learn/claude-code,Claude Code: Software Engineering with Generative AI Agents (Coursera)
 https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf,200,https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf,"Sagas (Garcia-Molina and Salem, SIGMOD 1987)"
 https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf,200,https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf,Consistency Tradeoffs in Modern Distributed Database System Design (Abadi) — PACELC
 https://www.cs.usfca.edu/~galles/visualization/Algorithms.html,200,https://www.cs.usfca.edu/~galles/visualization/Algorithms.html,USF Data Structure Visualizations
 https://www.databricks.com/glossary/data-lakehouse,200,https://www.databricks.com/blog/what-is-data-lakehouse,Databricks: What is a lakehouse
 https://www.databricks.com/product/machine-learning,200,https://www.databricks.com/product/artificial-intelligence,Databricks ML
 https://www.deeplearning.ai/courses/agentic-ai/,200,https://www.deeplearning.ai/courses/agentic-ai,DeepLearning.AI: Agentic AI (Andrew Ng)
+https://www.deeplearning.ai/courses?types=short_course,200,https://www.deeplearning.ai/courses?types=short_course,DeepLearning.AI Short Courses catalog
 https://www.deeplearningbook.org/,200,https://www.deeplearningbook.org/,Deep Learning Book
 https://www.eecs.harvard.edu/~michaelm/postscripts/mythesis.pdf,200,https://www.eecs.harvard.edu/~michaelm/postscripts/mythesis.pdf,"The Power of Two Choices in Randomized Load Balancing (Mitzenmacher, PhD thesis)"
 https://www.elastic.co/blog/practical-bm25-part-2-the-bm25-algorithm-and-its-variables,200,https://www.elastic.co/blog/practical-bm25-part-2-the-bm25-algorithm-and-its-variables,"Practical BM25, part 2: the BM25 algorithm and its variables (Elastic)"

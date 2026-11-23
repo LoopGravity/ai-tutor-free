@@ -69,6 +69,24 @@
               "kind": "docs",
               "level": "intro",
               "why": "Index of Hugging Face library docs (Transformers, Datasets, PEFT, TRL, Inference) for running and adapting open models instead of only calling hosted APIs."
+            },
+            {
+              "title": "OpenAI Cookbook",
+              "url": "https://github.com/openai/openai-cookbook",
+              "level": "intermediate",
+              "why": "OpenAI's maintained MIT-licensed recipe collection, also rendered at cookbook.openai.com. Use it as a working-API pattern book; you need an OpenAI API key to run the notebooks."
+            },
+            {
+              "title": "Building with the Claude API (Claude Academy)",
+              "url": "https://academy.claude.com/courses/building-with-the-claude-api",
+              "level": "intermediate",
+              "why": "Free official Anthropic course (67 lessons) on the Claude API, prompting, evals, tool use, MCP, RAG, Claude Code and agentic workflows. Prefer this URL over the paid Coursera edition."
+            },
+            {
+              "title": "Google Cloud generative-ai samples (study only)",
+              "url": "https://github.com/GoogleCloudPlatform/generative-ai",
+              "level": "intermediate",
+              "why": "Study only: Gemini/Vertex-specific. Apache-2.0 sample notebooks for Generative AI on Google Cloud. Demonstrative, not an officially supported Google product."
             }
           ],
           "project": "FastAPI service with streaming chat, retries, timeouts, token accounting, JSON schema mode.",
@@ -237,6 +255,18 @@
               "kind": "course",
               "level": "intro",
               "why": "Free open-source prompting guide that runs from basic instructions to few-shot, chain-of-thought, self-consistency and prompt-injection defences."
+            },
+            {
+              "title": "Anthropic prompt engineering interactive tutorial",
+              "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+              "level": "intro",
+              "why": "Official nine-chapter interactive tutorial (notebooks and a Google Sheets version) that builds prompting skill from basic structure through tool use and RAG, using Claude."
+            },
+            {
+              "title": "Claude Cookbooks (Anthropic)",
+              "url": "https://github.com/anthropics/claude-cookbooks",
+              "level": "intermediate",
+              "why": "Actively maintained MIT-licensed notebooks for Claude: classification, RAG, tool use, multimodal, sub-agents, evals, prompt caching and cost/latency work. Renamed from anthropic-cookbook."
             }
           ],
           "project": "Take a flaky prompt; add schema, examples, failure modes; measure on 30 cases before/after.",
@@ -414,6 +444,12 @@
               "kind": "guide",
               "level": "intermediate",
               "why": "Anthropic prompt caching docs: put cache_control breakpoints on stable prefixes to cut cost and latency. Explains TTLs, minimum lengths and pricing for cache writes vs reads."
+            },
+            {
+              "title": "Neural Networks: Zero to Hero (Karpathy)",
+              "url": "https://github.com/karpathy/nn-zero-to-hero",
+              "level": "intermediate",
+              "why": "The series ends with a lecture and notebook on building a GPT tokenizer, which is the right companion to this lesson's BPE and embedding material."
             }
           ],
           "project": "Tokenize 20 real docs; report fertility; chunk three ways and compare retrieval hit rate.",
@@ -1868,6 +1904,24 @@
               "kind": "repo",
               "level": "intro",
               "why": "Microsoft's free 18-lesson agent course with code samples; a structured, hands-on path through the agent concepts this lesson introduces."
+            },
+            {
+              "title": "Generative AI for Beginners (Microsoft, 21 lessons)",
+              "url": "https://github.com/microsoft/generative-ai-for-beginners",
+              "level": "intro",
+              "why": "Free MIT-licensed 21-lesson Microsoft course whose official README confirms the '21 lessons' count, including a dedicated AI Agents lesson with Python and TypeScript samples."
+            },
+            {
+              "title": "Awesome LLM Apps (project templates)",
+              "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+              "level": "intermediate",
+              "why": "A large Apache-2.0 collection of hand-built agent and RAG app templates (the README says 100+, not 'hundreds'). Useful for project ideas; quality varies and it is not a course."
+            },
+            {
+              "title": "DeepLearning.AI Short Courses catalog",
+              "url": "https://www.deeplearning.ai/courses?types=short_course",
+              "level": "intro",
+              "why": "DeepLearning.AI Short Courses are free to take (no official certificate; an Accomplishment is for Pro subscribers). Use the official catalog; the older /short-courses URL now redirects here."
             }
           ],
           "project": "Replace a brittle chain with one agent plus tools and stop conditions; compare evals and cost.",

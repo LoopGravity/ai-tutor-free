@@ -1,4 +1,4 @@
-# Sapient Edge — AI Learning Atlas (v16)
+# Sapient Edge — AI Learning Atlas (v17)
 
 **A free, offline "Khan Academy for AI engineering", centered on agentic AI.** 194 full lessons, each with an intuition, a step-by-step walkthrough, a diagram, a worked example, runnable code (or a note that it is conceptual), common mistakes, a real sourced case study where one exists (otherwise a labelled illustrative scenario), key takeaways, a quiz with explanations, and annotated resources. There are 11 interactive explainers. Mastery levels go Familiar → Proficient → Mastered.
 
@@ -8,7 +8,7 @@
 
 **Tracks:** AI Architect · AI Engineer · AI Inference Engineer · AI Infrastructure · Agentic AI · **AI-Ready Data Engineering** (new) · **AgentOps, Evals, Security & Governance** · **Backend & Software Foundations** (v10) · **ML & Deep Learning Foundations** (v12) · **System Design & Distributed Systems** (v13) · **Research Frontier** (v16: ten recent arXiv papers, labelled active research and verified against the papers).
 
-Everything is centered on agentic AI and on the data engineering agents depend on. It's an atlas, not a link dump. Every subject and every topic has an original explainer. There are 65 concept cards with diagrams and worked examples (the math is checked), plus quizzes, hands-on labs, capstones, learning paths (including a **Universal Agentic Path** that covers all 13 roles in order) a glossary and a catalogue of 30 verified free courses. Current as of October 2026.
+Everything is centered on agentic AI and on the data engineering agents depend on. It's an atlas, not a link dump. Every subject and every topic has an original explainer. There are 65 concept cards with diagrams and worked examples (the math is checked), plus quizzes, hands-on labs, capstones, learning paths (including a **Universal Agentic Path** that covers all 13 roles in order) a glossary and a catalogue of 39 verified free courses and a Library of 44 practitioner items. Current as of November 2026.
 
 ![Home course map](docs/screenshots/16-desktop-home.png)
 
@@ -16,32 +16,52 @@ Everything is centered on agentic AI and on the data engineering agents depend o
 
 ## At a glance
 
-| | v3 | v7 | v8 | v9 | v10 | v12 | v13 | v14 | v15 | v16 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** |
-| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** |
-| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 | 11 | 11 | 11 | 11 | 11 |
-| Subtopic explanations | – | 0 | **782** | 782 | **918** | **1,054** | **1,306** | 1,306 | **1,308** | **1,368** |
-| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) | **426** unique (685 entries) | **510** unique (801 entries) | **527** unique (819 entries) | 527 unique (819 entries) | **559** unique (859 entries) |
-| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** | **217,073** | **269,189** | **272,138** | **281,004** | **311,222** |
-| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) | **62** (47 sources) | **86** (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) |
-| Lessons with code (v13: Python 146, YAML 13, bash 6, SQL 2, Rego 1; v12: Python 119, YAML 13, bash 6, SQL 2, Rego 1; v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** | **141** | **168** | 168 | 168 | **178** |
-| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** | 15 | **16** | 16 | 16 | 16 |
-| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
-| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | 10 | **11** |
-| Subjects | 91 | **129** | 129 | 129 | **146** | **156** | **184** | 184 | 184 | **194** |
-| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** | **396** | **480** | 480 | 480 | **500** |
-| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** | **1,916** | **2,168** | 2,168 | **2,170** | **2,230** |
-| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** | **503** | **615** | 615 | 615 | **655** |
-| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** | **426** (430 incl. free courses) | **510** (514 incl. free courses) | **527** (541 incl. free courses and Library) | 527 (541 incl. free courses and Library) | **559** (593 incl. free courses, Library and paper links) |
-| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** | **62** | **64** | 64 | 64 | **65** |
-| Capstone projects | 6 | **8** | 8 | 8 | **9** | **10** | **11** | 11 | 11 | 11 |
-| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 |
-| Learning paths | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | **11** | **12** |
-| Glossary terms | 104 | **143** | 143 | 143 | **159** | **199** | **232** | 232 | 232 | 232 |
-| Library items (Videos / Repos / Guides / Books, free or paid tag) | – | – | – | – | – | – | – | **28** | 28 | 28 |
-| Interview-prep modules / practice questions | – | – | – | – | – | – | – | – | **17 / 103** | 17 / 103 |
-| Research Frontier lessons (papers verified against arXiv; numbers cross-checked) | – | – | – | – | – | – | – | – | – | **10** (90 checked results) |
+| | v3 | v7 | v8 | v9 | v10 | v12 | v13 | v14 | v15 | v16 | v17 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 |
+| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 |
+| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 |
+| Subtopic explanations | – | 0 | **782** | 782 | **918** | **1,054** | **1,306** | 1,306 | **1,308** | **1,368** | **1,370** |
+| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) | **426** unique (685 entries) | **510** unique (801 entries) | **527** unique (819 entries) | 527 unique (819 entries) | **559** unique (859 entries) | **574** unique (877 entries) |
+| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** | **217,073** | **269,189** | **272,138** | **281,004** | **311,222** | **316,978** |
+| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) | **62** (47 sources) | **86** (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) |
+| Lessons with code (v13: Python 146, YAML 13, bash 6, SQL 2, Rego 1; v12: Python 119, YAML 13, bash 6, SQL 2, Rego 1; v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** | **141** | **168** | 168 | 168 | **178** | 178 |
+| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** | 15 | **16** | 16 | 16 | 16 | 16 |
+| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
+| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | 10 | **11** | 11 |
+| Subjects | 91 | **129** | 129 | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 |
+| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** | **396** | **480** | 480 | 480 | **500** | 500 |
+| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** | **1,916** | **2,168** | 2,168 | **2,170** | **2,230** | **2,231** |
+| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** | **503** | **615** | 615 | 615 | **655** | 655 |
+| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** | **426** (430 incl. free courses) | **510** (514 incl. free courses) | **527** (541 incl. free courses and Library) | 527 (541 incl. free courses and Library) | **559** (593 incl. free courses, Library and paper links) | **574** (610 incl. free courses, Library and paper links) |
+| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** | **62** | **64** | 64 | 64 | **65** | 65 |
+| Capstone projects | 6 | **8** | 8 | 8 | **9** | **10** | **11** | 11 | 11 | 11 | 11 |
+| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 |
+| Learning paths | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | **11** | **12** | 12 |
+| Glossary terms | 104 | **143** | 143 | 143 | **159** | **199** | **232** | 232 | 232 | 232 | 232 |
+| Library items (Videos / Repos / Guides / Books, free or paid tag) | – | – | – | – | – | – | – | **28** | 28 | 28 | **44** |
+| Interview-prep modules / practice questions | – | – | – | – | – | – | – | – | **17 / 103** | 17 / 103 | 17 / 103 |
+| Research Frontier lessons (papers verified against arXiv; numbers cross-checked) | – | – | – | – | – | – | – | – | – | **10** (90 checked results) | 10 (90 checked results) |
+
+## What's new in v17: Kirisando's 24-link list (Library and `#/free`)
+
+Source: Kirisando (@kirisando), a list of 24 "free" AI resources (X post, https://x.com/kirisando/status/2124655056309936233), posted 23 Nov 2026 00:03 UTC (22 Nov 2026, 7:03 PM America/New_York). Every link was checked. The post used Impact affiliate short links (`imp.i384100.net`) for items 15–24; the Atlas stores only the clean, direct URLs, with no tracking parameters.
+
+The post's "total cost: $0" claim does not hold for the Coursera items. The Real-World AI with Claude specialization FAQ says you cannot take it for free. Official Anthropic training for several of the same titles is free on [Claude Academy](https://academy.claude.com/courses), and that is the URL the Atlas lists.
+
+Quoted lines the post attributes to Dario Amodei (junior-lawyer / analyst / consultant work, and the advice "obviously, learning to use AI") were **not found verbatim** in a primary transcript or interview. Related, but not identical, wording appears in [Axios (28 May 2025)](https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic) and the [CBS 60 Minutes transcript (16 Nov 2025)](https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-warning-of-ai-potential-dangers-60-minutes-transcript/). The Atlas treats the post's quoted lines as an unverified paraphrase and does not invent a source. The post's 95%/5% closer is the post's framing, not a sourced Dario quote.
+
+- **Added to the Library** (16 items): Anthropic's prompt-engineering tutorial and `claude-cookbooks` (the post's `anthropic-cookbook` URL has been renamed), Microsoft Generative AI for Beginners (the official README confirms the post's "21 lessons" claim), the OpenAI Cookbook, Karpathy's `nn-zero-to-hero` series hub, CrewAI and AutoGen as **frameworks not courses** (AutoGen is archived), Awesome LLM Apps (the README says 100+, not "hundreds"), Google Cloud `generative-ai` samples labelled **Study only: Gemini/Vertex-specific**, Claude Academy, the free official Claude API / MCP Advanced / Claude Code 101 courses, the Microsoft Agent Framework Learn overview, the DeepLearning.AI Short Courses catalog, and Dr. Jules White's Claude Code Coursera course listed honestly as **paid**.
+- **Added to `#/free`** (9 entries): the Claude Academy catalog and the free official API, intro MCP, MCP Advanced and Claude Code 101 courses, Generative AI for Beginners, the Short Courses catalog, Zero to Hero, and the prompt-engineering tutorial.
+- **Refreshed in place:** `microsoft/ai-agents-for-beginners` (still 18 lessons; samples now use Microsoft Agent Framework), the Hugging Face Agents Course (the post's "free and with certification" claim is confirmed: certification is free; Unit 1 + 80% quiz for fundamentals, plus a Unit 4 GAIA-subset 30% project for completion; these are course certificates, not a degree), and `dair-ai/Prompt-Engineering-Guide` (repo last pushed 11 Mar 2026).
+- **Skipped, with reasons:** the archived `anthropics/courses` repo (official courses moved to Claude Academy; the old Skilljar site closes in early December 2026); the paywalled AWIT / Coursera "Real-World AI with Claude" specialization and its three courses; Teaching AI Fluency for the engineering Library (educator audience; a free official course exists at academy.claude.com); Claude AI for Marketing (third-party, paid, marketing-focused); Claude From Zero (third-party paid Coursera course in a Rust specialization).
+- **Small gaps filled:** `g-frameworks` no longer treats AutoGen as a current option; it now states that the repo is archived and points at Microsoft Agent Framework, and the previously empty CrewAI/AutoGen subtopic has an explanation. Official Claude Academy courses and the renamed cookbooks URL are now in the catalogue.
+- **Larger gaps left for a later batch:** there is still no dedicated Atlas lesson that is a full Claude Code practicum, and no hands-on Microsoft Agent Framework lesson (the Learn overview is attached as a resource). A fetch of `github.com/microsoft/agent-framework` from this build environment on 23 Nov 2026 returned 404, so the Atlas links the public Microsoft Learn overview rather than an unconfirmed GitHub URL.
+- **Verification record:** `docs/kirisando_verification.json` (all 24 links, the Dario-quote result, what was already in the Atlas, what was dropped, and the gaps).
+
+Build: `python3 scripts/build_v17.py` (applies on top of the committed v16 data and is idempotent). QA: `scripts/qa/qa17.py` (desktop and mobile) takes screenshots 37 to 40. Audit: 15 new rows (412 rows, all covered). Link check: all v17 URLs returned 200.
+
+![Library study-only and archived badges](docs/screenshots/37-desktop-library-study-only.png)
 
 ## What's new in v16: Research Frontier (`#/research`, track `research`)
 
@@ -310,6 +330,7 @@ Progress, XP, rank and streaks are saved in your browser (`localStorage`). Use *
 | `scripts/qa/qa9.py` | Headless-Chrome QA of all lessons (desktop + mobile) |
 | `scripts/build_v13.py`, `scripts/v13/` | v13 build: System Design track (28 lessons, snippets in `scripts/v13/code/`), extras, cross-links; `scripts/qa/qa13.py` checks it and takes screenshots 28–29 |
 | `scripts/build_v16.py`, `scripts/v16/` | v16 build: Research Frontier (10 paper lessons in `rf16a/b5/b/c.py`, exercises in `scripts/v16/code/`, extras in `extras16.py`); `scripts/v16/verify_papers.py` re-checks every lesson figure against arXiv and writes `docs/research_verification.json`; `scripts/qa/qa16.py` checks it and takes screenshots 33–36 |
+| `scripts/build_v17.py`, `scripts/v17/`, `docs/kirisando_verification.json` | v17 build: Kirisando 24-link review (Library + `#/free` + lesson resources + AutoGen wording fix) from `scripts/v17/extras17.py`; writes the per-link verification record; `scripts/qa/qa17.py` checks it and takes screenshots 37–40 |
 | `scripts/build_v14.py`, `scripts/v14/` | v14 build: Library (28 items) and 18 lesson resources from `scripts/v14/extras14.py`; `scripts/qa/qa14.py` checks it and takes screenshot 30 |
 | `scripts/build_v8.py` | v8 build: runs the v7→v3 chain, merges `scripts/v8/lessons/*` and resource notes, validates the lesson bar, re-embeds `index.html` |
 | `docs/pedagogy.md` | Lesson design and rationale |
@@ -322,7 +343,7 @@ Progress, XP, rank and streaks are saved in your browser (`localStorage`). Use *
 
 ## Link check
 
-All 593 unique URLs (lesson resources, the free-course catalogue, the v14 Library and, new in v16, each research lesson's paper abstract, HTML and PDF links) were re-checked on 2026-11-02 for v16, and 589 passed the automated curl check. v16 adds 52 URLs (all arXiv or well-known sites; every arXiv link returned 200). Three of the four exceptions are the known bot-blocked ones. The fourth, nlp.stanford.edu/IR-book (an older link, not a v16 one), timed out from this box and returned a 500 through a second fetcher, so it looks like a temporary server outage (it passed in v15); it should be re-checked. None is a link added by v16.
+All 610 unique URLs (lesson resources, the free-course catalogue, the Library and each research lesson's paper abstract, HTML and PDF links) were re-checked on 2026-11-23 for v17, and 607 passed the automated curl check. Every URL added in v17 returned 200. The three exceptions are the same known bot-blocked or flaky ones as before, none of them added in v17: openai.com/index/morgan-stanley was previously 403 and is no longer in the failing set this run; alignmentforum.org still returns 403 to curl; iso.org/standard/81230 (ISO/IEC 42001) still returns 403 to curl; and nlp.stanford.edu/IR-book returned 000 (timeout) from this box. None of those three is a v17 link. The v17 Atlas pages themselves contain no affiliate tracking URLs.
 
 - openai.com/index/morgan-stanley returns 403 to curl and was verified earlier with a browser-style fetch.
 - alignmentforum.org returns 403 to curl and 200 in a headless browser.

@@ -1,0 +1,350 @@
+{
+  "source": "Kirisando (@kirisando), list of 24 'free' AI resources (X post, https://x.com/kirisando/status/2124655056309936233), posted 23 Nov 2026 00:03 UTC (22 Nov 2026, 7:03 PM America/New_York). Links 15–24 were Impact affiliate short links (imp.i384100.net). Verified against GitHub, Coursera, Claude Academy, DeepLearning.AI and Microsoft Learn on 23 Nov 2026.",
+  "post": "https://x.com/kirisando/status/2124655056309936233",
+  "checkedOn": "2026-11-23",
+  "addenda": [
+    "The 23 Nov 2026 Kirisando post presented these 24 items as 'free' with 'total cost: $0'. Links 15–24 were Impact affiliate tracking redirects (imp.i384100.net → Coursera with click IDs). The Atlas uses only the clean, direct URLs, with no affiliate parameters.",
+    "That '$0' claim does not hold for the Coursera items. The Real-World AI with Claude specialization page states you cannot take it for free (certificate or full access is paid; financial aid may be available). The other Coursera courses use Coursera's usual paid Certificate experience, sometimes with a paid 'Full Course, No Certificate' option. Official Anthropic training for several of the same topics is free on Claude Academy (academy.claude.com), and that is the URL the Atlas lists.",
+    "Quoted lines the post attributes to Dario Amodei (junior-lawyer / analyst / consultant work, and the advice 'obviously, learning to use AI') were not found verbatim in a primary transcript or interview. Related, but not identical, wording appears in Axios (28 May 2025) and the CBS 60 Minutes transcript (16 Nov 2025). The Atlas treats the post's quoted lines as an unverified paraphrase and does not invent a source. The post's 95%/5% closer is the post's framing, not a sourced Dario quote."
+  ],
+  "dario": {
+    "status": "unverified paraphrase",
+    "post_claim": "The post presents quoted sentences as Dario Amodei's words: AI doing junior lawyer, analyst and consultant jobs, and the advice 'obviously, learning to use AI'. It also frames a 95%/5% closer around that advice.",
+    "found": [
+      {
+        "source": "Axios, 28 May 2025",
+        "url": "https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic",
+        "note": "Reports Amodei saying AI could wipe out half of entry-level white-collar jobs and spike unemployment to 10–20% in the next 1–5 years. Related theme, not the post's verbatim lines."
+      },
+      {
+        "source": "CBS 60 Minutes / Anderson Cooper transcript, 16 Nov 2025",
+        "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-warning-of-ai-potential-dangers-60-minutes-transcript/",
+        "note": "Cooper quotes the 50% / 10–20% line; Amodei says that for entry-level consultants, lawyers and financial professionals, a lot of what they do is already something AI models are quite good at. Close topic, still not the post's quoted wording."
+      }
+    ],
+    "not_found": "The exact advice 'obviously, learning to use AI' was not found in a primary transcript or interview checked for this batch. The 95%/5% closer is the post's framing, not a sourced Dario quote. No source is invented."
+  },
+  "links": [
+    {
+      "n": 1,
+      "name": "Prompt engineering interactive tutorial",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "publisher": "Anthropic",
+      "free": "Free (repo; no SPDX license filed). API key needed to run notebooks.",
+      "maintained": "Yes, but last push 28 Aug 2026 (1:31 AM America/New_York).",
+      "in_atlas_before": "No",
+      "action": "Added to Library Repos and #/free; attached to e-prompt."
+    },
+    {
+      "n": 2,
+      "name": "anthropics/courses (archived GitHub repo)",
+      "url": "https://github.com/anthropics/courses",
+      "publisher": "Anthropic",
+      "free": "Repo is free to read; archived 15 Sep 2026.",
+      "maintained": "No (archived, read-only).",
+      "in_atlas_before": "No",
+      "action": "Skipped as a living resource. Official catalog added instead: academy.claude.com/courses."
+    },
+    {
+      "n": 3,
+      "name": "Claude Cookbooks (renamed from anthropic-cookbook)",
+      "url": "https://github.com/anthropics/claude-cookbooks",
+      "publisher": "Anthropic",
+      "free": "Free (MIT).",
+      "maintained": "Yes (last push 20 Nov 2026, 5:16 PM America/New_York).",
+      "in_atlas_before": "No",
+      "action": "Added under the new name. Attached to e-prompt and e-api."
+    },
+    {
+      "n": 4,
+      "name": "Generative AI for Beginners (21 lessons)",
+      "url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "publisher": "Microsoft",
+      "free": "Free (MIT). Official README confirms 21 lessons.",
+      "maintained": "Yes (last push 18 Nov 2026, 10:43 PM America/New_York).",
+      "in_atlas_before": "No",
+      "action": "Added to Library Repos and #/free; attached to e-prompt and e-agents."
+    },
+    {
+      "n": 5,
+      "name": "AI Agents for Beginners (18 lessons)",
+      "url": "https://github.com/microsoft/ai-agents-for-beginners",
+      "publisher": "Microsoft",
+      "free": "Free (MIT). Official description confirms 18 lessons.",
+      "maintained": "Yes (last push 17 Nov 2026, 4:24 AM America/New_York).",
+      "in_atlas_before": "Yes (Library; e-agents, g-frameworks).",
+      "action": "Note refreshed (Agent Framework samples, date, stars). Not duplicated."
+    },
+    {
+      "n": 6,
+      "name": "Hugging Face AI Agents Course",
+      "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+      "publisher": "Hugging Face",
+      "free": "Free, including course certificates (fundamentals: Unit 1 + 80% quiz; completion: Unit 1 + a use-case + Unit 4 GAIA subset at 30%+). Not an accredited degree.",
+      "maintained": "Yes (repo last push 16 Nov 2026, 7:53 PM America/New_York).",
+      "in_atlas_before": "Yes (#/free and g-frameworks).",
+      "action": "Why-text updated with the free certification details. GitHub repo not added as a second Library item."
+    },
+    {
+      "n": 7,
+      "name": "Google Cloud generative-ai samples",
+      "url": "https://github.com/GoogleCloudPlatform/generative-ai",
+      "publisher": "Google Cloud",
+      "free": "Free (Apache-2.0).",
+      "maintained": "Yes (last push 20 Nov 2026, 1:57 PM America/New_York).",
+      "in_atlas_before": "No",
+      "action": "Added to Library with badge 'Study only: Gemini/Vertex-specific'; attached to e-api."
+    },
+    {
+      "n": 8,
+      "name": "OpenAI Cookbook",
+      "url": "https://github.com/openai/openai-cookbook",
+      "publisher": "OpenAI",
+      "free": "Free (MIT). Rendered at cookbook.openai.com. Needs an OpenAI API key to run.",
+      "maintained": "Yes (last push 22 Nov 2026, 8:37 PM America/New_York).",
+      "in_atlas_before": "No",
+      "action": "Added to Library Repos; attached to e-api."
+    },
+    {
+      "n": 9,
+      "name": "Prompt Engineering Guide",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "publisher": "DAIR.AI",
+      "free": "Free (MIT). Site: promptingguide.ai.",
+      "maintained": "Repo looks stale (last push 11 Mar 2026, 4:09 PM America/New_York).",
+      "in_atlas_before": "Yes (Library; site already on e-prompt).",
+      "action": "Note refreshed with the stale-repo date. Not duplicated."
+    },
+    {
+      "n": 10,
+      "name": "Neural Networks: Zero to Hero",
+      "url": "https://github.com/karpathy/nn-zero-to-hero",
+      "publisher": "Andrej Karpathy",
+      "free": "Free (MIT); videos are free on YouTube.",
+      "maintained": "Repo is a stable companion (last push 18 Aug 2024, 8:16 AM America/New_York).",
+      "in_atlas_before": "Partial (micrograd, nanoGPT, minbpe already on lessons).",
+      "action": "Series hub added to Library and #/free; attached to m-pytorch, m-transformer, e-tok."
+    },
+    {
+      "n": 11,
+      "name": "CrewAI",
+      "url": "https://github.com/crewAIInc/crewAI",
+      "publisher": "CrewAI",
+      "free": "Framework is MIT / free; commercial AMP / Control Plane and learn.crewai.com courses are separate.",
+      "maintained": "Yes (last push 23 Nov 2026, 1:12 AM America/New_York).",
+      "in_atlas_before": "Mentioned in g-frameworks, repo not listed.",
+      "action": "Added to Library as a framework (not a course); attached to g-frameworks and g-multi."
+    },
+    {
+      "n": 12,
+      "name": "Microsoft AutoGen",
+      "url": "https://github.com/microsoft/autogen",
+      "publisher": "Microsoft",
+      "free": "Historical source is readable; repo is archived.",
+      "maintained": "No. README: no longer maintained, no bug or security fixes, do not use for new production work.",
+      "in_atlas_before": "Mentioned in g-frameworks as a current option (stale).",
+      "action": "Added to Library as archived; g-frameworks wording updated; Microsoft Agent Framework Learn overview added and attached instead."
+    },
+    {
+      "n": 13,
+      "name": "Awesome LLM Apps",
+      "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+      "publisher": "Shubham Saboo",
+      "free": "Free (Apache-2.0). README says 100+ apps, not 'hundreds'.",
+      "maintained": "Yes (last push 18 Nov 2026, 12:25 AM America/New_York).",
+      "in_atlas_before": "No",
+      "action": "Added to Library as a project-template repo; attached to e-agents."
+    },
+    {
+      "n": 14,
+      "name": "DeepLearning.AI Short Courses catalog",
+      "url": "https://www.deeplearning.ai/courses?types=short_course",
+      "publisher": "DeepLearning.AI",
+      "free": "Short Courses are free to take. No official certificate; Accomplishment is for Pro subscribers. Not all are one-hour courses.",
+      "maintained": "Yes (living catalog). The older deeplearning.ai/short-courses URL redirects into the courses catalog.",
+      "in_atlas_before": "Partial (individual DL.AI courses already listed).",
+      "action": "Catalog added to #/free with an honest free-status note."
+    },
+    {
+      "n": 15,
+      "name": "AI Fundamentals with Claude",
+      "url": "https://www.coursera.org/learn/ai-for-everyone-ai-fundamentals-with-claude",
+      "publisher": "AWIT on Coursera (sponsored by Anthropic and 1Password)",
+      "free": "Not free. Part of a specialization whose FAQ says you cannot take it for free.",
+      "maintained": "Updated June 2026.",
+      "in_atlas_before": "No",
+      "action": "Skipped (paywalled beginner fluency). Free official alternative: Claude Academy."
+    },
+    {
+      "n": 16,
+      "name": "AI Automation with Claude",
+      "url": "https://www.coursera.org/learn/ai-for-everyone-ai-automation-with-claude",
+      "publisher": "AWIT on Coursera (sponsored by Anthropic)",
+      "free": "Not free (same specialization).",
+      "maintained": "Part of the June 2026 specialization.",
+      "in_atlas_before": "No",
+      "action": "Skipped (paywalled). Affiliate short link E0RWXK resolved here; Atlas stores only this clean URL in the verification log."
+    },
+    {
+      "n": 17,
+      "name": "AI Collaboration with Claude",
+      "url": "https://www.coursera.org/learn/ai-for-everyone-ai-collaboration-with-claude",
+      "publisher": "AWIT on Coursera (sponsored by Anthropic)",
+      "free": "Not free (same specialization).",
+      "maintained": "Part of the June 2026 specialization.",
+      "in_atlas_before": "No",
+      "action": "Skipped (paywalled). Affiliate short link JkRaN2 resolved here."
+    },
+    {
+      "n": 18,
+      "name": "Building with the Claude API",
+      "url": "https://academy.claude.com/courses/building-with-the-claude-api",
+      "publisher": "Anthropic (Claude Academy). Coursera edition: Anthropic Academy at coursera.org/learn/building-with-the-claude-api",
+      "free": "Free on Claude Academy. Coursera edition uses paid certificate / interactive extras.",
+      "maintained": "Yes (official Academy course, 67 lessons).",
+      "in_atlas_before": "No",
+      "action": "Added the official free Academy URL to Library and #/free; attached to e-api and g-mcp. Coursera affiliate link not used."
+    },
+    {
+      "n": 19,
+      "name": "Model Context Protocol: Advanced Topics",
+      "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics",
+      "publisher": "Anthropic (Claude Academy). Coursera edition at coursera.org/learn/model-context-protocol-advanced-topics",
+      "free": "Free on Claude Academy. Coursera edition is paid-certificate packaging of the same material.",
+      "maintained": "Yes (official Academy course, 11 lessons).",
+      "in_atlas_before": "No",
+      "action": "Added the official free Academy URL to Library and #/free; attached to g-mcp."
+    },
+    {
+      "n": 20,
+      "name": "Teaching AI Fluency",
+      "url": "https://academy.claude.com/courses/teaching-ai-fluency",
+      "publisher": "Anthropic (Claude Academy). Coursera edition at coursera.org/learn/teaching-ai-fluency",
+      "free": "Free on Claude Academy. Coursera certificate access is paid.",
+      "maintained": "Yes (Academy course exists).",
+      "in_atlas_before": "No",
+      "action": "Skipped for the engineering Library (educator audience). Free official URL recorded in the dropped list; Coursera affiliate link not used."
+    },
+    {
+      "n": 21,
+      "name": "Real-World AI with Claude Specialization",
+      "url": "https://www.coursera.org/specializations/real-world-ai-for-everyone",
+      "publisher": "AWIT on Coursera (sponsored by Anthropic and 1Password)",
+      "free": "No. The specialization FAQ: 'Can I take the course for free? No, you cannot take this course for free.'",
+      "maintained": "Last update June 2026.",
+      "in_atlas_before": "No",
+      "action": "Skipped (paywalled). The post title said 'Real-World AI for Everyone Specialisation' and used affiliate short link AgBqn1."
+    },
+    {
+      "n": 22,
+      "name": "Claude AI for Marketing",
+      "url": "https://www.coursera.org/learn/claude-ai-for-marketing",
+      "publisher": "Anton Voroniuk / third-party Coursera (not official Anthropic)",
+      "free": "Paid Coursera certificate access.",
+      "maintained": "Recently updated May 2026.",
+      "in_atlas_before": "No",
+      "action": "Skipped (paywalled, third-party, marketing-focused)."
+    },
+    {
+      "n": 23,
+      "name": "Claude From Zero",
+      "url": "https://www.coursera.org/learn/claude",
+      "publisher": "Noah Gift (Coursera; part of a Rust for Data Engineering specialization). Not official Anthropic.",
+      "free": "Paid Coursera certificate access.",
+      "maintained": "Current Coursera listing.",
+      "in_atlas_before": "No",
+      "action": "Skipped (paywalled, third-party). Official free alternative: Claude Code 101 on Claude Academy."
+    },
+    {
+      "n": 24,
+      "name": "Claude Code: Software Engineering with Generative AI Agents",
+      "url": "https://www.coursera.org/learn/claude-code",
+      "publisher": "Dr. Jules White (Coursera). Not official Anthropic Academy.",
+      "free": "Paid (Coursera certificate). Syllabus requires a paid Claude Code subscription for exercises.",
+      "maintained": "Current Coursera listing (4.7 from 188 reviews when fetched).",
+      "in_atlas_before": "No",
+      "action": "Added to Library as paid only; attached to g-harness. Not added to #/free. Official free start is Claude Code 101."
+    }
+  ],
+  "dropped": [
+    {
+      "n": 2,
+      "title": "anthropics/courses (GitHub)",
+      "url": "https://github.com/anthropics/courses",
+      "reason": "The repository exists but was archived by Anthropic on 15 Sep 2026 and is read-only. It still contains five historical courses (API fundamentals, the prompt-engineering tutorial, real-world prompting, prompt evaluations, tool use), often using Claude 3 Haiku. Official courses now live at Claude Academy, which the Atlas lists instead."
+    },
+    {
+      "n": "15–17, 21",
+      "title": "Real-World AI with Claude specialization and its three courses",
+      "url": "https://www.coursera.org/specializations/real-world-ai-for-everyone",
+      "reason": "Clean URLs: coursera.org/learn/ai-for-everyone-ai-fundamentals-with-claude, .../ai-for-everyone-ai-automation-with-claude, .../ai-for-everyone-ai-collaboration-with-claude, and the specialization page. Offered by Advancing Women in Tech (AWIT); sponsored by Anthropic and 1Password; taught by former Anthropic manager Dan Mellott and others. The specialization FAQ states you cannot take it for free. Beginner consumer/career fluency, not an engineering deep dive. Official free Anthropic training is on Claude Academy."
+    },
+    {
+      "n": 20,
+      "title": "Teaching AI Fluency (Coursera)",
+      "url": "https://www.coursera.org/learn/teaching-ai-fluency",
+      "reason": "Aimed at faculty, instructional designers and educational leaders (4D / AI Fluency framework). Coursera certificate access is paid. A free official course with the same title is at academy.claude.com/courses/teaching-ai-fluency. Skipped for the engineering Library because the audience is educators; the free Academy URL is recorded here so nobody needs the affiliate Coursera link."
+    },
+    {
+      "n": 22,
+      "title": "Claude AI for Marketing",
+      "url": "https://www.coursera.org/learn/claude-ai-for-marketing",
+      "reason": "Third-party Coursera course by Anton Voroniuk, part of a Generative AI for Digital Marketing specialization (related listings are from SkillsBooster Academy). Not an official Anthropic course. Paid certificate access. Marketing-focused and low leverage for an agentic-AI field engineer."
+    },
+    {
+      "n": 23,
+      "title": "Claude From Zero",
+      "url": "https://www.coursera.org/learn/claude",
+      "reason": "Third-party Coursera course by Noah Gift (and one other instructor), listed as part of a Rust for Data Engineering specialization. Not official Anthropic training. Paid certificate access. A short Claude Code intro exists, but Claude Academy's Claude Code 101 is the free official alternative."
+    },
+    {
+      "n": 24,
+      "title": "Claude Code Coursera listing as a 'free' course",
+      "url": "https://www.coursera.org/learn/claude-code",
+      "reason": "Not skipped entirely: it is in the Library as a paid course (Dr. Jules White). It is not in the #/free catalogue, because Coursera certificate access is paid and the syllabus requires a paid Claude Code subscription. The post's 'free' / '$0' claim is wrong."
+    }
+  ],
+  "already": [
+    {
+      "n": 5,
+      "title": "microsoft/ai-agents-for-beginners",
+      "url": "https://github.com/microsoft/ai-agents-for-beginners",
+      "where": "Library Repos, and resources on e-agents and g-frameworks. Note refreshed in v17 (18 lessons, Agent Framework samples, last push 17 Nov 2026)."
+    },
+    {
+      "n": 6,
+      "title": "Hugging Face AI Agents Course",
+      "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+      "where": "#/free and a g-frameworks resource. Why-text refreshed in v17 to record the free certification path (Unit 1 quiz at 80%, and the Unit 4 GAIA 30% completion certificate)."
+    },
+    {
+      "n": 9,
+      "title": "dair-ai/Prompt-Engineering-Guide",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "where": "Library Repos; promptingguide.ai already on e-prompt. Note refreshed in v17 to record that the repo last moved on 11 Mar 2026."
+    },
+    {
+      "n": 10,
+      "title": "Karpathy lecture pieces",
+      "url": "https://github.com/karpathy/nn-zero-to-hero",
+      "where": "micrograd, nanoGPT and minbpe were already lesson resources. The series hub repo is new in the Library and #/free in v17."
+    },
+    {
+      "n": 14,
+      "title": "Individual DeepLearning.AI courses",
+      "url": "https://www.deeplearning.ai/courses?types=short_course",
+      "where": "Several individual DeepLearning.AI courses were already in #/free or as lesson resources. The Short Courses catalog itself is new in v17."
+    }
+  ],
+  "gapsFilled": [
+    "g-frameworks treated AutoGen as a current open-source option. The repo is archived; the lesson explainer, topic explainer and a new subtopic now state that, and point at Microsoft Agent Framework. The empty CrewAI/AutoGen/smolagents/LlamaIndex subtopic (it had a title and no text) now has an explanation.",
+    "Official Claude Academy catalog and the free official API, MCP and Claude Code 101 courses were missing from #/free and the Library.",
+    "The Anthropic cookbook URL in the wild had moved to claude-cookbooks; the Atlas now uses the new name.",
+    "Karpathy's Zero to Hero series had only piecemeal lecture repos, not the series hub.",
+    "CrewAI and AutoGen were discussed as frameworks in a lesson but were not listed as Library repos with an honest 'framework, not a course' / archived note."
+  ],
+  "gapsOpen": [
+    "There is still no dedicated Atlas lesson that is a full Claude Code practicum (CLAUDE.md, skills/slash commands, git worktrees, sub-agents). g-harness covers harness ideas; Claude Academy courses are now attached as resources. A later batch could turn that into a full lesson.",
+    "There is still no hands-on Microsoft Agent Framework lesson (only the updated mention in g-frameworks plus the Learn overview). A later batch could add one, using the Learn docs rather than a GitHub URL this environment could not confirm."
+  ]
+}

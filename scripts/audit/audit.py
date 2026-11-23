@@ -6,7 +6,7 @@ cur=json.loads((ROOT/"data/curriculum.json").read_text()); con=json.loads((ROOT/
 units=[]  # (id, text)
 titles=[]
 for s in cur["shared_core"]["subjects"]+[s for t in cur["tracks"] for l in t["levels"] for s in l["subjects"]]:
-    units.append((s["id"],"\n".join([s["title"],s["why"],s["explainer"],s["project"]]+[t["title"]+" "+t["explainer"]+" "+" ".join(x["title"] for x in t["subtopics"]) for t in s["topics"]]+[q["q"]+" "+" ".join(q["choices"])+" "+q["why"] for q in s["quiz"]])))
+    units.append((s["id"],"\n".join([s["title"],s["why"],s["explainer"],s["project"]]+[t["title"]+" "+t["explainer"]+" "+" ".join(x["title"]+" "+x.get("text","") for x in t["subtopics"]) for t in s["topics"]]+[q["q"]+" "+" ".join(q["choices"])+" "+q["why"] for q in s["quiz"]]+[r.get("title","")+" "+r.get("url","")+" "+r.get("why","") for r in s.get("resources",[])])))
 for s in cur["shared_core"]["subjects"]+[s for t in cur["tracks"] for l in t["levels"] for s in l["subjects"]]:
     titles.append(" | ".join([s["title"]]+[t["title"] for t in s["topics"]]+[x["title"] for t in s["topics"] for x in t["subtopics"]]))
 for c in con: titles.append(c["title"])
@@ -14,6 +14,11 @@ for c in con: units.append(("concept:"+c["id"],c["title"]+" "+c["summary"]+" "+c
 for p in cur.get("projects",[]): units.append(("project:"+p["id"],json.dumps(p)))
 for k,c in cur.get("capstones",{}).items(): units.append(("capstone:"+k,json.dumps(c))); titles.append(c["title"])
 if cur.get("research"): units.append(("research:page",json.dumps(cur["research"],ensure_ascii=False)))   # v16: #/research intro + critical-reading guide
+if cur.get("library"): units.append(("library:page",json.dumps(cur["library"],ensure_ascii=False)))   # v17: Library notes, addenda, items
+if cur.get("kirisando"): units.append(("kirisando:page",json.dumps(cur["kirisando"],ensure_ascii=False)))   # v17: Kirisando verification record
+if cur.get("kirisando") and cur["kirisando"].get("dario"): units.append(("kirisando:dario",json.dumps(cur["kirisando"]["dario"],ensure_ascii=False)))
+for f in cur.get("freeCourses",[]): units.append(("free:"+f["title"][:60], json.dumps(f,ensure_ascii=False)))
+
 rows=[];out=sys.argv[1] if len(sys.argv)>1 else str(ROOT/"docs/coverage_audit.csv")
 for topic,rx,st,src in ITEMS:
     r=re.compile(rx,re.I); hits=[(u,len(r.findall(t))) for u,t in units if r.search(t)]

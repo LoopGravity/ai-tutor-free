@@ -757,6 +757,18 @@
               "kind": "guide",
               "level": "intermediate",
               "why": "E2B docs: secure cloud sandboxes (Firecracker microVMs) where agents can run code, use a filesystem and install packages."
+            },
+            {
+              "title": "Claude Code 101 (Claude Academy)",
+              "url": "https://academy.claude.com/courses/claude-code-101",
+              "level": "intro",
+              "why": "Free official Anthropic introduction to Claude Code (12 lessons, completion badge). The current official starting point, rather than third-party paid Coursera listings."
+            },
+            {
+              "title": "Claude Code: Software Engineering with Generative AI Agents (Coursera)",
+              "url": "https://www.coursera.org/learn/claude-code",
+              "level": "intermediate",
+              "why": "Paid Coursera course by Dr. Jules White on CLAUDE.md, reusable commands, Best-of-N, worktrees and sub-agents. Certificate access is paid, and the syllabus requires a paid Claude Code subscription for the exercises."
             }
           ],
           "project": "Add checkpoint/resume; kill -9 mid-run and recover; assert trace integrity.",
@@ -1159,6 +1171,18 @@
               "kind": "video",
               "level": "intermediate",
               "why": "Full Anthropic workshop on what MCP is, building with MCP, MCP and agents, and the protocol's roadmap, a long-form companion to this lesson's protocol walkthrough."
+            },
+            {
+              "title": "Introduction to Model Context Protocol (Claude Academy)",
+              "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+              "level": "intro",
+              "why": "Free official Anthropic introductory course on MCP (10 lessons, about 1 hour) — a clean first pass at the protocol before the advanced topics course."
+            },
+            {
+              "title": "Model Context Protocol: Advanced topics (Claude Academy)",
+              "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics",
+              "level": "intermediate",
+              "why": "Free official Anthropic course on production MCP features: sampling, notifications, roots, and STDIO versus StreamableHTTP. Use this official URL, not the Coursera affiliate listing."
             }
           ],
           "project": "Expose one internal API as MCP server with OAuth; connect two hosts.",
@@ -1548,7 +1572,7 @@
           "id": "g-frameworks",
           "title": "Agent Frameworks and Managed Agent Platforms",
           "why": "Teams lose months picking frameworks; knowing what each one actually provides lets you choose in a day and stay portable.",
-          "explainer": "Agent frameworks package the loop, tools, state, memory, tracing and multi-agent coordination. Open frameworks: LangGraph (explicit state graphs, checkpointing, human-in-the-loop interrupts, streaming; traced with LangSmith), OpenAI Agents SDK (agents, tools, hand-offs, guardrails, tracing), Claude Agent SDK (the harness behind Claude Code: tools, permissions, sub-agents, context compaction), Google ADK (Agent Development Kit, multi-agent, A2A support), CrewAI and AutoGen (role-based and conversational multi-agent), Hugging Face smolagents (minimal code agents), and LlamaIndex (workflows and query engines over data).\n\nManaged platforms run agents for you with enterprise identity, logging and scaling: AWS Bedrock AgentCore (runtime, memory, identity, gateway, observability) alongside Bedrock Agents and Knowledge Bases; Google Vertex AI Agent Engine; Azure AI Foundry Agent Service and Copilot Studio; Databricks Mosaic AI Agent Framework with Agent Evaluation, Genie and Unity Catalog; Snowflake Cortex Agents.\n\nCommon mistakes: choosing by GitHub stars; deep framework lock-in for logic that is 200 lines of plain code; ignoring how the framework handles state persistence, tracing and identity.\n\nMental model: frameworks are harness kits. Keep your tools (MCP), evals and data framework-agnostic so you can swap the harness.",
+          "explainer": "Agent frameworks package the loop, tools, state, memory, tracing and multi-agent coordination. Open frameworks: LangGraph (explicit state graphs, checkpointing, human-in-the-loop interrupts, streaming; traced with LangSmith), OpenAI Agents SDK (agents, tools, hand-offs, guardrails, tracing), Claude Agent SDK (the harness behind Claude Code: tools, permissions, sub-agents, context compaction), Google ADK (Agent Development Kit, multi-agent, A2A support), CrewAI (role-based multi-agent) and Microsoft Agent Framework (the successor to AutoGen, whose GitHub repository is archived), Hugging Face smolagents (minimal code agents), and LlamaIndex (workflows and query engines over data).\n\nManaged platforms run agents for you with enterprise identity, logging and scaling: AWS Bedrock AgentCore (runtime, memory, identity, gateway, observability) alongside Bedrock Agents and Knowledge Bases; Google Vertex AI Agent Engine; Azure AI Foundry Agent Service and Copilot Studio; Databricks Mosaic AI Agent Framework with Agent Evaluation, Genie and Unity Catalog; Snowflake Cortex Agents.\n\nCommon mistakes: choosing by GitHub stars; deep framework lock-in for logic that is 200 lines of plain code; ignoring how the framework handles state persistence, tracing and identity.\n\nMental model: frameworks are harness kits. Keep your tools (MCP), evals and data framework-agnostic so you can swap the harness.",
           "resources": [
             {
               "title": "LangGraph docs",
@@ -1605,6 +1629,18 @@
               "kind": "docs",
               "level": "intermediate",
               "why": "Anthropic's official best practices for agentic coding with Claude Code (verification, explore-plan-code, specific context, environment setup, session management and scaling), the practitioner side of this lesson's coding-agent section."
+            },
+            {
+              "title": "Microsoft Agent Framework overview",
+              "url": "https://learn.microsoft.com/en-us/agent-framework/overview/",
+              "level": "intermediate",
+              "why": "Microsoft Learn overview of the documented successor to AutoGen and Semantic Kernel, including agents, a harness, workflows and migration guides. Use this instead of the archived AutoGen repository."
+            },
+            {
+              "title": "CrewAI (framework repository)",
+              "url": "https://github.com/crewAIInc/crewAI",
+              "level": "intermediate",
+              "why": "Maintained MIT-licensed Python framework for role-based multi-agent Crews and Flows. This is a framework, not a course; docs are at docs.crewai.com."
             }
           ],
           "project": "Build one support agent (two tools, one MCP server, human approval for refunds) in three stacks: plain Python, LangGraph, and one of OpenAI Agents SDK / Claude Agent SDK / Google ADK. Deploy one version on a managed platform (Bedrock AgentCore, Vertex AI Agent Engine or Azure AI Foundry Agent Service). Compare lines of code, tracing, state persistence, identity integration and eval results.",
@@ -1612,7 +1648,7 @@
             {
               "id": "g-frameworks-t1",
               "title": "Open-source agent frameworks",
-              "explainer": "LangGraph models agents as state graphs with nodes and edges, persistent checkpoints, interrupts for human approval and streaming, and pairs with LangSmith for tracing and evals. The OpenAI Agents SDK is a light layer with agents, tools, hand-offs, guardrails and built-in tracing. The Claude Agent SDK exposes the Claude Code harness: file and shell tools, permissions, sub-agents and context compaction. Google ADK supports multi-agent hierarchies and A2A. CrewAI and AutoGen focus on role-based or conversational multi-agent setups, smolagents on minimal code-writing agents, and LlamaIndex on data-centric workflows and query engines.",
+              "explainer": "LangGraph models agents as state graphs with nodes and edges, persistent checkpoints, interrupts for human approval and streaming, and pairs with LangSmith for tracing and evals. The OpenAI Agents SDK is a light layer with agents, tools, hand-offs, guardrails and built-in tracing. The Claude Agent SDK exposes the Claude Code harness: file and shell tools, permissions, sub-agents and context compaction. Google ADK supports multi-agent hierarchies and A2A. CrewAI is a role-based multi-agent framework. Microsoft AutoGen's GitHub repository is archived and is now historical reference only; Microsoft Agent Framework is the documented successor. smolagents focuses on minimal code-writing agents, and LlamaIndex on data-centric workflows and query engines.",
               "subtopics": [
                 {
                   "id": "g-frameworks-t1-s1",
@@ -1636,7 +1672,13 @@
                 },
                 {
                   "id": "g-frameworks-t1-s5",
-                  "title": "CrewAI, AutoGen, smolagents, LlamaIndex"
+                  "title": "CrewAI, AutoGen, smolagents, LlamaIndex",
+                  "text": "CrewAI is a maintained open-source Python framework (Crews and Flows) for role-based multi-agent setups; it is a framework, not a course. Microsoft AutoGen is also a framework, but its GitHub repository is archived and the README says it is no longer maintained, will not receive bug or security fixes, and should not be used for new production work. Hugging Face smolagents keeps agents small and code-centric. LlamaIndex focuses on data-centric workflows and query engines."
+                },
+                {
+                  "id": "g-frameworks-t1-s6",
+                  "title": "Microsoft Agent Framework (AutoGen successor)",
+                  "text": "Microsoft Learn presents Microsoft Agent Framework as the direct successor to AutoGen and Semantic Kernel, combining AutoGen's agent abstractions with enterprise session, middleware and telemetry features, plus graph-based workflows. A 1.0 announcement was published on the Microsoft Agent Framework blog on 3 Apr 2026. The AutoGen README points at this successor. A fetch of github.com/microsoft/agent-framework from this build environment on 23 Nov 2026 returned 404, so the Atlas links the public Microsoft Learn overview rather than a GitHub URL that could not be confirmed as public from here."
                 }
               ]
             },
@@ -1798,6 +1840,12 @@
               "kind": "guide",
               "level": "intermediate",
               "why": "LangChain docs: create_agent as a minimal, configurable agent harness, plus models, tools, middleware and integrations."
+            },
+            {
+              "title": "CrewAI (framework repository)",
+              "url": "https://github.com/crewAIInc/crewAI",
+              "level": "intermediate",
+              "why": "Open-source Python framework for coordinating role-based agent crews and explicit Flows. Use it when you actually want this programming model, not as a generic 'free course'."
             }
           ],
           "project": "Supervisor-worker on a research task; compare to single agent on cost/latency/errors.",

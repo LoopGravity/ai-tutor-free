@@ -1118,6 +1118,12 @@
               "kind": "video",
               "level": "intro",
               "why": "Visual explanations of neurons, gradient descent, backpropagation and transformers; the best intuition-builder to watch before writing your first loop."
+            },
+            {
+              "title": "Neural Networks: Zero to Hero (Karpathy)",
+              "url": "https://github.com/karpathy/nn-zero-to-hero",
+              "level": "intermediate",
+              "why": "Companion notebooks for Karpathy's free lecture series, starting with micrograd (a tiny autograd engine) and building up to a GPT. The repo is a stable 2024 companion, not a living course."
             }
           ],
           "project": "Train a small MLP and then a small CNN (MNIST or Fashion-MNIST) in plain PyTorch: write the loop by hand, add dropout, AdamW weight decay and early stopping, plot train and validation curves, then run the same script on a free GPU notebook and compare speed.",
@@ -1370,6 +1376,12 @@
               "kind": "book",
               "level": "advanced",
               "why": "Paid Manning book in which you code a base LLM without existing LLM libraries, adapt it into a text classifier and then an instruction-following chatbot; the natural next step after this lesson's tiny GPT."
+            },
+            {
+              "title": "Neural Networks: Zero to Hero (Karpathy)",
+              "url": "https://github.com/karpathy/nn-zero-to-hero",
+              "level": "intermediate",
+              "why": "Includes the 'Let's build GPT' and tokenizer lectures with notebooks. Individual Karpathy repos are already on this lesson; this is the series hub."
             }
           ],
           "project": "Follow Karpathy's 'Let's build GPT' lecture code (ng-video-lecture) or nanoGPT's Shakespeare character-level quick start. Train on CPU or a free GPU, then change one thing at a time (heads, context length, positional scheme, dropout) and record its effect on validation loss and samples.",
