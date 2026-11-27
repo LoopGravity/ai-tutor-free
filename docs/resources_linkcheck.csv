@@ -38,6 +38,8 @@ https://arxiv.org/abs/2101.03961,200,https://arxiv.org/abs/2101.03961,Switch Tra
 https://arxiv.org/abs/2104.08663,200,https://arxiv.org/abs/2104.08663,BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models
 https://arxiv.org/abs/2104.09864,200,https://arxiv.org/abs/2104.09864,RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al.)
 https://arxiv.org/abs/2106.09685,200,https://arxiv.org/abs/2106.09685,LoRA: Low-Rank Adaptation
+https://arxiv.org/abs/2107.03374,200,https://arxiv.org/abs/2107.03374,"Evaluating Large Language Models Trained on Code (the pass@k estimator), arXiv 2107.03374"
+https://arxiv.org/abs/2108.13264,200,https://arxiv.org/abs/2108.13264,"Deep Reinforcement Learning at the Edge of the Statistical Precipice, arXiv 2108.13264"
 https://arxiv.org/abs/2203.02155,200,https://arxiv.org/abs/2203.02155,Training language models to follow instructions with human feedback (Ouyang et al.)
 https://arxiv.org/abs/2203.11171,200,https://arxiv.org/abs/2203.11171,"Self-Consistency Improves Chain of Thought Reasoning in Language Models (Wang et al., 2022)"
 https://arxiv.org/abs/2203.15556,200,https://arxiv.org/abs/2203.15556,Chinchilla scaling laws
@@ -46,6 +48,7 @@ https://arxiv.org/abs/2205.14135,200,https://arxiv.org/abs/2205.14135,FlashAtten
 https://arxiv.org/abs/2206.02127,200,https://arxiv.org/abs/2206.02127,DeeprETA: An ETA Post-processing System at Scale (arXiv)
 https://arxiv.org/abs/2207.08815,200,https://arxiv.org/abs/2207.08815,Why do tree-based models still outperform deep learning on tabular data? (Grinsztajn et al.)
 https://arxiv.org/abs/2210.03629,200,https://arxiv.org/abs/2210.03629,ReAct paper (arXiv)
+https://arxiv.org/abs/2210.10760,200,https://arxiv.org/abs/2210.10760,"Scaling Laws for Reward Model Overoptimization, arXiv 2210.10760"
 https://arxiv.org/abs/2210.17323,200,https://arxiv.org/abs/2210.17323,GPTQ
 https://arxiv.org/abs/2211.17192,200,https://arxiv.org/abs/2211.17192,Speculative Decoding (Leviathan et al.)
 https://arxiv.org/abs/2212.09748,200,https://arxiv.org/abs/2212.09748,"Scalable Diffusion Models with Transformers (DiT, arXiv)"
@@ -76,9 +79,12 @@ https://arxiv.org/abs/2401.15884,200,https://arxiv.org/abs/2401.15884,Corrective
 https://arxiv.org/abs/2401.18059,200,https://arxiv.org/abs/2401.18059,RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval
 https://arxiv.org/abs/2402.03239,200,https://arxiv.org/abs/2402.03239,Bluesky and the AT Protocol: Usable Decentralized Social Media (arXiv)
 https://arxiv.org/abs/2402.03300,200,https://arxiv.org/abs/2402.03300,DeepSeekMath: Pushing the Limits of Mathematical Reasoning (GRPO)
+https://arxiv.org/abs/2402.14740,200,https://arxiv.org/abs/2402.14740,"Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs, arXiv 2402.14740"
 https://arxiv.org/abs/2404.07972,200,https://arxiv.org/abs/2404.07972,"OSWorld benchmark (Xie et al., 2024)"
 https://arxiv.org/abs/2406.18665,200,https://arxiv.org/abs/2406.18665,RouteLLM: Learning to Route LLMs with Preference Data
 https://arxiv.org/abs/2407.01449,200,https://arxiv.org/abs/2407.01449,ColPali paper (arXiv)
+https://arxiv.org/abs/2411.15124,200,https://arxiv.org/abs/2411.15124,"Tulu 3: Pushing Frontiers in Open Language Model Post-Training, arXiv 2411.15124"
+https://arxiv.org/abs/2503.20783,200,https://arxiv.org/abs/2503.20783,"Understanding R1-Zero-Like Training: A Critical Perspective (Dr. GRPO), arXiv 2503.20783"
 https://arxiv.org/abs/2505.05410,200,https://arxiv.org/abs/2505.05410,Reasoning Models Don't Always Say What They Think (Chen et al.)
 https://arxiv.org/abs/2506.05176,200,https://arxiv.org/abs/2506.05176,Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models
 https://arxiv.org/abs/2507.19457,200,https://arxiv.org/abs/2507.19457,GEPA: Reflective prompt evolution (arXiv)
@@ -188,6 +194,7 @@ https://developers.llamaindex.ai/python/framework/,200,https://developers.llamai
 https://developers.openai.com/api/docs,200,https://developers.openai.com/api/docs,OpenAI API documentation (home)
 https://developers.openai.com/api/docs/guides/prompt-engineering,200,https://developers.openai.com/api/docs/guides/prompt-engineering,OpenAI prompt engineering
 https://developers.openai.com/api/docs/guides/rate-limits,200,https://developers.openai.com/api/docs/guides/rate-limits,OpenAI API: rate limits guide
+https://dipeshgautam2012.github.io/rl-book-project/,200,https://dipeshgautam2012.github.io/rl-book-project/,Dipesh Gautam's book as a website (chapter by chapter)
 https://discord.com/blog/how-discord-stores-billions-of-messages,200,https://discord.com/blog/how-discord-stores-billions-of-messages,Discord: How Discord stores billions of messages
 https://discord.com/blog/how-discord-stores-trillions-of-messages,200,https://discord.com/blog/how-discord-stores-trillions-of-messages,How Discord Stores Trillions of Messages
 https://distill.pub/2017/momentum/,200,https://distill.pub/2017/momentum/,Distill: Why Momentum Really Works
@@ -317,10 +324,12 @@ https://github.com/chiphuyen/dmls-book,200,https://github.com/chiphuyen/dmls-boo
 https://github.com/chiphuyen/machine-learning-systems-design,200,https://github.com/chiphuyen/machine-learning-systems-design,Chip Huyen ML Systems Design
 https://github.com/crewAIInc/crewAI,200,https://github.com/crewAIInc/crewAI,CrewAI (framework repository)
 https://github.com/dair-ai/Prompt-Engineering-Guide,200,https://github.com/dair-ai/Prompt-Engineering-Guide,dair-ai/Prompt-Engineering-Guide
+https://github.com/dipeshgautam2012/rl-book-project,200,https://github.com/dipeshgautam2012/rl-book-project,"Reinforcement Learning: Mathematics and Algorithms (Dipesh Gautam), repository"
+https://github.com/dipeshgautam2012/rl-book-project/issues/2,200,https://github.com/dipeshgautam2012/rl-book-project/issues/2,Issue #2 on the book's repository: First-visit Monte Carlo uses the last visit
 https://github.com/docling-project/docling,200,https://github.com/docling-project/docling,Docling (IBM) document conversion
 https://github.com/donnemartin/system-design-primer,200,https://github.com/donnemartin/system-design-primer,The System Design Primer (Donne Martin)
 https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/pastebin/README.md,200,https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/pastebin/README.md,System Design Primer: design Pastebin / a URL shortener
-https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/twitter/README.md,429,https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/twitter/README.md,System Design Primer: design the Twitter timeline and search
+https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/twitter/README.md,200,https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/twitter/README.md,System Design Primer: design the Twitter timeline and search
 https://github.com/donnemartin/system-design-primer/tree/master/solutions,200,https://github.com/donnemartin/system-design-primer/tree/master/solutions,System Design Primer: solutions folder
 https://github.com/donnemartin/system-design-primer/tree/master/solutions/object_oriented_design,200,https://github.com/donnemartin/system-design-primer/tree/master/solutions/object_oriented_design,System Design Primer: object-oriented design solutions
 https://github.com/facebookresearch/faiss/wiki,200,https://github.com/facebookresearch/faiss/wiki,Faiss wiki
@@ -333,7 +342,7 @@ https://github.com/karpathy/nanoGPT,200,https://github.com/karpathy/nanoGPT,nano
 https://github.com/karpathy/ng-video-lecture,200,https://github.com/karpathy/ng-video-lecture,Karpathy: ng-video-lecture (code from 'Let's build GPT')
 https://github.com/karpathy/nn-zero-to-hero,200,https://github.com/karpathy/nn-zero-to-hero,Neural Networks: Zero to Hero (Karpathy)
 https://github.com/lmax-exchange/disruptor,200,https://github.com/lmax-exchange/disruptor,LMAX Disruptor on GitHub
-https://github.com/meta-pytorch/openenv,200,https://github.com/openenv/OpenEnv,OpenEnv
+https://github.com/meta-pytorch/openenv,200,https://github.com/openenv/OpenEnv,OpenEnv (Meta PyTorch and Hugging Face)
 https://github.com/microsoft/ML-For-Beginners,200,https://github.com/microsoft/ML-For-Beginners,microsoft/ML-For-Beginners
 https://github.com/microsoft/ai-agents-for-beginners,200,https://github.com/microsoft/ai-agents-for-beginners,microsoft/ai-agents-for-beginners
 https://github.com/microsoft/api-guidelines,200,https://github.com/microsoft/api-guidelines,Microsoft REST API Guidelines
@@ -352,6 +361,8 @@ https://graphql.org/learn/,200,https://graphql.org/learn/,GraphQL: Learn
 https://grpc.io/docs/what-is-grpc/introduction/,200,https://grpc.io/docs/what-is-grpc/introduction/,Introduction to gRPC
 https://gvisor.dev/,200,https://gvisor.dev/,gVisor
 https://gvisor.dev/docs/,200,https://gvisor.dev/docs/,gVisor documentation
+https://gymnasium.farama.org/environments/classic_control/cart_pole/,200,https://gymnasium.farama.org/environments/classic_control/cart_pole/,Gymnasium: CartPole environment documentation
+https://gymnasium.farama.org/introduction/migration_guide/,200,https://gymnasium.farama.org/introduction/migration_guide/,Gymnasium: Gym migration guide (terminated versus truncated)
 https://h3geo.org/docs/,200,https://h3geo.org/docs/,H3: hexagonal hierarchical geospatial indexing
 https://h3geo.org/docs/core-library/restable/,200,https://h3geo.org/docs/core-library/restable/,H3 documentation: tables of cell statistics across resolutions
 https://hal.science/hal-00932836/document,200,https://hal.science/hal-00932836/document,"Conflict-free Replicated Data Types (Shapiro, Preguiça, Baquero, Zawirski, 2011)"
@@ -366,6 +377,7 @@ https://huggingface.co/docs/smolagents/index,200,https://huggingface.co/docs/smo
 https://huggingface.co/docs/transformers/index,200,https://huggingface.co/docs/transformers/index,Hugging Face Transformers documentation
 https://huggingface.co/docs/trl/dpo_trainer,200,https://huggingface.co/docs/trl/dpo_trainer,Hugging Face TRL DPO Trainer
 https://huggingface.co/docs/trl/index,200,https://huggingface.co/docs/trl/index,Hugging Face TRL docs
+https://huggingface.co/docs/trl/main/en/grpo_trainer,200,https://huggingface.co/docs/trl/main/en/grpo_trainer,TRL: GRPO Trainer documentation
 https://huggingface.co/learn,200,https://huggingface.co/learn,Hugging Face Learn (all courses)
 https://huggingface.co/learn/agents-course/unit0/introduction,200,https://huggingface.co/learn/agents-course/unit0/introduction,Hugging Face AI Agents Course (free)
 https://huggingface.co/learn/deep-rl-course/unit0/introduction,200,https://huggingface.co/learn/deep-rl-course/unit0/introduction,Hugging Face Deep Reinforcement Learning Course (free)
@@ -400,7 +412,7 @@ https://langchain-ai.github.io/langgraph/concepts/persistence/,200,https://langc
 https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/,200,https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/,LangGraph agentic RAG tutorial
 https://langfuse.com/docs,200,https://langfuse.com/docs,Langfuse docs
 https://learn.microsoft.com/en-us/agent-framework/overview/,200,https://learn.microsoft.com/en-us/agent-framework/overview/,Microsoft Agent Framework overview
-https://learn.microsoft.com/en-us/azure/ai-foundry/,200,https://learn.microsoft.com/en-us/azure/ai-foundry/,Azure AI Foundry
+https://learn.microsoft.com/en-us/azure/ai-foundry/,200,https://learn.microsoft.com/en-us/azure/foundry/,Azure AI Foundry
 https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview,200,https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview,Azure AI Content Safety
 https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview,200,https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview,Azure AI Document Intelligence
 https://learn.microsoft.com/en-us/azure/api-management/llm-token-limit-policy,200,https://learn.microsoft.com/en-us/azure/api-management/llm-token-limit-policy,Azure API Management: llm-token-limit policy
@@ -425,6 +437,7 @@ https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html,200,h
 https://martinfowler.com/articles/data-mesh-principles.html,200,https://martinfowler.com/articles/data-mesh-principles.html,Data Mesh principles (Zhamak Dehghani)
 https://martinfowler.com/articles/lmax.html,200,https://martinfowler.com/articles/lmax.html,The LMAX Architecture (Martin Fowler)
 https://martinfowler.com/bliki/CircuitBreaker.html,200,https://martinfowler.com/bliki/CircuitBreaker.html,Martin Fowler: Circuit Breaker
+https://metr.org/blog/2025-06-05-recent-reward-hacking/,200,https://metr.org/blog/2025-06-05-recent-reward-hacking/,METR: Recent Frontier Models Are Reward Hacking
 https://microservices.io/patterns/data/event-sourcing.html,200,https://microservices.io/patterns/data/event-sourcing.html,microservices.io: event sourcing pattern
 https://microservices.io/patterns/data/saga.html,200,https://microservices.io/patterns/data/saga.html,Saga pattern (microservices.io)
 https://microservices.io/patterns/data/transactional-outbox.html,200,https://microservices.io/patterns/data/transactional-outbox.html,Transactional outbox pattern (microservices.io)
@@ -529,6 +542,7 @@ https://vitess.io/docs/,200,https://vitess.io/docs/,Vitess documentation: shardi
 https://vitess.io/docs/overview/history/,200,https://vitess.io/docs/24.0/overview/history/,Vitess history (YouTube origins)
 https://volcano.sh/en/docs/,200,https://volcano.sh/docs/home/introduction/,Volcano docs
 https://web.stanford.edu/class/cs224n/,200,https://web.stanford.edu/class/cs224n/,Stanford CS224N
+https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf,200,https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf,"Sutton and Barto: Reinforcement Learning: An Introduction, 2nd edition (draft PDF hosted by Stanford)"
 https://wiki.python.org/python/language/TimeComplexity.html,200,https://wiki.python.org/python/language/TimeComplexity.html,Python wiki: TimeComplexity
 https://www.3blue1brown.com/topics/calculus,200,https://www.3blue1brown.com/?topic=calculus,3Blue1Brown: Essence of calculus
 https://www.3blue1brown.com/topics/neural-networks,200,https://www.3blue1brown.com/?topic=neural-networks,3Blue1Brown: Neural networks series
@@ -598,6 +612,7 @@ https://www.mongodb.com/docs/atlas/atlas-vector-search/vector-search-overview/,2
 https://www.mongodb.com/docs/manual/core/transactions/,200,https://www.mongodb.com/docs/manual/core/transactions/,MongoDB: Transactions
 https://www.mongodb.com/docs/manual/data-modeling/,200,https://www.mongodb.com/docs/manual/data-modeling/,MongoDB: Data Modeling
 https://www.montecarlodata.com/blog-what-is-data-observability/,200,https://montecarlo.ai/blog-what-is-data-observability,Monte Carlo: What is data observability
+https://www.nature.com/articles/s41586-025-09422-z,200,https://www.nature.com/articles/s41586-025-09422-z?error=cookies_not_supported&code=1a8f1aaa-45b0-4573-b0a5-09ed224190d1,DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning (Nature)
 https://www.nist.gov/itl/ai-risk-management-framework,200,https://www.nist.gov/itl/ai-risk-management-framework,NIST AI Risk Management Framework
 https://www.norvig.com/21-days.html,200,https://www.norvig.com/21-days.html,Teach Yourself Programming in Ten Years (Peter Norvig) — latency table
 https://www.notion.com/blog/sharding-postgres-at-notion,200,https://www.notion.com/blog/sharding-postgres-at-notion,"Notion: Herding elephants, lessons learned from sharding Postgres (2021)"

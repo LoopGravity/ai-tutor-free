@@ -5178,7 +5178,7 @@
               "url": "https://modelcontextprotocol.io/specification/2025-06-18",
               "kind": "docs",
               "level": "intermediate",
-              "why": "The protocol many agent platforms use to connect models to tools and data, including its security and authorization guidance."
+              "why": "The protocol many agent platforms use to connect models to tools and data, including its security and authorization guidance. An earlier MCP revision; the current 2026-07-28 revision is stateless (see MCP on the Wire)."
             },
             {
               "title": "AWS Builders' Library: workload isolation using shuffle sharding",

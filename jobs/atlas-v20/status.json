@@ -1,0 +1,13 @@
+{
+ "job": "atlas-v20",
+ "owner_bot": "executor",
+ "machine": "box",
+ "pid": null,
+ "step": "8/8 done: regressions pass, README updated, committing locally",
+ "last_update": "2026-11-26T23:44:05-0500",
+ "next_step": "none (final report)",
+ "resume_cmd": "cd /workspace/ai-learning-atlas && jobs/atlas-v20/regress.sh > jobs/atlas-v20/regress.log 2>&1",
+ "log": "jobs/atlas-v20/",
+ "restarts": 0,
+ "state": "done"
+}

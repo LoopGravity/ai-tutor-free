@@ -1,0 +1,15 @@
+{
+  "repo": "dipeshgautam2012/rl-book-project",
+  "url": "https://github.com/dipeshgautam2012/rl-book-project",
+  "source": "GitHub API via the cursor-github connector (get_repository, list_issues), read 26 Nov 2026",
+  "stars": 228, "forks": 59, "open_issues": 1, "archived": false, "default_branch": "main",
+  "created_at_utc": "2026-11-05T05:58:09Z", "pushed_at_utc": "2026-11-06T15:38:01Z", "updated_at": "2026-11-25",
+  "license_field_on_github": null, "license_file_in_repo": false,
+  "license_claimed_in_readme": "CC BY 4.0",
+  "language": "TeX", "has_pages": true,
+  "commits": 31, "authors": {"Dipesh Gautam": 31}, "last_commit": "4aacd98 Readme updated (6 Nov 2026)",
+  "open_issue": {"number": 2, "title": "First-visit Monte Carlo uses the last visit", "by": "alex-stoica", "opened": "2026-11-07", "verified_by_atlas": true},
+  "zenodo": {"doi": "10.5281/zenodo.23996511", "title": "Reinforcement Learning: Mathematics and algorithms from MDPs to RLHF, InstructGPT, and DeepSeek-R1, with Python", "published": "2026-11-06", "version": "v1", "files": "main.pdf 2.7 MB", "page_fetched_on_second_network": true, "license_shown_in_fetched_text": false},
+  "ai_disclosure": "README, the Zenodo record and md/main.md say generative AI tools, including Google Gemini, were used to refine technical prose and to generate the layout of architectural flowcharts; the author states that the programmatic logic and every identity were vetted manually.",
+  "pages_site": "https://dipeshgautam2012.github.io/rl-book-project/ returned 200 and renders the book chapter by chapter"
+}

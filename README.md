@@ -1,4 +1,4 @@
-# Sapient Edge — AI Learning Atlas (v19)
+# Sapient Edge — AI Learning Atlas (v20)
 
 **A free, offline "Khan Academy for AI engineering", centered on agentic AI.** 200 full lessons, each with an intuition, a step-by-step walkthrough, a diagram, a worked example, runnable code (or a note that it is conceptual), common mistakes, a real sourced case study where one exists (otherwise a labelled illustrative scenario), key takeaways, a quiz with explanations, and annotated resources. There are 11 interactive explainers. Mastery levels go Familiar → Proficient → Mastered.
 
@@ -16,32 +16,55 @@ Everything is centered on agentic AI and on the data engineering agents depend o
 
 ## At a glance
 
-| | v3 | v7 | v8 | v9 | v10 | v12 | v13 | v14 | v15 | v16 | v17 | v18 | v19 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 | **200** | **207** |
-| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 | **200** | **207** |
-| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 |
-| Subtopic explanations | – | 0 | **782** | 782 | **918** | **1,054** | **1,306** | 1,306 | **1,308** | **1,368** | **1,370** | **1,424** | **1,487** |
-| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) | **426** unique (685 entries) | **510** unique (801 entries) | **527** unique (819 entries) | 527 unique (819 entries) | **559** unique (859 entries) | **574** unique (877 entries) | **589** unique (916 entries) | **605** unique (956 entries) |
-| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** | **217,073** | **269,189** | **272,138** | **281,004** | **311,222** | **316,978** | **332,908** | **351,400** |
-| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) | **62** (47 sources) | **86** (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) | **89** (73 sources) | 89 (73 sources) |
-| Lessons with code (v13: Python 146, YAML 13, bash 6, SQL 2, Rego 1; v12: Python 119, YAML 13, bash 6, SQL 2, Rego 1; v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** | **141** | **168** | 168 | 168 | **178** | 178 | **184** | **191** |
-| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** | 15 | **16** | 16 | 16 | 16 | 16 | 16 | 16 |
-| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
-| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | 10 | **11** | 11 | 11 | 11 |
-| Subjects | 91 | **129** | 129 | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 | **200** | **207** |
-| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** | **396** | **480** | 480 | 480 | **500** | 500 | **518** | **539** |
-| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** | **1,916** | **2,168** | 2,168 | **2,170** | **2,230** | **2,231** | **2,285** | **2,348** |
-| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** | **503** | **615** | 615 | 615 | **655** | 655 | **679** | **707** |
-| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** | **426** (430 incl. free courses) | **510** (514 incl. free courses) | **527** (541 incl. free courses and Library) | 527 (541 incl. free courses and Library) | **559** (593 incl. free courses, Library and paper links) | **574** (610 incl. free courses, Library and paper links) | **589** (625 incl. free courses, Library and paper links) | **605** (641 incl. free courses, Library and paper links) |
-| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** | **62** | **64** | 64 | 64 | **65** | 65 | 65 | 65 |
-| Capstone projects | 6 | **8** | 8 | 8 | **9** | **10** | **11** | 11 | 11 | 11 | 11 | 11 | 11 |
-| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 |
-| Learning paths | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | **11** | **12** | 12 | **13** | **14** |
-| Glossary terms | 104 | **143** | 143 | 143 | **159** | **199** | **232** | 232 | 232 | 232 | 232 | **240** | **252** |
-| Library items (Videos / Repos / Guides / Books, free or paid tag) | – | – | – | – | – | – | – | **28** | 28 | 28 | **44** | **45** | **46** |
-| Interview-prep modules / practice questions | – | – | – | – | – | – | – | – | **17 / 103** | 17 / 103 | 17 / 103 | 17 / 103 | 17 / 103 |
-| Research Frontier lessons (papers verified against arXiv; numbers cross-checked) | – | – | – | – | – | – | – | – | – | **10** (90 checked results) | 10 (90 checked results) | 10 (90 checked results) | 10 (90 checked results) |
+| | v3 | v7 | v8 | v9 | v10 | v12 | v13 | v14 | v15 | v16 | v17 | v18 | v19 | v20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 | **200** | **207** | **215** |
+| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 | **200** | **207** | **215** |
+| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 |
+| Subtopic explanations | – | 0 | **782** | 782 | **918** | **1,054** | **1,306** | 1,306 | **1,308** | **1,368** | **1,370** | **1,424** | **1,487** | **1,562** |
+| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) | **426** unique (685 entries) | **510** unique (801 entries) | **527** unique (819 entries) | 527 unique (819 entries) | **559** unique (859 entries) | **574** unique (877 entries) | **589** unique (916 entries) | **605** unique (956 entries) | **620** unique (1,005 entries) |
+| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** | **217,073** | **269,189** | **272,138** | **281,004** | **311,222** | **316,978** | **332,908** | **351,400** | **374,318** |
+| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) | **62** (47 sources) | **86** (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) | **89** (73 sources) | 89 (73 sources) | 89 (73 sources) |
+| Lessons with code (v13: Python 146, YAML 13, bash 6, SQL 2, Rego 1; v12: Python 119, YAML 13, bash 6, SQL 2, Rego 1; v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** | **141** | **168** | 168 | 168 | **178** | 178 | **184** | **191** | **199** |
+| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** | 15 | **16** | 16 | 16 | 16 | 16 | 16 | 16 | 16 |
+| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
+| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | 10 | **11** | 11 | 11 | 11 | 11 |
+| Subjects | 91 | **129** | 129 | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 | **200** | **207** | **215** |
+| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** | **396** | **480** | 480 | 480 | **500** | 500 | **518** | **539** | **563** |
+| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** | **1,916** | **2,168** | 2,168 | **2,170** | **2,230** | **2,231** | **2,285** | **2,348** | **2,420** |
+| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** | **503** | **615** | 615 | 615 | **655** | 655 | **679** | **707** | **740** |
+| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** | **426** (430 incl. free courses) | **510** (514 incl. free courses) | **527** (541 incl. free courses and Library) | 527 (541 incl. free courses and Library) | **559** (593 incl. free courses, Library and paper links) | **574** (610 incl. free courses, Library and paper links) | **589** (625 incl. free courses, Library and paper links) | **605** (641 incl. free courses, Library and paper links) | **656** link-checked (652 returned 2xx) |
+| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** | **62** | **64** | 64 | 64 | **65** | 65 | 65 | 65 | 65 |
+| Capstone projects | 6 | **8** | 8 | 8 | **9** | **10** | **11** | 11 | 11 | 11 | 11 | 11 | 11 | 11 |
+| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 |
+| Learning paths | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | **11** | **12** | 12 | **13** | **14** | **15** |
+| Glossary terms | 104 | **143** | 143 | 143 | **159** | **199** | **232** | 232 | 232 | 232 | 232 | **240** | **252** | **267** |
+| Library items (Videos / Repos / Guides / Books, free or paid tag) | – | – | – | – | – | – | – | **28** | 28 | 28 | **44** | **45** | **46** | **47** |
+| Interview-prep modules / practice questions | – | – | – | – | – | – | – | – | **17 / 103** | 17 / 103 | 17 / 103 | 17 / 103 | 17 / 103 | 17 / 103 |
+| Research Frontier lessons (papers verified against arXiv; numbers cross-checked) | – | – | – | – | – | – | – | – | – | **10** (90 checked results) | 10 (90 checked results) | 10 (90 checked results) | 10 (90 checked results) | 10 (90 checked results) |
+
+## What's new in v20: RL Book review (`dipeshgautam2012/rl-book-project`) and the MCP lesson fix
+
+Source: the repository link sent on 26 Nov 2026 ("After that Also this one"), reviewed the same day from a full clone (last commit `4aacd98`, pushed 6 Nov 2026), GitHub metadata, every Python listing run or syntax-checked offline, numerical checks of the book's algorithms against reference implementations, claims checked against fetched primary sources (DeepSeekMath, InstructGPT, DPO, the Nature DeepSeek-R1 paper, Dr. GRPO, TRL docs, Gao et al.), and an outbound link check. Full record: `docs/rlbook_verification.json` (also `docs/rlbook_repo_meta.json`, `docs/rlbook_facts.json`, `docs/rlbook_check_*.json`, per-link results in `docs/rlbook_linkcheck.csv`).
+
+- **Verdict.** A young (created 5 Nov 2026), single-author, derivations-first RL textbook: 15 chapters, 8 appendices, 29 Python listings, 228 stars, 59 forks, 31 commits. Strong derivations, a clean RLHF/KL derivation, a value-iteration listing that matches a reference to about 3e-12, and gridworld and CartPole exercises that reproduce. It also has measured bugs and no LICENSE file (the README says CC BY 4.0, and the README and Zenodo record disclose that generative AI helped with prose and layout).
+- **Bugs measured.** First-visit Monte Carlo keeps the last visit in four listings (reproduced: 1.0 instead of 10.0; open issue #2 confirms it). Policy evaluation with an in-place sweep did not converge in 3 of 20 random MDPs with self-loops. The GRPO listing's KL term has zero expected gradient and does not constrain the policy. Two files are syntax errors, six fragment files fail standalone, and the Markdown has 22 dropped citations (the PDF renders them).
+- **Not a bug, noted.** The book's PPO is a clipped-ratio loop with an RLOO advantage and no value network. Chapter 12's R1 pipeline follows the Nature description except that the paper's second RL stage targets helpfulness and harmlessness with a reward model. There is no DPO, GAE or bandit material.
+- **Gap map** (20 rows, `docs/rlbook_verification.json`): closed by v20: MDP and Bellman, Monte Carlo, SARSA and Q-learning, policy gradient and actor-critic, RLHF/PPO/RLOO/GRPO, DPO, reward hacking, environment design, evaluation; partial: TD(lambda), rejection sampling and distillation, the exercise chapters; open: function approximation and the deadly triad, DQN, Robbins-Monro, bandits and exploration, process rewards, GAE, on-policy distillation and tree search, and whether RL beats the base model.
+- **Three new levels with eight lessons.** ML L5 "RL Foundations" (`m-rlmdp`, `m-rltd`, `m-rlpg`), Engineer L6 "RL for Language Models" (`e-rlhf`, `e-grpo`), Agentic L7 "RL for Agents" (`g-rlenv`, `g-rlhack`, `g-rleval`). Each has a diagram, runnable stdlib code with asserts, a quiz and verified sources. 18 glossary terms, 32 quiz questions, the repository on matching lessons, the Library (Repos) entry with the review note, and an untimed path.
+- **The owed `g-mcp` fix.** The old lesson taught the `initialize` handshake. It now teaches the 2026-07-28 revision, consistent with `g-wire`: stateless requests, per-request `_meta`, `server/discover`, `resultType`, the error codes, and a labelled note that earlier revisions began with `initialize`. Checked three ways: a build-time scan (`scripts/v20/mcpfix20.py`, which flagged the old text and passes the new), a DOM check in `qa20.py`, and screenshots 56 and 59.
+- **Link check.** 30 unique links (11 from the repository's files, which cites papers by reference so its outbound set is small, and 19 cited by the v20 lessons; `scripts/v20/rlbook_links.py`): 28 returned 2xx, 2 are dead (old repository and Pages addresses inside the book's build script and notes, 404 and confirmed on a second network). Plain `http://` links were checked through their `https://` upgrade. Atlas-wide: 652 of 656 resource URLs returned 2xx on 26 Nov 2026; the four exceptions are Meta's Rule of Two blog (400 to curl, known since v19), `nlp.stanford.edu/IR-book/` (curl timeout), and 403 bot blocks on the Alignment Forum home page and ISO 42001. None is a v20 URL; all 31 resource URLs on the nine touched lessons returned 2xx.
+- **Limits.** The audit matches topics by keyword, which shows where a topic is named, not how well it is taught. Not verified: the Nature volume and page numbers, the PPO paper (its fetch returned an empty page, so none is cited), the Zenodo licence, and the Sutton and Barto book beyond a draft table of contents.
+
+Build: `python3 scripts/build_v20.py` (applies on top of the committed v19 data and is idempotent; two runs give identical files). Facts: `python3 scripts/v20/verify_rlbook.py`. QA: `scripts/qa/qa20.py` (desktop and mobile, Playwright venv) takes screenshots 53 to 59; qa9 `--full`, qa13, qa16, qa17, qa18 and qa19 pass, qa14 passes except the pre-existing mobile `jump_ok` false. Audit: 31 new rows (495 rows, all covered). Snippets: 177 Python snippets, 169 execute, 168 pass (the one failure, `m-transformer`, needs PyTorch and predates v20).
+
+![Markov decision process lesson](docs/screenshots/53-desktop-m-rlmdp.png)
+![GRPO diagram](docs/screenshots/54-desktop-e-grpo.png)
+![Agent environment code](docs/screenshots/55-desktop-g-rlenv.png)
+![Rewritten MCP lesson](docs/screenshots/56-desktop-g-mcp.png)
+![RL book in the Library](docs/screenshots/57-desktop-library-rlbook.png)
+![L6 on mobile](docs/screenshots/58-mobile-engineer-l6.png)
+![MCP diagram on mobile](docs/screenshots/59-mobile-g-mcp-diagram.png)
 
 ## What's new in v19: Agentic AI from Scratch review (`Ramakm/agentic-ai-from-scratch`)
 
@@ -54,7 +77,7 @@ Source: the repository link sent on 26 Nov 2026 ("Also this one is good"), revie
 - **Gap map** (18 rows, `docs/aafs_verification.json`): covered 7, closed by v19 5, partial 2, open 2, not compared or not adopted 2 (counts are in the record; keyword mentions show where a topic is named, not how well it is taught).
 - **New level L6 "From-Scratch Agent Mechanics"** in the Agentic AI track, seven lessons with a diagram, runnable stdlib code (all deterministic, offline), quiz and verified sources: `g-stop` (stop reasons, budgets, stuck-loop detection), `g-calls` (lossless repair, validation, rejections the model can use), `g-wire` (MCP 2026-07-28 on the wire: stateless JSON-RPC, `server/discover`, per-request `_meta`), `g-guard` (process guards, rlimits, where they stop; includes the SIGXCPU measurement), `g-memgate` (memory write gates, quarantine, poisoning), `g-resume` (journal plus idempotency key, durable agent steps), `g-repomap` (repository maps, graph ranking, token budget).
 - **Also added.** The repository on `g-harness`, `g-tools`, `g-mcp`, `g-secure`, `g-mem` and `g-eval`; the current MCP changelog on `g-mcp`; Anthropic sandboxing on `g-secure`; Stripe idempotent requests on `t-durable`; the Library (Repos) entry with the review note; an untimed path "Agent mechanics from scratch"; 12 glossary terms; 45 reverse links.
-- **Known limitation, not fixed.** The older `g-mcp` lesson still teaches the `initialize` handshake of earlier revisions. It is flagged, and `g-wire` and the attached changelog cover the current revision; its body was not rewritten.
+- **Known limitation, fixed in v20.** The older `g-mcp` lesson taught the `initialize` handshake of earlier revisions. It is flagged, and `g-wire` and the attached changelog cover the current revision; its body was not rewritten.
 - **Still open (not built in v19):** tree-of-thoughts search, replanning on surprise, blackboards and mailboxes, terminal agents, generative UI, Pydantic AI.
 
 Build: `python3 scripts/build_v19.py` (applies on top of the committed v18 data and is idempotent; two runs give identical files). Facts: `python3 scripts/v19/verify_aafs.py`. QA: `scripts/qa/qa19.py` (desktop and mobile, run with the Playwright venv) takes screenshots 47 to 52; qa9 `--full`, qa13, qa16, qa17 and qa18 pass, qa14 passes except the pre-existing mobile `jump_ok` false. Audit: 28 new rows (464 rows, all covered). Snippets: 169 Python snippets, 160 execute (the one failure, `m-transformer`, needs PyTorch and predates v19). Link check: 636 of 641 resource URLs returned 2xx; the five exceptions are the three known ones from v17, a transient 429 from GitHub on a v18 URL, and Meta's Rule of Two blog (400 to curl from this box, loaded on a second network).
@@ -370,6 +393,7 @@ Progress, XP, rank and streaks are saved in your browser (`localStorage`). Use *
 | `scripts/qa/qa9.py` | Headless-Chrome QA of all lessons (desktop + mobile) |
 | `scripts/build_v13.py`, `scripts/v13/` | v13 build: System Design track (28 lessons, snippets in `scripts/v13/code/`), extras, cross-links; `scripts/qa/qa13.py` checks it and takes screenshots 28–29 |
 | `scripts/build_v16.py`, `scripts/v16/` | v16 build: Research Frontier (10 paper lessons in `rf16a/b5/b/c.py`, exercises in `scripts/v16/code/`, extras in `extras16.py`); `scripts/v16/verify_papers.py` re-checks every lesson figure against arXiv and writes `docs/research_verification.json`; `scripts/qa/qa16.py` checks it and takes screenshots 33–36 |
+| `scripts/build_v20.py`, `scripts/v20/`, `docs/rlbook_verification.json` | v20 build: RL Book review (eight RL lessons in `g20a.py`/`g20b.py`/`g20c.py`, snippets in `scripts/v20/code/`, numerical checks in `scripts/v20/checks/`, extras in `extras20.py`, the g-mcp rewrite in `mcpfix20.py`); `verify_rlbook.py` and `rlbook_links.py` produce the facts and link check; `scripts/qa/qa20.py` checks it and takes screenshots 53–59 |
 | `scripts/build_v19.py`, `scripts/v19/`, `docs/aafs_verification.json` | v19 build: Agentic AI from Scratch review (L6 lessons in `g19a.py`/`g19b.py`, snippets in `scripts/v19/code/`, extras in `extras19.py`); `aafs_links.py` checks the repository's links, `verify_aafs.py` measures the clone and test runs; `scripts/qa/qa19.py` checks it and takes screenshots 47–52; job record in `jobs/atlas-v19/` |
 | `scripts/build_v18.py`, `scripts/v18/`, `docs/sdp_verification.json` | v18 build: System Design Primer review (L6 lessons in `sd18a.py`/`sd18b.py`, snippets in `scripts/v18/code/`, extras in `extras18.py`); `sdp_links.py` checks the README links, `verify_sdp.py` measures the clone; `scripts/qa/qa18.py` checks it and takes screenshots 41–46 |
 | `scripts/build_v17.py`, `scripts/v17/`, `docs/kirisando_verification.json` | v17 build: Kirisando 24-link review (Library + `#/free` + lesson resources + AutoGen wording fix) from `scripts/v17/extras17.py`; writes the per-link verification record; `scripts/qa/qa17.py` checks it and takes screenshots 37–40 |
@@ -386,6 +410,8 @@ Progress, XP, rank and streaks are saved in your browser (`localStorage`). Use *
 ## Link check
 
 All 625 unique URLs (lesson resources, the free-course catalogue, the Library and each research lesson's paper abstract, HTML and PDF links) were re-checked on 2026-11-26 for v18, and 622 passed the automated curl check. Every URL added in v18 returned 200. The three exceptions are the same known ones as in v17, none added in v18: nlp.stanford.edu/IR-book returned 000 (TLS error, status 35) from this box, and alignmentforum.org and iso.org/standard/81230 return 403 to curl. The 294 outbound links of the System Design Primer README are reported separately in `docs/sdp_linkcheck.csv` (see v18 above).
+
+For v20, 652 of 656 resource URLs passed the curl check on 2026-11-26 (the four exceptions are listed under What's new in v20; none is new in v20); the 30 links of the v20 review are in `docs/rlbook_linkcheck.csv`.
 
 For v19, 636 of 641 resource URLs passed the curl check on 2026-11-26; every URL added in v19 returned 2xx except Meta's Rule of Two blog (400 to curl from this box; it loaded on a second network). The 474 outbound links of the reviewed repository are covered in `docs/aafs_verification.json`.
 

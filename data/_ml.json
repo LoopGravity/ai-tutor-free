@@ -55,6 +55,13 @@
               "kind": "course",
               "level": "intro",
               "why": "Short, free module that walks through loss surfaces, gradient descent and learning-rate effects on linear regression with interactive exercises."
+            },
+            {
+              "title": "Reinforcement Learning: Mathematics and Algorithms (Dipesh Gautam), repository",
+              "url": "https://github.com/dipeshgautam2012/rl-book-project",
+              "kind": "repo",
+              "level": "intermediate",
+              "why": "Appendix A (probability identities), D (Robbins-Monro step-size conditions) and F (non-negativity of KL) collect the maths RL uses, with every step shown; good background for the Atlas RL foundation lessons."
             }
           ],
           "project": "Implement linear regression three ways in NumPy (closed form, gradient descent, Adam), plot loss versus step for five learning rates, verify your gradients with finite differences, and write a one-page note explaining which learning rate you would ship and why.",
@@ -243,7 +250,12 @@
             ],
             "diagram": "flowchart LR\n  D[\"Data as vectors and matrices\"] --> M[\"Model: y = f(Wx + b)\"]\n  M --> L[\"Loss: how wrong?\"]\n  L --> G[\"Gradient via chain rule (autograd)\"]\n  G --> U[\"Update: w = w - lr x step (SGD, Adam)\"]\n  U --> M\n  L --> S[\"Statistics: metric plus confidence interval\"]",
             "diagramAlt": "The training loop as math: data become vectors and matrices, the model computes f(Wx+b), a loss measures error, the chain rule gives gradients, an optimiser such as SGD or Adam updates the weights and the loop repeats; statistics turn the final metric into an estimate with a confidence interval.",
-            "enterpriseLabel": "Illustrative scenario"
+            "enterpriseLabel": "Illustrative scenario",
+            "related": [
+              "m-rlmdp",
+              "m-rltd",
+              "m-rlpg"
+            ]
           }
         },
         {
@@ -776,7 +788,10 @@
               "url": "https://www.uber.com/blog/michelangelo-machine-learning-platform/",
               "summary": "Uber's 2017 write-up of its Michelangelo platform describes UberEATS predicting meal delivery time with gradient boosted decision tree regression models. Features combine request data such as time of day, historical aggregates such as average prep time over seven days, and near-real-time aggregates over the last hour. The platform also supported linear and logistic models, k-means and time series models, and reported P95 serving latency under 10 ms for models that read features from its store.",
               "lesson": "For tabular prediction problems with good features, classical models such as gradient boosted trees are often the production answer: fast, accurate and easy to serve at scale."
-            }
+            },
+            "related": [
+              "m-rlmdp"
+            ]
           }
         },
         {
@@ -1040,7 +1055,9 @@
               "lesson": "Validate on your own population before trusting a vendor's metrics, and evaluate at the operating threshold you will actually use: recall, precision, alert volume and calibration, not just one headline number."
             },
             "related": [
-              "rf-sysone"
+              "rf-sysone",
+              "m-rltd",
+              "g-rleval"
             ]
           }
         }
@@ -1312,7 +1329,10 @@
             ],
             "diagram": "flowchart LR\n  DL[\"DataLoader: mini-batch\"] --> F[\"Forward: nn.Module\"]\n  F --> L[\"Loss (logits in)\"]\n  L --> Z[\"zero_grad\"]\n  Z --> B[\"backward(): autograd chain rule\"]\n  B --> S[\"optimizer.step() (AdamW)\"]\n  S --> DL\n  S --> V{\"Epoch end: validation loss improved?\"}\n  V -- yes --> CK[\"Save best checkpoint\"]\n  V -- \"no, patience exhausted\" --> ES[\"Early stop and restore best\"]",
             "diagramAlt": "PyTorch training loop: a DataLoader yields a mini-batch, the nn.Module computes a forward pass, a loss takes the logits, gradients are zeroed, backward() runs autograd, and AdamW steps. At each epoch end validation loss is checked: improvements save a checkpoint, and if patience runs out training stops early and restores the best weights.",
-            "enterpriseLabel": "Illustrative scenario"
+            "enterpriseLabel": "Illustrative scenario",
+            "related": [
+              "m-rlpg"
+            ]
           }
         },
         {
@@ -1858,6 +1878,569 @@
               "summary": "Booking.com analysed about 150 customer-facing ML applications. Across 23 RCT comparisons of models (46 models in total), offline metric gains did not correlate with business gains: Pearson correlation −0.1. A multi-arm experiment found that an increase of about 30% in latency cost more than 0.5% in conversion rate. Because true labels are often missing or delayed in production, they monitor models with 'response distribution analysis', a label-free check of the shape of a classifier's score histogram.",
               "lesson": "Shipping is part of the model: measure business impact online, budget latency, and monitor outputs even when labels arrive late or never."
             }
+          }
+        }
+      ]
+    },
+    {
+      "id": "m-l5",
+      "name": "L5 RL Foundations: MDPs to Policy Gradients",
+      "subjects": [
+        {
+          "id": "m-rlmdp",
+          "title": "Markov Decision Processes, Returns and the Bellman Equations",
+          "why": "Every reinforcement-learning method, from tabular Q-learning to RLHF for language models, answers one question: how should an agent act to maximise long-run reward? The MDP and the Bellman equations are the vocabulary, and a one-line implementation slip in them silently gives wrong values.",
+          "explainer": "A Markov decision process has states, actions, a rule for what happens next and a reward. The return is the discounted sum of rewards, a value function is its expectation, and the Bellman equations say that a state's value is the immediate reward plus the discounted value of where you land. Dynamic programming solves those equations by sweeping over states.\n\nCommon mistake: updating values in place while a state can transition to itself, so the update reads a half-built number.\n\nCheck every solver against an exact linear solve on a tiny MDP.",
+          "resources": [
+            {
+              "title": "Sutton and Barto: Reinforcement Learning: An Introduction, 2nd edition (draft PDF hosted by Stanford)",
+              "url": "https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf",
+              "kind": "book",
+              "level": "intro",
+              "why": "The free reference text for classical RL, in the chapter order the Atlas RL lessons follow: bandits, MDPs, dynamic programming, Monte Carlo, temporal-difference learning, approximation and policy methods. This is a pre-publication draft; the final 2018 edition is on the authors' site."
+            },
+            {
+              "title": "Reinforcement Learning: Mathematics and Algorithms (Dipesh Gautam), repository",
+              "url": "https://github.com/dipeshgautam2012/rl-book-project",
+              "kind": "repo",
+              "level": "intermediate",
+              "why": "Chapters 1 to 3 and Appendices B and C derive the Bellman expansions step by step and ship small listings; the Atlas review measured that value_iteration matches an independent reference, and that policy evaluation fails on MDPs with self-transitions."
+            },
+            {
+              "title": "Gymnasium: CartPole environment documentation",
+              "url": "https://gymnasium.farama.org/environments/classic_control/cart_pole/",
+              "kind": "docs",
+              "level": "intro",
+              "why": "Primary description of the classic control task: +1 reward per step including the terminating step, termination at 12 degrees or 2.4 units, truncation at 500 steps for v1, and the reward threshold; a model of a well-specified environment page."
+            },
+            {
+              "title": "Dipesh Gautam's book as a website (chapter by chapter)",
+              "url": "https://dipeshgautam2012.github.io/rl-book-project/",
+              "kind": "book",
+              "level": "intro",
+              "why": "The same book rendered chapter by chapter in the browser with equations, so you can read the MDP and Bellman chapters without cloning anything."
+            }
+          ],
+          "project": "Write a 2-state MDP with a self-loop. Solve it exactly, then with policy evaluation and value iteration, and prove your code correct by matching the exact answer to nine decimals.",
+          "topics": [
+            {
+              "id": "m-rlmdp-mdp",
+              "title": "States, actions, rewards and returns",
+              "explainer": "An MDP is a table of what can happen. In state s you pick action a, and the environment returns a next state s' and a reward r with probability P(s', r | s, a). The Markov property means s alone is enough to predict what comes next. The return G is r1 + gamma r2 + gamma^2 r3 and so on; gamma below 1 makes infinite futures finite and prefers sooner reward. Gymnasium's CartPole pays +1 per step including the terminating step, so the return is the number of steps survived.",
+              "subtopics": [
+                {
+                  "id": "m-rlmdp-mdp-s1",
+                  "title": "Policy",
+                  "text": "A policy maps each state to an action, or to a probability for each action. Evaluating a policy means computing the expected return from each state."
+                },
+                {
+                  "id": "m-rlmdp-mdp-s2",
+                  "title": "Discount",
+                  "text": "With gamma = 0.9, a reward of 0.5 collected forever is worth 0.5 / (1 - 0.9) = 5. That closed form is a handy sanity check for loops."
+                },
+                {
+                  "id": "m-rlmdp-mdp-s3",
+                  "title": "Terminal states",
+                  "text": "A terminal state has value zero by definition. Time-limit truncation is different and must not be treated as a terminal state when you bootstrap."
+                }
+              ]
+            },
+            {
+              "id": "m-rlmdp-bellman",
+              "title": "The Bellman equations",
+              "explainer": "The value of a state under a policy equals the expected immediate reward plus gamma times the expected value of the next state. Writing that for every state gives n linear equations in n unknowns, so a small MDP can be solved exactly. The optimality version replaces the average over actions by a maximum, which makes it non-linear but still a fixed point. Every later method is a way to approach these fixed points without knowing P: Monte Carlo averages whole returns, temporal-difference learning bootstraps from the next estimate.",
+              "subtopics": [
+                {
+                  "id": "m-rlmdp-bellman-s1",
+                  "title": "Expectation form",
+                  "text": "V(s) = sum over a of pi(a|s) times sum over (s', r) of P(s', r|s, a) times (r + gamma V(s'))."
+                },
+                {
+                  "id": "m-rlmdp-bellman-s2",
+                  "title": "Optimality form",
+                  "text": "V*(s) = max over a of the same inner sum. The greedy policy with respect to V* is optimal."
+                },
+                {
+                  "id": "m-rlmdp-bellman-s3",
+                  "title": "Residual check",
+                  "text": "After solving, plug V back into the right-hand side. A Bellman residual near 1e-12 means you solved it; a larger one means a bug or no convergence."
+                }
+              ]
+            },
+            {
+              "id": "m-rlmdp-dp",
+              "title": "Dynamic programming and one classic bug",
+              "explainer": "Dynamic programming sweeps the Bellman equation as an update. Policy evaluation repeats V(s) <- sum p (r + gamma V(s')) until values stop moving; policy iteration alternates evaluation with greedy improvement; value iteration folds the max into the sweep. All need the model P. A subtle slip: setting V[s] to zero before accumulating its new value. If s can transition to itself, the sum then reads the zero. The Atlas v20 review found this pattern in an open textbook's policy evaluation and measured the damage on MDPs with self-loops.",
+              "subtopics": [
+                {
+                  "id": "m-rlmdp-dp-s1",
+                  "title": "Accumulate, then write",
+                  "text": "Compute the new value in a local variable and assign it once. This also keeps in-place and two-array sweeps correct."
+                },
+                {
+                  "id": "m-rlmdp-dp-s2",
+                  "title": "Where it hides",
+                  "text": "A bug that only matters with self-transitions will pass a toy test without them. Test on a case where the exact answer is known and a state can stay put."
+                },
+                {
+                  "id": "m-rlmdp-dp-s3",
+                  "title": "Waiting can be optimal",
+                  "text": "With a positive reward for staying, the best policy may never leave. State 1 in the code below is worth 5.0 by waiting and only 2.0 by finishing."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Gamma is 0.9 and a state pays reward 0.5 on every step forever. What is its value?",
+              "choices": [
+                "0.5",
+                "4.5",
+                "Infinite",
+                "5.0"
+              ],
+              "answer": 3,
+              "why": "The geometric series gives 0.5 / (1 - 0.9) = 5.0."
+            },
+            {
+              "q": "In policy evaluation, why must the new value of V[s] be computed in a local variable before it is written back?",
+              "choices": [
+                "If s can transition to itself, zeroing V[s] first makes the sum read a half-built value",
+                "It makes the code faster",
+                "Python requires it",
+                "It lets you skip the discount"
+              ],
+              "answer": 0,
+              "why": "The measured buggy version converged to 2.24 instead of 2.731707 on the self-loop state."
+            },
+            {
+              "q": "What does a Bellman optimality residual near 1e-12 tell you?",
+              "choices": [
+                "The MDP is deterministic",
+                "The values satisfy the optimality equation to numerical precision",
+                "The policy is random",
+                "Gamma is too small"
+              ],
+              "answer": 1,
+              "why": "Plugging V into the right-hand side and getting V back is the definition of a fixed point."
+            },
+            {
+              "q": "A time limit ends an episode in a non-terminal state. How should a bootstrapping method treat it?",
+              "choices": [
+                "Treat it as a terminal state",
+                "Discard the whole run",
+                "Double the reward",
+                "Do not set the next value to zero: the episode was cut, the state was not terminal"
+              ],
+              "answer": 3,
+              "why": "Gymnasium separates terminated from truncated so that only true terminal states get value zero."
+            }
+          ],
+          "conceptIds": [],
+          "lesson": {
+            "intuition": "A reinforcement-learning problem is a loop: see a state, pick an action, get a reward and a new state. A Markov decision process writes that loop as a table of probabilities, and the Bellman equation says the value of a state is the reward you get now plus the discounted value of where you land. Because that equation is a fixed point, small problems can be solved exactly and big ones approximated, and the exact answer is how you test your code.",
+            "how": [
+              "Write the MDP as P[s][a] = list of (probability, next state, reward) and pick a discount below 1.",
+              "Solve one fixed policy exactly with a linear system; that is your ground truth.",
+              "Run iterative policy evaluation and check it matches the exact values to nine decimals.",
+              "Run value iteration, read off the greedy policy and check the Bellman optimality residual.",
+              "Add a self-loop state on purpose so slips such as zeroing V[s] before summing show up."
+            ],
+            "example": "Two states, state 0 can stay put. Under the policy 'go' in both states the exact values are 2.731707 and 2.0, and correct iteration reproduces them. The version that zeroes V[s] first converges to 2.24 for state 0, an error of 0.49, with no crash. Value iteration then finds that waiting in state 1 (0.5 per step, worth 0.5 / 0.1 = 5.0) beats leaving for 2.0, so V*(1) = 5.0 and V*(0) = 5.365854.",
+            "mistakes": [
+              "Testing a solver only on MDPs without self-transitions, where the zero-first bug is invisible.",
+              "Treating a time limit as a terminal state and bootstrapping from zero.",
+              "Reporting a policy without checking the Bellman residual, so a non-converged answer looks fine."
+            ],
+            "enterprise": "Illustrative scenario: a team writes a dynamic-programming planner for a warehouse robot and reviews it only on a grid where every move changes the cell. In production the robot can bump a wall and stay put, so the planner's values drift. A test on a two-state loop with a known linear-solve answer would have caught it in seconds.",
+            "takeaways": [
+              "An MDP plus a discount gives a fixed-point equation for values.",
+              "Solve a tiny MDP exactly and use it to test every solver.",
+              "Compute the new value locally, then write it; self-loops punish in-place shortcuts.",
+              "Truncation is not termination."
+            ],
+            "diagram": "flowchart LR\n  S[\"State s\"] -->|\"policy picks a\"| A[\"Action a\"]\n  A -->|\"environment: P of s-prime and r given s and a\"| N[\"Next state s-prime and reward r\"]\n  N -->|\"return G is r1 plus gamma r2 plus gamma squared r3\"| V[\"Value V of s is expected G\"]\n  V -->|\"Bellman fixed point\"| S",
+            "diagramAlt": "Flowchart of the MDP loop: a state leads to an action chosen by the policy, the environment returns a next state and a reward, rewards add up to a discounted return whose expectation is the value, and the Bellman equation closes the loop.",
+            "lang": "python",
+            "code": "# A tiny MDP, solved three ways: exact linear solve, iterative policy evaluation, value iteration.\n# It also shows a classic implementation bug: zeroing V[s] before summing makes a self-loop read half-built values.\nS = [0, 1]; GAMMA = 0.9          # state 2 is terminal with value 0\n# P[s][a] = list of (probability, next_state, reward). State 0 can stay put: a self-loop.\nP = {0: {\"wait\": [(0.5, 0, 0.0), (0.5, 1, 0.0)], \"go\": [(0.2, 0, 0.0), (0.8, 1, 1.0)]},\n     1: {\"wait\": [(1.0, 1, 0.5)],                \"go\": [(1.0, 2, 2.0)]}}\ndef val(V, s): return V.get(s, 0.0)       # terminal state 2 is missing from V, so it reads as 0\n\ndef q(V, s, a): return sum(p * (r + GAMMA * val(V, s2)) for p, s2, r in P[s][a])\n\ndef evaluate_correct(pi, sweeps=400):\n    V = {s: 0.0 for s in S}\n    for _ in range(sweeps):\n        for s in S:\n            new = q(V, s, pi[s])          # accumulate into a local first ...\n            V[s] = new                    # ... then write once\n    return V\n\ndef evaluate_buggy(pi, sweeps=400):\n    V = {s: 0.0 for s in S}\n    for _ in range(sweeps):\n        for s in S:\n            V[s] = 0.0                    # BUG: erases the old value that a self-loop is about to read\n            for p, s2, r in P[s][pi[s]]: V[s] += p * (r + GAMMA * val(V, s2))\n    return V\n\ndef exact(pi):\n    \"\"\"Solve V = r_pi + gamma * P_pi V directly (2x2 system, Cramer's rule): the ground truth.\"\"\"\n    A = [[1.0, 0.0], [0.0, 1.0]]; b = [0.0, 0.0]\n    for s in S:\n        for p, s2, r in P[s][pi[s]]:\n            b[s] += p * r\n            if s2 in S: A[s][s2] -= GAMMA * p\n    det = A[0][0] * A[1][1] - A[0][1] * A[1][0]\n    return {0: (b[0] * A[1][1] - A[0][1] * b[1]) / det, 1: (A[0][0] * b[1] - b[0] * A[1][0]) / det}\n\ndef value_iteration(sweeps=400):\n    V = {s: 0.0 for s in S}\n    for _ in range(sweeps): V = {s: max(q(V, s, a) for a in P[s]) for s in S}\n    pi = {s: max(P[s], key=lambda a: q(V, s, a)) for s in S}\n    resid = max(abs(V[s] - max(q(V, s, a) for a in P[s])) for s in S)    # Bellman optimality residual\n    return V, pi, resid\n\npi = {0: \"go\", 1: \"go\"}\nprint(\"exact V^pi        \", {s: round(v, 6) for s, v in exact(pi).items()})\nprint(\"correct iteration \", {s: round(v, 6) for s, v in evaluate_correct(pi).items()})\nprint(\"buggy iteration   \", {s: round(v, 6) for s, v in evaluate_buggy(pi).items()}, \" <- wrong because state 0 has a self-loop\")\nV, best, resid = value_iteration()\nprint(\"optimal V*        \", {s: round(v, 6) for s, v in V.items()}, \"policy\", best, \"Bellman residual\", f\"{resid:.1e}\")\nerr = max(abs(evaluate_correct(pi)[s] - exact(pi)[s]) for s in S); assert err < 1e-9, err\nassert max(abs(evaluate_buggy(pi)[s] - exact(pi)[s]) for s in S) > 0.1       # the bug is visible, not subtle\nassert resid < 1e-9 and best == {0: \"go\", 1: \"wait\"} and abs(V[1] - 0.5 / (1 - GAMMA)) < 1e-9   # waiting forever at 0.5 beats leaving for 2.0\n",
+            "enterpriseLabel": "Illustrative scenario",
+            "related": [
+              "m-math",
+              "m-classic",
+              "sc-math",
+              "e-rlenv",
+              "g-mental",
+              "m-rltd"
+            ]
+          }
+        },
+        {
+          "id": "m-rltd",
+          "title": "Monte Carlo, Temporal-Difference Learning, SARSA and Q-learning",
+          "why": "When you do not know the environment's probabilities you have to learn values from experience. Monte Carlo and temporal-difference learning are the two ways to do it, and SARSA and Q-learning turn them into control; one wrong loop direction in first-visit Monte Carlo silently keeps the wrong return.",
+          "explainer": "Monte Carlo waits for an episode to end and averages the returns it saw. Temporal-difference (TD) learning updates after every step toward reward plus the next state's current estimate, which is called bootstrapping. SARSA and Q-learning apply TD to action values: SARSA learns the value of the policy it follows, Q-learning the value of the greedy policy.\n\nCommon mistake: in first-visit Monte Carlo, looping backwards and keeping the first return you meet, which is the last visit.\n\nTest the estimator on a state visited ten times, where the right answer is known.",
+          "resources": [
+            {
+              "title": "Sutton and Barto: Reinforcement Learning: An Introduction, 2nd edition (draft PDF hosted by Stanford)",
+              "url": "https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf",
+              "kind": "book",
+              "level": "intro",
+              "why": "The free reference text for classical RL, in the chapter order the Atlas RL lessons follow: bandits, MDPs, dynamic programming, Monte Carlo, temporal-difference learning, approximation and policy methods. This is a pre-publication draft; the final 2018 edition is on the authors' site."
+            },
+            {
+              "title": "Reinforcement Learning: Mathematics and Algorithms (Dipesh Gautam), repository",
+              "url": "https://github.com/dipeshgautam2012/rl-book-project",
+              "kind": "repo",
+              "level": "intermediate",
+              "why": "Chapters 4 to 6 cover Monte Carlo, TD and control with listings; the Atlas review confirmed an open issue that first-visit Monte Carlo uses the last visit, reproduced it (1.0 instead of 10.0) and found the same loop in four files."
+            },
+            {
+              "title": "Gymnasium: Gym migration guide (terminated versus truncated)",
+              "url": "https://gymnasium.farama.org/introduction/migration_guide/",
+              "kind": "docs",
+              "level": "intro",
+              "why": "Explains the step API (observation, reward, terminated, truncated, info), seeding through reset, and why bootstrapping must treat a time limit differently from a real ending; the interface the environment lesson copies."
+            },
+            {
+              "title": "Issue #2 on the book's repository: First-visit Monte Carlo uses the last visit",
+              "url": "https://github.com/dipeshgautam2012/rl-book-project/issues/2",
+              "kind": "article",
+              "level": "intermediate",
+              "why": "The public bug report that prompted the check in this lesson; reading how a reader found it from the definition alone is a good model of testing a textbook listing."
+            }
+          ],
+          "project": "Implement first-visit and every-visit Monte Carlo, TD(0) on a random walk, and SARSA and Q-learning on a small cliff. Print the first-visit bug on a case with a known answer.",
+          "topics": [
+            {
+              "id": "m-rltd-mc",
+              "title": "Monte Carlo: returns from whole episodes",
+              "explainer": "Monte Carlo prediction needs no model: run episodes, compute the return that followed each visit to a state, and average. First-visit Monte Carlo uses only the first time a state appears in an episode; every-visit uses all of them. Computing returns is natural in a backward loop over time, but then the first visit is the last one you reach. Code that sets a seen flag in that backward loop keeps the return from the last visit. If a state is visited ten times with reward 1 and no discount, the right first-visit return is 10; the backward loop gives 1.0.",
+              "subtopics": [
+                {
+                  "id": "m-rltd-mc-s1",
+                  "title": "Test case",
+                  "text": "One state repeated ten times with reward 1, gamma 1: first-visit 10.0, every-visit 5.5, backward-seen 1.0. All three numbers are printed by the code below."
+                },
+                {
+                  "id": "m-rltd-mc-s2",
+                  "title": "Fix",
+                  "text": "Find the first occurrence going forward (states.index(s)) and read its return, or record the first time index per state before the backward pass."
+                },
+                {
+                  "id": "m-rltd-mc-s3",
+                  "title": "In the wild",
+                  "text": "The review of an open RL textbook found this pattern in four listings, including an exercise solution, and in a user-filed issue."
+                }
+              ]
+            },
+            {
+              "id": "m-rltd-td",
+              "title": "TD(0): learning from every step",
+              "explainer": "TD(0) moves V(s) a fraction alpha toward r + gamma V(s'), where V(s') is today's estimate. It learns before the episode ends and has lower variance than Monte Carlo, at the price of bias from a wrong V(s'). On the five-state random walk, where the true values are 1/6 through 5/6, the code below averages 20 runs: after 100 episodes the RMS error is 0.071 for Monte Carlo and 0.037 for TD(0). A constant step size leaves a noise floor, so neither goes to zero; decay alpha for exact convergence.",
+              "subtopics": [
+                {
+                  "id": "m-rltd-td-s1",
+                  "title": "Bootstrapping",
+                  "text": "The target uses an estimate, so errors propagate backwards one step per update. That is why TD needs a good alpha."
+                },
+                {
+                  "id": "m-rltd-td-s2",
+                  "title": "Noise floor",
+                  "text": "At alpha = 0.05 both methods stall near 0.04 to 0.07 here. This is a property of constant step sizes, not a bug."
+                },
+                {
+                  "id": "m-rltd-td-s3",
+                  "title": "Which wins",
+                  "text": "TD was ahead on this problem at 100 episodes; do not generalise that to every problem. Measure on yours."
+                }
+              ]
+            },
+            {
+              "id": "m-rltd-control",
+              "title": "SARSA versus Q-learning",
+              "explainer": "To control, learn action values Q(s, a) and act mostly greedily with some exploration. SARSA updates toward r + gamma Q(s', a') using the action actually taken next, so it learns the value of its own exploring policy. Q-learning updates toward r + gamma max over a of Q(s', a), the value of the greedy policy whatever it did. On a three-row cliff with epsilon 0.1, the printed greedy paths differ: Q-learning's runs along the row next to the cliff, while SARSA's goes up two rows first, because SARSA prices in the chance of a random step off the edge.",
+              "subtopics": [
+                {
+                  "id": "m-rltd-control-s1",
+                  "title": "On-policy and off-policy",
+                  "text": "SARSA evaluates the policy it behaves with. Q-learning evaluates a different, greedy policy than the one it behaves with."
+                },
+                {
+                  "id": "m-rltd-control-s2",
+                  "title": "Exploration cost",
+                  "text": "A policy that is optimal when greedy can be poor while it explores near a cliff; SARSA's values reflect that."
+                },
+                {
+                  "id": "m-rltd-control-s3",
+                  "title": "Terminal bootstrap",
+                  "text": "When the next state is terminal, the bootstrap term must be zero, otherwise values leak out of the goal."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "A state is visited 10 times in one episode, each with reward 1 and gamma 1. What is its first-visit Monte Carlo return?",
+              "choices": [
+                "5.5",
+                "0",
+                "10",
+                "1"
+              ],
+              "answer": 2,
+              "why": "The first visit is followed by ten rewards of 1. Every-visit averages 10, 9, ..., 1 and gets 5.5; the backward-seen bug keeps 1."
+            },
+            {
+              "q": "What distinguishes TD(0) from Monte Carlo?",
+              "choices": [
+                "It needs the transition model",
+                "It ignores rewards",
+                "It only works with discount 1",
+                "It updates from one-step bootstrapped targets without waiting for the episode to end"
+              ],
+              "answer": 3,
+              "why": "TD uses r + gamma V(s') as the target, so it learns during the episode and carries bootstrap bias."
+            },
+            {
+              "q": "SARSA and Q-learning differ in which next-state quantity they use. Which statement is correct?",
+              "choices": [
+                "Both use the max",
+                "Both use the actually taken action",
+                "SARSA ignores the next state",
+                "SARSA uses Q(s', a') for the action actually taken; Q-learning uses the max over actions"
+              ],
+              "answer": 3,
+              "why": "That single term makes SARSA on-policy and Q-learning off-policy."
+            },
+            {
+              "q": "Why does the cliff example matter?",
+              "choices": [
+                "Learning rules with different targets can converge to different behaviour under the same exploration",
+                "Cliffs are common in production",
+                "It proves Q-learning is wrong",
+                "It removes the need for epsilon"
+              ],
+              "answer": 0,
+              "why": "The printed paths differ: Q-learning's greedy path hugs the cliff edge and SARSA's keeps a row of distance."
+            }
+          ],
+          "conceptIds": [],
+          "lesson": {
+            "intuition": "Monte Carlo and TD are two answers to learning values without a model. Monte Carlo waits and averages complete returns. TD updates after every step toward the reward plus its own next estimate. Both have a subtle implementation detail that bites: which visit counts in Monte Carlo, and what to bootstrap from at a terminal state. SARSA and Q-learning are TD for action values; one learns the behaviour policy, the other the greedy policy.",
+            "how": [
+              "Compute returns with a backward pass, but pick the first occurrence going forward for first-visit Monte Carlo.",
+              "Write TD(0) as V[s] += alpha * (target - V[s]) with target = reward, or reward plus V of the next state.",
+              "Test both on the five-state random walk, whose true values are 1/6 to 5/6, and report RMS error.",
+              "Write SARSA and Q-learning with one differing line, the next-state term.",
+              "Compare their greedy paths on a cliff and explain the difference by what each value measures."
+            ],
+            "example": "The ten-visit test prints 10.0 for correct first-visit, 5.5 for every-visit and 1.0 for the backward loop that keeps the last visit. On the random walk, mean RMS error over 20 runs after 100 episodes is 0.071 for Monte Carlo and 0.037 for TD(0). On the cliff, Q-learning's greedy path stays in the row beside the cliff, while SARSA's moves up to the top row first and comes back down at the end.",
+            "mistakes": [
+              "Looping backwards and recording the first state seen, which is the last visit, in first-visit Monte Carlo.",
+              "Letting a terminal next state contribute a bootstrap value.",
+              "Concluding that one method is better from a single noisy run."
+            ],
+            "enterprise": "Illustrative scenario: a team prototypes a tabular controller for a building's cooling schedule with first-visit Monte Carlo. It looks fine in review because each state appears once per episode in the demo. In the real log, states repeat within a day, the estimator keeps the last visit's return, and the schedule overreacts to evening data. The ten-visit test would have shown 1.0 instead of 10.0.",
+            "takeaways": [
+              "Monte Carlo averages whole returns; TD bootstraps from the next estimate.",
+              "First-visit means the first occurrence, and a backward loop makes that easy to get wrong.",
+              "SARSA learns the policy it follows; Q-learning learns the greedy policy.",
+              "Test estimators on a case with a known answer."
+            ],
+            "diagram": "flowchart TD\n  E[\"Episode: S0 A0 R1 S1 A1 R2 ... end\"] --> MC[\"Monte Carlo: wait for the end, average returns\"]\n  E --> TD[\"TD(0): after each step, move V toward R plus gamma V of next\"]\n  TD --> SARSA[\"SARSA: next term uses the action actually taken\"]\n  TD --> QL[\"Q-learning: next term uses the max over actions\"]\n  MC --> FV[\"First visit: the FIRST occurrence of s\"]",
+            "diagramAlt": "Flowchart: an episode feeds Monte Carlo, which waits for the end and averages returns, and TD(0), which updates each step; TD splits into SARSA using the action taken and Q-learning using the maximum.",
+            "lang": "python",
+            "code": "# Monte Carlo vs temporal-difference on the 5-state random walk, plus the first-visit bug and SARSA vs Q-learning on a tiny cliff.\nimport random\nrandom.seed(0)\n# --- 1. First-visit Monte Carlo: which visit's return do you keep?\ndef returns_from(rewards, gamma=1.0):\n    G, out = 0.0, [0.0] * len(rewards)\n    for t in range(len(rewards) - 1, -1, -1): G = rewards[t] + gamma * G; out[t] = G\n    return out\nstates, rewards = [\"A\"] * 10, [1.0] * 10          # the same state visited 10 times, reward 1 each time\nG = returns_from(rewards)\nfirst_forward = G[states.index(\"A\")]               # correct: return from the FIRST visit\nevery_visit = sum(G) / len(G)\nlast_visit = None\nfor t in range(len(states) - 1, -1, -1):           # backward loop with a 'seen' set keeps the LAST visit\n    if last_visit is None: last_visit = G[t]\nprint(\"first-visit (correct) =\", first_forward, \" every-visit =\", every_visit, \" backward 'seen' loop =\", last_visit)\nassert (first_forward, every_visit, last_visit) == (10.0, 5.5, 1.0)\n\n# --- 2. Random walk A..E, start C, +1 on the right end, 0 on the left end. Exact values are k/6.\nTRUE = [k / 6 for k in range(1, 6)]\ndef episode():\n    s, path = 2, [2]\n    while 0 <= s <= 4:\n        s += random.choice((-1, 1)); path.append(s)\n    return path, (1.0 if s == 5 else 0.0)\ndef rms(V): return (sum((v - t) ** 2 for v, t in zip(V, TRUE)) / 5) ** 0.5\ndef mc(n, alpha=0.05):\n    V = [0.5] * 5\n    for _ in range(n):\n        path, ret = episode()\n        for s in set(path[:-1]): V[s] += alpha * (ret - V[s])        # first visit; undiscounted, so the return is the final reward\n    return V\ndef td(n, alpha=0.05):\n    V = [0.5] * 5\n    for _ in range(n):\n        path, ret = episode()\n        for s, s2 in zip(path, path[1:]):\n            target = 0.0 if s2 == -1 else 1.0 if s2 == 5 else V[s2]      # bootstrap from the next state's estimate\n            V[s] += alpha * (target - V[s])\n    return V\nfor n in (10, 100, 1000):\n    e_mc = sum(rms(mc(n)) for _ in range(20)) / 20; e_td = sum(rms(td(n)) for _ in range(20)) / 20\n    print(f\"{n:5d} episodes  mean RMS error over 20 runs: MC {e_mc:.3f}   TD(0) {e_td:.3f}\")\n\n# --- 3. Cliff: 3 rows x 6 columns, start bottom-left, goal bottom-right, the bottom row between them is a cliff (-100, back to start).\nH, W = 3, 6; START, GOAL = (2, 0), (2, 5); ACT = [(-1, 0), (1, 0), (0, -1), (0, 1)]\ndef step(s, a):\n    r, c = min(H - 1, max(0, s[0] + a[0])), min(W - 1, max(0, s[1] + a[1]))\n    if r == 2 and 0 < c < 5: return START, -100.0, False\n    return (r, c), -1.0, (r, c) == GOAL\ndef learn(kind, episodes=3000, alpha=0.5, eps=0.1):\n    Q = {(r, c): [0.0] * 4 for r in range(H) for c in range(W)}\n    pick = lambda s: random.randrange(4) if random.random() < eps else max(range(4), key=lambda i: Q[s][i])\n    for _ in range(episodes):\n        s, a, done, n = START, None, False, 0\n        a = pick(s)\n        while not done and n < 200:\n            s2, r, done = step(s, ACT[a]); a2 = pick(s2)\n            nxt = max(Q[s2]) if kind == \"q\" else Q[s2][a2]            # off-policy max vs the action actually taken next\n            Q[s][a] += alpha * (r + (0 if done else nxt) - Q[s][a]); s, a, n = s2, a2, n + 1\n    return Q\ndef greedy_path(Q):\n    s, path = START, [START]\n    for _ in range(30):\n        s, _, done = step(s, ACT[max(range(4), key=lambda i: Q[s][i])]); path.append(s)\n        if done or s == START: break\n    return path\nfor kind in (\"q\", \"sarsa\"):\n    p = greedy_path(learn(kind)); print(kind, \"greedy path rows:\", [r for r, _ in p], \"ends at goal:\", p[-1] == GOAL)\n",
+            "enterpriseLabel": "Illustrative scenario",
+            "related": [
+              "m-rlmdp",
+              "m-eval",
+              "m-math",
+              "e-rlenv",
+              "sc-math",
+              "m-rlpg"
+            ]
+          }
+        },
+        {
+          "id": "m-rlpg",
+          "title": "Policy Gradients, Baselines and Actor-Critic",
+          "why": "Value-based methods pick actions by looking up values. Policy-gradient methods change the policy directly, and they are the family behind PPO, RLOO and GRPO that train language models. The key facts to own are why the estimator is unbiased, why a baseline does not break that, and what a critic is.",
+          "explainer": "A policy-gradient method turns the policy into a probability distribution with parameters and pushes the parameters toward actions that earned above-average reward. The score-function trick gives an unbiased gradient estimate from samples: advantage times the gradient of the log probability. Subtracting a baseline that does not depend on the action leaves the expectation unchanged and can cut variance a lot. Learning that baseline as a value function is what makes a method actor-critic.\n\nCommon mistake: a baseline that depends on the sampled action.\n\nCheck the sampled gradient against an exact one on a 3-armed bandit.",
+          "resources": [
+            {
+              "title": "Sutton and Barto: Reinforcement Learning: An Introduction, 2nd edition (draft PDF hosted by Stanford)",
+              "url": "https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf",
+              "kind": "book",
+              "level": "intro",
+              "why": "The free reference text for classical RL, in the chapter order the Atlas RL lessons follow: bandits, MDPs, dynamic programming, Monte Carlo, temporal-difference learning, approximation and policy methods. This is a pre-publication draft; the final 2018 edition is on the authors' site."
+            },
+            {
+              "title": "Reinforcement Learning: Mathematics and Algorithms (Dipesh Gautam), repository",
+              "url": "https://github.com/dipeshgautam2012/rl-book-project",
+              "kind": "repo",
+              "level": "intermediate",
+              "why": "Chapters 9 and 10 derive REINFORCE and actor-critic, and Appendix E the policy-gradient theorem; the Atlas review found a dedented line that makes ch09 reinforce.py a syntax error, so use the derivation and the rest of the code, not that file."
+            },
+            {
+              "title": "DeepSeekMath, Section 4.1.1: from PPO to GRPO (arXiv 2402.03300)",
+              "url": "https://arxiv.org/abs/2402.03300",
+              "kind": "paper",
+              "level": "advanced",
+              "why": "Shows how the same policy-gradient idea becomes PPO with a value function and then GRPO with a group baseline instead; a direct bridge from this lesson to the language-model lessons."
+            }
+          ],
+          "project": "On a 3-armed bandit, compute the exact policy gradient, then estimate it by sampling with and without a baseline. Report the mean and the variance of each, then train with a learned baseline.",
+          "topics": [
+            {
+              "id": "m-rlpg-pg",
+              "title": "The policy-gradient estimator",
+              "explainer": "Let a policy be a softmax over parameters theta. The objective J is expected reward. The score-function identity says the gradient of J equals the expectation of reward times the gradient of log pi(a). For a softmax, the gradient of log pi(a) with respect to logit k is 1 if k is the chosen action minus pi(k). Sampling an action and its reward gives an unbiased estimate. On the bandit below, the exact gradient is [-0.1064, 0.0159, 0.0905], and 40,000 sampled estimates average to [-0.1063, 0.0148, 0.0915].",
+              "subtopics": [
+                {
+                  "id": "m-rlpg-pg-s1",
+                  "title": "Why it is unbiased",
+                  "text": "The expected value of the score function is zero, so adding or removing a constant times it changes nothing in expectation."
+                },
+                {
+                  "id": "m-rlpg-pg-s2",
+                  "title": "Check",
+                  "text": "On a problem small enough to enumerate, compare the sample mean with the exact gradient. They must agree to sampling noise."
+                },
+                {
+                  "id": "m-rlpg-pg-s3",
+                  "title": "Credit assignment",
+                  "text": "In long episodes, use the reward-to-go from each step rather than the whole return, to avoid blaming actions for earlier rewards."
+                }
+              ]
+            },
+            {
+              "id": "m-rlpg-baseline",
+              "title": "Baselines and advantage",
+              "explainer": "A baseline b is subtracted from the reward: use (r - b) times the score. As long as b does not depend on the sampled action, the expectation is the same and only the variance changes. Using the policy's own average reward as b halves the total variance here, from 0.3075 to 0.1442, with the same mean. The quantity r - b is the advantage: how much better than usual this sample was. Group-based methods for language models use the group's mean reward as b, and the leave-one-out version uses the mean of the other samples.",
+              "subtopics": [
+                {
+                  "id": "m-rlpg-baseline-s1",
+                  "title": "Advantage",
+                  "text": "Positive advantage raises the probability of that action; negative lowers it. Zero advantage contributes nothing."
+                },
+                {
+                  "id": "m-rlpg-baseline-s2",
+                  "title": "Which baseline",
+                  "text": "Constant average, learned state value, group mean or leave-one-out: all are allowed if independent of the sampled action."
+                },
+                {
+                  "id": "m-rlpg-baseline-s3",
+                  "title": "Not allowed",
+                  "text": "A baseline computed from the sampled action's own reward leaks that reward back and biases the gradient."
+                }
+              ]
+            },
+            {
+              "id": "m-rlpg-ac",
+              "title": "Actor-critic",
+              "explainer": "An actor-critic method keeps two models: the actor is the policy, the critic estimates state values. The critic supplies the baseline, and with bootstrapping it can supply the target too, so updates can happen every step rather than at episode end. A learned critic adds bias that a Monte Carlo baseline does not have, and it must be trained alongside the actor. PPO uses a learned value function with generalised advantage estimation; GRPO drops the critic and uses the group mean instead. In the bandit run, a running-average critic is enough to drive the policy to the best arm with probability 0.993.",
+              "subtopics": [
+                {
+                  "id": "m-rlpg-ac-s1",
+                  "title": "Actor and critic",
+                  "text": "The actor changes behaviour; the critic only judges. Both can share a body in neural implementations."
+                },
+                {
+                  "id": "m-rlpg-ac-s2",
+                  "title": "Trade-off",
+                  "text": "Monte Carlo advantages are unbiased and noisy; bootstrapped critic advantages are smoother and biased."
+                },
+                {
+                  "id": "m-rlpg-ac-s3",
+                  "title": "Dropping the critic",
+                  "text": "For language models a critic is another large network. Group baselines trade some variance for not having to train it."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "What is the score-function (REINFORCE) gradient estimate for one sampled action a with reward r and baseline b?",
+              "choices": [
+                "(r - b) times the gradient of log pi(a)",
+                "r times pi(a)",
+                "b times the gradient of pi(a)",
+                "The gradient of r"
+              ],
+              "answer": 0,
+              "why": "That is the policy-gradient estimator; the baseline must not depend on a."
+            },
+            {
+              "q": "Why can a baseline be subtracted without changing the expected gradient?",
+              "choices": [
+                "It does change it, but only slightly",
+                "Because the expected score function is zero, so a constant times it averages out",
+                "Because rewards are always positive",
+                "Because the policy is deterministic"
+              ],
+              "answer": 1,
+              "why": "E over a of grad log pi(a) = 0, which is why only variance changes."
+            },
+            {
+              "q": "In the bandit run, subtracting the mean reward from the estimate changed the total variance from 0.3075 to...",
+              "choices": [
+                "0.6",
+                "0.3075 (no change)",
+                "0",
+                "0.1442"
+              ],
+              "answer": 3,
+              "why": "About half, while the sample mean stayed close to the exact gradient."
+            },
+            {
+              "q": "What distinguishes actor-critic from plain REINFORCE with a constant baseline?",
+              "choices": [
+                "It is value-based only",
+                "A learned value function (the critic) supplies the baseline or bootstrapped target",
+                "It does not use gradients",
+                "It needs a model of the environment"
+              ],
+              "answer": 1,
+              "why": "The critic is trained alongside the actor and provides the advantage."
+            }
+          ],
+          "conceptIds": [],
+          "lesson": {
+            "intuition": "A policy-gradient method makes the policy a probability distribution and nudges its parameters toward actions that did better than expected. The surprising fact is that a noisy sample, reward times the gradient of log probability, is an unbiased estimate of the true gradient, and that subtracting a baseline keeps it unbiased while cutting noise. A critic is just a learned baseline, and PPO, RLOO and GRPO are choices about what that baseline is.",
+            "how": [
+              "Write the policy as a softmax over logits and the objective as expected reward.",
+              "Compute the exact gradient on a problem small enough to enumerate.",
+              "Estimate the gradient by sampling an action and reward; average many estimates and compare to the exact one.",
+              "Subtract the average reward as a baseline and compare the variance of the estimates.",
+              "Replace the fixed baseline by a running average critic and train; check that the best arm wins."
+            ],
+            "example": "A 3-armed bandit with success rates 0.2, 0.5 and 0.8. The exact gradient is [-0.1064, 0.0159, 0.0905]. Forty thousand samples without a baseline average [-0.1063, 0.0148, 0.0915] with total variance 0.3075; with the baseline they average [-0.1075, 0.015, 0.0925] with variance 0.1442. Training with a learned running-average baseline reaches probability 0.993 on the best arm.",
+            "mistakes": [
+              "Using a baseline that depends on the sampled action, which biases the gradient.",
+              "Comparing methods by one training curve instead of checking the estimator against an exact gradient first.",
+              "Forgetting that a learned critic adds bias and needs its own training."
+            ],
+            "enterprise": "Illustrative scenario: a recommendation team tunes a stochastic ranking policy with REINFORCE and finds training noisy. They add the batch mean reward as a baseline, verify on a three-item toy that the estimate still matches the exact gradient, and cut the number of samples per update. The toy test is cheap and tells them the baseline did not introduce bias.",
+            "takeaways": [
+              "Reward times the log-probability gradient is an unbiased policy-gradient estimate.",
+              "An action-independent baseline changes variance, not the mean.",
+              "Advantage is reward minus baseline.",
+              "A critic is a learned baseline; group methods replace it with a sample mean."
+            ],
+            "diagram": "flowchart LR\n  P[\"Policy pi theta: probabilities over actions\"] -->|\"sample action a\"| R[\"Reward r\"]\n  R --> A[\"Advantage A is r minus baseline b\"]\n  B[\"Baseline: average, critic, or group mean\"] --> A\n  A -->|\"theta moves by A times grad log pi of a\"| P",
+            "diagramAlt": "Flowchart of a policy-gradient step: sample an action from the policy, observe the reward, subtract a baseline to get the advantage, and move the parameters along the advantage-weighted gradient of the log probability.",
+            "lang": "python",
+            "code": "# Policy gradient on a 3-armed bandit: the REINFORCE estimate is unbiased, a baseline cuts its variance, and a learned baseline is an actor-critic.\nimport math, random\nrandom.seed(1)\nMEANS = [0.2, 0.5, 0.8]; THETA = [0.0, 0.0, 0.0]                    # reward of arm i is Bernoulli(MEANS[i]); softmax policy over THETA\ndef softmax(th):\n    m = max(th); e = [math.exp(t - m) for t in th]; z = sum(e); return [x / z for x in e]\ndef exact_grad(th):\n    \"\"\"d/dtheta_k of J = sum_i pi_i * mean_i, in closed form: pi_k * (mean_k - J).\"\"\"\n    pi = softmax(th); J = sum(p * m for p, m in zip(pi, MEANS)); return [pi[k] * (MEANS[k] - J) for k in range(3)]\ndef sample_grad(th, baseline):\n    pi = softmax(th); a = random.choices(range(3), pi)[0]; r = 1.0 if random.random() < MEANS[a] else 0.0\n    return [(r - baseline) * ((1.0 if k == a else 0.0) - pi[k]) for k in range(3)]   # (r - b) * grad log pi(a)\nth = [0.3, 0.0, -0.2]; pi = softmax(th); J = sum(p * m for p, m in zip(pi, MEANS)); N = 40000\nprint(\"exact gradient       \", [round(g, 4) for g in exact_grad(th)])\nfor name, b in ((\"no baseline\", 0.0), (\"baseline = J\", J)):\n    gs = [sample_grad(th, b) for _ in range(N)]; mean = [sum(g[k] for g in gs) / N for k in range(3)]\n    var = sum(sum((g[k] - mean[k]) ** 2 for k in range(3)) for g in gs) / N\n    print(f\"{name:20s}\", [round(x, 4) for x in mean], f\"  total variance {var:.4f}\")\n# training with a learned baseline (the critic): V is a running average of the rewards actually seen\ntheta = [0.0, 0.0, 0.0]; V = 0.0\nfor t in range(4000):\n    pi = softmax(theta); a = random.choices(range(3), pi)[0]; r = 1.0 if random.random() < MEANS[a] else 0.0\n    adv = r - V                                                        # advantage = reward minus what we usually get\n    theta = [x + 0.1 * adv * ((1.0 if k == a else 0.0) - pi[k]) for k, x in enumerate(theta)]; V += 0.05 * (r - V)\nprint(\"trained policy\", [round(p, 3) for p in softmax(theta)], \" best arm index:\", max(range(3), key=lambda i: softmax(theta)[i]))\nassert max(range(3), key=lambda i: softmax(theta)[i]) == 2\nassert all(abs(a - b) < 0.01 for a, b in zip(exact_grad(th), mean)), \"the baseline estimate should match the exact gradient\"   # unbiased\n",
+            "enterpriseLabel": "Illustrative scenario",
+            "related": [
+              "m-rltd",
+              "m-pytorch",
+              "e-post",
+              "e-reasoning",
+              "m-math",
+              "e-grpo"
+            ]
           }
         }
       ]

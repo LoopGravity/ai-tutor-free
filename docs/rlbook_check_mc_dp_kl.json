@@ -1,0 +1,96 @@
+{
+ "mc_first_visit_bug": {
+  "expected_return_at_first_visit": 10.0,
+  "book_mc_q_prediction_first_visit": 1.0,
+  "book_mc_q_prediction_every_visit_one_episode_mean": 5.5,
+  "note": "With 10 identical visits, reward +1 and gamma=1 the first-visit return is 10. The listing returns 1 (the return from the last visit); every-visit gives the mean of 10..1 = 5.5.",
+  "seen_loop_value": 1.0,
+  "fixed_forward_first_occurrence_value": 10.0,
+  "files_with_seen_pattern_in_backward_loop": [
+   "code/ch04/mc_es.py",
+   "code/ch04/on_policy_mc_control.py",
+   "code/ch04/mc_q_prediction.py"
+  ]
+ },
+ "grpo_kl_term": {
+  "pi": [
+   0.312741,
+   0.171636,
+   0.515623
+  ],
+  "pi_ref": [
+   0.295025,
+   0.486415,
+   0.21856
+  ],
+  "true_grad_KL_pi_to_ref": [
+   -0.06996,
+   -0.227194,
+   0.297154
+  ],
+  "true_grad_KL_ref_to_pi": [
+   0.017716,
+   -0.314779,
+   0.297063
+  ],
+  "expected_grad_book_term_k1_fixed_samples": [
+   -0.0,
+   -0.0,
+   -0.0
+  ],
+  "expected_grad_k3_fixed_samples": [
+   0.017716,
+   -0.314779,
+   0.297063
+  ],
+  "note": "Exact enumeration over 3 outcomes. The book's per-sample term log pi_theta(y)-log pi_ref(y), differentiated with the samples held fixed, has expected gradient 0 at theta=theta_old and never depends on pi_ref; the k3 term (pi_ref/pi - log(pi_ref/pi) - 1) has an expected gradient equal to the gradient of KL(pi_ref||pi_theta), not of KL(pi_theta||pi_ref)."
+ },
+ "dp_vs_reference": {
+  "by_family": {
+   "no_self_transitions": {
+    "trials": 20,
+    "value_iteration_max_abs_err": 3.0340174816956278e-12,
+    "policy_iteration_book_non_converged": 0,
+    "policy_iteration_book_max_abs_err_when_converged": 3.9754688430093665e-10,
+    "policy_iteration_with_local_accumulator_max_abs_err": 3.729159203658128e-10
+   },
+   "with_self_transitions": {
+    "trials": 20,
+    "value_iteration_max_abs_err": 6.395772800260602e-12,
+    "policy_iteration_book_non_converged": 3,
+    "policy_iteration_book_max_abs_err_when_converged": 6.7989279099543145,
+    "policy_iteration_with_local_accumulator_max_abs_err": 6.891207604553529e-10
+   }
+  },
+  "cause": "policy_evaluation sets V[s] = 0.0 and then accumulates into V[s]; when a transition leads back to s the backup reads the half-built value instead of the old V[s]. Self-transitions on non-terminal states are common (a gridworld wall), the book's 3-state toy has none.",
+  "method": "random 6-state 3-action MDPs, gamma 0.9, terminal state 5; reference = independent value iteration to 1e-13; 'non_converged' = more than 60 improvement rounds"
+ },
+ "python_syntax_errors": [
+  "code/ch08/double_dqn_target.py: Sorry: IndentationError: unexpected indent (double_dqn_target.py, line 1)",
+  "code/ch09/reinforce.py: Sorry: IndentationError: unexpected indent (reinforce.py, line 67)"
+ ],
+ "files_with_literal_question_marks_where_symbols_were_lost": [
+  "code/ch09/reinforce.py",
+  "code/ch10/actor_critic.py",
+  "code/ch10/reinforce_baseline.py",
+  "code/ch11/rlhf_ppo.py",
+  "code/ch11/rlhf_rloo.py",
+  "code/ch12/reject_then_sft.py"
+ ],
+ "markdown_empty_citation_parentheses": {
+  "total": 191,
+  "by_file": {
+   "md/chapters/06-td-control.md": 8,
+   "md/chapters/05-temporal-difference-learning.md": 4,
+   "md/chapters/07-function-approximation-the-deadly-triad.md": 3,
+   "md/chapters/11-reinforcement-learning-from-human-feedback.md": 38,
+   "md/chapters/12-instructgpt-and-deepseek-r1-style-training.md": 16,
+   "md/chapters/14-exercises-fully-code-solutions.md": 29,
+   "md/chapters/02-value-functions-the-bellman-equations.md": 1,
+   "md/chapters/10-actor-critic-methods.md": 42,
+   "md/chapters/04-monte-carlo-methods.md": 12,
+   "md/chapters/08-deep-q-networks-dqn-double-dqn.md": 24,
+   "md/chapters/09-policy-gradients-reinforce.md": 14
+  }
+ }
+}

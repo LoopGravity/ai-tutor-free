@@ -1,0 +1,618 @@
+{
+ "clone_head": "4aacd98c8e8e45764976f60d1be2c7d563432d38",
+ "clone_head_date": "2026-11-06T08:37:48-07:00",
+ "clone_head_subject": "Readme updated",
+ "commits_in_clone": 31,
+ "first_commit_date": "2026-11-04T22:56:54-07:00",
+ "top_level": [
+  ".git",
+  ".gitignore",
+  "README.md",
+  "code",
+  "figures",
+  "main.tex",
+  "md",
+  "probability_concepts.md",
+  "references.tex",
+  "scripts",
+  "tex"
+ ],
+ "license_file_present": false,
+ "code_files": 29,
+ "code_lines": 1660,
+ "md_files": 27,
+ "words_in_md_chapters_and_appendices": 44821,
+ "chapters": [
+  "00-preface.md",
+  "01-the-rl-problem.md",
+  "02-value-functions-the-bellman-equations.md",
+  "03-dynamic-programming.md",
+  "04-monte-carlo-methods.md",
+  "05-temporal-difference-learning.md",
+  "06-td-control.md",
+  "07-function-approximation-the-deadly-triad.md",
+  "08-deep-q-networks-dqn-double-dqn.md",
+  "09-policy-gradients-reinforce.md",
+  "10-actor-critic-methods.md",
+  "11-reinforcement-learning-from-human-feedback.md",
+  "12-instructgpt-and-deepseek-r1-style-training.md",
+  "13-summary.md",
+  "14-exercises-fully-code-solutions.md"
+ ],
+ "appendices": [
+  "README.md",
+  "a-statistical-concepts.md",
+  "b-bellman-expectation-derivation.md",
+  "c-bellman-optimality-derivation.md",
+  "d-robbins-monro-step-size-conditions.md",
+  "e-policy-gradient-theorem-and-expectations.md",
+  "f-kl-non-negativity.md",
+  "g-ppo-derivations.md",
+  "h-rejection-sampling.md"
+ ],
+ "pdf_bytes": 2747772,
+ "syntax_errors": {
+  "code/ch08/double_dqn_target.py": "SyntaxError line 1: unexpected indent",
+  "code/ch09/reinforce.py": "SyntaxError line 67: unexpected indent"
+ },
+ "standalone_nonzero_exit": [
+  "code/ch04/mc_es.py",
+  "code/ch04/mc_prediction_first_visit.py",
+  "code/ch04/mc_q_prediction.py",
+  "code/ch04/off_policy_mc_control.py",
+  "code/ch04/on_policy_mc_control.py",
+  "code/ch05/n_step_td_prediction.py"
+ ],
+ "files_with_question_mark_symbol_loss": [
+  "code/ch04/off_policy_mc_control.py",
+  "code/ch05/td_lambda_prediction.py",
+  "code/ch06/eps_greedy.py",
+  "code/ch06/softmax.py",
+  "code/ch08/dqn.py",
+  "code/ch09/reinforce.py",
+  "code/ch10/actor_critic.py",
+  "code/ch10/reinforce_baseline.py",
+  "code/ch11/rlhf_ppo.py",
+  "code/ch11/rlhf_rloo.py",
+  "code/ch12/grpo.py",
+  "code/ch12/reject_then_sft.py",
+  "code/ch12/sft.py",
+  "code/ch14/cartpole_dqn.py"
+ ],
+ "empty_parentheses_in_markdown_prose": 22,
+ "mentions": {
+  "gymnasium": 0,
+  "gym_import": 0,
+  "dpo": 0,
+  "gae": 0,
+  "bandit": 0,
+  "dyna": 0,
+  "gemini": 1
+ },
+ "runs": {
+  "code/ch03/policy_iteration.py": {
+   "lines": 75,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 0,
+   "exit": 0,
+   "error": "",
+   "prints": true
+  },
+  "code/ch03/value_iteration.py": {
+   "lines": 56,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 0,
+   "exit": 0,
+   "error": "",
+   "prints": true
+  },
+  "code/ch04/env_step.py": {
+   "lines": 23,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 0,
+   "exit": 0,
+   "error": "",
+   "prints": false
+  },
+  "code/ch04/mc_es.py": {
+   "lines": 48,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 0,
+   "exit": 1,
+   "error": "NameError: name 'STATES' is not defined",
+   "prints": false
+  },
+  "code/ch04/mc_prediction_first_visit.py": {
+   "lines": 42,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 0,
+   "exit": 1,
+   "error": "NameError: name 'STATES' is not defined",
+   "prints": false
+  },
+  "code/ch04/mc_q_prediction.py": {
+   "lines": 54,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 0,
+   "exit": 1,
+   "error": "NameError: name 'STATES' is not defined",
+   "prints": false
+  },
+  "code/ch04/off_policy_mc_control.py": {
+   "lines": 43,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 1,
+   "exit": 1,
+   "error": "NameError: name 'STATES' is not defined",
+   "prints": false
+  },
+  "code/ch04/on_policy_mc_control.py": {
+   "lines": 50,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 0,
+   "exit": 1,
+   "error": "NameError: name 'STATES' is not defined",
+   "prints": false
+  },
+  "code/ch05/n_step_td_prediction.py": {
+   "lines": 44,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 0,
+   "exit": 1,
+   "error": "NameError: name 'STATES' is not defined",
+   "prints": false
+  },
+  "code/ch05/td_lambda_prediction.py": {
+   "lines": 56,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 2,
+   "exit": 0,
+   "error": "",
+   "prints": true
+  },
+  "code/ch05/td_prediction.py": {
+   "lines": 33,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 0,
+   "exit": 0,
+   "error": "",
+   "prints": true
+  },
+  "code/ch06/eps_greedy.py": {
+   "lines": 28,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 1,
+   "exit": 0,
+   "error": "",
+   "prints": true
+  },
+  "code/ch06/q_learning.py": {
+   "lines": 47,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 0,
+   "exit": 0,
+   "error": "",
+   "prints": true
+  },
+  "code/ch06/sarsa.py": {
+   "lines": 48,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 0,
+   "exit": 0,
+   "error": "",
+   "prints": true
+  },
+  "code/ch06/softmax.py": {
+   "lines": 21,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 1,
+   "exit": 0,
+   "error": "",
+   "prints": true
+  },
+  "code/ch07/linear_fa.py": {
+   "lines": 108,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 0,
+   "exit": 0,
+   "error": "",
+   "prints": true
+  },
+  "code/ch08/double_dqn_target.py": {
+   "lines": 5,
+   "syntax": "SyntaxError line 1: unexpected indent",
+   "question_marks_in_code_lines": 0
+  },
+  "code/ch08/dqn.py": {
+   "lines": 97,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 1,
+   "exit": 0,
+   "error": "",
+   "prints": true
+  },
+  "code/ch09/reinforce.py": {
+   "lines": 78,
+   "syntax": "SyntaxError line 67: unexpected indent",
+   "question_marks_in_code_lines": 3
+  },
+  "code/ch10/actor_critic.py": {
+   "lines": 81,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 1,
+   "exit": 0,
+   "error": "",
+   "prints": true
+  },
+  "code/ch10/reinforce_baseline.py": {
+   "lines": 88,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 1,
+   "exit": 0,
+   "error": "",
+   "prints": true
+  },
+  "code/ch11/rlhf_ppo.py": {
+   "lines": 28,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 1,
+   "exit": 0,
+   "error": "",
+   "prints": false
+  },
+  "code/ch11/rlhf_rloo.py": {
+   "lines": 115,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 2,
+   "exit": 0,
+   "error": "",
+   "prints": true
+  },
+  "code/ch12/distill.py": {
+   "lines": 5,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 0,
+   "exit": 0,
+   "error": "",
+   "prints": false
+  },
+  "code/ch12/grpo.py": {
+   "lines": 34,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 1,
+   "exit": 0,
+   "error": "",
+   "prints": false
+  },
+  "code/ch12/reject_then_sft.py": {
+   "lines": 19,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 1,
+   "exit": 0,
+   "error": "",
+   "prints": false
+  },
+  "code/ch12/sft.py": {
+   "lines": 12,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 1,
+   "exit": 0,
+   "error": "",
+   "prints": false
+  },
+  "code/ch14/cartpole_dqn.py": {
+   "lines": 160,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 1
+  },
+  "code/ch14/gridworld_solutions.py": {
+   "lines": 162,
+   "syntax": "ok",
+   "question_marks_in_code_lines": 0,
+   "exit": 0,
+   "error": "",
+   "prints": true
+  }
+ },
+ "rlbook_check_mc_dp_kl": {
+  "mc_first_visit_bug": {
+   "expected_return_at_first_visit": 10.0,
+   "book_mc_q_prediction_first_visit": 1.0,
+   "book_mc_q_prediction_every_visit_one_episode_mean": 5.5,
+   "note": "With 10 identical visits, reward +1 and gamma=1 the first-visit return is 10. The listing returns 1 (the return from the last visit); every-visit gives the mean of 10..1 = 5.5.",
+   "seen_loop_value": 1.0,
+   "fixed_forward_first_occurrence_value": 10.0,
+   "files_with_seen_pattern_in_backward_loop": [
+    "code/ch04/mc_es.py",
+    "code/ch04/on_policy_mc_control.py",
+    "code/ch04/mc_q_prediction.py"
+   ]
+  },
+  "grpo_kl_term": {
+   "pi": [
+    0.312741,
+    0.171636,
+    0.515623
+   ],
+   "pi_ref": [
+    0.295025,
+    0.486415,
+    0.21856
+   ],
+   "true_grad_KL_pi_to_ref": [
+    -0.06996,
+    -0.227194,
+    0.297154
+   ],
+   "true_grad_KL_ref_to_pi": [
+    0.017716,
+    -0.314779,
+    0.297063
+   ],
+   "expected_grad_book_term_k1_fixed_samples": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "expected_grad_k3_fixed_samples": [
+    0.017716,
+    -0.314779,
+    0.297063
+   ],
+   "note": "Exact enumeration over 3 outcomes. The book's per-sample term log pi_theta(y)-log pi_ref(y), differentiated with the samples held fixed, has expected gradient 0 at theta=theta_old and never depends on pi_ref; the k3 term (pi_ref/pi - log(pi_ref/pi) - 1) has an expected gradient equal to the gradient of KL(pi_ref||pi_theta), not of KL(pi_theta||pi_ref)."
+  },
+  "dp_vs_reference": {
+   "by_family": {
+    "no_self_transitions": {
+     "trials": 20,
+     "value_iteration_max_abs_err": 3.0340174816956278e-12,
+     "policy_iteration_book_non_converged": 0,
+     "policy_iteration_book_max_abs_err_when_converged": 3.9754688430093665e-10,
+     "policy_iteration_with_local_accumulator_max_abs_err": 3.729159203658128e-10
+    },
+    "with_self_transitions": {
+     "trials": 20,
+     "value_iteration_max_abs_err": 6.395772800260602e-12,
+     "policy_iteration_book_non_converged": 3,
+     "policy_iteration_book_max_abs_err_when_converged": 6.7989279099543145,
+     "policy_iteration_with_local_accumulator_max_abs_err": 6.891207604553529e-10
+    }
+   },
+   "cause": "policy_evaluation sets V[s] = 0.0 and then accumulates into V[s]; when a transition leads back to s the backup reads the half-built value instead of the old V[s]. Self-transitions on non-terminal states are common (a gridworld wall), the book's 3-state toy has none.",
+   "method": "random 6-state 3-action MDPs, gamma 0.9, terminal state 5; reference = independent value iteration to 1e-13; 'non_converged' = more than 60 improvement rounds"
+  },
+  "python_syntax_errors": [
+   "code/ch08/double_dqn_target.py: Sorry: IndentationError: unexpected indent (double_dqn_target.py, line 1)",
+   "code/ch09/reinforce.py: Sorry: IndentationError: unexpected indent (reinforce.py, line 67)"
+  ],
+  "files_with_literal_question_marks_where_symbols_were_lost": [
+   "code/ch09/reinforce.py",
+   "code/ch10/actor_critic.py",
+   "code/ch10/reinforce_baseline.py",
+   "code/ch11/rlhf_ppo.py",
+   "code/ch11/rlhf_rloo.py",
+   "code/ch12/reject_then_sft.py"
+  ],
+  "markdown_empty_citation_parentheses": {
+   "total": 191,
+   "by_file": {
+    "md/chapters/06-td-control.md": 8,
+    "md/chapters/05-temporal-difference-learning.md": 4,
+    "md/chapters/07-function-approximation-the-deadly-triad.md": 3,
+    "md/chapters/11-reinforcement-learning-from-human-feedback.md": 38,
+    "md/chapters/12-instructgpt-and-deepseek-r1-style-training.md": 16,
+    "md/chapters/14-exercises-fully-code-solutions.md": 29,
+    "md/chapters/02-value-functions-the-bellman-equations.md": 1,
+    "md/chapters/10-actor-critic-methods.md": 42,
+    "md/chapters/04-monte-carlo-methods.md": 12,
+    "md/chapters/08-deep-q-networks-dqn-double-dqn.md": 24,
+    "md/chapters/09-policy-gradients-reinforce.md": 14
+   }
+  }
+ },
+ "rlbook_check_behaviour": {
+  "gridworld_exercise": {
+   "value_iteration": {
+    "runs": 1,
+    "mean_fraction_of_states_with_an_optimal_action": 1.0,
+    "start_to_goal_steps": [
+     6
+    ]
+   },
+   "mc_book": {
+    "runs": 5,
+    "mean_fraction_of_states_with_an_optimal_action": 0.867,
+    "start_to_goal_steps": [
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   },
+   "mc_fixed_first_occurrence": {
+    "runs": 5,
+    "mean_fraction_of_states_with_an_optimal_action": 0.76,
+    "start_to_goal_steps": [
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   },
+   "sarsa": {
+    "runs": 5,
+    "mean_fraction_of_states_with_an_optimal_action": 1.0,
+    "start_to_goal_steps": [
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   },
+   "q_learning": {
+    "runs": 5,
+    "mean_fraction_of_states_with_an_optimal_action": 1.0,
+    "start_to_goal_steps": [
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   },
+   "note": "Optimal path length from state 0 to goal 15 is 6. Fraction = states whose greedy action is among the actions that are optimal under exact V*. 5 seeds each, default hyper-parameters of the listings."
+  },
+  "toy_rlhf_rloo": {
+   "seeds": 5,
+   "mean_score_ref": 0.636,
+   "mean_score_after": 1.527,
+   "per_seed": [
+    [
+     0.552,
+     1.81
+    ],
+    [
+     0.557,
+     1.37
+    ],
+    [
+     0.72,
+     1.42
+    ],
+    [
+     0.688,
+     1.695
+    ],
+    [
+     0.66,
+     1.34
+    ]
+   ],
+   "note": "score = mean count of the answer token '4' per sampled 3-token reply (the listing's own 'human score'); pi_ref here is a randomly initialised network, not an SFT model"
+  },
+  "toy_rlhf_ppo_clip_with_rloo_advantage": {
+   "seeds": 5,
+   "mean_score_ref": 0.636,
+   "mean_score_after": 1.381,
+   "per_seed": [
+    [
+     0.552,
+     1.843
+    ],
+    [
+     0.557,
+     1.153
+    ],
+    [
+     0.72,
+     1.555
+    ],
+    [
+     0.688,
+     1.022
+    ],
+    [
+     0.66,
+     1.335
+    ]
+   ],
+   "note": "score = mean count of the answer token '4' per sampled 3-token reply (the listing's own 'human score'); pi_ref here is a randomly initialised network, not an SFT model"
+  },
+  "toy_grpo": {
+   "seeds": 3,
+   "per_seed_mean_rule_reward_before_after": [
+    [
+     0.427,
+     2.0
+    ],
+    [
+     0.41,
+     1.99
+    ],
+    [
+     0.37,
+     1.995
+    ]
+   ],
+   "max_possible": 2.0
+  }
+ },
+ "rlbook_check_kl_sweep": {
+  "beta0": {
+   "per_seed_final_KL_and_rule_reward": [
+    [
+     4.356,
+     1.992
+    ],
+    [
+     4.963,
+     2.0
+    ],
+    [
+     4.336,
+     1.998
+    ]
+   ],
+   "mean_KL": 4.552,
+   "mean_rule_reward": 1.997
+  },
+  "book_k1_beta0.1": {
+   "per_seed_final_KL_and_rule_reward": [
+    [
+     4.723,
+     1.995
+    ],
+    [
+     5.095,
+     2.0
+    ],
+    [
+     4.298,
+     1.998
+    ]
+   ],
+   "mean_KL": 4.705,
+   "mean_rule_reward": 1.998
+  },
+  "book_k1_beta10": {
+   "per_seed_final_KL_and_rule_reward": [
+    [
+     5.224,
+     0.0
+    ],
+    [
+     4.916,
+     0.0
+    ],
+    [
+     5.084,
+     1.0
+    ]
+   ],
+   "mean_KL": 5.075,
+   "mean_rule_reward": 0.333
+  },
+  "k3_beta10": {
+   "per_seed_final_KL_and_rule_reward": [
+    [
+     0.006,
+     0.448
+    ],
+    [
+     0.002,
+     0.412
+    ],
+    [
+     0.005,
+     0.385
+    ]
+   ],
+   "mean_KL": 0.004,
+   "mean_rule_reward": 0.415
+  },
+  "note": "3 seeds, 600 outer iterations (the listing uses 1000), G=4, E=4, SGD 0.05. KL(pi_theta||pi_ref) estimated by 300 samples per prompt. Rule reward max is 2."
+ }
+}

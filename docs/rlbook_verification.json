@@ -1,0 +1,1004 @@
+{
+  "source": "User-sent link https://github.com/dipeshgautam2012/rl-book-project, reviewed 26 Nov 2026 (America/New_York) from a full clone (main 4aacd98, 2026-11-06), GitHub repository metadata and issues, every code listing syntax-checked and run stand-alone in a copy, the toy RLHF, RLOO, PPO-variant and GRPO listings and the gridworld exercise run over several seeds, three targeted numerical checks (first-visit Monte Carlo, policy evaluation with self-loops, KL estimators) and a KL-strength sweep, plus the Zenodo record and Pages site. Primary sources fetched the same day: DeepSeekMath, DPO, InstructGPT, Scaling Laws for Reward Model Overoptimization, Tulu 3, Dr. GRPO, the RLOO paper, Chen et al. (pass@k), Agarwal et al., the DeepSeek-R1 Nature article, TRL GRPO docs, METR, Gymnasium CartPole and migration pages, MCP 2026-07-28 spec pages.",
+  "checkedOn": "2026-11-26",
+  "url": "https://github.com/dipeshgautam2012/rl-book-project",
+  "repo": {
+    "repo": "dipeshgautam2012/rl-book-project",
+    "url": "https://github.com/dipeshgautam2012/rl-book-project",
+    "source": "GitHub API via the cursor-github connector (get_repository, list_issues), read 26 Nov 2026",
+    "stars": 228,
+    "forks": 59,
+    "open_issues": 1,
+    "archived": false,
+    "default_branch": "main",
+    "created_at_utc": "2026-11-05T05:58:09Z",
+    "pushed_at_utc": "2026-11-06T15:38:01Z",
+    "updated_at": "2026-11-25",
+    "license_field_on_github": null,
+    "license_file_in_repo": false,
+    "license_claimed_in_readme": "CC BY 4.0",
+    "language": "TeX",
+    "has_pages": true,
+    "commits": 31,
+    "authors": {
+      "Dipesh Gautam": 31
+    },
+    "last_commit": "4aacd98 Readme updated (6 Nov 2026)",
+    "open_issue": {
+      "number": 2,
+      "title": "First-visit Monte Carlo uses the last visit",
+      "by": "alex-stoica",
+      "opened": "2026-11-07",
+      "verified_by_atlas": true
+    },
+    "zenodo": {
+      "doi": "10.5281/zenodo.23996511",
+      "title": "Reinforcement Learning: Mathematics and algorithms from MDPs to RLHF, InstructGPT, and DeepSeek-R1, with Python",
+      "published": "2026-11-06",
+      "version": "v1",
+      "files": "main.pdf 2.7 MB",
+      "page_fetched_on_second_network": true,
+      "license_shown_in_fetched_text": false
+    },
+    "ai_disclosure": "README, the Zenodo record and md/main.md say generative AI tools, including Google Gemini, were used to refine technical prose and to generate the layout of architectural flowcharts; the author states that the programmatic logic and every identity were vetted manually.",
+    "pages_site": "https://dipeshgautam2012.github.io/rl-book-project/ returned 200 and renders the book chapter by chapter"
+  },
+  "measured": {
+    "clone_head": "4aacd98c8e8e45764976f60d1be2c7d563432d38",
+    "clone_head_date": "2026-11-06T08:37:48-07:00",
+    "clone_head_subject": "Readme updated",
+    "commits_in_clone": 31,
+    "first_commit_date": "2026-11-04T22:56:54-07:00",
+    "top_level": [
+      ".git",
+      ".gitignore",
+      "README.md",
+      "code",
+      "figures",
+      "main.tex",
+      "md",
+      "probability_concepts.md",
+      "references.tex",
+      "scripts",
+      "tex"
+    ],
+    "license_file_present": false,
+    "code_files": 29,
+    "code_lines": 1660,
+    "md_files": 27,
+    "words_in_md_chapters_and_appendices": 44821,
+    "chapters": [
+      "00-preface.md",
+      "01-the-rl-problem.md",
+      "02-value-functions-the-bellman-equations.md",
+      "03-dynamic-programming.md",
+      "04-monte-carlo-methods.md",
+      "05-temporal-difference-learning.md",
+      "06-td-control.md",
+      "07-function-approximation-the-deadly-triad.md",
+      "08-deep-q-networks-dqn-double-dqn.md",
+      "09-policy-gradients-reinforce.md",
+      "10-actor-critic-methods.md",
+      "11-reinforcement-learning-from-human-feedback.md",
+      "12-instructgpt-and-deepseek-r1-style-training.md",
+      "13-summary.md",
+      "14-exercises-fully-code-solutions.md"
+    ],
+    "appendices": [
+      "README.md",
+      "a-statistical-concepts.md",
+      "b-bellman-expectation-derivation.md",
+      "c-bellman-optimality-derivation.md",
+      "d-robbins-monro-step-size-conditions.md",
+      "e-policy-gradient-theorem-and-expectations.md",
+      "f-kl-non-negativity.md",
+      "g-ppo-derivations.md",
+      "h-rejection-sampling.md"
+    ],
+    "pdf_bytes": 2747772,
+    "syntax_errors": {
+      "code/ch08/double_dqn_target.py": "SyntaxError line 1: unexpected indent",
+      "code/ch09/reinforce.py": "SyntaxError line 67: unexpected indent"
+    },
+    "standalone_nonzero_exit": [
+      "code/ch04/mc_es.py",
+      "code/ch04/mc_prediction_first_visit.py",
+      "code/ch04/mc_q_prediction.py",
+      "code/ch04/off_policy_mc_control.py",
+      "code/ch04/on_policy_mc_control.py",
+      "code/ch05/n_step_td_prediction.py"
+    ],
+    "files_with_question_mark_symbol_loss": [
+      "code/ch04/off_policy_mc_control.py",
+      "code/ch05/td_lambda_prediction.py",
+      "code/ch06/eps_greedy.py",
+      "code/ch06/softmax.py",
+      "code/ch08/dqn.py",
+      "code/ch09/reinforce.py",
+      "code/ch10/actor_critic.py",
+      "code/ch10/reinforce_baseline.py",
+      "code/ch11/rlhf_ppo.py",
+      "code/ch11/rlhf_rloo.py",
+      "code/ch12/grpo.py",
+      "code/ch12/reject_then_sft.py",
+      "code/ch12/sft.py",
+      "code/ch14/cartpole_dqn.py"
+    ],
+    "empty_parentheses_in_markdown_prose": 22,
+    "mentions": {
+      "gymnasium": 0,
+      "gym_import": 0,
+      "dpo": 0,
+      "gae": 0,
+      "bandit": 0,
+      "dyna": 0,
+      "gemini": 1
+    },
+    "rlbook_check_mc_dp_kl": {
+      "mc_first_visit_bug": {
+        "expected_return_at_first_visit": 10.0,
+        "book_mc_q_prediction_first_visit": 1.0,
+        "book_mc_q_prediction_every_visit_one_episode_mean": 5.5,
+        "note": "With 10 identical visits, reward +1 and gamma=1 the first-visit return is 10. The listing returns 1 (the return from the last visit); every-visit gives the mean of 10..1 = 5.5.",
+        "seen_loop_value": 1.0,
+        "fixed_forward_first_occurrence_value": 10.0,
+        "files_with_seen_pattern_in_backward_loop": [
+          "code/ch04/mc_es.py",
+          "code/ch04/on_policy_mc_control.py",
+          "code/ch04/mc_q_prediction.py"
+        ]
+      },
+      "grpo_kl_term": {
+        "pi": [
+          0.312741,
+          0.171636,
+          0.515623
+        ],
+        "pi_ref": [
+          0.295025,
+          0.486415,
+          0.21856
+        ],
+        "true_grad_KL_pi_to_ref": [
+          -0.06996,
+          -0.227194,
+          0.297154
+        ],
+        "true_grad_KL_ref_to_pi": [
+          0.017716,
+          -0.314779,
+          0.297063
+        ],
+        "expected_grad_book_term_k1_fixed_samples": [
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "expected_grad_k3_fixed_samples": [
+          0.017716,
+          -0.314779,
+          0.297063
+        ],
+        "note": "Exact enumeration over 3 outcomes. The book's per-sample term log pi_theta(y)-log pi_ref(y), differentiated with the samples held fixed, has expected gradient 0 at theta=theta_old and never depends on pi_ref; the k3 term (pi_ref/pi - log(pi_ref/pi) - 1) has an expected gradient equal to the gradient of KL(pi_ref||pi_theta), not of KL(pi_theta||pi_ref)."
+      },
+      "dp_vs_reference": {
+        "by_family": {
+          "no_self_transitions": {
+            "trials": 20,
+            "value_iteration_max_abs_err": 3.0340174816956278e-12,
+            "policy_iteration_book_non_converged": 0,
+            "policy_iteration_book_max_abs_err_when_converged": 3.9754688430093665e-10,
+            "policy_iteration_with_local_accumulator_max_abs_err": 3.729159203658128e-10
+          },
+          "with_self_transitions": {
+            "trials": 20,
+            "value_iteration_max_abs_err": 6.395772800260602e-12,
+            "policy_iteration_book_non_converged": 3,
+            "policy_iteration_book_max_abs_err_when_converged": 6.7989279099543145,
+            "policy_iteration_with_local_accumulator_max_abs_err": 6.891207604553529e-10
+          }
+        },
+        "cause": "policy_evaluation sets V[s] = 0.0 and then accumulates into V[s]; when a transition leads back to s the backup reads the half-built value instead of the old V[s]. Self-transitions on non-terminal states are common (a gridworld wall), the book's 3-state toy has none.",
+        "method": "random 6-state 3-action MDPs, gamma 0.9, terminal state 5; reference = independent value iteration to 1e-13; 'non_converged' = more than 60 improvement rounds"
+      },
+      "python_syntax_errors": [
+        "code/ch08/double_dqn_target.py: Sorry: IndentationError: unexpected indent (double_dqn_target.py, line 1)",
+        "code/ch09/reinforce.py: Sorry: IndentationError: unexpected indent (reinforce.py, line 67)"
+      ],
+      "files_with_literal_question_marks_where_symbols_were_lost": [
+        "code/ch09/reinforce.py",
+        "code/ch10/actor_critic.py",
+        "code/ch10/reinforce_baseline.py",
+        "code/ch11/rlhf_ppo.py",
+        "code/ch11/rlhf_rloo.py",
+        "code/ch12/reject_then_sft.py"
+      ],
+      "markdown_empty_citation_parentheses": {
+        "total": 191,
+        "by_file": {
+          "md/chapters/06-td-control.md": 8,
+          "md/chapters/05-temporal-difference-learning.md": 4,
+          "md/chapters/07-function-approximation-the-deadly-triad.md": 3,
+          "md/chapters/11-reinforcement-learning-from-human-feedback.md": 38,
+          "md/chapters/12-instructgpt-and-deepseek-r1-style-training.md": 16,
+          "md/chapters/14-exercises-fully-code-solutions.md": 29,
+          "md/chapters/02-value-functions-the-bellman-equations.md": 1,
+          "md/chapters/10-actor-critic-methods.md": 42,
+          "md/chapters/04-monte-carlo-methods.md": 12,
+          "md/chapters/08-deep-q-networks-dqn-double-dqn.md": 24,
+          "md/chapters/09-policy-gradients-reinforce.md": 14
+        }
+      }
+    },
+    "rlbook_check_behaviour": {
+      "gridworld_exercise": {
+        "value_iteration": {
+          "runs": 1,
+          "mean_fraction_of_states_with_an_optimal_action": 1.0,
+          "start_to_goal_steps": [
+            6
+          ]
+        },
+        "mc_book": {
+          "runs": 5,
+          "mean_fraction_of_states_with_an_optimal_action": 0.867,
+          "start_to_goal_steps": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        "mc_fixed_first_occurrence": {
+          "runs": 5,
+          "mean_fraction_of_states_with_an_optimal_action": 0.76,
+          "start_to_goal_steps": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        "sarsa": {
+          "runs": 5,
+          "mean_fraction_of_states_with_an_optimal_action": 1.0,
+          "start_to_goal_steps": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        "q_learning": {
+          "runs": 5,
+          "mean_fraction_of_states_with_an_optimal_action": 1.0,
+          "start_to_goal_steps": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        "note": "Optimal path length from state 0 to goal 15 is 6. Fraction = states whose greedy action is among the actions that are optimal under exact V*. 5 seeds each, default hyper-parameters of the listings."
+      },
+      "toy_rlhf_rloo": {
+        "seeds": 5,
+        "mean_score_ref": 0.636,
+        "mean_score_after": 1.527,
+        "per_seed": [
+          [
+            0.552,
+            1.81
+          ],
+          [
+            0.557,
+            1.37
+          ],
+          [
+            0.72,
+            1.42
+          ],
+          [
+            0.688,
+            1.695
+          ],
+          [
+            0.66,
+            1.34
+          ]
+        ],
+        "note": "score = mean count of the answer token '4' per sampled 3-token reply (the listing's own 'human score'); pi_ref here is a randomly initialised network, not an SFT model"
+      },
+      "toy_rlhf_ppo_clip_with_rloo_advantage": {
+        "seeds": 5,
+        "mean_score_ref": 0.636,
+        "mean_score_after": 1.381,
+        "per_seed": [
+          [
+            0.552,
+            1.843
+          ],
+          [
+            0.557,
+            1.153
+          ],
+          [
+            0.72,
+            1.555
+          ],
+          [
+            0.688,
+            1.022
+          ],
+          [
+            0.66,
+            1.335
+          ]
+        ],
+        "note": "score = mean count of the answer token '4' per sampled 3-token reply (the listing's own 'human score'); pi_ref here is a randomly initialised network, not an SFT model"
+      },
+      "toy_grpo": {
+        "seeds": 3,
+        "per_seed_mean_rule_reward_before_after": [
+          [
+            0.427,
+            2.0
+          ],
+          [
+            0.41,
+            1.99
+          ],
+          [
+            0.37,
+            1.995
+          ]
+        ],
+        "max_possible": 2.0
+      }
+    },
+    "rlbook_check_kl_sweep": {
+      "beta0": {
+        "per_seed_final_KL_and_rule_reward": [
+          [
+            4.356,
+            1.992
+          ],
+          [
+            4.963,
+            2.0
+          ],
+          [
+            4.336,
+            1.998
+          ]
+        ],
+        "mean_KL": 4.552,
+        "mean_rule_reward": 1.997
+      },
+      "book_k1_beta0.1": {
+        "per_seed_final_KL_and_rule_reward": [
+          [
+            4.723,
+            1.995
+          ],
+          [
+            5.095,
+            2.0
+          ],
+          [
+            4.298,
+            1.998
+          ]
+        ],
+        "mean_KL": 4.705,
+        "mean_rule_reward": 1.998
+      },
+      "book_k1_beta10": {
+        "per_seed_final_KL_and_rule_reward": [
+          [
+            5.224,
+            0.0
+          ],
+          [
+            4.916,
+            0.0
+          ],
+          [
+            5.084,
+            1.0
+          ]
+        ],
+        "mean_KL": 5.075,
+        "mean_rule_reward": 0.333
+      },
+      "k3_beta10": {
+        "per_seed_final_KL_and_rule_reward": [
+          [
+            0.006,
+            0.448
+          ],
+          [
+            0.002,
+            0.412
+          ],
+          [
+            0.005,
+            0.385
+          ]
+        ],
+        "mean_KL": 0.004,
+        "mean_rule_reward": 0.415
+      },
+      "note": "3 seeds, 600 outer iterations (the listing uses 1000), G=4, E=4, SGD 0.05. KL(pi_theta||pi_ref) estimated by 300 samples per prompt. Rule reward max is 2."
+    }
+  },
+  "standalone_runs": {
+    "code/ch03/policy_iteration.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch03/value_iteration.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch04/env_step.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch04/mc_es.py": {
+      "exit": 1,
+      "syntax": "ok",
+      "error": "NameError: name 'STATES' is not defined"
+    },
+    "code/ch04/mc_prediction_first_visit.py": {
+      "exit": 1,
+      "syntax": "ok",
+      "error": "NameError: name 'STATES' is not defined"
+    },
+    "code/ch04/mc_q_prediction.py": {
+      "exit": 1,
+      "syntax": "ok",
+      "error": "NameError: name 'STATES' is not defined"
+    },
+    "code/ch04/off_policy_mc_control.py": {
+      "exit": 1,
+      "syntax": "ok",
+      "error": "NameError: name 'STATES' is not defined"
+    },
+    "code/ch04/on_policy_mc_control.py": {
+      "exit": 1,
+      "syntax": "ok",
+      "error": "NameError: name 'STATES' is not defined"
+    },
+    "code/ch05/n_step_td_prediction.py": {
+      "exit": 1,
+      "syntax": "ok",
+      "error": "NameError: name 'STATES' is not defined"
+    },
+    "code/ch05/td_lambda_prediction.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch05/td_prediction.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch06/eps_greedy.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch06/q_learning.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch06/sarsa.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch06/softmax.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch07/linear_fa.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch08/double_dqn_target.py": {
+      "exit": null,
+      "syntax": "SyntaxError line 1: unexpected indent",
+      "error": ""
+    },
+    "code/ch08/dqn.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch09/reinforce.py": {
+      "exit": null,
+      "syntax": "SyntaxError line 67: unexpected indent",
+      "error": ""
+    },
+    "code/ch10/actor_critic.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch10/reinforce_baseline.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch11/rlhf_ppo.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch11/rlhf_rloo.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch12/distill.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch12/grpo.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch12/reject_then_sft.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch12/sft.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch14/cartpole_dqn.py": {
+      "exit": null,
+      "syntax": "ok",
+      "error": ""
+    },
+    "code/ch14/gridworld_solutions.py": {
+      "exit": 0,
+      "syntax": "ok",
+      "error": ""
+    }
+  },
+  "linkcheck": {
+    "total_unique_links": 30,
+    "repo_outbound": 11,
+    "atlas_v20_links": 19,
+    "by_status": {
+      "200": 28,
+      "404": 2
+    },
+    "ok": 28,
+    "dead_404": 2,
+    "bot_blocked_unverified": 0,
+    "https_unreachable_from_box": 0,
+    "other": 0,
+    "method": "URLs were extracted from every Markdown, TeX, Python and HTML file in the clone (the book cites papers by reference, not by URL, so the outbound set is small) and from every v20 lesson resource. Plain http:// links were checked through their https:// upgrade because the review box's egress proxy returns HTTP 500 for plain-http requests. 403 is bot blocking and unverified; 000 means the check failed from the box and is not proof the page is gone; 404 counts as dead only when a second network (the WebFetch tool) also returned 404.",
+    "spot_checks": [
+      {
+        "url": "https://doi.org/10.5281/zenodo.23996511",
+        "box": "403 (resolves to zenodo.org)",
+        "second_network": "loaded (Zenodo record, published 6 Nov 2026, v1, main.pdf 2.7 MB)",
+        "verdict": "alive; 403 was bot blocking"
+      },
+      {
+        "url": "https://dipeshgautam2012.github.io/reinforcement_learning/",
+        "box": "404",
+        "second_network": "404",
+        "verdict": "dead (confirmed on two networks); old Pages address from scripts/build_pages.py and probability_concepts.md"
+      },
+      {
+        "url": "https://github.com/dipeshgautam2012/reinforcement_learning/blob/main/book.md",
+        "box": "503",
+        "second_network": "404",
+        "verdict": "dead (confirmed on two networks); old repository name used in scripts/build_pages.py"
+      },
+      {
+        "url": "https://dipeshgautam2012.github.io/rl-book-project/",
+        "box": "200",
+        "second_network": "loaded (book rendered chapter by chapter)",
+        "verdict": "alive"
+      },
+      {
+        "url": "http://incompleteideas.net/book/the-book-2nd.html",
+        "box": "500 (plain http through the box proxy); https gives 000",
+        "second_network": "loaded over http (Sutton and Barto, 2nd edition, MIT Press 2018)",
+        "verdict": "alive over http only; not used as a lesson link because Atlas links are https"
+      }
+    ],
+    "dead_confirmed_on_two_networks": [
+      "https://dipeshgautam2012.github.io/reinforcement_learning/",
+      "https://github.com/dipeshgautam2012/reinforcement_learning/blob/main/book.md"
+    ],
+    "dead": [
+      {
+        "url": "https://dipeshgautam2012.github.io/reinforcement_learning/",
+        "status": "404",
+        "kind": "repo-outbound",
+        "first_file": "probability_concepts.md",
+        "confirmed_second_network": true
+      },
+      {
+        "url": "https://github.com/dipeshgautam2012/reinforcement_learning/blob/main/book.md",
+        "status": "404",
+        "kind": "repo-outbound",
+        "first_file": "scripts/build_pages.py",
+        "confirmed_second_network": true
+      }
+    ],
+    "blocked": [],
+    "https_unreachable": [],
+    "other_status": []
+  },
+  "gapMap": [
+    {
+      "book": "Ch 1 The RL problem: MDPs, policies, returns",
+      "atlasBefore": "0 lessons mention MDP or Markov decision process",
+      "status": "closed",
+      "lessons": "m-rlmdp",
+      "action": "New lesson m-rlmdp"
+    },
+    {
+      "book": "Ch 2 Value functions and the Bellman equations (App B, C derivations)",
+      "atlasBefore": "0 lessons mention Bellman",
+      "status": "closed",
+      "lessons": "m-rlmdp",
+      "action": "New lesson m-rlmdp, with an exact-solve check and a Bellman residual"
+    },
+    {
+      "book": "Ch 3 Dynamic programming: policy and value iteration",
+      "atlasBefore": "None",
+      "status": "closed",
+      "lessons": "m-rlmdp",
+      "action": "New lesson m-rlmdp, including the self-loop evaluation bug measured in the book"
+    },
+    {
+      "book": "Ch 4 Monte Carlo prediction and control",
+      "atlasBefore": "None",
+      "status": "closed",
+      "lessons": "m-rltd",
+      "action": "New lesson m-rltd, including the first-visit bug"
+    },
+    {
+      "book": "Ch 5 TD learning (TD(0), n-step, TD(lambda))",
+      "atlasBefore": "0 mentions of temporal difference",
+      "status": "partial",
+      "lessons": "m-rltd",
+      "action": "TD(0) built; n-step and TD(lambda) remain open"
+    },
+    {
+      "book": "Ch 6 TD control: SARSA, Q-learning, epsilon-greedy and softmax",
+      "atlasBefore": "Q-learning named once (e-rlenv), SARSA 0",
+      "status": "closed",
+      "lessons": "m-rltd",
+      "action": "New lesson m-rltd, cliff comparison"
+    },
+    {
+      "book": "Ch 7 Function approximation and the deadly triad",
+      "atlasBefore": "None",
+      "status": "open",
+      "lessons": "",
+      "action": "Not built; torch or numpy-heavy, queued"
+    },
+    {
+      "book": "Ch 8 DQN and Double DQN",
+      "atlasBefore": "0 mentions of DQN",
+      "status": "open",
+      "lessons": "",
+      "action": "Not built; needs torch, queued; the book's DQN listing runs but its double-DQN fragment is a syntax error"
+    },
+    {
+      "book": "Ch 9 Policy gradients and REINFORCE (App E theorem)",
+      "atlasBefore": "1 lesson names policy gradient",
+      "status": "closed",
+      "lessons": "m-rlpg",
+      "action": "New lesson m-rlpg, exact-versus-sampled gradient check; the theorem proof stays in the book appendix"
+    },
+    {
+      "book": "Ch 10 Actor-critic methods",
+      "atlasBefore": "0 mentions",
+      "status": "closed",
+      "lessons": "m-rlpg",
+      "action": "New lesson m-rlpg; GAE is not in the book and not built (open)"
+    },
+    {
+      "book": "Ch 11 RLHF: reward model, KL objective, RLOO, PPO, importance sampling (App G)",
+      "atlasBefore": "RLHF, reward model and PPO named in 6 to 7 lessons; no Bradley-Terry, 0 importance-sampling mentions",
+      "status": "closed",
+      "lessons": "e-rlhf, e-grpo",
+      "action": "New lessons e-rlhf and e-grpo with measured closed forms"
+    },
+    {
+      "book": "Ch 12 InstructGPT-style and DeepSeek-R1-style training: SFT, GRPO, rejection sampling, distillation",
+      "atlasBefore": "GRPO named in 10 lessons; derivation absent; rejection sampling named once",
+      "status": "partial",
+      "lessons": "e-grpo, e-synth, g-train",
+      "action": "GRPO built with a measured KL check; rejection-sampling SFT and distillation stay with e-synth"
+    },
+    {
+      "book": "Ch 13-14 Summary and exercises: gridworld and CartPole DQN",
+      "atlasBefore": "None",
+      "status": "partial",
+      "lessons": "m-rlmdp, m-rltd",
+      "action": "Gridworld ideas covered in code; the CartPole DQN exercise is not rebuilt (needs torch)"
+    },
+    {
+      "book": "App D Robbins-Monro step-size conditions",
+      "atlasBefore": "None",
+      "status": "open",
+      "lessons": "",
+      "action": "Only mentioned in m-rltd as the noise floor with a constant step size; derivation not built"
+    },
+    {
+      "book": "App F Non-negativity of KL",
+      "atlasBefore": "KL used in many lessons without proof",
+      "status": "open",
+      "lessons": "",
+      "action": "Not built"
+    },
+    {
+      "book": "Not in the book: DPO",
+      "atlasBefore": "DPO named in 9 lessons; no derivation",
+      "status": "closed",
+      "lessons": "e-rlhf",
+      "action": "Derived and checked in e-rlhf; the book has 0 DPO mentions"
+    },
+    {
+      "book": "Not in the book: reward hacking and over-optimisation measurement",
+      "atlasBefore": "Named in 4 lessons; no measurement",
+      "status": "closed",
+      "lessons": "g-rlhack",
+      "action": "Toy plus Gao et al. and METR sources"
+    },
+    {
+      "book": "Not in the book: RL environment design for agents (multi-turn, tools, verifiers)",
+      "atlasBefore": "e-rlenv and g-train cover design in prose; no runnable environment",
+      "status": "closed",
+      "lessons": "g-rlenv",
+      "action": "Runnable environment with exploit audit and calibration"
+    },
+    {
+      "book": "Not in the book: evaluating RL-trained policies (pass@k, intervals, seeds, held-out)",
+      "atlasBefore": "pass@k named in 2 lessons; no estimator",
+      "status": "closed",
+      "lessons": "g-rleval",
+      "action": "Estimator checked against brute force, bootstrap over prompts, seed spread"
+    },
+    {
+      "book": "Not in the book: bandits, exploration, planning and Dyna",
+      "atlasBefore": "0 bandit mentions",
+      "status": "open",
+      "lessons": "",
+      "action": "Not built; the book has 0 mentions of bandits and Dyna as well"
+    }
+  ],
+  "extrapolation": [
+    {
+      "topic": "Reward modelling and RLHF: Bradley-Terry, KL-regularised objective, closed form",
+      "status": "built",
+      "lessons": "e-rlhf",
+      "note": "Checked numerically; InstructGPT's PPO recipe compared with the book's simplified loop"
+    },
+    {
+      "topic": "DPO derivation and implicit reward",
+      "status": "built",
+      "lessons": "e-rlhf",
+      "note": "Recovers the closed-form policy with maximum difference 0.0 on the toy"
+    },
+    {
+      "topic": "PPO clipping, RLOO, GRPO advantages and zero-signal groups",
+      "status": "built",
+      "lessons": "e-grpo",
+      "note": "Measured table of clipped terms and advantages"
+    },
+    {
+      "topic": "KL estimators as regularisers (k1 versus k3)",
+      "status": "built",
+      "lessons": "e-grpo",
+      "note": "Enumerated expected gradients; sweep in the book's own toy"
+    },
+    {
+      "topic": "Verifiable rewards (RLVR) and rule-based accuracy and format rewards",
+      "status": "built",
+      "lessons": "e-grpo, g-rlenv",
+      "note": "Sources: Tulu 3, DeepSeek-R1 in Nature"
+    },
+    {
+      "topic": "Reward hacking and over-optimisation",
+      "status": "built",
+      "lessons": "g-rlhack",
+      "note": "Toy shows proxy up, gold down; sources Gao et al. and METR"
+    },
+    {
+      "topic": "RL environment design for agents: multi-turn tools, verifiers, exploit audits, difficulty calibration",
+      "status": "built",
+      "lessons": "g-rlenv",
+      "note": "Gymnasium-style API; weak versus hardened verifier measured"
+    },
+    {
+      "topic": "Evaluation of RL-trained policies",
+      "status": "built",
+      "lessons": "g-rleval",
+      "note": "Unbiased pass@k, bootstrap, seeds, IQM, held-out"
+    },
+    {
+      "topic": "Process reward models and step-level verifiers",
+      "status": "open",
+      "lessons": "",
+      "note": "Not built; no source fetched this run"
+    },
+    {
+      "topic": "Generalised advantage estimation and value-network PPO details",
+      "status": "open",
+      "lessons": "",
+      "note": "Not built; no source fetched this run"
+    },
+    {
+      "topic": "On-policy distillation, tree search and test-time RL",
+      "status": "open",
+      "lessons": "",
+      "note": "Not built; no source fetched this run"
+    },
+    {
+      "topic": "Whether RL adds capability beyond the base model",
+      "status": "open",
+      "lessons": "",
+      "note": "A live research debate; the paper was not fetched this run, so no claim is made"
+    }
+  ],
+  "soundVsBug": [
+    {
+      "verdict": "sound",
+      "item": "Derivation of the KL-in-reward gradient (book Sections 11.4 to 11.7)",
+      "evidence": "Checked: the derivative through the reward cancels because the expected score is zero; consistent with the DPO paper's closed form."
+    },
+    {
+      "verdict": "sound",
+      "item": "value_iteration (ch03) and the 4x4 gridworld exercise (ch14)",
+      "evidence": "value_iteration matches an independent reference to 3e-12; SARSA, Q-learning and value iteration all reach the goal in the optimal 6 steps from state 0 over 5 seeds."
+    },
+    {
+      "verdict": "sound",
+      "item": "CartPole physics and DQN exercise (ch14)",
+      "evidence": "Constants match the Gymnasium CartPole page (12 degrees, 2.4 units, force 10); the run reached a last-20 mean of 200.0 with seed 0; time-limit truncation is treated as non-terminal. It does not use gym or gymnasium."
+    },
+    {
+      "verdict": "bug",
+      "item": "First-visit Monte Carlo keeps the last visit (ch04 mc_es, on_policy_mc_control, mc_q_prediction, and ch14 mc_control)",
+      "evidence": "Reproduced: 10 identical visits with reward 1 give 1.0 instead of 10.0. mc_prediction_first_visit (state values) is correct. Open issue #2 on the repository reports it."
+    },
+    {
+      "verdict": "bug",
+      "item": "policy_evaluation zeroes V[s] before summing (ch03)",
+      "evidence": "Fine without self-transitions (error about 4e-10) but on MDPs with self-loops it did not converge in 3 of 20 and was off by up to 6.8 in the others; a local accumulator gives 6.9e-10."
+    },
+    {
+      "verdict": "bug",
+      "item": "GRPO KL term uses log pi minus log pi_ref per sample (ch12)",
+      "evidence": "Expected gradient is exactly zero and independent of pi_ref; over 3 seeds, beta 0.1 gave KL 4.7 against 4.55 at beta 0, and beta 10 broke training. DeepSeekMath's k3 estimator has the intended expected gradient."
+    },
+    {
+      "verdict": "bug",
+      "item": "ch08 double_dqn_target.py and ch09 reinforce.py do not parse",
+      "evidence": "IndentationError at line 1 and line 67; the derivations around them are unaffected."
+    },
+    {
+      "verdict": "dated",
+      "item": "Gym versus Gymnasium",
+      "evidence": "Not applicable: the book uses neither; its CartPole is self-contained."
+    },
+    {
+      "verdict": "sound",
+      "item": "Chapter 12's description of the DeepSeek-R1 pipeline (cold-start SFT, GRPO, rejection sampling then SFT, a second RL stage)",
+      "evidence": "The stage order matches the Nature article's description. Difference: the article's second RL stage targets helpfulness and harmlessness with a reward model, while the book's second GRPO reuses the rule reward on its toy; the book labels this 'R1-style' and says it does not train the published systems. The book contains no benchmark numbers for published systems, so there were none to check."
+    },
+    {
+      "verdict": "caveat",
+      "item": "Chapters 4 to 10 listings use an environment whose next state is uniform and independent of the action",
+      "evidence": "They exercise update rules but cannot show learning; chapter 14 does."
+    },
+    {
+      "verdict": "caveat",
+      "item": "The book's PPO is a clipped-ratio loop with a leave-one-out advantage and no value network",
+      "evidence": "InstructGPT used PPO with a per-token KL penalty and a value function initialised from the reward model; the text equates the two in Chapter 12."
+    },
+    {
+      "verdict": "caveat",
+      "item": "Citations missing in the Markdown export, literal question marks in code comments",
+      "evidence": "22 empty citation parentheses in prose (the PDF renders citations); Greek symbols became ? in comments, docstrings and some printed labels."
+    },
+    {
+      "verdict": "caveat",
+      "item": "Licence and provenance",
+      "evidence": "README says CC BY 4.0 but there is no LICENSE file and the Zenodo text fetched shows no licence field; README, Zenodo and md/main.md say generative AI tools were used for prose and flowchart layout."
+    },
+    {
+      "verdict": "caveat",
+      "item": "Source book not named",
+      "evidence": "The chapter order follows Sutton and Barto, but the repository calls itself its own text; verified only against a 2nd-edition draft table of contents."
+    }
+  ],
+  "bestPartsForLearner": [
+    {
+      "part": "Chapter 11, Sections 11.4 to 11.7: RLHF with a KL term",
+      "why": "A line-by-line derivation of why the derivative through the reward cancels; rare to see written out this explicitly."
+    },
+    {
+      "part": "Appendices A to H: derivations moved out of the chapters",
+      "why": "Total probability, Bellman expansions, Robbins-Monro, policy gradient theorem, KL non-negativity, PPO derivations and rejection sampling, each with steps shown."
+    },
+    {
+      "part": "Chapter 14: gridworld and CartPole with full solutions",
+      "why": "Two exercises that actually reproduce: gridworld methods reach the optimal path and the CartPole DQN reaches 200 with seed 0."
+    },
+    {
+      "part": "Chapters 11 and 12: a scripted toy for RLHF and GRPO",
+      "why": "Small enough to run on a laptop in minutes, and honest that it does not train the published systems."
+    },
+    {
+      "part": "Parallel listings after every boxed algorithm",
+      "why": "Each update rule is paired with a short program, so the algorithm can be read as code (verify before reuse, per the bugs found)."
+    }
+  ],
+  "mcpFix": {
+    "lesson": "g-mcp",
+    "revision": "2026-07-28",
+    "changes": [
+      "explainer",
+      "how[3] session step",
+      "example",
+      "diagram",
+      "takeaways",
+      "topic g-mcp-x1 explainer",
+      "topic g-mcp-x1 subtopics s2-s5",
+      "quiz: replaced 'initialize must come first'",
+      "resources: relabelled earlier revisions, added server/discover"
+    ],
+    "verification_errors": [],
+    "consistent_with": "g-wire",
+    "other_lessons_relabelled": [
+      "d-connect",
+      "g-tools",
+      "sd-ai-agents"
+    ],
+    "method": "mcpfix20.verify(): every string in g-mcp that mentions initialize or notifications/initialized must sit in a unit that names an earlier revision; the example must show per-request _meta; the diagram must show server/discover and the earlier-revision note; the old 'initialize must come first' quiz item must be gone."
+  },
+  "method_limits": "Gap-map mention counts are keyword hits across lesson JSON (resources included); they show where a topic is named, not how well it is taught. Behaviour checks use 3 to 5 seeds on toys; they show that a defect exists, not how often it matters in real training.",
+  "openGaps": [
+    "Ch 5 TD learning (TD(0), n-step, TD(lambda))",
+    "Ch 7 Function approximation and the deadly triad",
+    "Ch 8 DQN and Double DQN",
+    "Ch 12 InstructGPT-style and DeepSeek-R1-style training: SFT, GRPO, rejection sampling, distillation",
+    "Ch 13-14 Summary and exercises: gridworld and CartPole DQN",
+    "App D Robbins-Monro step-size conditions",
+    "App F Non-negativity of KL",
+    "Not in the book: bandits, exploration, planning and Dyna",
+    "Process reward models and step-level verifiers",
+    "Generalised advantage estimation and value-network PPO details",
+    "On-policy distillation, tree search and test-time RL",
+    "Whether RL adds capability beyond the base model"
+  ]
+}

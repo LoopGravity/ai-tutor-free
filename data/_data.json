@@ -1183,7 +1183,7 @@
               "url": "https://modelcontextprotocol.io/specification/2025-06-18",
               "kind": "spec",
               "level": "reference",
-              "why": "MCP specification (2025-06-18 revision): includes the OAuth-based authorization model and structured tool output. Compare with the newer revision."
+              "why": "MCP specification (2025-06-18 revision): includes the OAuth-based authorization model and structured tool output. Compare with the newer revision. An earlier MCP revision; the current 2026-07-28 revision is stateless (see MCP on the Wire)."
             },
             {
               "title": "MCP authorization spec",

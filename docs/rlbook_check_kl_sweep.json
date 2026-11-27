@@ -1,0 +1,75 @@
+{
+ "beta0": {
+  "per_seed_final_KL_and_rule_reward": [
+   [
+    4.356,
+    1.992
+   ],
+   [
+    4.963,
+    2.0
+   ],
+   [
+    4.336,
+    1.998
+   ]
+  ],
+  "mean_KL": 4.552,
+  "mean_rule_reward": 1.997
+ },
+ "book_k1_beta0.1": {
+  "per_seed_final_KL_and_rule_reward": [
+   [
+    4.723,
+    1.995
+   ],
+   [
+    5.095,
+    2.0
+   ],
+   [
+    4.298,
+    1.998
+   ]
+  ],
+  "mean_KL": 4.705,
+  "mean_rule_reward": 1.998
+ },
+ "book_k1_beta10": {
+  "per_seed_final_KL_and_rule_reward": [
+   [
+    5.224,
+    0.0
+   ],
+   [
+    4.916,
+    0.0
+   ],
+   [
+    5.084,
+    1.0
+   ]
+  ],
+  "mean_KL": 5.075,
+  "mean_rule_reward": 0.333
+ },
+ "k3_beta10": {
+  "per_seed_final_KL_and_rule_reward": [
+   [
+    0.006,
+    0.448
+   ],
+   [
+    0.002,
+    0.412
+   ],
+   [
+    0.005,
+    0.385
+   ]
+  ],
+  "mean_KL": 0.004,
+  "mean_rule_reward": 0.415
+ },
+ "note": "3 seeds, 600 outer iterations (the listing uses 1000), G=4, E=4, SGD 0.05. KL(pi_theta||pi_ref) estimated by 300 samples per prompt. Rule reward max is 2."
+}

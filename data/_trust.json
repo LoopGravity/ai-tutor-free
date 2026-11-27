@@ -463,7 +463,8 @@
             "lang": "python",
             "code": "# Golden-set metrics: precision/recall for a classifier-like task, broken out by slice.\ngold = [(\"billing\", \"billing\", \"en\"), (\"bug\", \"billing\", \"en\"), (\"bug\", \"bug\", \"de\"), (\"billing\", \"billing\", \"de\"), (\"how-to\", \"bug\", \"de\")]\ndef prf(rows, label):\n    tp = sum(g == p == label for g, p, _ in rows); fp = sum(p == label != g for g, p, _ in rows); fn = sum(g == label != p for g, p, _ in rows)\n    prec = tp / (tp + fp) if tp + fp else 0; rec = tp / (tp + fn) if tp + fn else 0\n    return round(prec, 2), round(rec, 2)\nprint(\"billing P/R:\", prf(gold, \"billing\"))\nfor lang in (\"en\", \"de\"):\n    rows = [r for r in gold if r[2] == lang]\n    print(lang, \"accuracy\", sum(g == p for g, p, _ in rows) / len(rows))",
             "related": [
-              "rf-verify"
+              "rf-verify",
+              "g-rleval"
             ]
           }
         }
@@ -868,7 +869,8 @@
             "code": "# Calibrate an LLM judge against human labels before trusting it: agreement and Cohen's kappa.\nhuman = [1, 1, 0, 1, 0, 0, 1, 1, 0, 1]\njudge = [1, 1, 0, 1, 1, 0, 1, 0, 0, 1]\nn = len(human); po = sum(h == j for h, j in zip(human, judge)) / n\nph, pj = sum(human) / n, sum(judge) / n\npe = ph * pj + (1 - ph) * (1 - pj)\nkappa = (po - pe) / (1 - pe)\nprint(f\"agreement {po:.0%}, Cohen's kappa {kappa:.2f}\")   # >0.6 is commonly read as substantial",
             "related": [
               "rf-verify",
-              "rf-sysone"
+              "rf-sysone",
+              "g-rlhack"
             ]
           }
         },
@@ -1730,6 +1732,13 @@
               "kind": "paper",
               "level": "advanced",
               "why": "Tramèr et al. (2016): extracting ML models through prediction APIs using confidence scores. The classic model-extraction paper."
+            },
+            {
+              "title": "METR: Recent Frontier Models Are Reward Hacking",
+              "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/",
+              "kind": "article",
+              "level": "intermediate",
+              "why": "Concrete transcripts of models gaining high scores by stubbing or monkey-patching the evaluator, finding the grader's answer, or precomputing outputs instead of solving the task; the best short catalogue of how agent tasks get exploited."
             }
           ],
           "project": "Red-team a browsing and email agent connected to two MCP servers. Demonstrate goal hijacking via a web page, tool parameter tampering of an email recipient, an MCP tool-description poisoning, and memory poisoning that persists to a new session. Implement defenses (argument policies, pinned tool manifests, memory write review, approvals) and report attack success before and after.",
@@ -1897,7 +1906,9 @@
               "rf-backdoor",
               "rf-heart",
               "g-calls",
-              "g-memgate"
+              "g-memgate",
+              "g-rlenv",
+              "g-rlhack"
             ]
           }
         },
@@ -2503,7 +2514,8 @@
             "code": "import random\n# Simulated user + scripted environment to test an agent over many varied conversations.\nrng = random.Random(0)\npersonas = [\"terse\", \"angry\", \"confused\"]\ndef simulated_user(persona): return {\"terse\": \"cancel O-1\", \"angry\": \"CANCEL MY ORDER O-1 NOW\", \"confused\": \"um the order, the one, O-1?\"}[persona]\ndef agent(msg): return \"cancel_order(O-1)\" if \"O-1\" in msg else \"ask_clarifying_question\"\nresults = [agent(simulated_user(rng.choice(personas))) == \"cancel_order(O-1)\" for _ in range(30)]\nprint(f\"task success {sum(results)}/{len(results)} across personas\")",
             "related": [
               "rf-verify",
-              "rf-heart"
+              "rf-heart",
+              "g-rleval"
             ]
           }
         },

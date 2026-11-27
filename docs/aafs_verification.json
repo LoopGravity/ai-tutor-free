@@ -543,7 +543,7 @@
       "atlasBefore": "MCP lesson teaches the initialize handshake and revisions 2025-06-18 and 2025-11-25; the current revision 2026-07-28 is stateless",
       "status": "closed",
       "lessons": "g-mcp, g-a2a, g-eco",
-      "action": "New lesson g-wire; current spec attached to g-mcp; g-mcp body not rewritten, flagged"
+      "action": "New lesson g-wire; current spec attached to g-mcp; g-mcp body rewritten for the 2026-07-28 revision in v20 (earlier handshake kept, labelled)"
     },
     {
       "aafs": "Phase 08 Multi-agent: orchestrator-worker, handoffs, A2A, blackboards, mailboxes, swarm failure modes",

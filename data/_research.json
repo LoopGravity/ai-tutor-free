@@ -2242,7 +2242,8 @@
               "e-rlenv",
               "g-train",
               "e-reasoning",
-              "rf-backdoor"
+              "rf-backdoor",
+              "e-rlhf"
             ],
             "research": true
           }
