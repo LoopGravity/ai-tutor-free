@@ -740,7 +740,8 @@
               "e-rlenv",
               "g-patterns",
               "g-train",
-              "rf-harnessmm"
+              "rf-harnessmm",
+              "g-memgate"
             ],
             "research": true
           }

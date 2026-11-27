@@ -806,7 +806,10 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import json\n# Validate a model's tool call against a JSON-schema-like spec before executing it.\nTOOLS = {\"get_order\": {\"required\": {\"order_id\": str}, \"optional\": {\"include_items\": bool}}}\ndef validate(call):\n    spec = TOOLS.get(call.get(\"name\"))\n    if not spec: return f\"unknown tool {call.get('name')!r}\"\n    args = call.get(\"arguments\", {})\n    for k, t in spec[\"required\"].items():\n        if not isinstance(args.get(k), t): return f\"missing/invalid {k}\"\n    extra = set(args) - set(spec[\"required\"]) - set(spec[\"optional\"])\n    return f\"unexpected args {sorted(extra)}\" if extra else None\nraw = '{\"name\": \"get_order\", \"arguments\": {\"order_id\": \"A-17\", \"verbose\": true}}'\nerr = validate(json.loads(raw))\nprint(\"error fed back to the model:\" if err else \"ok\", err)"
+            "code": "import json\n# Validate a model's tool call against a JSON-schema-like spec before executing it.\nTOOLS = {\"get_order\": {\"required\": {\"order_id\": str}, \"optional\": {\"include_items\": bool}}}\ndef validate(call):\n    spec = TOOLS.get(call.get(\"name\"))\n    if not spec: return f\"unknown tool {call.get('name')!r}\"\n    args = call.get(\"arguments\", {})\n    for k, t in spec[\"required\"].items():\n        if not isinstance(args.get(k), t): return f\"missing/invalid {k}\"\n    extra = set(args) - set(spec[\"required\"]) - set(spec[\"optional\"])\n    return f\"unexpected args {sorted(extra)}\" if extra else None\nraw = '{\"name\": \"get_order\", \"arguments\": {\"order_id\": \"A-17\", \"verbose\": true}}'\nerr = validate(json.loads(raw))\nprint(\"error fed back to the model:\" if err else \"ok\", err)",
+            "related": [
+              "g-calls"
+            ]
           }
         },
         {
@@ -1653,7 +1656,8 @@
               "rf-sysone",
               "rf-embgemma",
               "sd-primer",
-              "sd-datastores"
+              "sd-datastores",
+              "g-repomap"
             ]
           }
         },
@@ -2059,7 +2063,11 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# A bounded agent loop: plan -> act -> observe, with step and error caps. The \"model\" is scripted.\ndef fake_model(history):\n    if not any(h[0] == \"obs\" for h in history): return (\"tool\", \"search\", \"weather Detroit\")\n    return (\"final\", \"It is 12°C in Detroit.\")\nTOOLS = {\"search\": lambda q: \"Detroit: 12°C, cloudy\"}\ndef run(task, max_steps=5):\n    history = [(\"user\", task)]\n    for step in range(max_steps):\n        kind, *rest = fake_model(history)\n        if kind == \"final\": return rest[0], step\n        name, arg = rest\n        try: obs = TOOLS[name](arg)\n        except Exception as e: obs = f\"error: {e}\"\n        history.append((\"obs\", obs))\n    raise RuntimeError(\"step budget exhausted\")\nprint(run(\"What's the weather in Detroit?\"))"
+            "code": "# A bounded agent loop: plan -> act -> observe, with step and error caps. The \"model\" is scripted.\ndef fake_model(history):\n    if not any(h[0] == \"obs\" for h in history): return (\"tool\", \"search\", \"weather Detroit\")\n    return (\"final\", \"It is 12°C in Detroit.\")\nTOOLS = {\"search\": lambda q: \"Detroit: 12°C, cloudy\"}\ndef run(task, max_steps=5):\n    history = [(\"user\", task)]\n    for step in range(max_steps):\n        kind, *rest = fake_model(history)\n        if kind == \"final\": return rest[0], step\n        name, arg = rest\n        try: obs = TOOLS[name](arg)\n        except Exception as e: obs = f\"error: {e}\"\n        history.append((\"obs\", obs))\n    raise RuntimeError(\"step budget exhausted\")\nprint(run(\"What's the weather in Detroit?\"))",
+            "related": [
+              "g-stop",
+              "g-repomap"
+            ]
           }
         },
         {

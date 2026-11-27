@@ -1806,7 +1806,8 @@
             "related": [
               "b-resilience",
               "t-durable",
-              "sd-payments"
+              "sd-payments",
+              "g-resume"
             ]
           }
         },
@@ -6543,7 +6544,8 @@
               "i-batch",
               "a-cost",
               "sd-edge",
-              "sd-primer"
+              "sd-primer",
+              "g-resume"
             ]
           }
         },

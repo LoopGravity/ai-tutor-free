@@ -1,0 +1,27 @@
+{
+ "python": 169,
+ "parsed": 169,
+ "executed": 161,
+ "exec_ok": 160,
+ "skipped_thirdparty": [
+  "g-browser",
+  "g-frameworks",
+  "g-mcp",
+  "m-classic",
+  "m-data",
+  "m-eval",
+  "m-pytorch",
+  "m-ship"
+ ],
+ "failures": [
+  [
+   "m-transformer",
+   "ModuleNotFoundError(\"No module named 'torch'\")"
+  ]
+ ],
+ "other_lang": 22,
+ "conceptual": 16,
+ "yaml_ok": 13,
+ "bash_ok": 6
+}
+exit=1

@@ -17,6 +17,7 @@ if cur.get("research"): units.append(("research:page",json.dumps(cur["research"]
 if cur.get("library"): units.append(("library:page",json.dumps(cur["library"],ensure_ascii=False)))   # v17: Library notes, addenda, items
 if cur.get("kirisando"): units.append(("kirisando:page",json.dumps(cur["kirisando"],ensure_ascii=False)))   # v17: Kirisando verification record
 if cur.get("sdp"): units.append(("sdp:review",json.dumps({k:v for k,v in cur["sdp"].items() if k not in ("measured",)},ensure_ascii=False)))   # v18: System Design Primer review record
+if cur.get("aafs"): units.append(("aafs:review",json.dumps({k:v for k,v in cur["aafs"].items() if k not in ("measured",)},ensure_ascii=False)))   # v19: Agentic AI from Scratch review record
 if cur.get("kirisando") and cur["kirisando"].get("dario"): units.append(("kirisando:dario",json.dumps(cur["kirisando"]["dario"],ensure_ascii=False)))
 for f in cur.get("freeCourses",[]): units.append(("free:"+f["title"][:60], json.dumps(f,ensure_ascii=False)))
 

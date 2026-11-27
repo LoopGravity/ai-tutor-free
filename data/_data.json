@@ -1984,7 +1984,8 @@
             "lang": "python",
             "code": "import sqlite3, time\n# Write-back with provenance: memories record source, confidence and expiry, so they can be audited or forgotten.\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE memory(user TEXT, fact TEXT, source TEXT, confidence REAL, expires REAL)\")\ndef remember(user, fact, source, confidence, ttl_days=180):\n    if confidence < 0.7: return \"skipped (low confidence)\"\n    db.execute(\"INSERT INTO memory VALUES(?,?,?,?,?)\", (user, fact, source, confidence, time.time() + ttl_days*86400))\n    return \"stored\"\nprint(remember(\"u1\", \"prefers email over phone\", \"conversation:8812\", 0.9))\nprint(remember(\"u1\", \"might be moving\", \"conversation:8813\", 0.4))\ndb.execute(\"DELETE FROM memory WHERE user=?\", (\"u1\",))     # right-to-be-forgotten path\nprint(db.execute(\"SELECT COUNT(*) FROM memory\").fetchone())",
             "related": [
-              "rf-emma"
+              "rf-emma",
+              "g-memgate"
             ]
           }
         }

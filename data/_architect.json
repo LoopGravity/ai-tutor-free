@@ -1773,7 +1773,8 @@
             "lang": "python",
             "code": "# Lightweight STRIDE-style threat register for an agent, scored likelihood x impact.\nthreats = [\n  (\"Prompt injection via retrieved docs\", \"Tampering\", 4, 4, \"treat as data; no tool choice from docs\"),\n  (\"Over-scoped API token\",               \"Elevation\", 3, 5, \"per-task scoped tokens\"),\n  (\"PII in logs\",                          \"Info disclosure\", 3, 4, \"redact before logging\"),\n  (\"Runaway tool loop\",                    \"DoS\", 3, 3, \"step and cost caps\"),\n]\nfor name, cat, l, i, ctl in sorted(threats, key=lambda t: t[2]*t[3], reverse=True):\n    print(f\"{l*i:>2}  {cat:<16} {name:<38} -> {ctl}\")",
             "related": [
-              "rf-backdoor"
+              "rf-backdoor",
+              "g-guard"
             ]
           }
         },

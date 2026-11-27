@@ -1,0 +1,52 @@
+{
+ "source": "GitHub REST API via the cursor-github connector, read 2026-11-26 (America/New_York)",
+ "full_name": "Ramakm/agentic-ai-from-scratch",
+ "description": "Learn Agentic AI from sratch. Learn, build and Ship it for others.",
+ "homepage": "https://agentic-ai-from-scratch.vercel.app",
+ "stars": 24,
+ "forks": 7,
+ "watchers_subscribers": 0,
+ "open_issues_and_prs": 0,
+ "archived": false,
+ "disabled": false,
+ "license": "MIT",
+ "created_at": "2026-11-22T14:10:01Z",
+ "pushed_at": "2026-11-26T19:38:37Z",
+ "default_branch": "main",
+ "topics": [
+  "agents",
+  "agents-llm",
+  "agents-md-template",
+  "agents-sdk",
+  "agents-skills",
+  "agentscope",
+  "agentskills",
+  "agentsmd",
+  "agentspeak",
+  "ai"
+ ],
+ "open_issues_search_total": 0,
+ "pull_requests": [
+  {
+   "number": 2,
+   "title": "Phases 05 08",
+   "state": "closed",
+   "author": "Ramakm",
+   "created": "2026-11-23T14:47:45Z",
+   "closed": "2026-11-23T14:48:24Z",
+   "merged": true,
+   "comments": 0
+  },
+  {
+   "number": 1,
+   "title": "Phase 04 memory and context",
+   "state": "closed",
+   "author": "Ramakm",
+   "created": "2026-11-23T07:14:09Z",
+   "closed": "2026-11-23T07:14:49Z",
+   "merged": true,
+   "comments": 0
+  }
+ ],
+ "pull_requests_total": 2
+}

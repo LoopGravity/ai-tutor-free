@@ -516,7 +516,10 @@
             "diagramAlt": "Diagram: GPU hardware is driven by a kernel module with system services and container toolkit hooks, which expose GPUs to containers; health checks run against the stack.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "bash",
-            "code": "# Run a CUDA container and verify the driver/toolkit stack end to end\nnvidia-smi                                   # host driver version\ndocker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi\ncat /proc/driver/nvidia/version\nlsmod | grep -E \"nvidia|nvidia_uvm|nvidia_peermem\""
+            "code": "# Run a CUDA container and verify the driver/toolkit stack end to end\nnvidia-smi                                   # host driver version\ndocker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi\ncat /proc/driver/nvidia/version\nlsmod | grep -E \"nvidia|nvidia_uvm|nvidia_peermem\"",
+            "related": [
+              "g-guard"
+            ]
           }
         }
       ]

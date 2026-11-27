@@ -1,0 +1,759 @@
+{
+  "source": "User-sent link https://github.com/Ramakm/agentic-ai-from-scratch, reviewed 26 Nov 2026 (America/New_York) from a full-history clone (main bf2e389, 2026-11-26 14:38 America/New_York), GitHub repository metadata, the repository's own offline test suites run in a copy, every lesson main.py run offline, and an outbound link check of all Markdown files. Lesson sources fetched the same day: MCP specification (latest, revision 2026-07-28), Linux getrlimit(2), Python resource docs, OpenAI Agents SDK, Anthropic (sandboxing, memory tool, building effective agents, context engineering), Stripe idempotent requests, Temporal event history, Aider repomap, OWASP LLM01, Meta Rule of Two.",
+  "checkedOn": "2026-11-26",
+  "url": "https://github.com/Ramakm/agentic-ai-from-scratch",
+  "repo": {
+    "source": "GitHub REST API via the cursor-github connector, read 2026-11-26 (America/New_York)",
+    "full_name": "Ramakm/agentic-ai-from-scratch",
+    "description": "Learn Agentic AI from sratch. Learn, build and Ship it for others.",
+    "homepage": "https://agentic-ai-from-scratch.vercel.app",
+    "stars": 24,
+    "forks": 7,
+    "watchers_subscribers": 0,
+    "open_issues_and_prs": 0,
+    "archived": false,
+    "disabled": false,
+    "license": "MIT",
+    "created_at": "2026-11-22T14:10:01Z",
+    "pushed_at": "2026-11-26T19:38:37Z",
+    "default_branch": "main",
+    "topics": [
+      "agents",
+      "agents-llm",
+      "agents-md-template",
+      "agents-sdk",
+      "agents-skills",
+      "agentscope",
+      "agentskills",
+      "agentsmd",
+      "agentspeak",
+      "ai"
+    ],
+    "open_issues_search_total": 0,
+    "pull_requests": [
+      {
+        "number": 2,
+        "title": "Phases 05 08",
+        "state": "closed",
+        "author": "Ramakm",
+        "created": "2026-11-23T14:47:45Z",
+        "closed": "2026-11-23T14:48:24Z",
+        "merged": true,
+        "comments": 0
+      },
+      {
+        "number": 1,
+        "title": "Phase 04 memory and context",
+        "state": "closed",
+        "author": "Ramakm",
+        "created": "2026-11-23T07:14:09Z",
+        "closed": "2026-11-23T07:14:49Z",
+        "merged": true,
+        "comments": 0
+      }
+    ],
+    "pull_requests_total": 2
+  },
+  "measured": {
+    "clone_head": "bf2e389e42a334f68ab29f445dd9cd9ea64657cf",
+    "clone_head_date": "2026-11-27T01:08:31+05:30",
+    "clone_head_subject": "updated logo",
+    "commits_in_clone": 32,
+    "is_shallow": "false",
+    "first_commit_date": "2026-11-22T19:40:02+05:30",
+    "authors": {
+      "Ramakm": 22,
+      "Ramakrushna Mohapatra": 10
+    },
+    "curriculum_lessons_total": 163,
+    "lessons_live": 137,
+    "lessons_planned": 26,
+    "phases": {
+      "00-setup-and-tooling": {
+        "total": 8,
+        "live": 8
+      },
+      "01-llm-foundations": {
+        "total": 10,
+        "live": 10
+      },
+      "02-tool-use": {
+        "total": 11,
+        "live": 11
+      },
+      "03-the-agent-loop": {
+        "total": 12,
+        "live": 12
+      },
+      "04-memory-and-context": {
+        "total": 11,
+        "live": 11
+      },
+      "05-agentic-rag": {
+        "total": 10,
+        "live": 10
+      },
+      "06-planning-and-reasoning": {
+        "total": 10,
+        "live": 10
+      },
+      "07-model-context-protocol": {
+        "total": 11,
+        "live": 11
+      },
+      "08-multi-agent-systems": {
+        "total": 12,
+        "live": 12
+      },
+      "09-frameworks-and-sdks": {
+        "total": 10,
+        "live": 10
+      },
+      "10-coding-and-computer-use": {
+        "total": 11,
+        "live": 11
+      },
+      "11-evaluation-and-observability": {
+        "total": 10,
+        "live": 10
+      },
+      "12-safety-and-security": {
+        "total": 11,
+        "live": 11
+      },
+      "13-production-agents": {
+        "total": 10,
+        "live": 0
+      },
+      "14-agent-ux": {
+        "total": 8,
+        "live": 0
+      },
+      "15-capstone-agent-harness": {
+        "total": 8,
+        "live": 0
+      }
+    },
+    "readme_badge_lessons": "163",
+    "readme_says_most_lessons_unwritten": true,
+    "roadmap_says": "137 of 163 lessons are live",
+    "main_py_files": 137,
+    "test_files": 137,
+    "quiz_files": 137,
+    "quiz_questions": 822,
+    "quiz_questions_per_lesson": [
+      6
+    ],
+    "output_artifacts": {
+      "skill": 135,
+      "prompt": 2,
+      "other": 1
+    },
+    "lesson_doc_words": 205293,
+    "interview_cards": 8,
+    "interview_questions": 50,
+    "skills": [
+      "build",
+      "check-understanding",
+      "debug-my-agent",
+      "find-your-level",
+      "start-building"
+    ],
+    "providers": {
+      "ollama": {
+        "code_files": 27,
+        "doc_files": 29
+      },
+      "openai": {
+        "code_files": 59,
+        "doc_files": 72
+      },
+      "anthropic": {
+        "code_files": 11,
+        "doc_files": 88
+      },
+      "gemini": {
+        "code_files": 4,
+        "doc_files": 7
+      },
+      "openrouter": {
+        "code_files": 2,
+        "doc_files": 5
+      },
+      "groq": {
+        "code_files": 3,
+        "doc_files": 2
+      },
+      "llama3.2_mentions_in_phases": 293
+    },
+    "mcp_protocol_versions_in_code": [
+      "2026-07-28"
+    ],
+    "risky_primitives": {
+      "shell_true": [
+        "phases/07-model-context-protocol/11-mcp-security-pitfalls/code/main.py",
+        "phases/09-frameworks-and-sdks/04-claude-agent-sdk/code/main.py"
+      ],
+      "rmtree": [
+        "phases/04-memory-and-context/10-files-as-long-term-memory/code/main.py",
+        "phases/10-coding-and-computer-use/03-running-code-in-a-sandbox/code/main.py",
+        "phases/10-coding-and-computer-use/10-long-horizon-tasks/code/main.py",
+        "phases/11-evaluation-and-observability/09-benchmarks-swe-bench-to-tau-bench/code/main.py"
+      ],
+      "docker_run_flag": [
+        "phases/12-safety-and-security/05-sandboxing-with-containers/code/main.py"
+      ],
+      "eval_or_exec": [
+        "phases/06-planning-and-reasoning/06-reflexion-learning-from-failures/code/main.py"
+      ]
+    },
+    "ci": {
+      "python_matrix": [
+        "3.10",
+        "3.13"
+      ],
+      "steps": [
+        "test_lessons.py",
+        "build.mjs --check",
+        "node --check site js"
+      ]
+    },
+    "offline_test_run": {
+      "suites_ok": 136,
+      "suites_failed": [
+        "phases/10-coding-and-computer-use/03-running-code-in-a-sandbox"
+      ],
+      "tests_run": 1158,
+      "summary": "136/137 lesson suites passed"
+    },
+    "offline_main_run": {
+      "scripts": 137,
+      "exit0": 135,
+      "nonzero": [
+        [
+          "00-setup-and-tooling/01-your-agent-dev-environment/code",
+          1
+        ],
+        [
+          "00-setup-and-tooling/08-project-layout-for-agent-repos/code",
+          2
+        ]
+      ]
+    }
+  },
+  "linkcheck": {
+    "total_unique_links": 474,
+    "by_status": {
+      "000": 5,
+      "200": 443,
+      "202": 1,
+      "400": 1,
+      "403": 15,
+      "404": 8,
+      "500": 1
+    },
+    "ok": 444,
+    "dead_404": 8,
+    "bot_blocked_unverified": 15,
+    "https_unreachable_from_box": 5,
+    "other": 2,
+    "moved_to_other_host": 79,
+    "unique_http_urls": 1,
+    "method": "Links were extracted from every Markdown file in the clone. Plain http:// links were checked through their https:// upgrade because the review box's egress proxy returns HTTP 500 for plain-http requests; the original scheme stays in docs/aafs_linkcheck.csv. 401/403/406/429 count as bot-blocked, not dead; status 000 means the https check failed from the review box (non-standard port, TLS or proxy) and is NOT proof of rot. A 404 counts as dead only when confirmed on a second network (spot_checks); the fetch tool used for the second network cannot fetch non-standard ports.",
+    "spot_checks": [
+      {
+        "url": "https://github.com/microsoft/agent-framework",
+        "box": "404",
+        "second_network": "404",
+        "verdict": "dead (confirmed on two networks)"
+      },
+      {
+        "url": "https://github.com/ollama/ollama/blob/main/docs/modelfile.md",
+        "box": "404",
+        "second_network": "404",
+        "verdict": "dead (confirmed on two networks)"
+      },
+      {
+        "url": "https://github.com/ollama/ollama/blob/main/docs/openai.md",
+        "box": "404",
+        "second_network": "404",
+        "verdict": "dead (confirmed on two networks)"
+      },
+      {
+        "url": "https://github.com/ollama/ollama/blob/main/docs/faq.md",
+        "box": "404",
+        "second_network": "404",
+        "verdict": "dead (confirmed on two networks)"
+      },
+      {
+        "url": "https://owasp.org/www-community/attacks/HTTP_Request_Smuggling",
+        "box": "404",
+        "second_network": "404",
+        "verdict": "dead (confirmed on two networks)"
+      },
+      {
+        "url": "https://papers.nips.cc/paper/2014/hash/feab05aa91085b7a8012516bc3533958-Abstract.html",
+        "box": "404",
+        "second_network": "404",
+        "verdict": "dead (confirmed on two networks)"
+      },
+      {
+        "url": "https://ai.meta.com/blog/practical-ai-agent-security/",
+        "box": "400",
+        "second_network": "loaded (Agents Rule of Two, 31 Oct 2025)",
+        "verdict": "alive; 400 was a bot wall"
+      },
+      {
+        "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+        "box": "500",
+        "second_network": "loaded (RRF paper, k = 60)",
+        "verdict": "alive; 500 was transient"
+      },
+      {
+        "url": "http://ilpubs.stanford.edu:8090/422/",
+        "box": "000 (non-standard port)",
+        "second_network": "not fetchable: the fetch tool rejects the URL",
+        "verdict": "unverified"
+      },
+      {
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "box": "403",
+        "second_network": "loaded (LLM01:2025)",
+        "verdict": "alive; 403 was bot blocking"
+      }
+    ],
+    "dead_confirmed_on_two_networks": [
+      "https://github.com/microsoft/agent-framework",
+      "https://github.com/ollama/ollama/blob/main/docs/faq.md",
+      "https://github.com/ollama/ollama/blob/main/docs/modelfile.md",
+      "https://github.com/ollama/ollama/blob/main/docs/openai.md",
+      "https://owasp.org/www-community/attacks/HTTP_Request_Smuggling",
+      "https://papers.nips.cc/paper/2014/hash/feab05aa91085b7a8012516bc3533958-Abstract.html"
+    ],
+    "dead": [
+      {
+        "url": "https://github.com/microsoft/agent-framework",
+        "status": "404",
+        "title": "Microsoft Agent Framework",
+        "first_file": "phases/09-frameworks-and-sdks/06-autogen-conversations/docs/en.md",
+        "confirmed_second_network": true
+      },
+      {
+        "url": "https://github.com/ollama/ollama/blob/main/docs/faq.md",
+        "status": "404",
+        "title": "Ollama FAQ: context window, keep_alive, parallel requests",
+        "first_file": "phases/00-setup-and-tooling/03-running-local-models-with-ollama/docs/en.md",
+        "confirmed_second_network": true
+      },
+      {
+        "url": "https://github.com/ollama/ollama/blob/main/docs/modelfile.md",
+        "status": "404",
+        "title": "Ollama Modelfile reference",
+        "first_file": "phases/00-setup-and-tooling/03-running-local-models-with-ollama/docs/en.md",
+        "confirmed_second_network": true
+      },
+      {
+        "url": "https://github.com/ollama/ollama/blob/main/docs/modelfile.md#template",
+        "status": "404",
+        "title": "Ollama, Modelfile `TEMPLATE`",
+        "first_file": "phases/01-llm-foundations/04-chat-templates-and-message-roles/docs/en.md",
+        "confirmed_second_network": false
+      },
+      {
+        "url": "https://github.com/ollama/ollama/blob/main/docs/modelfile.md#valid-parameters-and-values",
+        "status": "404",
+        "title": "Ollama, Modelfile parameters",
+        "first_file": "phases/01-llm-foundations/03-sampling-temperature-top-p-determinism/docs/en.md",
+        "confirmed_second_network": false
+      },
+      {
+        "url": "https://github.com/ollama/ollama/blob/main/docs/openai.md",
+        "status": "404",
+        "title": "Ollama, OpenAI compatibility",
+        "first_file": "phases/00-setup-and-tooling/01-your-agent-dev-environment/docs/en.md",
+        "confirmed_second_network": true
+      },
+      {
+        "url": "https://owasp.org/www-community/attacks/HTTP_Request_Smuggling",
+        "status": "404",
+        "title": "OWASP, HTTP Request Smuggling",
+        "first_file": "phases/07-model-context-protocol/06-streamable-http-transport/docs/en.md",
+        "confirmed_second_network": true
+      },
+      {
+        "url": "https://papers.nips.cc/paper/2014/hash/feab05aa91085b7a8012516bc3533958-Abstract.html",
+        "status": "404",
+        "title": "Levy and Goldberg, Neural Word Embedding as Implicit Matrix Factorization (2014)",
+        "first_file": "phases/04-memory-and-context/04-embeddings-from-scratch/docs/en.md",
+        "confirmed_second_network": true
+      }
+    ],
+    "blocked": [
+      {
+        "url": "https://dl.acm.org/doi/10.1145/1807167.1807184",
+        "status": "403",
+        "title": "Malewicz et al., Pregel: a system for large-scale graph processing (2010)"
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/2911451.2911492",
+        "status": "403",
+        "title": "Sakai, Statistical Significance, Power, and Sample Sizes: A Systematic Review of SIGIR and"
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/356810.356816",
+        "status": "403",
+        "title": "Erman et al., The Hearsay-II Speech-Understanding System (1980)"
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/54289.871709",
+        "status": "403",
+        "title": "Norm Hardy, The Confused Deputy (1988)"
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/582415.582418",
+        "status": "403",
+        "title": "Järvelin and Kekäläinen, Cumulated Gain-Based Evaluation of IR Techniques (2002)"
+      },
+      {
+        "url": "https://genai.owasp.org/llm-top-10/",
+        "status": "403",
+        "title": "OWASP Top 10 for LLM Applications"
+      },
+      {
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "status": "403",
+        "title": "OWASP, LLM01: Prompt injection"
+      },
+      {
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "status": "403",
+        "title": "OWASP, Top 10 for LLM Applications: Excessive Agency"
+      },
+      {
+        "url": "https://genai.owasp.org/resource/genai-red-teaming-guide/",
+        "status": "403",
+        "title": "OWASP GenAI Red Teaming Guide"
+      },
+      {
+        "url": "https://journals.sagepub.com/doi/10.1177/001316446002000104",
+        "status": "403",
+        "title": "Cohen, A coefficient of agreement for nominal scales (1960)"
+      },
+      {
+        "url": "https://www.schneier.com/academic/archives/1999/01/secure_audit_logs_to.html",
+        "status": "403",
+        "title": "Schneier & Kelsey, Secure audit logs to support computer forensics (1999)"
+      },
+      {
+        "url": "https://www.sciencedirect.com/book/9781558608566/automated-planning",
+        "status": "403",
+        "title": "Ghallab, Nau and Traverso, Automated Planning: Theory and Practice (2004)"
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/0167642387900359",
+        "status": "403",
+        "title": "Statecharts: a visual formalism for complex systems (Harel, 1987)"
+      },
+      {
+        "url": "https://www.w3.org/TR/png/",
+        "status": "403",
+        "title": "PNG specification (W3C)"
+      },
+      {
+        "url": "https://www.w3.org/TR/trace-context/",
+        "status": "403",
+        "title": "W3C Trace Context"
+      }
+    ],
+    "https_unreachable": [
+      {
+        "url": "http://ilpubs.stanford.edu:8090/422/",
+        "title": "Page, Brin et al., The PageRank citation ranking (1999)"
+      },
+      {
+        "url": "https://attacker.example/s.png?k=sk-live-...",
+        "title": "status"
+      },
+      {
+        "url": "https://evil/?d=SECRET",
+        "title": "x"
+      },
+      {
+        "url": "https://evil/?q=SECRET",
+        "title": "x"
+      },
+      {
+        "url": "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-in-information-retrieval-1.html",
+        "title": "Manning, Raghavan and Schütze, Introduction to Information Retrieval, chapter 8: Evaluatio"
+      }
+    ]
+  },
+  "gapMap": [
+    {
+      "aafs": "Phase 00 Setup and tooling: dev environment, keys, raw HTTP, SSE streaming, tracing",
+      "atlasBefore": "Covered by LLM application fundamentals, production hardening, real-time connections and agent ops",
+      "status": "covered",
+      "lessons": "e-api, e-prod, sd-realtime, t-agentops",
+      "action": "none"
+    },
+    {
+      "aafs": "Phase 01 LLM foundations: tokens, sampling, chat templates, structured output, cost math",
+      "atlasBefore": "Covered by application fundamentals, tokenizers, prompting and structured decoding",
+      "status": "covered",
+      "lessons": "e-api, e-tok, e-prompt, i-struct, a-llm-arch",
+      "action": "none"
+    },
+    {
+      "aafs": "Phase 02 Tool use: schemas, dispatcher, errors as observations, idempotency, approval gates",
+      "atlasBefore": "Schemas and approvals covered; repair, validation and mis-formed-call rejection only touched (JSON Schema validation named in 4 lessons)",
+      "status": "closed",
+      "lessons": "e-tools, g-tools, b-resilience",
+      "action": "New lesson g-calls"
+    },
+    {
+      "aafs": "Phase 03 Agent loop: stop conditions, step and cost budgets, stuck loops, interrupts and resumption",
+      "atlasBefore": "Loop covered; named stop reasons and stuck-loop detectors absent (step budget named in 3 lessons)",
+      "status": "closed",
+      "lessons": "g-harness, e-agents, g-mental, t-durable",
+      "action": "New lessons g-stop and g-resume"
+    },
+    {
+      "aafs": "Phase 04 Memory: buffers, vectors, episodic, write policy, poisoning and hygiene",
+      "atlasBefore": "Memory systems covered; write gates and poisoning only touched (memory poisoning named in 2 lessons, memory write policy in 3)",
+      "status": "closed",
+      "lessons": "g-mem, d-memory, t-agentattacks",
+      "action": "New lesson g-memgate"
+    },
+    {
+      "aafs": "Phase 05 Agentic RAG: chunking, hybrid search, reranking, rewriting, corrective loops, graph retrieval",
+      "atlasBefore": "Covered in depth",
+      "status": "covered",
+      "lessons": "e-rag, e-vector, sd-ai-rag, d-unstruct",
+      "action": "none"
+    },
+    {
+      "aafs": "Phase 06 Planning and reasoning: decomposition, tree of thoughts, reflection, verifiers, replanning",
+      "atlasBefore": "Reflection, planning patterns and reasoning models covered; tree-of-thoughts search and replanning on surprise had 0 mentions",
+      "status": "open",
+      "lessons": "g-patterns, g-reflect, e-reasoning",
+      "action": "Open gap, queued for the next batch"
+    },
+    {
+      "aafs": "Phase 07 Model Context Protocol: JSON-RPC over stdio, tools, resources, HTTP, auth, composing servers",
+      "atlasBefore": "MCP lesson teaches the initialize handshake and revisions 2025-06-18 and 2025-11-25; the current revision 2026-07-28 is stateless",
+      "status": "closed",
+      "lessons": "g-mcp, g-a2a, g-eco",
+      "action": "New lesson g-wire; current spec attached to g-mcp; g-mcp body not rewritten, flagged"
+    },
+    {
+      "aafs": "Phase 08 Multi-agent: orchestrator-worker, handoffs, A2A, blackboards, mailboxes, swarm failure modes",
+      "atlasBefore": "Patterns, A2A and consensus covered; shared blackboards and mailboxes had 0 mentions",
+      "status": "partial",
+      "lessons": "g-multi, g-a2a, g-consensus",
+      "action": "Blackboards and mailboxes remain open"
+    },
+    {
+      "aafs": "Phase 09 Frameworks: same loop in ten frameworks, LangGraph, SDKs, CrewAI, AutoGen, LlamaIndex, Pydantic AI",
+      "atlasBefore": "Frameworks and managed platforms covered; Pydantic AI had 0 mentions",
+      "status": "partial",
+      "lessons": "g-frameworks, g-multi",
+      "action": "Minor gap, not built"
+    },
+    {
+      "aafs": "Phase 10 Coding and computer use: file tools, sandbox, test-driven loops, repository maps, browser, computer use, terminals",
+      "atlasBefore": "Browser and computer use covered; process-level sandbox, repository maps and terminal agents had 0 mentions",
+      "status": "closed",
+      "lessons": "g-browser, g-cua, g-long",
+      "action": "New lessons g-guard and g-repomap; terminal agents remain open"
+    },
+    {
+      "aafs": "Phase 11 Evaluation and observability: golden sets, trajectories, judges, tracing, replay, benchmarks, harness",
+      "atlasBefore": "Covered in depth",
+      "status": "covered",
+      "lessons": "g-eval, t-traj, t-judge, t-evalfound, t-agentops",
+      "action": "none"
+    },
+    {
+      "aafs": "Phase 12 Safety and security: threat model, injection, exfiltration, least privilege, containers, permissions, audit logs",
+      "atlasBefore": "Covered in depth; process-level guard and its limits absent",
+      "status": "covered",
+      "lessons": "g-secure, g-redteam, t-threat, t-agentattacks, t-policy, t-audit",
+      "action": "g-guard adds the cheap layer and its limits"
+    },
+    {
+      "aafs": "Phase 13 Production agents (planned upstream): durable execution, queues, caching, routing, cost, versioning, Docker, rate limits, incidents",
+      "atlasBefore": "Covered by existing lessons while the upstream phase is unwritten",
+      "status": "covered",
+      "lessons": "t-durable, b-resilience, sd-ratelimit, a-gateway, e-prod, t-runbook, a-cost",
+      "action": "g-resume adds a from-scratch durable-step lesson"
+    },
+    {
+      "aafs": "Phase 14 Agent UX (planned upstream): streaming UIs, approvals, background agents, generative UI, voice",
+      "atlasBefore": "Voice and real-time covered; generative UI had 0 mentions; neither project has the rest",
+      "status": "open",
+      "lessons": "e-voice, sd-realtime",
+      "action": "Open on both sides"
+    },
+    {
+      "aafs": "Phase 15 Capstone harness (planned upstream)",
+      "atlasBefore": "Atlas has its own capstones",
+      "status": "covered",
+      "lessons": "capstones",
+      "action": "none"
+    },
+    {
+      "aafs": "Interview questions (8 cards, 50 questions)",
+      "atlasBefore": "Atlas has interview-prep paths; not compared question by question",
+      "status": "not compared",
+      "lessons": "sysdesign-neo, interview-diva paths",
+      "action": "Not reviewed in depth"
+    },
+    {
+      "aafs": "Tutor skills installed with npx skills add (5 skills)",
+      "atlasBefore": "Atlas has no tutor skills",
+      "status": "not adopted",
+      "lessons": "none",
+      "action": "Out of scope; the skills are Markdown only"
+    }
+  ],
+  "extrapolation": [
+    {
+      "topic": "Durable execution from first principles (upstream lesson 13.02 is only planned)",
+      "status": "built",
+      "lessons": "g-resume",
+      "note": "Three runnable variants measure the crash window between effect and record; idempotency key at the target closes it"
+    },
+    {
+      "topic": "Era detection for MCP servers behind a gateway",
+      "status": "built",
+      "lessons": "g-wire",
+      "note": "The discover-first probe is turned into a gateway start-up check in the enterprise scenario"
+    },
+    {
+      "topic": "Measured behaviour of RLIMIT_CPU on Linux (soft equals hard sends SIGKILL, soft below hard sends SIGXCPU)",
+      "status": "built",
+      "lessons": "g-guard",
+      "note": "Reproduced twice on the build box and matched to the getrlimit(2) manual page; explains the one failing upstream test"
+    },
+    {
+      "topic": "Stop-reason telemetry as an operational signal",
+      "status": "partial",
+      "lessons": "g-stop",
+      "note": "Stated as a practice with a scenario; no dashboard built"
+    },
+    {
+      "topic": "Memory policy miss-rate against labelled samples",
+      "status": "partial",
+      "lessons": "g-memgate",
+      "note": "The known miss is shown; no labelled benchmark was built"
+    },
+    {
+      "topic": "Rate limits and backpressure for agent calls (upstream 13.09 planned)",
+      "status": "covered elsewhere",
+      "lessons": "sd-ratelimit",
+      "note": "Already taught by the v18 lesson; cross-linked from g-resume"
+    },
+    {
+      "topic": "Terminal agents and long-lived shell sessions",
+      "status": "open",
+      "lessons": "",
+      "note": "Not built"
+    },
+    {
+      "topic": "Tree-of-thoughts search and replanning on surprise",
+      "status": "open",
+      "lessons": "",
+      "note": "Not built; candidates for the next batch"
+    }
+  ],
+  "datedVsSound": [
+    {
+      "verdict": "sound",
+      "item": "MCP phase tracks the current specification",
+      "evidence": "Code constants PROTOCOL_VERSION are 2026-07-28 in the phase-7 code and the lessons use per-request _meta and server/discover, matching modelcontextprotocol.io/specification/latest fetched 26 Nov 2026"
+    },
+    {
+      "verdict": "sound",
+      "item": "Offline-by-default teaching code with tests",
+      "evidence": "136 of 137 lesson test suites pass in a copy with no network and no keys (1,158 tests); 135 of 137 main.py scripts exit 0, the two others are by design (no model available, usage without arguments)"
+    },
+    {
+      "verdict": "sound",
+      "item": "Failure-first teaching with disclosed small samples",
+      "evidence": "Lessons 03.05 and 03.12 report live runs of a small local model (20 runs and 9 runs) and say what they do and do not show"
+    },
+    {
+      "verdict": "needs fix",
+      "item": "Upstream test 10.03 test_cpu_limit_kills_busy_code fails on this box",
+      "evidence": "Expected SIGXCPU, got SIGKILL; setrlimit(RLIMIT_CPU, (1, 1)) sets soft equal to hard, and getrlimit(2) says SIGKILL arrives at the hard limit; (1, 3) gives SIGXCPU in a standalone repro; the lesson text says it was run on macOS"
+    },
+    {
+      "verdict": "stale",
+      "item": "README says most lessons still need writing",
+      "evidence": "The README Contributing paragraph says 'most lessons still need writing' while ROADMAP.md says 137 of 163 are live"
+    },
+    {
+      "verdict": "caution",
+      "item": "Headline lesson count includes planned lessons",
+      "evidence": "Badge and AGENTS.md say 163 lessons; 137 have docs, code, tests and quiz; phases 13, 14 and 15 (26 lessons) are planned only"
+    },
+    {
+      "verdict": "caution",
+      "item": "Young project",
+      "evidence": "Created 22 Nov 2026, 24 stars and 7 forks on 26 Nov 2026, 32 commits by one maintainer under two display names, two merged pull requests, no open issues"
+    },
+    {
+      "verdict": "caution",
+      "item": "Dead outbound links",
+      "evidence": "Eight URLs return 404 from the review box; six distinct pages (the agent-framework repository, three Ollama docs paths, an OWASP attack page and a NeurIPS 2014 abstract) are confirmed 404 on a second network, and the other two are anchor variants of a confirmed page"
+    },
+    {
+      "verdict": "caution",
+      "item": "Two uncited claims",
+      "evidence": "Lesson 04.11 says OpenAI closed an exfiltration route after a 2024 disclosure, and 03.05 says strong hosted models usually fix a call on the next turn; neither carries a citation or a measurement"
+    },
+    {
+      "verdict": "caution",
+      "item": "Unsandboxed demo code",
+      "evidence": "09.04 gives a scripted Bash tool shell=True with no sandbox and 07.11 uses shell=True to demonstrate an injection; both are teaching code on scripted models and should not be copied into production"
+    },
+    {
+      "verdict": "caution",
+      "item": "Default provider choice",
+      "evidence": "Live mode defaults to a local model server and a small model; the code also contains adapters for several providers, including Gemini; Atlas exercises use the scripted model and mark Gemini material study only"
+    }
+  ],
+  "bestSectionsForAgentBuilder": [
+    {
+      "section": "03.03 Stop conditions and 03.12 Debugging a stuck loop",
+      "why": "Named stop reasons, wrap-up call and detectors, with a candid look at what a small model actually did"
+    },
+    {
+      "section": "03.05 Handling malformed actions",
+      "why": "A catalogue of malformed calls, the repair-versus-reject rule and a live-model survey"
+    },
+    {
+      "section": "07.02 to 07.05 MCP from scratch",
+      "why": "Server and client over stdio against the current revision, with tests"
+    },
+    {
+      "section": "10.03 Running code in a sandbox",
+      "why": "A guard with honest limits and a table of what actually isolates each threat; note the CPU-limit test caveat"
+    },
+    {
+      "section": "04.08 and 04.11 Memory writes and poisoning",
+      "why": "Propose-then-decide write gates, quarantine and an attack test that must stay green"
+    }
+  ],
+  "method_limits": "Gap-map mention counts are keyword hits across lesson JSON (resources included); they show where a topic is named, not how well it is taught.",
+  "openGaps": [
+    "Phase 06 Planning and reasoning: decomposition, tree of thoughts, reflection, verifiers, replanning",
+    "Phase 08 Multi-agent: orchestrator-worker, handoffs, A2A, blackboards, mailboxes, swarm failure modes",
+    "Phase 09 Frameworks: same loop in ten frameworks, LangGraph, SDKs, CrewAI, AutoGen, LlamaIndex, Pydantic AI",
+    "Phase 14 Agent UX (planned upstream): streaming UIs, approvals, background agents, generative UI, voice",
+    "Stop-reason telemetry as an operational signal",
+    "Memory policy miss-rate against labelled samples",
+    "Terminal agents and long-lived shell sessions",
+    "Tree-of-thoughts search and replanning on surprise"
+  ]
+}

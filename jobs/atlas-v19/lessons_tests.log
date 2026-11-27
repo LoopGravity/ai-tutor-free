@@ -1,0 +1,153 @@
+ok    phases/00-setup-and-tooling/01-your-agent-dev-environment  Ran 7 tests in 0.000s
+ok    phases/00-setup-and-tooling/02-python-typescript-for-agents  Ran 9 tests in 6.435s
+ok    phases/00-setup-and-tooling/03-running-local-models-with-ollama  Ran 6 tests in 0.000s
+ok    phases/00-setup-and-tooling/04-api-keys-providers-rate-limits  Ran 15 tests in 0.013s
+ok    phases/00-setup-and-tooling/05-calling-an-llm-over-raw-http  Ran 9 tests in 0.521s
+ok    phases/00-setup-and-tooling/06-streaming-responses-with-sse  Ran 8 tests in 3.039s
+ok    phases/00-setup-and-tooling/07-tracing-from-day-one  Ran 8 tests in 1.159s
+ok    phases/00-setup-and-tooling/08-project-layout-for-agent-repos  Ran 8 tests in 0.197s
+ok    phases/01-llm-foundations/01-what-an-llm-actually-returns  Ran 9 tests in 0.000s
+ok    phases/01-llm-foundations/02-tokens-and-the-context-window  Ran 8 tests in 0.013s
+ok    phases/01-llm-foundations/03-sampling-temperature-top-p-determinism  Ran 9 tests in 0.004s
+ok    phases/01-llm-foundations/04-chat-templates-and-message-roles  Ran 8 tests in 0.000s
+ok    phases/01-llm-foundations/05-system-prompts-as-contracts  Ran 9 tests in 0.001s
+ok    phases/01-llm-foundations/06-structured-output-json-mode  Ran 8 tests in 0.001s
+ok    phases/01-llm-foundations/07-parsing-and-validating-with-schemas  Ran 11 tests in 0.002s
+ok    phases/01-llm-foundations/08-token-budgets-cost-math  Ran 7 tests in 0.000s
+ok    phases/01-llm-foundations/09-model-selection-for-agent-work  Ran 7 tests in 0.000s
+ok    phases/01-llm-foundations/10-why-capable-models-still-fail  Ran 7 tests in 0.001s
+ok    phases/02-tool-use/01-text-in-text-out-the-limit  Ran 8 tests in 0.000s
+ok    phases/02-tool-use/02-tool-schemas-from-first-principles  Ran 10 tests in 0.002s
+ok    phases/02-tool-use/03-writing-a-tool-dispatcher  Ran 11 tests in 0.874s
+ok    phases/02-tool-use/04-parallel-tool-calls  Ran 9 tests in 1.771s
+ok    phases/02-tool-use/05-tool-errors-as-observations  Ran 10 tests in 0.002s
+ok    phases/02-tool-use/06-designing-tools-models-can-use  Ran 8 tests in 0.001s
+ok    phases/02-tool-use/07-idempotency-and-side-effects  Ran 9 tests in 0.001s
+ok    phases/02-tool-use/08-human-approval-gates  Ran 9 tests in 0.000s
+ok    phases/02-tool-use/09-tool-results-that-fit-the-context  Ran 7 tests in 0.001s
+ok    phases/02-tool-use/10-native-function-calling-across-providers  Ran 10 tests in 0.000s
+ok    phases/02-tool-use/11-testing-tools-in-isolation  Ran 13 tests in 0.523s
+ok    phases/03-the-agent-loop/01-the-agent-loop-in-120-lines  Ran 6 tests in 0.001s
+ok    phases/03-the-agent-loop/02-react-reason-act-observe  Ran 11 tests in 0.001s
+ok    phases/03-the-agent-loop/03-stop-conditions-max-steps  Ran 9 tests in 0.001s
+ok    phases/03-the-agent-loop/04-scratchpads-and-thought-traces  Ran 9 tests in 0.001s
+ok    phases/03-the-agent-loop/05-handling-malformed-actions  Ran 12 tests in 0.001s
+ok    phases/03-the-agent-loop/06-retries-backoff-recovery  Ran 14 tests in 0.000s
+ok    phases/03-the-agent-loop/07-streaming-an-agent-s-steps  Ran 10 tests in 0.001s
+ok    phases/03-the-agent-loop/08-interrupts-and-resumption  Ran 9 tests in 0.014s
+ok    phases/03-the-agent-loop/09-state-machines-for-agents  Ran 10 tests in 0.001s
+ok    phases/03-the-agent-loop/10-the-loop-as-a-graph  Ran 12 tests in 0.001s
+ok    phases/03-the-agent-loop/11-cost-and-step-budgets  Ran 11 tests in 0.001s
+ok    phases/03-the-agent-loop/12-debugging-a-stuck-loop  Ran 12 tests in 0.001s
+ok    phases/04-memory-and-context/01-context-is-the-program  Ran 9 tests in 0.000s
+ok    phases/04-memory-and-context/02-conversation-buffers-truncation  Ran 10 tests in 0.001s
+ok    phases/04-memory-and-context/03-summarization-memory  Ran 11 tests in 0.001s
+ok    phases/04-memory-and-context/04-embeddings-from-scratch  Ran 10 tests in 0.008s
+ok    phases/04-memory-and-context/05-a-vector-store-in-80-lines  Ran 10 tests in 0.003s
+ok    phases/04-memory-and-context/06-episodic-memory  Ran 10 tests in 0.003s
+ok    phases/04-memory-and-context/07-semantic-procedural-memory  Ran 10 tests in 0.001s
+ok    phases/04-memory-and-context/08-memory-writes-what-to-keep  Ran 11 tests in 0.001s
+ok    phases/04-memory-and-context/09-context-compaction  Ran 12 tests in 0.003s
+ok    phases/04-memory-and-context/10-files-as-long-term-memory  Ran 10 tests in 0.005s
+ok    phases/04-memory-and-context/11-memory-poisoning-hygiene  Ran 12 tests in 0.001s
+ok    phases/05-agentic-rag/01-naive-rag-and-where-it-breaks  Ran 10 tests in 0.011s
+ok    phases/05-agentic-rag/02-chunking-strategies  Ran 8 tests in 0.065s
+ok    phases/05-agentic-rag/03-hybrid-search-bm25-vectors  Ran 10 tests in 0.002s
+ok    phases/05-agentic-rag/04-reranking  Ran 7 tests in 0.026s
+ok    phases/05-agentic-rag/05-query-rewriting-decomposition  Ran 6 tests in 0.023s
+ok    phases/05-agentic-rag/06-retrieval-as-a-tool  Ran 8 tests in 0.010s
+ok    phases/05-agentic-rag/07-self-correcting-rag  Ran 9 tests in 0.001s
+ok    phases/05-agentic-rag/08-corrective-rag-loops  Ran 9 tests in 0.001s
+ok    phases/05-agentic-rag/09-graph-based-retrieval  Ran 8 tests in 0.002s
+ok    phases/05-agentic-rag/10-evaluating-retrieval-quality  Ran 11 tests in 0.034s
+ok    phases/06-planning-and-reasoning/01-chain-of-thought-for-actions  Ran 7 tests in 0.001s
+ok    phases/06-planning-and-reasoning/02-plan-and-execute  Ran 7 tests in 0.000s
+ok    phases/06-planning-and-reasoning/03-task-decomposition-trees  Ran 9 tests in 0.000s
+ok    phases/06-planning-and-reasoning/04-tree-of-thoughts-search  Ran 7 tests in 0.111s
+ok    phases/06-planning-and-reasoning/05-reflection-self-critique  Ran 9 tests in 0.001s
+ok    phases/06-planning-and-reasoning/06-reflexion-learning-from-failures  Ran 9 tests in 1.197s
+ok    phases/06-planning-and-reasoning/07-verifiers-and-checkers  Ran 7 tests in 0.211s
+ok    phases/06-planning-and-reasoning/08-replanning-on-surprise  Ran 10 tests in 0.000s
+ok    phases/06-planning-and-reasoning/09-reasoning-models-in-the-loop  Ran 6 tests in 0.000s
+ok    phases/06-planning-and-reasoning/10-when-not-to-plan  Ran 6 tests in 0.000s
+ok    phases/07-model-context-protocol/01-why-mcp-exists  Ran 6 tests in 0.000s
+ok    phases/07-model-context-protocol/02-the-protocol-json-rpc-over-stdio  Ran 8 tests in 0.884s
+ok    phases/07-model-context-protocol/03-build-an-mcp-server-from-scratch  Ran 11 tests in 0.042s
+ok    phases/07-model-context-protocol/04-tools-resources-prompts  Ran 8 tests in 0.002s
+ok    phases/07-model-context-protocol/05-build-an-mcp-client  Ran 8 tests in 0.959s
+ok    phases/07-model-context-protocol/06-streamable-http-transport  Ran 8 tests in 1.176s
+ok    phases/07-model-context-protocol/07-auth-for-remote-servers  Ran 8 tests in 0.049s
+ok    phases/07-model-context-protocol/08-sampling-and-elicitation  Ran 11 tests in 0.001s
+ok    phases/07-model-context-protocol/09-composing-many-servers  Ran 6 tests in 0.971s
+ok    phases/07-model-context-protocol/10-testing-mcp-servers  Ran 5 tests in 3.791s
+ok    phases/07-model-context-protocol/11-mcp-security-pitfalls  Ran 9 tests in 0.006s
+ok    phases/08-multi-agent-systems/01-when-one-agent-is-not-enough  Ran 6 tests in 0.003s
+ok    phases/08-multi-agent-systems/02-orchestrator-worker  Ran 7 tests in 0.054s
+ok    phases/08-multi-agent-systems/03-handoffs-between-agents  Ran 6 tests in 0.001s
+ok    phases/08-multi-agent-systems/04-supervisor-hierarchies  Ran 5 tests in 0.001s
+ok    phases/08-multi-agent-systems/05-shared-blackboards  Ran 6 tests in 0.153s
+ok    phases/08-multi-agent-systems/06-debate-and-critique  Ran 8 tests in 0.133s
+ok    phases/08-multi-agent-systems/07-agent-to-agent-a2a-protocol  Ran 7 tests in 4.145s
+ok    phases/08-multi-agent-systems/08-message-passing-mailboxes  Ran 5 tests in 2.128s
+ok    phases/08-multi-agent-systems/09-parallel-fan-out-fan-in  Ran 7 tests in 0.302s
+ok    phases/08-multi-agent-systems/10-role-design-specialization  Ran 5 tests in 0.000s
+ok    phases/08-multi-agent-systems/11-failure-modes-of-swarms  Ran 3 tests in 0.502s
+ok    phases/08-multi-agent-systems/12-cost-of-coordination  Ran 6 tests in 0.000s
+ok    phases/09-frameworks-and-sdks/01-the-same-loop-ten-frameworks  Ran 7 tests in 0.000s
+ok    phases/09-frameworks-and-sdks/02-langgraph-state-graphs  Ran 9 tests in 0.001s
+ok    phases/09-frameworks-and-sdks/03-openai-agents-sdk  Ran 8 tests in 0.001s
+ok    phases/09-frameworks-and-sdks/04-claude-agent-sdk  Ran 7 tests in 0.002s
+ok    phases/09-frameworks-and-sdks/05-crewai-roles-crews  Ran 9 tests in 0.001s
+ok    phases/09-frameworks-and-sdks/06-autogen-conversations  Ran 10 tests in 0.000s
+ok    phases/09-frameworks-and-sdks/07-llamaindex-agents  Ran 10 tests in 0.001s
+ok    phases/09-frameworks-and-sdks/08-pydantic-ai-typed-agents  Ran 8 tests in 0.002s
+ok    phases/09-frameworks-and-sdks/09-choosing-or-skipping-a-framework  Ran 7 tests in 0.002s
+ok    phases/09-frameworks-and-sdks/10-porting-between-frameworks  Ran 8 tests in 0.001s
+ok    phases/10-coding-and-computer-use/01-anatomy-of-a-coding-agent  Ran 6 tests in 0.145s
+ok    phases/10-coding-and-computer-use/02-file-read-edit-search-tools  Ran 10 tests in 0.010s
+FAIL  phases/10-coding-and-computer-use/03-running-code-in-a-sandbox  Ran 8 tests in 3.787s
+======================================================================
+FAIL: test_cpu_limit_kills_busy_code (test_main.SandboxTests.test_cpu_limit_kills_busy_code)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/aafs/run/phases/10-coding-and-computer-use/03-running-code-in-a-sandbox/code/test_main.py", line 48, in test_cpu_limit_kills_busy_code
+    self.assertIn("SIGXCPU", r.killed_by)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SIGXCPU' not found in 'SIGKILL'
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.787s
+
+FAILED (failures=1)
+
+ok    phases/10-coding-and-computer-use/04-test-driven-agent-loops  Ran 8 tests in 0.547s
+ok    phases/10-coding-and-computer-use/05-repository-maps-context  Ran 7 tests in 0.009s
+ok    phases/10-coding-and-computer-use/06-skills-and-skill-md  Ran 7 tests in 0.003s
+ok    phases/10-coding-and-computer-use/07-browser-agents  Ran 8 tests in 0.002s
+ok    phases/10-coding-and-computer-use/08-computer-use-screenshots-to-clicks  Ran 9 tests in 0.003s
+ok    phases/10-coding-and-computer-use/09-terminal-agents  Ran 9 tests in 1.516s
+ok    phases/10-coding-and-computer-use/10-long-horizon-tasks  Ran 6 tests in 0.027s
+ok    phases/10-coding-and-computer-use/11-build-a-mini-coding-agent  Ran 8 tests in 0.378s
+ok    phases/11-evaluation-and-observability/01-why-agent-evals-are-hard  Ran 7 tests in 0.171s
+ok    phases/11-evaluation-and-observability/02-golden-tasks-datasets  Ran 8 tests in 0.002s
+ok    phases/11-evaluation-and-observability/03-trajectory-evaluation  Ran 8 tests in 0.000s
+ok    phases/11-evaluation-and-observability/04-llm-as-judge-carefully  Ran 6 tests in 0.001s
+ok    phases/11-evaluation-and-observability/05-tool-call-accuracy  Ran 5 tests in 0.000s
+ok    phases/11-evaluation-and-observability/06-tracing-with-opentelemetry  Ran 7 tests in 0.160s
+ok    phases/11-evaluation-and-observability/07-replay-and-regression  Ran 6 tests in 0.003s
+ok    phases/11-evaluation-and-observability/08-online-metrics-feedback  Ran 6 tests in 0.044s
+ok    phases/11-evaluation-and-observability/09-benchmarks-swe-bench-to-tau-bench  Ran 8 tests in 0.129s
+ok    phases/11-evaluation-and-observability/10-building-an-eval-harness  Ran 10 tests in 0.591s
+ok    phases/12-safety-and-security/01-the-agent-threat-model  Ran 7 tests in 0.000s
+ok    phases/12-safety-and-security/02-prompt-injection-direct-indirect  Ran 10 tests in 0.002s
+ok    phases/12-safety-and-security/03-data-exfiltration-paths  Ran 8 tests in 0.001s
+ok    phases/12-safety-and-security/04-least-privilege-tools  Ran 8 tests in 0.003s
+ok    phases/12-safety-and-security/05-sandboxing-with-containers  Ran 7 tests in 0.001s
+ok    phases/12-safety-and-security/06-permission-systems  Ran 10 tests in 0.001s
+ok    phases/12-safety-and-security/07-input-output-guardrails  Ran 10 tests in 0.002s
+ok    phases/12-safety-and-security/08-secrets-and-credentials  Ran 8 tests in 0.001s
+ok    phases/12-safety-and-security/09-human-in-the-loop-design  Ran 9 tests in 0.001s
+ok    phases/12-safety-and-security/10-red-teaming-your-agent  Ran 7 tests in 0.014s
+ok    phases/12-safety-and-security/11-audit-logs  Ran 7 tests in 0.002s
+
+136/137 lesson suites passed

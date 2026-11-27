@@ -1,0 +1,28 @@
+== qa13
+desktop {'nav_sysdesign': True, 'art_loaded': 7, 'art_broken': 0, 'subjects': 34, 'track_overflow': 0, 'related_links': 24, 'diagrams_rendered_of_7': 7, 'real_cases_of_7': 6, 'path_neo': True, 'concept_cards': 2, 'capstone': True} errors []
+mobile {'nav_sysdesign': True, 'art_loaded': 7, 'art_broken': 0, 'subjects': 34, 'track_overflow': 0, 'related_links': 24, 'diagrams_rendered_of_7': 7, 'real_cases_of_7': 6, 'path_neo': True, 'concept_cards': 2, 'capstone': True} errors []
+exit=0
+== qa14
+desktop {'groups': ['Library · Videos', 'Library · Repos', 'Library · Guides', 'Library · Books'], 'items': 46, 'free_tags': 40, 'paid_tags': 5, 'label_notes': 21, 'items_without_lesson_links': 0, 'free_courses_still': 9, 'overflow': 0, 'jump_ok': True, 'search_karpathy_items': 2, 'raschka_on_lesson': True, 'dmls_on_mship': True} errors []
+mobile {'groups': ['Library · Videos', 'Library · Repos', 'Library · Guides', 'Library · Books'], 'items': 46, 'free_tags': 40, 'paid_tags': 5, 'label_notes': 21, 'items_without_lesson_links': 0, 'free_courses_still': 9, 'overflow': 0, 'jump_ok': False, 'search_karpathy_items': 2, 'raschka_on_lesson': True, 'dmls_on_mship': True} errors []
+exit=0
+== qa16
+desktop {"nav_research": true, "nav_track": true, "warning": true, "guide_steps": 8, "paper_cards": 10, "status_chips": 10, "study_only_cards": ["paper-rf-embgemma"], "card_links": true, "order": "rf-verify,rf-harnessmm,rf-emma,rf-baton,rf-backdoor,rf-heart,rf-decisionrag,rf-sysone,rf-unified,rf-embgemma", "log_items": 12, "log_has_mismatch": true, "hero_loaded": true, "overflow_page": 0, "research_search": 1, "track_subjects": 10, "track_tags": 10, "track_level_art": true, "lessons_checked": 10, "lesson_problems": [], "study_only_lesson10": true, "lesson10_code_no_model": true, "reverse_links_missing": [], "path": true, "path_research_steps": 10, "concept": true, "search_lesson": true} errors []
+mobile {"nav_research": true, "nav_track": true, "warning": true, "guide_steps": 8, "paper_cards": 10, "status_chips": 10, "study_only_cards": ["paper-rf-embgemma"], "card_links": true, "order": "rf-verify,rf-harnessmm,rf-emma,rf-baton,rf-backdoor,rf-heart,rf-decisionrag,rf-sysone,rf-unified,rf-embgemma", "log_items": 12, "log_has_mismatch": true, "hero_loaded": true, "overflow_page": 0, "research_search": 1, "track_subjects": 10, "track_tags": 10, "track_level_art": true, "lessons_checked": 10, "lesson_problems": [], "study_only_lesson10": true, "lesson10_code_no_model": true, "reverse_links_missing": [], "path": true, "path_research_steps": 10, "concept": true, "search_lesson": true} errors []
+exit=0
+== qa17
+desktop {'nav_free': True, 'addenda': True, 'items': True, 'free': True, 'study': True, 'archived': True, 'no_affiliate_href': True, 'paid_claude': True, 'overflow_free': 0, 'fw_archived': True, 'fw_not_old': True, 'fw_resource': True, 'fw_sub': True, 'overflow_fw': 0, 'prompt_res': True, 'overflow': 0} bad []
+mobile {'nav_free': True, 'addenda': True, 'items': True, 'free': True, 'study': True, 'archived': True, 'no_affiliate_href': True, 'paid_claude': True, 'overflow_free': 0, 'fw_archived': True, 'fw_not_old': True, 'fw_resource': True, 'fw_sub': True, 'overflow_fw': 0, 'prompt_res': True, 'overflow': 0} bad []
+qa17 ok
+exit=0
+== qa18
+desktop {'subjects_on_track': 34, 'level': True, 'sd-primer': True, 'sd-edge': True, 'sd-datastores': True, 'sd-availability': True, 'sd-ratelimit': True, 'sd-lld': True, 'reverse': True, 'library': True, 'path': True} bad []
+mobile {'subjects_on_track': 34, 'level': True, 'sd-primer': True, 'sd-edge': True, 'sd-datastores': True, 'sd-availability': True, 'sd-ratelimit': True, 'sd-lld': True, 'reverse': True, 'library': True, 'path': True} bad []
+qa18 ok
+exit=0
+== qa9 --full
+desktop lessons 207 diagram-missing [] widget-missing [] concept-mermaid-missing 0 playground-widgets 0 pw-missing 0 playground-svgs 11 skip-focus  quiz (3/3 correct · now Proficient) h-overflow 0 errors 0 v9-missing [] cases-rendered 89
+mobile lessons 207 diagram-missing [] widget-missing [] concept-mermaid-missing 0 playground-widgets 0 pw-missing 0 playground-svgs 11 skip-focus  quiz (3/3 correct · now Proficient) h-overflow 0 errors 0 v9-missing [] cases-rendered 89
+== linkcheck
+wrote /workspace/ai-learning-atlas/docs/resources_linkcheck.csv pass≈636/641
+ALLDONE

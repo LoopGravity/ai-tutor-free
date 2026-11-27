@@ -1,0 +1,187 @@
+{
+ "clone_head": "bf2e389e42a334f68ab29f445dd9cd9ea64657cf",
+ "clone_head_date": "2026-11-27T01:08:31+05:30",
+ "clone_head_subject": "updated logo",
+ "commits_in_clone": 32,
+ "is_shallow": "false",
+ "first_commit_date": "2026-11-22T19:40:02+05:30",
+ "authors": {
+  "Ramakm": 22,
+  "Ramakrushna Mohapatra": 10
+ },
+ "curriculum_lessons_total": 163,
+ "lessons_live": 137,
+ "lessons_planned": 26,
+ "phases": {
+  "00-setup-and-tooling": {
+   "total": 8,
+   "live": 8
+  },
+  "01-llm-foundations": {
+   "total": 10,
+   "live": 10
+  },
+  "02-tool-use": {
+   "total": 11,
+   "live": 11
+  },
+  "03-the-agent-loop": {
+   "total": 12,
+   "live": 12
+  },
+  "04-memory-and-context": {
+   "total": 11,
+   "live": 11
+  },
+  "05-agentic-rag": {
+   "total": 10,
+   "live": 10
+  },
+  "06-planning-and-reasoning": {
+   "total": 10,
+   "live": 10
+  },
+  "07-model-context-protocol": {
+   "total": 11,
+   "live": 11
+  },
+  "08-multi-agent-systems": {
+   "total": 12,
+   "live": 12
+  },
+  "09-frameworks-and-sdks": {
+   "total": 10,
+   "live": 10
+  },
+  "10-coding-and-computer-use": {
+   "total": 11,
+   "live": 11
+  },
+  "11-evaluation-and-observability": {
+   "total": 10,
+   "live": 10
+  },
+  "12-safety-and-security": {
+   "total": 11,
+   "live": 11
+  },
+  "13-production-agents": {
+   "total": 10,
+   "live": 0
+  },
+  "14-agent-ux": {
+   "total": 8,
+   "live": 0
+  },
+  "15-capstone-agent-harness": {
+   "total": 8,
+   "live": 0
+  }
+ },
+ "readme_badge_lessons": "163",
+ "readme_says_most_lessons_unwritten": true,
+ "roadmap_says": "137 of 163 lessons are live",
+ "main_py_files": 137,
+ "test_files": 137,
+ "quiz_files": 137,
+ "quiz_questions": 822,
+ "quiz_questions_per_lesson": [
+  6
+ ],
+ "output_artifacts": {
+  "skill": 135,
+  "prompt": 2,
+  "other": 1
+ },
+ "lesson_doc_words": 205293,
+ "interview_cards": 8,
+ "interview_questions": 50,
+ "skills": [
+  "build",
+  "check-understanding",
+  "debug-my-agent",
+  "find-your-level",
+  "start-building"
+ ],
+ "providers": {
+  "ollama": {
+   "code_files": 27,
+   "doc_files": 29
+  },
+  "openai": {
+   "code_files": 59,
+   "doc_files": 72
+  },
+  "anthropic": {
+   "code_files": 11,
+   "doc_files": 88
+  },
+  "gemini": {
+   "code_files": 4,
+   "doc_files": 7
+  },
+  "openrouter": {
+   "code_files": 2,
+   "doc_files": 5
+  },
+  "groq": {
+   "code_files": 3,
+   "doc_files": 2
+  },
+  "llama3.2_mentions_in_phases": 293
+ },
+ "mcp_protocol_versions_in_code": [
+  "2026-07-28"
+ ],
+ "risky_primitives": {
+  "shell_true": [
+   "phases/07-model-context-protocol/11-mcp-security-pitfalls/code/main.py",
+   "phases/09-frameworks-and-sdks/04-claude-agent-sdk/code/main.py"
+  ],
+  "rmtree": [
+   "phases/04-memory-and-context/10-files-as-long-term-memory/code/main.py",
+   "phases/10-coding-and-computer-use/03-running-code-in-a-sandbox/code/main.py",
+   "phases/10-coding-and-computer-use/10-long-horizon-tasks/code/main.py",
+   "phases/11-evaluation-and-observability/09-benchmarks-swe-bench-to-tau-bench/code/main.py"
+  ],
+  "docker_run_flag": [
+   "phases/12-safety-and-security/05-sandboxing-with-containers/code/main.py"
+  ],
+  "eval_or_exec": [
+   "phases/06-planning-and-reasoning/06-reflexion-learning-from-failures/code/main.py"
+  ]
+ },
+ "ci": {
+  "python_matrix": [
+   "3.10",
+   "3.13"
+  ],
+  "steps": [
+   "test_lessons.py",
+   "build.mjs --check",
+   "node --check site js"
+  ]
+ },
+ "offline_test_run": {
+  "suites_ok": 136,
+  "suites_failed": [
+   "phases/10-coding-and-computer-use/03-running-code-in-a-sandbox"
+  ],
+  "tests_run": 1158,
+  "summary": "136/137 lesson suites passed"
+ },
+ "offline_main_run": {
+  "scripts": 137,
+  "exit0": 135,
+  "nonzero": [
+   [
+    "00-setup-and-tooling/01-your-agent-dev-environment/code",
+    1
+   ],
+   [
+    "00-setup-and-tooling/08-project-layout-for-agent-repos/code",
+    2
+   ]
+  ]
+ }
+}

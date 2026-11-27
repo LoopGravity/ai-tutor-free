@@ -1577,7 +1577,10 @@
               "url": "https://slack.engineering/scaling-slacks-job-queue/",
               "summary": "Slack's job queue handles business logic too slow for a web request: every message post, push notification, URL unfurl, reminder and billing calculation. On its busiest days it processes over 1.4 billion jobs, at a peak of 33,000 per second. After database contention slowed job execution and Redis reached its memory limit, causing a significant outage, Slack put Kafka in front of Redis as a durable buffer.",
               "lesson": "Queues need a durable buffer and back-pressure. When consumers slow down, the queue's own storage must not become the next failure point."
-            }
+            },
+            "related": [
+              "g-resume"
+            ]
           }
         },
         {
@@ -2102,7 +2105,8 @@
             },
             "related": [
               "sd-availability",
-              "sd-ratelimit"
+              "sd-ratelimit",
+              "g-resume"
             ]
           }
         }

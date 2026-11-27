@@ -1,0 +1,274 @@
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+1 0.0 phases/00-setup-and-tooling/01-your-agent-dev-environment/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/00-setup-and-tooling/02-python-typescript-for-agents/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/00-setup-and-tooling/03-running-local-models-with-ollama/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/00-setup-and-tooling/04-api-keys-providers-rate-limits/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/00-setup-and-tooling/05-calling-an-llm-over-raw-http/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/00-setup-and-tooling/06-streaming-responses-with-sse/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/00-setup-and-tooling/07-tracing-from-day-one/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+2 0.0 phases/00-setup-and-tooling/08-project-layout-for-agent-repos/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/01-llm-foundations/01-what-an-llm-actually-returns/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/01-llm-foundations/02-tokens-and-the-context-window/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/01-llm-foundations/03-sampling-temperature-top-p-determinism/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/01-llm-foundations/04-chat-templates-and-message-roles/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/01-llm-foundations/05-system-prompts-as-contracts/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/01-llm-foundations/06-structured-output-json-mode/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/01-llm-foundations/07-parsing-and-validating-with-schemas/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/01-llm-foundations/08-token-budgets-cost-math/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/01-llm-foundations/09-model-selection-for-agent-work/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/01-llm-foundations/10-why-capable-models-still-fail/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/02-tool-use/01-text-in-text-out-the-limit/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/02-tool-use/02-tool-schemas-from-first-principles/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/02-tool-use/03-writing-a-tool-dispatcher/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/02-tool-use/04-parallel-tool-calls/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/02-tool-use/05-tool-errors-as-observations/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/02-tool-use/06-designing-tools-models-can-use/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/02-tool-use/07-idempotency-and-side-effects/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/02-tool-use/08-human-approval-gates/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/02-tool-use/09-tool-results-that-fit-the-context/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/02-tool-use/10-native-function-calling-across-providers/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/02-tool-use/11-testing-tools-in-isolation/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/03-the-agent-loop/01-the-agent-loop-in-120-lines/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/03-the-agent-loop/02-react-reason-act-observe/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/03-the-agent-loop/03-stop-conditions-max-steps/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/03-the-agent-loop/04-scratchpads-and-thought-traces/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/03-the-agent-loop/05-handling-malformed-actions/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/03-the-agent-loop/06-retries-backoff-recovery/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/03-the-agent-loop/07-streaming-an-agent-s-steps/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/03-the-agent-loop/08-interrupts-and-resumption/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/03-the-agent-loop/09-state-machines-for-agents/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/03-the-agent-loop/10-the-loop-as-a-graph/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/03-the-agent-loop/11-cost-and-step-budgets/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/03-the-agent-loop/12-debugging-a-stuck-loop/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/04-memory-and-context/01-context-is-the-program/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/04-memory-and-context/02-conversation-buffers-truncation/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/04-memory-and-context/03-summarization-memory/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/04-memory-and-context/04-embeddings-from-scratch/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/04-memory-and-context/05-a-vector-store-in-80-lines/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/04-memory-and-context/06-episodic-memory/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/04-memory-and-context/07-semantic-procedural-memory/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/04-memory-and-context/08-memory-writes-what-to-keep/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/04-memory-and-context/09-context-compaction/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/04-memory-and-context/10-files-as-long-term-memory/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/04-memory-and-context/11-memory-poisoning-hygiene/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/05-agentic-rag/01-naive-rag-and-where-it-breaks/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/05-agentic-rag/02-chunking-strategies/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/05-agentic-rag/03-hybrid-search-bm25-vectors/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/05-agentic-rag/04-reranking/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/05-agentic-rag/05-query-rewriting-decomposition/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/05-agentic-rag/06-retrieval-as-a-tool/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/05-agentic-rag/07-self-correcting-rag/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/05-agentic-rag/08-corrective-rag-loops/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/05-agentic-rag/09-graph-based-retrieval/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/05-agentic-rag/10-evaluating-retrieval-quality/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/06-planning-and-reasoning/01-chain-of-thought-for-actions/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/06-planning-and-reasoning/02-plan-and-execute/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/06-planning-and-reasoning/03-task-decomposition-trees/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/06-planning-and-reasoning/04-tree-of-thoughts-search/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/06-planning-and-reasoning/05-reflection-self-critique/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/06-planning-and-reasoning/06-reflexion-learning-from-failures/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/06-planning-and-reasoning/07-verifiers-and-checkers/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/06-planning-and-reasoning/08-replanning-on-surprise/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/06-planning-and-reasoning/09-reasoning-models-in-the-loop/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/06-planning-and-reasoning/10-when-not-to-plan/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/07-model-context-protocol/01-why-mcp-exists/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/07-model-context-protocol/02-the-protocol-json-rpc-over-stdio/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/07-model-context-protocol/03-build-an-mcp-server-from-scratch/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/07-model-context-protocol/04-tools-resources-prompts/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/07-model-context-protocol/05-build-an-mcp-client/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/07-model-context-protocol/06-streamable-http-transport/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/07-model-context-protocol/07-auth-for-remote-servers/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/07-model-context-protocol/08-sampling-and-elicitation/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/07-model-context-protocol/09-composing-many-servers/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/07-model-context-protocol/10-testing-mcp-servers/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/07-model-context-protocol/11-mcp-security-pitfalls/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/08-multi-agent-systems/01-when-one-agent-is-not-enough/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/08-multi-agent-systems/02-orchestrator-worker/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/08-multi-agent-systems/03-handoffs-between-agents/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/08-multi-agent-systems/04-supervisor-hierarchies/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/08-multi-agent-systems/05-shared-blackboards/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/08-multi-agent-systems/06-debate-and-critique/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/08-multi-agent-systems/07-agent-to-agent-a2a-protocol/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/08-multi-agent-systems/08-message-passing-mailboxes/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/08-multi-agent-systems/09-parallel-fan-out-fan-in/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/08-multi-agent-systems/10-role-design-specialization/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/08-multi-agent-systems/11-failure-modes-of-swarms/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/08-multi-agent-systems/12-cost-of-coordination/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/09-frameworks-and-sdks/01-the-same-loop-ten-frameworks/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/09-frameworks-and-sdks/02-langgraph-state-graphs/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/09-frameworks-and-sdks/03-openai-agents-sdk/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/09-frameworks-and-sdks/04-claude-agent-sdk/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/09-frameworks-and-sdks/05-crewai-roles-crews/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/09-frameworks-and-sdks/06-autogen-conversations/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/09-frameworks-and-sdks/07-llamaindex-agents/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/09-frameworks-and-sdks/08-pydantic-ai-typed-agents/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/09-frameworks-and-sdks/09-choosing-or-skipping-a-framework/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/09-frameworks-and-sdks/10-porting-between-frameworks/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/10-coding-and-computer-use/01-anatomy-of-a-coding-agent/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/10-coding-and-computer-use/02-file-read-edit-search-tools/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/10-coding-and-computer-use/03-running-code-in-a-sandbox/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/10-coding-and-computer-use/04-test-driven-agent-loops/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/10-coding-and-computer-use/05-repository-maps-context/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/10-coding-and-computer-use/06-skills-and-skill-md/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/10-coding-and-computer-use/07-browser-agents/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/10-coding-and-computer-use/08-computer-use-screenshots-to-clicks/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/10-coding-and-computer-use/09-terminal-agents/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/10-coding-and-computer-use/10-long-horizon-tasks/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/10-coding-and-computer-use/11-build-a-mini-coding-agent/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/11-evaluation-and-observability/01-why-agent-evals-are-hard/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/11-evaluation-and-observability/02-golden-tasks-datasets/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/11-evaluation-and-observability/03-trajectory-evaluation/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/11-evaluation-and-observability/04-llm-as-judge-carefully/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/11-evaluation-and-observability/05-tool-call-accuracy/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/11-evaluation-and-observability/06-tracing-with-opentelemetry/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/11-evaluation-and-observability/07-replay-and-regression/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/11-evaluation-and-observability/08-online-metrics-feedback/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/11-evaluation-and-observability/09-benchmarks-swe-bench-to-tau-bench/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/11-evaluation-and-observability/10-building-an-eval-harness/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/12-safety-and-security/01-the-agent-threat-model/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/12-safety-and-security/02-prompt-injection-direct-indirect/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/12-safety-and-security/03-data-exfiltration-paths/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/12-safety-and-security/04-least-privilege-tools/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/12-safety-and-security/05-sandboxing-with-containers/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/12-safety-and-security/06-permission-systems/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/12-safety-and-security/07-input-output-guardrails/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/12-safety-and-security/08-secrets-and-credentials/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/12-safety-and-security/09-human-in-the-loop-design/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/12-safety-and-security/10-red-teaming-your-agent/code
+/workspace/aafs/runmains.sh: line 6: bc: command not found
+0 0.0 phases/12-safety-and-security/11-audit-logs/code

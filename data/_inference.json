@@ -1174,7 +1174,10 @@
             "diagramAlt": "Diagram: a JSON schema is compiled to a token state machine that masks invalid tokens from the model's logits at each step, producing parseable JSON that is then validated.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import re\n# Constrained decoding in miniature: mask tokens that would break the allowed pattern.\nvocab = ['{\"', 'status', '\":', '\"ok\"', '\"error\"', '}', 'hello', '42']\nallowed = re.compile(r'^\\{\"status\":\"(ok|error)\"\\}$')\nprefixes = {'', '{\"', '{\"status', '{\"status\":', '{\"status\":\"ok\"', '{\"status\":\"error\"'}\ndef valid_next(prefix):\n    return [t for t in vocab if (prefix + t) in prefixes or allowed.match(prefix + t)]\nout = \"\"\nwhile not allowed.match(out):\n    choices = valid_next(out); out += choices[0]       # a real decoder picks the most probable valid token\nprint(out)"
+            "code": "import re\n# Constrained decoding in miniature: mask tokens that would break the allowed pattern.\nvocab = ['{\"', 'status', '\":', '\"ok\"', '\"error\"', '}', 'hello', '42']\nallowed = re.compile(r'^\\{\"status\":\"(ok|error)\"\\}$')\nprefixes = {'', '{\"', '{\"status', '{\"status\":', '{\"status\":\"ok\"', '{\"status\":\"error\"'}\ndef valid_next(prefix):\n    return [t for t in vocab if (prefix + t) in prefixes or allowed.match(prefix + t)]\nout = \"\"\nwhile not allowed.match(out):\n    choices = valid_next(out); out += choices[0]       # a real decoder picks the most probable valid token\nprint(out)",
+            "related": [
+              "g-calls"
+            ]
           }
         }
       ]
