@@ -680,7 +680,11 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import random\n# Static vs continuous batching simulation (iterations needed to finish all requests).\nrng = random.Random(0); lengths = [rng.choice([20, 50, 400]) for _ in range(64)]; B = 8\nstatic = sum(max(lengths[i:i+B]) for i in range(0, len(lengths), B))   # batch waits for its longest\nqueue, active, steps = list(lengths), [], 0\nwhile queue or active:\n    while queue and len(active) < B: active.append(queue.pop(0))       # refill free slots every step\n    active = [r - 1 for r in active if r > 1]; steps += 1\nprint(f\"static: {static} steps, continuous: {steps} steps, speedup {static/steps:.1f}x\")"
+            "code": "import random\n# Static vs continuous batching simulation (iterations needed to finish all requests).\nrng = random.Random(0); lengths = [rng.choice([20, 50, 400]) for _ in range(64)]; B = 8\nstatic = sum(max(lengths[i:i+B]) for i in range(0, len(lengths), B))   # batch waits for its longest\nqueue, active, steps = list(lengths), [], 0\nwhile queue or active:\n    while queue and len(active) < B: active.append(queue.pop(0))       # refill free slots every step\n    active = [r - 1 for r in active if r > 1]; steps += 1\nprint(f\"static: {static} steps, continuous: {steps} steps, speedup {static/steps:.1f}x\")",
+            "related": [
+              "sd-primer",
+              "sd-ratelimit"
+            ]
           }
         },
         {
@@ -2512,7 +2516,10 @@
             "diagramAlt": "Diagram: load shape and per-replica goodput give a replica count with headroom, autoscaling with a warm pool, and admission control, priority lanes and fallback models when over capacity.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import math\n# Erlang-C: probability a request waits, and replicas needed to meet a wait-time SLO.\ndef erlang_c(servers, load):\n    s = sum(load**k / math.factorial(k) for k in range(servers))\n    top = load**servers / math.factorial(servers) * servers / (servers - load)\n    return top / (s + top)\ndef replicas_for(rps, service_s, slo_wait_s, target=0.95):\n    load = rps * service_s; c = math.floor(load) + 1\n    while True:\n        pw = erlang_c(c, load)\n        if 1 - pw * math.exp(-(c - load) * slo_wait_s / service_s) >= target: return c\n        c += 1\nprint(\"slots needed:\", replicas_for(rps=10, service_s=4, slo_wait_s=0.5))"
+            "code": "import math\n# Erlang-C: probability a request waits, and replicas needed to meet a wait-time SLO.\ndef erlang_c(servers, load):\n    s = sum(load**k / math.factorial(k) for k in range(servers))\n    top = load**servers / math.factorial(servers) * servers / (servers - load)\n    return top / (s + top)\ndef replicas_for(rps, service_s, slo_wait_s, target=0.95):\n    load = rps * service_s; c = math.floor(load) + 1\n    while True:\n        pw = erlang_c(c, load)\n        if 1 - pw * math.exp(-(c - load) * slo_wait_s / service_s) >= target: return c\n        c += 1\nprint(\"slots needed:\", replicas_for(rps=10, service_s=4, slo_wait_s=0.5))",
+            "related": [
+              "sd-availability"
+            ]
           }
         }
       ]

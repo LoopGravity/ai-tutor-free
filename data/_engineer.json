@@ -1651,7 +1651,9 @@
             "related": [
               "rf-decisionrag",
               "rf-sysone",
-              "rf-embgemma"
+              "rf-embgemma",
+              "sd-primer",
+              "sd-datastores"
             ]
           }
         },

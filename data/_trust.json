@@ -229,7 +229,8 @@
             "lang": "python",
             "code": "import time, uuid, json, contextlib\n# Minimal tracing: nested spans with ids, durations and attributes (OpenTelemetry-shaped).\nSPANS, STACK = [], []\n@contextlib.contextmanager\ndef span(name, **attrs):\n    sid = uuid.uuid4().hex[:8]; parent = STACK[-1] if STACK else None; STACK.append(sid); t0 = time.perf_counter()\n    try: yield\n    finally:\n        STACK.pop(); SPANS.append({\"id\": sid, \"parent\": parent, \"name\": name, \"ms\": round((time.perf_counter()-t0)*1000, 2), **attrs})\nwith span(\"agent.run\", task=\"refund\"):\n    with span(\"llm.call\", model=\"mid-tier\", input_tokens=812, output_tokens=95): time.sleep(0.01)\n    with span(\"tool.call\", tool=\"get_order\"): time.sleep(0.005)\nfor s in SPANS: print(json.dumps(s))",
             "related": [
-              "rf-harnessmm"
+              "rf-harnessmm",
+              "sd-primer"
             ]
           }
         },
@@ -659,7 +660,11 @@
             "diagramAlt": "Diagram: workers pull from a queue with a dead-letter queue, running durable workflows whose activities call models via a gateway and tools with idempotency keys, while an event history allows replay after crashes.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import json, os, tempfile\n# Durable execution in miniature: journal each completed step so a restart skips finished work.\nJ = os.path.join(tempfile.gettempdir(), \"wf_journal.json\")\ndef run_workflow(steps, crash_at=None):\n    done = json.load(open(J)) if os.path.exists(J) else {}\n    for name, fn in steps:\n        if name in done: continue                       # replay: use recorded result\n        if name == crash_at: raise SystemExit(f\"crashed before {name}\")\n        done[name] = fn(); json.dump(done, open(J, \"w\"))\n    return done\nsteps = [(\"charge_card\", lambda: \"ch_1\"), (\"send_email\", lambda: \"msg_9\"), (\"update_crm\", lambda: \"ok\")]\ntry: run_workflow(steps, crash_at=\"send_email\")\nexcept SystemExit as e: print(e)\nprint(run_workflow(steps)); os.remove(J)      # card is NOT charged twice"
+            "code": "import json, os, tempfile\n# Durable execution in miniature: journal each completed step so a restart skips finished work.\nJ = os.path.join(tempfile.gettempdir(), \"wf_journal.json\")\ndef run_workflow(steps, crash_at=None):\n    done = json.load(open(J)) if os.path.exists(J) else {}\n    for name, fn in steps:\n        if name in done: continue                       # replay: use recorded result\n        if name == crash_at: raise SystemExit(f\"crashed before {name}\")\n        done[name] = fn(); json.dump(done, open(J, \"w\"))\n    return done\nsteps = [(\"charge_card\", lambda: \"ch_1\"), (\"send_email\", lambda: \"msg_9\"), (\"update_crm\", lambda: \"ok\")]\ntry: run_workflow(steps, crash_at=\"send_email\")\nexcept SystemExit as e: print(e)\nprint(run_workflow(steps)); os.remove(J)      # card is NOT charged twice",
+            "related": [
+              "sd-primer",
+              "sd-availability"
+            ]
           }
         },
         {

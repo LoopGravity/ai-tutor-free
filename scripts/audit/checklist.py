@@ -201,3 +201,6 @@ ITEMS+= [(t,rx,"research frontier",_SRC16) for t,rx in _A16]
 _s.path.insert(0,str(_P(__file__).resolve().parents[1]/"v17"))
 from extras17 import AUDIT as _A17, SRC as _SRC17
 ITEMS+= [(t,rx,"practitioner list",_SRC17) for t,rx in _A17]
+_s.path.insert(0,str(_P(__file__).resolve().parents[1]/"v18"))
+from extras18 import AUDIT as _A18, SRC as _SRC18
+ITEMS+= [(t,rx,"system design reference review",_SRC18) for t,rx in _A18]

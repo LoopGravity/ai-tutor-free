@@ -1,0 +1,817 @@
+Front,Back,Tags
+"A service handles 100 million requests per day. Roughly what is the average QPS?
+A) About 1,160
+B) About 100
+C) About 11,600
+D) About 116,000","A) About 1,160
+100M ÷ 86,400 ≈ 1,157 requests per second.",atlas sysdesign sd-estimate
+"Why size capacity for peak rather than average traffic?
+A) Traffic follows daily cycles and events, so average sizing overloads the system at the busiest hours
+B) Peak is always 10x average
+C) Average traffic cannot be measured
+D) Databases only report peak load","A) Traffic follows daily cycles and events, so average sizing overloads the system at the busiest hours
+Load varies over the day; capacity must cover the busy periods with headroom.",atlas sysdesign sd-estimate
+"Per Norvig's table, a US-to-Europe round trip is about 150 ms. What does that imply for a 200 ms page budget?
+A) At most one cross-continent round trip fits, so keep chatty calls within one region
+B) Any number of calls fit if the code is fast
+C) Use more threads to make the round trip faster
+D) Latency only matters for writes","A) At most one cross-continent round trip fits, so keep chatty calls within one region
+Physics bounds the round trip; only architecture (locality, batching) helps.",atlas sysdesign sd-estimate
+"50M uploads per day at 300 KB with 3 replicas for 5 years is roughly how much storage?
+A) About 82 PB
+B) About 82 TB
+C) About 8 GB
+D) About 820 PB","A) About 82 PB
+50M × 300 KB = 15 TB/day; × 365 × 5 ≈ 27 PB; × 3 replicas ≈ 82 PB.",atlas sysdesign sd-estimate
+"Requests vary from 0.2 s to 8 s. Which policy usually gives the lowest p99 queueing delay without global state?
+A) Power-of-two-choices
+B) Round-robin
+C) Random
+D) DNS round-robin","A) Power-of-two-choices
+Sampling two backends and picking the lighter one avoids most hot spots.",atlas sysdesign sd-lb
+"What must be true of application servers for simple horizontal scaling?
+A) They are stateless, with sessions and files in shared stores
+B) They all run on one host
+C) They share a single CPU
+D) They never restart","A) They are stateless, with sessions and files in shared stores
+Any instance must be able to serve any request.",atlas sysdesign sd-lb
+"Why use connection draining when removing an instance?
+A) To let in-flight requests and long streams finish instead of being cut off
+B) To clear the disk
+C) To rotate TLS keys
+D) To reset DNS","A) To let in-flight requests and long streams finish instead of being cut off
+Draining avoids user-visible errors during deploys and scale-in.",atlas sysdesign sd-lb
+"Maglev uses consistent hashing for what main benefit?
+A) Limiting how many connections move when a balancer machine fails
+B) Encrypting packets
+C) Compressing traffic
+D) Assigning IP addresses","A) Limiting how many connections move when a balancer machine fails
+Consistent hashing keeps most flows mapped to the same backend after membership changes.",atlas sysdesign sd-lb
+"In cache-aside, what should a write do to the cache?
+A) Delete the key after committing to the database
+B) Write the new value before the database commit
+C) Nothing; rely on TTL only
+D) Flush the whole cache","A) Delete the key after committing to the database
+Delete-after-commit avoids out-of-order sets and lets the next read refill.",atlas sysdesign sd-cache
+"A hot key expires and the database load spikes 10x for a few seconds. What is this, and a fix?
+A) A cache stampede; use leases or single-flight refill
+B) Write amplification; add indexes
+C) A partition; add replicas
+D) Cache poisoning; use HTTPS","A) A cache stampede; use leases or single-flight refill
+Many concurrent misses for one key should collapse into one refill.",atlas sysdesign sd-cache
+"Which pattern risks losing acknowledged writes if the cache node fails?
+A) Write-behind
+B) Cache-aside
+C) Write-through
+D) Read-through","A) Write-behind
+Write-behind acknowledges before persisting to the database.",atlas sysdesign sd-cache
+"Why do versioned asset filenames simplify CDN invalidation?
+A) New deploys reference new URLs, so old cached copies never need purging
+B) CDNs ignore versioned files
+C) They disable caching
+D) They encrypt assets","A) New deploys reference new URLs, so old cached copies never need purging
+Content-addressed URLs make each version immutable.",atlas sysdesign sd-cache
+"N=3 replicas. Which (R, W) guarantees a read overlaps the latest successful write?
+A) R=2, W=2
+B) R=1, W=1
+C) R=1, W=2
+D) R=2, W=1","A) R=2, W=2
+R + W > N (2 + 2 > 3) forces the read and write sets to overlap.",atlas sysdesign sd-replication
+"A user edits their profile and the page shows the old name. Which guarantee is missing?
+A) Read-your-writes
+B) Linearizable writes
+C) Durability
+D) Partition tolerance","A) Read-your-writes
+The read went to a lagging replica; route recent writers to the leader.",atlas sysdesign sd-replication
+"What is the main risk of promoting an asynchronously replicated follower?
+A) Losing writes the old leader acknowledged but had not replicated
+B) Doubling storage
+C) Losing indexes
+D) Slower reads","A) Losing writes the old leader acknowledged but had not replicated
+Async followers can be behind; their promotion discards the gap.",atlas sysdesign sd-replication
+"Why did Dynamo's shopping cart merge conflicting versions instead of using last-writer-wins?
+A) LWW would silently drop concurrently added items
+B) Merging is faster
+C) Vector clocks require it by law
+D) LWW needs a leader","A) LWW would silently drop concurrently added items
+Application-level merge (set union) keeps both additions.",atlas sysdesign sd-replication
+"Adding an 11th node to hash(key) % N moves about what fraction of keys?
+A) About 91%
+B) About 9%
+C) About 50%
+D) None","A) About 91%
+Almost every key's modulus changes; consistent hashing moves about 1/11 instead.",atlas sysdesign sd-partition
+"Why use virtual nodes?
+A) To even out load across physical nodes and allow weighting
+B) To encrypt keys
+C) To avoid replication
+D) To make range scans faster","A) To even out load across physical nodes and allow weighting
+Many small arcs per node average out the randomness of ring positions.",atlas sysdesign sd-partition
+"Messages are queried as 'latest messages in channel X'. Which partition key fits best?
+A) (channel_id, time_bucket)
+B) message_id alone
+C) sender's country
+D) random UUID","A) (channel_id, time_bucket)
+It keeps one channel's recent messages together and bounds partition size.",atlas sysdesign sd-partition
+"One key receives 50% of all traffic. What helps most?
+A) Split or cache the hot key and coalesce concurrent requests
+B) Add more shards
+C) Switch from hash to range partitioning
+D) Increase the replication factor only","A) Split or cache the hot key and coalesce concurrent requests
+More shards cannot divide a single key; the key itself must be spread or shielded.",atlas sysdesign sd-partition
+"During a partition, a CP register on the minority side receives a write. What does it do?
+A) Rejects or blocks it because it cannot reach a majority
+B) Accepts it and merges later
+C) Forwards it to a cache
+D) Converts it to a read","A) Rejects or blocks it because it cannot reach a majority
+Choosing consistency means sacrificing availability on the side without a quorum.",atlas sysdesign sd-cap
+"What does the 'ELC' in PACELC add to CAP?
+A) Else (no partition), choose between Latency and Consistency
+B) Eventually Linearizable Consistency
+C) Every Leader Commits
+D) Elastic Load Control","A) Else (no partition), choose between Latency and Consistency
+Coordination costs latency even when the network is healthy.",atlas sysdesign sd-cap
+"Which feature most needs linearizable or strongly consistent writes?
+A) Ensuring a username is unique
+B) A post's like count
+C) A trending-topics list
+D) Analytics dashboards","A) Ensuring a username is unique
+Uniqueness is an invariant that concurrent writers must not violate.",atlas sysdesign sd-cap
+"Per Brewer, why is '2 of 3' misleading?
+A) Partitions are rare and the choice can differ per operation, so systems need not forfeit C or A globally
+B) Because CAP has four letters
+C) Because availability is always 100%
+D) Because consistency is impossible","A) Partitions are rare and the choice can differ per operation, so systems need not forfeit C or A globally
+He recommends explicit partition handling and recovery instead of a global label.",atlas sysdesign sd-cap
+"A five-node Raft cluster can tolerate how many failed nodes and still commit writes?
+A) Two
+B) One
+C) Four
+D) Zero","A) Two
+A majority (three of five) must remain to elect a leader and commit.",atlas sysdesign sd-consensus
+"Why does Raft randomise election timeouts?
+A) So one follower usually times out first and wins before others start competing, avoiding split votes
+B) To save power
+C) To encrypt votes
+D) To make logs smaller","A) So one follower usually times out first and wins before others start competing, avoiding split votes
+Staggered timeouts break symmetry between candidates.",atlas sysdesign sd-consensus
+"A worker paused by GC wakes up believing it still holds a lock. What prevents it from corrupting data?
+A) A fencing token checked by the storage system
+B) A longer TTL
+C) Retrying faster
+D) More replicas","A) A fencing token checked by the storage system
+The resource rejects operations with a stale token.",atlas sysdesign sd-consensus
+"When is a Raft log entry committed?
+A) When the leader has stored it on a majority of servers
+B) When the client sends it
+C) When every server stores it
+D) When it is written to the leader's disk","A) When the leader has stored it on a majority of servers
+Majority replication guarantees future leaders will have the entry.",atlas sysdesign sd-consensus
+"A topic has 4 partitions and a consumer group has 6 consumers. How many consumers do work?
+A) 4
+B) 6
+C) 2
+D) 1","A) 4
+Each partition goes to one consumer in the group; two consumers stay idle.",atlas sysdesign sd-log
+"A consumer processes a message and crashes before committing the offset. What happens?
+A) The message is delivered again after restart (at-least-once)
+B) The message is lost
+C) Kafka deletes the partition
+D) The producer resends it automatically","A) The message is delivered again after restart (at-least-once)
+Uncommitted offsets are replayed.",atlas sysdesign sd-log
+"How do you keep all events for one order in sequence?
+A) Use the order ID as the message key so they land in one partition
+B) Use one partition per message
+C) Use random keys
+D) Sort them in the consumer","A) Use the order ID as the message key so they land in one partition
+Ordering is only guaranteed within a partition.",atlas sysdesign sd-log
+"Kafka transactions give exactly-once processing for which case?
+A) Reading from and writing to Kafka topics with atomic offset commits
+B) Sending emails
+C) Charging credit cards
+D) Writing to any external database automatically","A) Reading from and writing to Kafka topics with atomic offset commits
+External side effects still need idempotency or an outbox.",atlas sysdesign sd-log
+"What is 2PC's main operational weakness?
+A) Prepared participants block while holding locks if the coordinator fails
+B) It cannot handle more than two participants
+C) It requires eventual consistency
+D) It loses data on every commit","A) Prepared participants block while holding locks if the coordinator fails
+Participants that voted yes cannot decide alone.",atlas sysdesign sd-txn
+"In a saga, payment succeeded but inventory reservation failed. What happens?
+A) The payment's compensating action (void or refund) runs
+B) The database rolls back the payment automatically
+C) The saga retries forever
+D) Nothing; the order stays half-done","A) The payment's compensating action (void or refund) runs
+Completed steps are undone semantically in reverse order.",atlas sysdesign sd-txn
+"What problem does the transactional outbox solve?
+A) Atomically updating the database and publishing an event
+B) Encrypting messages
+C) Reducing database size
+D) Ordering events across partitions","A) Atomically updating the database and publishing an event
+The event is stored in the same transaction, then relayed.",atlas sysdesign sd-txn
+"A client times out on a 'create charge' call. How can it retry safely?
+A) Resend with the same idempotency key so the server returns the original result
+B) Resend with a new key
+C) Never retry payments
+D) Call a different endpoint","A) Resend with the same idempotency key so the server returns the original result
+The key identifies the logical operation across retries.",atlas sysdesign sd-txn
+"You need to stream LLM tokens from server to browser. What is the simplest suitable transport?
+A) Server-Sent Events
+B) Short polling every second
+C) Email
+D) A WebSocket is mandatory","A) Server-Sent Events
+SSE is one-way server push over HTTP with built-in reconnect.",atlas sysdesign sd-realtime
+"Why route channel messages through gateways instead of a direct server-to-client connection per message?
+A) Each message crosses the backbone once per gateway, then is pushed locally to many clients
+B) Gateways encrypt messages
+C) It makes messages smaller
+D) Gateways store all history","A) Each message crosses the backbone once per gateway, then is pushed locally to many clients
+Fan-out is proportional to gateways, not users.",atlas sysdesign sd-realtime
+"A gateway deploy disconnects 500,000 clients at once. What prevents a reconnect storm?
+A) Draining plus client reconnect with exponential backoff and jitter
+B) Raising the TTL
+C) Disabling presence
+D) Using long-polling only","A) Draining plus client reconnect with exponential backoff and jitter
+Spreading reconnects avoids overwhelming the remaining gateways.",atlas sysdesign sd-realtime
+"How does a reconnecting client avoid missing messages?
+A) It resumes from the last sequence number it saw and the server replays the gap
+B) It reloads the page
+C) It asks other clients
+D) It waits for the next message","A) It resumes from the last sequence number it saw and the server replays the gap
+Per-channel sequence numbers make gaps detectable and replayable.",atlas sysdesign sd-realtime
+"Why does applying a remote insert at its original index corrupt a document?
+A) Local edits have shifted positions since the remote operation was created
+B) Indexes are always zero
+C) The network reorders bytes
+D) Fonts change width","A) Local edits have shifted positions since the remote operation was created
+OT transforms positions; CRDTs avoid positions entirely.",atlas sysdesign sd-collab
+"Which property lets CRDT replicas merge updates in any order?
+A) Merge is commutative, associative and idempotent
+B) A global lock
+C) Synchronous replication
+D) A single leader","A) Merge is commutative, associative and idempotent
+These properties guarantee convergence regardless of delivery order.",atlas sysdesign sd-collab
+"In Figma's system, what happens when two users change the same property of the same object at the same time?
+A) The value that reaches the server last wins
+B) Both values are concatenated
+C) The document forks
+D) The server rejects both","A) The value that reaches the server last wins
+Per-property LWW ordered by the server.",atlas sysdesign sd-collab
+"A G-counter has replica counts A=3, B=2, C=5 and receives a stale copy {A: 1}. What is the merged total?
+A) 10
+B) 11
+C) 1
+D) 8","A) 10
+Merging takes the per-replica maximum, so A stays 3 and the total is 3 + 2 + 5.",atlas sysdesign sd-collab
+"What does an inverted index map?
+A) Each term to the list of documents containing it
+B) Each document to its file path
+C) Each user to their queries
+D) Each shard to a server","A) Each term to the list of documents containing it
+Postings lists are the core data structure of keyword search.",atlas sysdesign sd-searchidx
+"In BM25, what does the k1 parameter control?
+A) How quickly extra occurrences of a term stop adding score (saturation)
+B) Document length normalisation
+C) The number of shards
+D) The stemming language","A) How quickly extra occurrences of a term stop adding score (saturation)
+b controls length normalisation; k1 controls term-frequency saturation.",atlas sysdesign sd-searchidx
+"Why does keyword search still matter in RAG?
+A) It matches exact identifiers, codes and names that embeddings may blur
+B) Vectors cannot be indexed
+C) It is always more accurate
+D) LLMs require it","A) It matches exact identifiers, codes and names that embeddings may blur
+Hybrid retrieval combines lexical precision with semantic recall.",atlas sysdesign sd-searchidx
+"Under TF-IDF, a spammy document repeats 'nodes' four times. Why does BM25 rank it less extremely?
+A) Term-frequency saturation and length normalisation dampen repetition
+B) BM25 ignores repeated words
+C) BM25 removes stop words
+D) BM25 uses vectors","A) Term-frequency saturation and length normalisation dampen repetition
+The tf component approaches an asymptote as tf grows.",atlas sysdesign sd-searchidx
+"Why must a geohash proximity query check neighbouring cells?
+A) Nearby points can fall in adjacent cells with different prefixes
+B) Geohash cells overlap
+C) Base32 is lossy
+D) Neighbours are cheaper","A) Nearby points can fall in adjacent cells with different prefixes
+Cell boundaries split nearby points; checking the 8 neighbours fixes edge cases.",atlas sysdesign sd-geo
+"What is an advantage of hexagonal cells (H3) for movement and smoothing?
+A) Every neighbour is the same distance away
+B) They are square
+C) They need no IDs
+D) They avoid pentagons entirely","A) Every neighbour is the same distance away
+Uniform neighbour distance simplifies rings and reduces quantisation error.",atlas sysdesign sd-geo
+"Drivers update their location every few seconds. Where should the 'nearby drivers' index live?
+A) In memory (for example Redis GEO or an in-memory grid), with history elsewhere
+B) Only in the data warehouse
+C) In a nightly batch file
+D) In DNS","A) In memory (for example Redis GEO or an in-memory grid), with history elsewhere
+High update rates and low-latency reads favour an in-memory index.",atlas sysdesign sd-geo
+"A quadtree's main strength over a fixed grid is:
+A) Adapting cell size to point density
+B) Simpler sharding
+C) Fixed cell IDs
+D) No need for distance checks","A) Adapting cell size to point density
+Dense areas get smaller cells; sparse areas stay coarse.",atlas sysdesign sd-geo
+"Why does Kafka let consumers track their own offsets?
+A) It removes per-message state from the broker and makes replay a simple seek
+B) Consumers are more reliable than brokers
+C) Offsets are secret
+D) It encrypts data","A) It removes per-message state from the broker and makes replay a simple seek
+Moving state out of the broker is the core simplification.",atlas sysdesign sd-kafka
+"What does sendfile give Kafka?
+A) Zero-copy transfer from the page cache to the network socket
+B) Encryption
+C) Compression
+D) Exactly-once semantics","A) Zero-copy transfer from the page cache to the network socket
+It avoids copying data through user space.",atlas sysdesign sd-kafka
+"A consumer group is slow and its lag grows. What happens to producers?
+A) Nothing; producers keep appending at full speed
+B) They are blocked
+C) They switch partitions
+D) They lose messages","A) Nothing; producers keep appending at full speed
+The log decouples producer and consumer speed.",atlas sysdesign sd-kafka
+"In the paper's producer test, what most increased throughput from about 50,000 to about 400,000 messages per second?
+A) Batching 50 messages per request instead of 1
+B) Adding ZooKeeper
+C) Using more partitions only
+D) Disabling the page cache","A) Batching 50 messages per request instead of 1
+Batching amortises per-request overhead.",atlas sysdesign sd-kafka
+"What value of the PageRank damping factor did Brin and Page report usually using?
+A) 0.85
+B) 0.5
+C) 0.99
+D) 0.15 for every page","A) 0.85
+The paper says 'We usually set d to 0.85'.",atlas sysdesign sd-websearch
+"A query fans out to 500 index shards. What usually sets the response time?
+A) The slowest shard, so tail latency matters
+B) The fastest shard
+C) The average shard
+D) The root server's CPU","A) The slowest shard, so tail latency matters
+Fan-out amplifies tail latency; hedging and partial results help.",atlas sysdesign sd-websearch
+"Why do search systems keep a small fresh index alongside a large stable one?
+A) To serve new content quickly without rebuilding the whole index
+B) To save money on disks
+C) To avoid PageRank
+D) Because inverted indexes cannot be updated","A) To serve new content quickly without rebuilding the whole index
+Tiered indexes balance precomputation and freshness.",atlas sysdesign sd-websearch
+"How does web search map onto a RAG system?
+A) Ingestion and indexing, sharded retrieval with scatter-gather, reranking, then generation
+B) It doesn't; RAG needs no index
+C) RAG only uses PageRank
+D) RAG replaces crawling with SQL","A) Ingestion and indexing, sharded retrieval with scatter-gather, reranking, then generation
+The architecture is the same; embeddings and an LLM are added.",atlas sysdesign sd-websearch
+"Why do streaming platforms split videos into segments of a few seconds?
+A) To transcode in parallel and let players switch bitrate per segment
+B) To save metadata space
+C) Because CDNs reject large files
+D) To simplify comments","A) To transcode in parallel and let players switch bitrate per segment
+Segments enable parallel encoding and adaptive bitrate.",atlas sysdesign sd-video
+"What did Vitess change about YouTube's sharding, according to its history page?
+A) It moved shard-routing logic from application code into a proxy
+B) It replaced MySQL with a NoSQL database
+C) It removed replicas
+D) It made the database single-node","A) It moved shard-routing logic from application code into a proxy
+Routing moved to a proxy between the app and the database.",atlas sysdesign sd-video
+"Peak egress is about 4,800 Gbit/s. Where must most of it be served from?
+A) CDN edge caches
+B) The metadata database
+C) The transcoding cluster
+D) The origin object store directly","A) CDN edge caches
+Only a CDN can absorb that egress economically.",atlas sysdesign sd-video
+"Which Spotify features did its engineering blog say depend on its event delivery data?
+A) A/B tests and the Discover Weekly playlist
+B) Payment processing
+C) Audio encoding
+D) User passwords","A) A/B tests and the Discover Weekly playlist
+The post links playback data to A/B tests and Discover Weekly.",atlas sysdesign sd-video
+"How does Google Docs (2010) represent a document?
+A) As a revision log of InsertText, DeleteText and ApplyStyle changes replayed to display it
+B) As a single text blob overwritten on save
+C) As a CRDT with tombstones
+D) As a Git repository","A) As a revision log of InsertText, DeleteText and ApplyStyle changes replayed to display it
+The blog describes a revision log of three change types.",atlas sysdesign sd-gdocs
+"John inserts at position 10 while Luiz concurrently inserts two characters at position 0. What must Luiz do with John's operation?
+A) Transform it by shifting its position by 2
+B) Apply it unchanged
+C) Reject it
+D) Ask John to resend","A) Transform it by shifting its position by 2
+That is operational transformation.",atlas sysdesign sd-gdocs
+"Why does an OT-based editor route each document to a single session server?
+A) So one sequencer orders operations and transforms them consistently
+B) To save bandwidth
+C) Because browsers allow one connection
+D) To avoid snapshots","A) So one sequencer orders operations and transforms them consistently
+Central ordering keeps OT tractable.",atlas sysdesign sd-gdocs
+"How should an AI assistant edit a document that humans are also editing?
+A) Submit operations through the collaboration server like any participant
+B) Overwrite the whole file when generation finishes
+C) Lock the document for minutes
+D) Email the result","A) Submit operations through the collaboration server like any participant
+Overwriting would discard concurrent human edits.",atlas sysdesign sd-gdocs
+"WhatsApp's 2012 blog reported how many concurrent TCP connections on one server?
+A) Over 2 million (2,277,845 open sockets)
+B) About 10,000
+C) About 200,000
+D) 1 billion","A) Over 2 million (2,277,845 open sockets)
+The post reports kern.ipc.numopensockets: 2277845.",atlas sysdesign sd-chat
+"How does a reconnecting client avoid missing messages?
+A) It resumes from the last sequence number it saw
+B) It reloads the whole history every time
+C) It trusts the push notification
+D) It asks other clients","A) It resumes from the last sequence number it saw
+Per-conversation sequence numbers make resume simple.",atlas sysdesign sd-chat
+"Why should receivers deduplicate by message ID?
+A) Transport is at-least-once, so retries can deliver a message twice
+B) To save storage
+C) To support encryption
+D) Because sequence numbers are random","A) Transport is at-least-once, so retries can deliver a message twice
+Exactly-once to the user = at-least-once + dedup.",atlas sysdesign sd-chat
+"A connection server with 2 million sockets crashes. What protects the rest of the system?
+A) Jittered client backoff and rate-limited handshakes
+B) Immediate synchronous reconnect by every client
+C) Disabling presence
+D) Bigger messages","A) Jittered client backoff and rate-limited handshakes
+Otherwise the reconnection storm causes a cascade.",atlas sysdesign sd-chat
+"What does fan-out on write optimise for?
+A) Cheap timeline reads, at the cost of many inserts per post
+B) Cheap writes and expensive reads
+C) Strong consistency
+D) Fewer caches","A) Cheap timeline reads, at the cost of many inserts per post
+Push precomputes timelines so reads are one lookup.",atlas sysdesign sd-feeds
+"Why use a hybrid with read-time merging for very high-follower accounts?
+A) Pushing their posts would cause millions of inserts in a burst
+B) Celebrities post less
+C) Their posts are private
+D) Reads are free","A) Pushing their posts would cause millions of inserts in a burst
+The hybrid bounds write amplification for the heavy tail.",atlas sysdesign sd-feeds
+"Twitter's 2013 record was 143,199 Tweets per second against about 5,700 per second normally. What design lesson follows?
+A) Plan capacity and queues for peaks tens of times the average
+B) Average load is enough
+C) Drop Tweets during spikes
+D) Use only fan-out on read","A) Plan capacity and queues for peaks tens of times the average
+The spike was about 25x steady state.",atlas sysdesign sd-feeds
+"How did Reddit serve the full r/place board quickly?
+A) A Redis bitfield of 4-bit colours, cached at the CDN for 1 second
+B) A Cassandra full-row read per request
+C) A SQL join per tile
+D) Static images rebuilt hourly","A) A Redis bitfield of 4-bit colours, cached at the CDN for 1 second
+Their post describes the bitfield and the 1-second Fastly cache.",atlas sysdesign sd-feeds
+"Where is a Bluesky user's data authoritatively stored?
+A) In a signed repository on their Personal Data Server
+B) Only in the App View database
+C) In the relay's cache
+D) On the mobile client only","A) In a signed repository on their Personal Data Server
+The PDS repository is the source of truth; the rest is derived.",atlas sysdesign sd-bluesky
+"What does the relay do?
+A) Crawls PDSes and aggregates their commits into a firehose
+B) Ranks posts with ML
+C) Stores private messages
+D) Issues domain names","A) Crawls PDSes and aggregates their commits into a firehose
+The relay is the aggregation layer.",atlas sysdesign sd-bluesky
+"Why sign the Merkle Search Tree root after every change?
+A) So anyone can verify records came from the author, even via third parties
+B) To compress data
+C) To speed up search
+D) To hide records","A) So anyone can verify records came from the author, even via third parties
+Authenticated Transfer is the 'AT' in atproto.",atlas sysdesign sd-bluesky
+"A new team wants a custom 'ML papers' feed. What do they build?
+A) A feed generator that consumes the firehose and returns post references
+B) A fork of the whole network
+C) A new PDS for every user
+D) A browser extension","A) A feed generator that consumes the firehose and returns post references
+Feed generators make ranking pluggable.",atlas sysdesign sd-bluesky
+"What does Uber's DeepETA model predict?
+A) The residual between the routing-engine ETA and the actual arrival time
+B) The whole route from scratch
+C) The fare
+D) Driver ratings","A) The residual between the routing-engine ETA and the actual arrival time
+Uber calls this ETA post-processing.",atlas sysdesign sd-uber
+"Why keep the routing engine instead of an end-to-end model?
+A) It is fast and reliable, and the model only needs to learn its systematic error within a few-millisecond budget
+B) Models cannot use maps
+C) Routing engines are more fashionable
+D) To avoid GPUs","A) It is fast and reliable, and the model only needs to learn its systematic error within a few-millisecond budget
+The hybrid gives accuracy within the latency budget.",atlas sysdesign sd-uber
+"One million drivers send a location every 4 seconds. Roughly how many writes per second?
+A) 250,000
+B) 4,000
+C) 25,000
+D) 4 million","A) 250,000
+1,000,000 ÷ 4 = 250,000.",atlas sysdesign sd-uber
+"The ETA model times out. What should the ETA service do?
+A) Return the routing-engine ETA as a fallback
+B) Fail the trip request
+C) Return zero
+D) Retry forever","A) Return the routing-engine ETA as a fallback
+A deterministic fallback keeps the product working.",atlas sysdesign sd-uber
+"100 million new URLs per month is roughly how many writes per second?
+A) About 39
+B) About 390
+C) About 3,900
+D) About 4","A) About 39
+100M ÷ (30 × 86,400) ≈ 38.6.",atlas sysdesign sd-shortener
+"What is the main drawback of encoding a plain counter in base62?
+A) Codes are sequential and guessable unless shuffled
+B) Collisions
+C) Codes are too long
+D) It cannot be partitioned","A) Codes are sequential and guessable unless shuffled
+Counters avoid collisions but leak order.",atlas sysdesign sd-shortener
+"Why use a 302 redirect instead of 301?
+A) So browsers don't cache the redirect and every click reaches the service for analytics
+B) 302 is faster
+C) 301 is deprecated
+D) 302 encrypts the URL","A) So browsers don't cache the redirect and every click reaches the service for analytics
+301 can be cached by browsers, hiding repeat clicks.",atlas sysdesign sd-shortener
+"Why do app servers lease blocks of IDs?
+A) To avoid coordinating with a central counter on every write
+B) To make codes longer
+C) To store URLs
+D) To encrypt IDs","A) To avoid coordinating with a central counter on every write
+One coordination per block instead of per request.",atlas sysdesign sd-shortener
+"Why does LMAX run its Business Logic Processor on a single thread?
+A) No locks or races, hot caches and deterministic results
+B) Because the JVM allows only one thread
+C) To save licences
+D) Single threads are always faster for every workload","A) No locks or races, hot caches and deterministic results
+Determinism and no contention are the goals.",atlas sysdesign sd-exchange
+"How is the in-memory state recovered after a crash?
+A) By replaying the durably journaled input events (event sourcing)
+B) From a nightly SQL backup only
+C) It cannot be
+D) From client caches","A) By replaying the durably journaled input events (event sourcing)
+Fowler's article describes rebuilding state by replay.",atlas sysdesign sd-exchange
+"A buy at 102 for 5 meets asks of 1 at 100 and 5 at 101. What fills under price-time priority?
+A) 1 at 100, then 4 at 101
+B) 5 at 101
+C) 5 at 102
+D) Nothing","A) 1 at 100, then 4 at 101
+Best price first; the remaining 1 at 101 stays on the book.",atlas sysdesign sd-exchange
+"What breaks deterministic replay?
+A) Reading the wall clock or iterating unordered maps inside the engine
+B) Journaling inputs
+C) Using a sequencer
+D) Partitioning instruments","A) Reading the wall clock or iterating unordered maps inside the engine
+Any hidden input makes replay diverge.",atlas sysdesign sd-exchange
+"In Orpheus, why are there no network calls in the Pre-RPC and Post-RPC phases?
+A) To avoid mixing database transactions with unreliable network calls
+B) To save money
+C) Because PSPs forbid it
+D) To speed up encryption","A) To avoid mixing database transactions with unreliable network calls
+Airbnb learned that RPCs inside those phases exhaust connections and break consistency.",atlas sysdesign sd-payments
+"A PSP call times out. What makes the client's retry safe?
+A) The same idempotency key, so the server returns or completes the original attempt
+B) Waiting 10 seconds
+C) Using a different card
+D) Calling a second PSP","A) The same idempotency key, so the server returns or completes the original attempt
+Idempotency turns retries into replays.",atlas sysdesign sd-payments
+"What can happen if a non-retryable error is mislabelled as retryable?
+A) Double payments
+B) Nothing
+C) Faster settlement
+D) Lower fees","A) Double payments
+Airbnb's post gives exactly this warning.",atlas sysdesign sd-payments
+"Why use a double-entry ledger?
+A) Every movement is a balanced pair, so errors show up as imbalances and history is auditable
+B) It is faster than a single table
+C) It removes the need for reconciliation
+D) Regulators require two databases","A) Every movement is a balanced pair, so errors show up as imbalances and history is auditable
+Balanced entries make mistakes detectable.",atlas sysdesign sd-payments
+"Why is a plain round-robin load balancer a poor fit in front of LLM replicas?
+A) It scatters requests that share a prefix, destroying KV prefix-cache reuse
+B) It is too slow
+C) It cannot handle HTTPS
+D) GPUs require DNS routing","A) It scatters requests that share a prefix, destroying KV prefix-cache reuse
+Cache-aware routing reuses prefill work.",atlas sysdesign sd-ai-chat
+"2,000 responses per second each stream for 8 seconds. How many concurrent streams?
+A) 16,000
+B) 250
+C) 2,000
+D) 8,000","A) 16,000
+Little's law: L = λ × W.",atlas sysdesign sd-ai-chat
+"What did the vLLM paper report for PagedAttention?
+A) 2 to 4 times higher throughput at the same latency
+B) Lower accuracy
+C) No change in memory use
+D) Only faster training","A) 2 to 4 times higher throughput at the same latency
+Near-zero KV waste allows bigger batches.",atlas sysdesign sd-ai-chat
+"Rate limits for an LLM API should usually be measured in...
+A) Tokens per minute as well as requests
+B) Only requests per day
+C) Bytes of HTML
+D) Number of users","A) Tokens per minute as well as requests
+Cost and capacity scale with tokens.",atlas sysdesign sd-ai-chat
+"Roughly how many vectors do 100 million documents produce at 8 chunks each?
+A) 0.8 billion
+B) 100 million
+C) 8 million
+D) 80 billion","A) 0.8 billion
+Chunking multiplies the count.",atlas sysdesign sd-ai-rag
+"Why enforce permissions inside the retrieval step?
+A) Filtering after generation can leak restricted content into answers
+B) It is faster to filter later
+C) LLMs ignore restricted text
+D) Permissions are only for UIs","A) Filtering after generation can leak restricted content into answers
+Retrieved text can surface in the answer.",atlas sysdesign sd-ai-rag
+"What did DiskANN show for a billion points?
+A) Search on a single workstation with 64 GB RAM plus SSD at over 5,000 QPS and under 3 ms mean latency
+B) It needs 100 servers
+C) It only works for 1 million points
+D) It requires GPUs for search","A) Search on a single workstation with 64 GB RAM plus SSD at over 5,000 QPS and under 3 ms mean latency
+SSD-based indexes with modest RAM reached high recall at low latency.",atlas sysdesign sd-ai-rag
+"You upgrade the embedding model. What is the safe rollout?
+A) Build a new versioned index side by side, evaluate, then switch
+B) Overwrite vectors in place gradually
+C) Mix old and new vectors
+D) Keep the old model for queries","A) Build a new versioned index side by side, evaluate, then switch
+Mixed embedding spaces silently break retrieval.",atlas sysdesign sd-ai-rag
+"A worker crashes after an agent's 'search' step. What should happen on resume?
+A) Replay the recorded history so 'search' is not re-executed, then continue
+B) Start the whole run again
+C) Skip to the end
+D) Ask the model what happened","A) Replay the recorded history so 'search' is not re-executed, then continue
+Durable execution replays from history.",atlas sysdesign sd-ai-agents
+"Who should decide whether an agent may call a tool?
+A) A policy-checked tool gateway, regardless of what the model requests
+B) The model itself
+C) The tool's documentation
+D) The end user's browser","A) A policy-checked tool gateway, regardless of what the model requests
+Prompt injection can make the model ask for anything.",atlas sysdesign sd-ai-agents
+"Why did AWS build Firecracker, according to its paper?
+A) To run many customers' workloads with strong isolation and minimal overhead
+B) To train models faster
+C) To replace Linux
+D) To store data","A) To run many customers' workloads with strong isolation and minimal overhead
+Serverless needed VM-grade isolation at low overhead.",atlas sysdesign sd-ai-agents
+"What makes a retried 'send email' tool call safe?
+A) An idempotency key derived from run and step
+B) A longer timeout
+C) Sending from a different address
+D) Asking the model to remember","A) An idempotency key derived from run and step
+The gateway executes each key once.",atlas sysdesign sd-ai-agents
+"What should you do first when given a system design prompt?
+A) Clarify use cases, scope and non-functional requirements
+B) Draw Kafka and Kubernetes
+C) Pick a database
+D) Write code","A) Clarify use cases, scope and non-functional requirements
+Requirements determine every later choice.",atlas sysdesign sd-interview
+"What does Google's SRE workbook mean by non-abstract large system design?
+A) Designs grounded in concrete numbers that are checked to add up
+B) Designs with no diagrams
+C) Only theoretical designs
+D) Designs for small systems","A) Designs grounded in concrete numbers that are checked to add up
+Concrete provisioning numbers make a design credible.",atlas sysdesign sd-interview
+"A post promises system design mastery in 3 weeks. What is the realistic view?
+A) The case-study list is a good syllabus, but fluency comes from repeated practice, so the path is untimed
+B) It is guaranteed
+C) Mastery takes exactly 3 weeks
+D) Case studies are useless","A) The case-study list is a good syllabus, but fluency comes from repeated practice, so the path is untimed
+Use the list; ignore the timeline.",atlas sysdesign sd-interview
+"Which statement best shows trade-off reasoning?
+A) 'Push fan-out, because reads outnumber writes 10:1; we pull for accounts with millions of followers'
+B) 'We use microservices because they scale'
+C) 'Kafka is industry standard'
+D) 'NoSQL is faster'","A) 'Push fan-out, because reads outnumber writes 10:1; we pull for accounts with millions of followers'
+It ties the choice to numbers and names the exception.",atlas sysdesign sd-interview
+"Which statement about the primer's maintenance state is supported by the review's evidence?
+A) Not archived, and its 2026 master commits were link or grammar fixes
+B) Archived in 2025
+C) Rewritten for Kubernetes in 2026
+D) Added an LLM chapter in 2026","A) Not archived, and its 2026 master commits were link or grammar fixes
+The review read the commit log: seven commits in March 2026, all link or grammar fixes, and the repository metadata shows archived false.",atlas sysdesign sd-primer
+"Which topic does the primer's README text not mention at all?
+A) Kubernetes
+B) Load balancers
+C) Caching
+D) CAP theorem","A) Kubernetes
+A text search of the README found zero mentions of Kubernetes, containers, serverless, gRPC, vector search and LLMs.",atlas sysdesign sd-primer
+"A reader needs rate limits for an LLM gateway. Where should they go after the primer?
+A) sd-ratelimit and the vendor quota docs
+B) The primer's Pastebin solution
+C) The primer's DNS section
+D) Nothing is needed","A) sd-ratelimit and the vendor quota docs
+The primer has one line on rate limiting; the lesson and the Stripe, Anthropic and Azure sources cover limiters, token budgets and shedding.",atlas sysdesign sd-primer
+"How many notes does the primer's main System Design Anki deck contain, according to the review?
+A) 42
+B) 4
+C) 420
+D) 4,200","A) 42
+The review opened the .apkg file and counted 42 notes; the exercises deck has 8 and the OO deck 6.",atlas sysdesign sd-primer
+"A DNS record has a 1-hour TTL and you need to fail over in under a minute. What is the best fix?
+A) Put a health-checked proxy or low-TTL record in front and fail over there
+B) Wait for the TTL to expire
+C) Add more DNS servers
+D) Switch to UDP","A) Put a health-checked proxy or low-TTL record in front and fail over there
+Resolvers cache answers for the TTL, so fast failover needs a layer that does not depend on cache expiry, or a short TTL chosen in advance.",atlas sysdesign sd-edge
+"Which route should have proxy buffering turned off?
+A) Streaming token output from a model
+B) Static images
+C) A JSON health endpoint
+D) A login page","A) Streaming token output from a model
+Buffering holds the response until it is complete, which defeats token streaming; the NGINX docs describe disabling it for fast interactive clients.",atlas sysdesign sd-edge
+"In Kubernetes, what does a headless Service resolve to?
+A) The set of IPs of the pods behind it
+B) A single cluster IP
+C) The node IP
+D) Nothing","A) The set of IPs of the pods behind it
+The Kubernetes DNS docs state that headless Services resolve to all selected pod IPs and clients choose among them.",atlas sysdesign sd-edge
+"An instance stops heartbeating. What should the registry do?
+A) Expire it after the TTL so it stops receiving traffic
+B) Keep routing to it
+C) Restart the cluster
+D) Double its weight","A) Expire it after the TTL so it stops receiving traffic
+TTL expiry is how a registry converts silence into a failure signal without a human in the loop.",atlas sysdesign sd-edge
+"A workload reads a user's cart by id at very high rates and never queries across carts. Which family fits best?
+A) Key-value
+B) Graph
+C) Relational with five joins
+D) Vector","A) Key-value
+Pure primary-key access is the key-value sweet spot; the Dynamo paper cites carts and sessions as exactly this pattern.",atlas sysdesign sd-datastores
+"What is the main cost of denormalization?
+A) Every copy must be kept in sync or tolerated as stale
+B) Slower reads
+C) No indexes allowed
+D) Loss of SQL","A) Every copy must be kept in sync or tolerated as stale
+Reads get cheaper while writes must update or reconcile every copy, as the lesson's stale-author example shows.",atlas sysdesign sd-datastores
+"You need 'documents most similar to this question' for retrieval-augmented generation. Which capability is required?
+A) Vector similarity search
+B) A graph traversal
+C) A foreign key
+D) A larger TTL","A) Vector similarity search
+Similarity over embeddings is what vector indexes provide, either in a dedicated store or as a feature of a general-purpose database.",atlas sysdesign sd-datastores
+"Which statement about the primer's DynamoDB row is accurate?
+A) It links the Dynamo paper, which describes an internal key-value store
+B) It links the DynamoDB pricing page
+C) It describes a graph database
+D) It links a 2026 benchmark","A) It links the Dynamo paper, which describes an internal key-value store
+The linked paper is titled 'Dynamo: Amazon's Highly Available Key-value Store', and Werner Vogels' post says Dynamo is internal technology, not an external service.",atlas sysdesign sd-datastores
+"Two hard dependencies have 99.95% and 99.99% availability. What is the approximate composite?
+A) 99.94%
+B) 99.99%
+C) 99.97%
+D) 100%","A) 99.94%
+Series availability multiplies: 0.9995 times 0.9999 is about 0.9994.",atlas sysdesign sd-availability
+"A fallback queue (99.9%) is added in parallel to a database (99.99%). The combined path is approximately:
+A) 99.99999%
+B) 99.9%
+C) 99.95%
+D) 99.89%","A) 99.99999%
+Parallel paths multiply unavailabilities: 1 minus (0.0001 times 0.001) is 99.99999%, provided failures are independent.",atlas sysdesign sd-availability
+"An agent chains 20 calls at 99.9% each. Assuming independence, task success is about:
+A) 98.0%
+B) 99.9%
+C) 99.0%
+D) 90%","A) 98.0%
+0.999 to the power 20 is about 0.980.",atlas sysdesign sd-availability
+"Why can two deployments in the same region overstate the parallel formula?
+A) Shared dependencies make failures correlated
+B) Parallel is always exact
+C) Regions do not exist in Azure
+D) Retries are free","A) Shared dependencies make failures correlated
+The formula assumes independence; shared regions, networks or pipelines correlate failures, as the Azure guidance warns.",atlas sysdesign sd-availability
+"What does a token bucket allow that a fixed per-second counter does not?
+A) Short bursts while holding the long-run average
+B) Unlimited traffic
+C) Exact fairness across tenants
+D) No state","A) Short bursts while holding the long-run average
+The bucket accumulates unused capacity up to its size, so brief bursts pass while the refill rate caps the sustained rate.",atlas sysdesign sd-ratelimit
+"A model request's output length is unknown at admission. What is the most robust approach?
+A) Reserve prompt plus max output tokens, then refund unused tokens after the response
+B) Ignore output tokens
+C) Reject all long prompts
+D) Count only requests","A) Reserve prompt plus max output tokens, then refund unused tokens after the response
+Reserving the worst case prevents overshoot, and settling with real usage returns the unused part to the budget.",atlas sysdesign sd-ratelimit
+"Which response fits 'rate exceeded, retry soon' versus 'monthly quota exhausted' in Azure API Management's llm-token-limit policy?
+A) 429 for the rate, 403 for the quota
+B) 500 for both
+C) 200 for both
+D) 404 and 410","A) 429 for the rate, 403 for the quota
+The policy documentation states 429 Too Many Requests when the token rate is exceeded and 403 Forbidden when the quota is exceeded.",atlas sysdesign sd-ratelimit
+"The limiter's Redis store goes down. What does Stripe recommend?
+A) Fail open so requests continue
+B) Reject all requests
+C) Restart the fleet
+D) Raise limits to infinity forever","A) Fail open so requests continue
+Stripe's post says rate limiter bugs or Redis failures should not affect requests, so errors are caught and the limiter fails open.",atlas sysdesign sd-ratelimit
+"Why does an LRU cache use both a hash map and a doubly linked list?
+A) Map for O(1) lookup, list for O(1) reorder and eviction
+B) To save memory
+C) Because Python requires it
+D) To sort keys","A) Map for O(1) lookup, list for O(1) reorder and eviction
+Each structure covers one of the two operations that must be constant time.",atlas sysdesign sd-lld
+"What must happen when put() is called with a key that already exists?
+A) Update the value and mark it most recently used
+B) Raise an error
+C) Evict the oldest entry
+D) Ignore the call","A) Update the value and mark it most recently used
+An update is an access, so the node moves to the front, and capacity is unchanged.",atlas sysdesign sd-lld
+"In the parking lot, which allocation rule preserves large spots?
+A) Pick the smallest free spot that fits
+B) Pick the first free spot
+C) Pick a random spot
+D) Pick the largest spot","A) Pick the smallest free spot that fits
+Best fit keeps large spots free for vehicles that need them.",atlas sysdesign sd-lld
+"What do interviewers grade most in a low-level design round?
+A) Reasoning, clear responsibilities and a correct core path
+B) The number of classes
+C) Use of design-pattern names
+D) Typing speed","A) Reasoning, clear responsibilities and a correct core path
+Clear ownership of state and correct handling of edge cases show design skill; extra classes do not.",atlas sysdesign sd-lld

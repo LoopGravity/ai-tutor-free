@@ -1,0 +1,26 @@
+{
+ "fetched_at": "2026-11-26T21:43-05:00",
+ "source": "cursor-github get_repository + search_issues/search_pull_requests (GitHub REST via authorised app); git clone --depth 50",
+ "full_name": "donnemartin/system-design-primer",
+ "description": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards.",
+ "archived": false,
+ "disabled": false,
+ "license_spdx": "NOASSERTION",
+ "license_name": "Other",
+ "license_file_text": "CC BY 4.0 declared in LICENSE.txt (Copyright 2017 Donne Martin); GitHub reports NOASSERTION because the file is custom-worded",
+ "stars": 379381,
+ "forks": 59387,
+ "watchers_subscribers": 6892,
+ "open_issues_and_prs_count_field": 646,
+ "open_issues_search_total": 291,
+ "open_prs_search_total": 354,
+ "pushed_at_utc": "2026-09-15T01:10:09Z",
+ "created_at_utc": "2017-02-26T16:15:28Z",
+ "default_branch": "master",
+ "last_commit_master": "ae9bbd7b02d90b9866215de185217d33f39ab733 2026-03-19T21:52:18-04:00 Fix link for UDP vs TCP (#1153)",
+ "commits_2026_all_link_or_typo_fixes": "7 commits in 2026 (8-19 Mar), all link or grammar fixes, verified with git log: UDP vs TCP link (#1153); PayPal Developer Blog link (#1189); latency vs throughput link (#1163); Layer 4 load balancing URL (#1181); push/pull CDN link (#1190); Motivation grammar (#1203); key-value store like Redis link (#1197)",
+ "notes": [
+  "pushed_at (2026-09-15 UTC) is later than the last commit on master in the clone (2026-03-19). The cause was not determined (the clone was depth 50 and only master was fetched); maintenance is judged from master commits and flagged as a discrepancy.",
+  "Open issues sampled at fetch time included an advertisement-style issue and a self-promotional pull request; the Atlas does not link or endorse them."
+ ]
+}

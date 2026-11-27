@@ -356,7 +356,10 @@
               "url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
               "summary": "Cloudflare deployed a new WAF managed rule containing a regular expression that backtracked enormously. It exhausted CPU on every core handling HTTP/HTTPS traffic across its network, bringing down core proxying, CDN and WAF functionality for 27 minutes. The post-mortem explains regex backtracking in detail and the process gaps that slowed the response.",
               "lesson": "Algorithmic complexity is an availability risk. Use linear-time matching for untrusted input, and stage global rule rollouts."
-            }
+            },
+            "related": [
+              "sd-lld"
+            ]
           }
         },
         {
@@ -735,6 +738,13 @@
               "kind": "case",
               "level": "intermediate",
               "why": "Why GitHub added GraphQL: the REST API drove over 60% of database-tier requests, partly because hypermedia navigation forces repeated round trips."
+            },
+            {
+              "title": "The System Design Primer (Donne Martin)",
+              "url": "https://github.com/donnemartin/system-design-primer",
+              "kind": "guide",
+              "level": "intro",
+              "why": "The primer's communication section covers HTTP, TCP, UDP, RPC and REST in one place, useful background for the REST, GraphQL and gRPC comparison here."
             }
           ],
           "project": "Expose the same 'customer with last 5 orders' data as a REST endpoint, a GraphQL query and a gRPC method, then compare round trips, payload bytes and the tokens each response would cost an agent.",
@@ -864,7 +874,10 @@
               "url": "https://github.blog/news-insights/the-library/the-github-graphql-api/",
               "summary": "GitHub announced a GraphQL API alongside its widely copied REST API. One motivation was scalability: the REST API was responsible for over 60% of the requests made to its database tier, partly because hypermedia navigation requires clients to make repeated requests to collect what they need. GitHub implemented the schema with the graphql-ruby gem and used Shopify's graphql-batch to fetch related records efficiently.",
               "lesson": "When clients need connected data, letting them ask for exactly what they need in one request can cut round trips and backend load. You then have to handle batching and query cost."
-            }
+            },
+            "related": [
+              "sd-edge"
+            ]
           }
         },
         {
@@ -907,6 +920,13 @@
               "kind": "case",
               "level": "advanced",
               "why": "How Notion split its Postgres monolith into 480 logical shards on 32 physical databases, with double-writes, an audit log and a short maintenance window."
+            },
+            {
+              "title": "The System Design Primer (Donne Martin)",
+              "url": "https://github.com/donnemartin/system-design-primer",
+              "kind": "guide",
+              "level": "intro",
+              "why": "The primer's relational database section covers ACID, replication, federation, sharding, denormalization and SQL tuning; use it as a map before the PostgreSQL-specific detail."
             }
           ],
           "project": "Design a schema for conversations, messages and document chunks with embeddings in Postgres. Add B-tree, GIN and HNSW indexes, prove each one with EXPLAIN ANALYZE, and implement an idempotent ingestion upsert inside a transaction.",
@@ -1036,7 +1056,10 @@
               "url": "https://www.notion.com/blog/sharding-postgres-at-notion",
               "summary": "Notion sharded its monolithic Postgres database into 480 logical shards, each a Postgres schema, spread evenly across 32 physical databases (15 per database), partitioned so related data stays together. The migration used double-writes with an audit log and a catch-up script. The final cutover took Notion down for five minutes of scheduled maintenance.",
               "lesson": "Choose partition keys that keep related data and transactions on one host, and plan migrations around double-writes and verification."
-            }
+            },
+            "related": [
+              "sd-datastores"
+            ]
           }
         },
         {
@@ -1201,7 +1224,10 @@
               "url": "https://discord.com/blog/how-discord-stores-billions-of-messages",
               "summary": "Discord's first version, built in under two months in early 2015, stored everything in a single MongoDB replica set, deliberately planned for easy migration. Around November 2015 it reached 100 million stored messages. The data and index no longer fit in RAM and latencies became unpredictable. Discord moved messages to Cassandra, bucketing each channel's messages by time (about 10 days per bucket) to keep partitions under about 100 MB.",
               "lesson": "Start with what lets you iterate quickly, but plan the migration path. Model unbounded, growing data with buckets from the start."
-            }
+            },
+            "related": [
+              "sd-datastores"
+            ]
           }
         }
       ]
@@ -1415,6 +1441,13 @@
               "kind": "case",
               "level": "advanced",
               "why": "How Slack put Kafka in front of its Redis-based job queue after an outage, while handling over 1.4 billion jobs on peak days at up to 33,000 per second."
+            },
+            {
+              "title": "The System Design Primer (Donne Martin)",
+              "url": "https://github.com/donnemartin/system-design-primer",
+              "kind": "guide",
+              "level": "intro",
+              "why": "The primer's asynchronism section introduces message queues, task queues and back pressure in a page; a quick read before the Atlas lesson on background jobs."
             }
           ],
           "project": "Move document ingestion out of the upload request into a queue with workers. Cache embeddings by content hash, add retries with a dead-letter queue, and expose job status to the UI.",
@@ -1930,6 +1963,13 @@
               "kind": "article",
               "level": "intro",
               "why": "The circuit breaker pattern explained with state transitions (closed, open, half-open) and why remote calls that hang need it."
+            },
+            {
+              "title": "Anthropic API documentation: Rate limits",
+              "url": "https://platform.claude.com/docs/en/api/rate-limits",
+              "kind": "docs",
+              "level": "intro",
+              "why": "Token bucket rate limiting for a model API, with organization and workspace limits and response headers a client should read before retrying."
             }
           ],
           "project": "Wrap an LLM and a payments call in a client with per-call timeouts, a deadline budget, retries with full jitter limited to retryable errors, idempotency keys and a circuit breaker. Then put a token-bucket limiter in front of your own API and load-test it.",
@@ -2059,7 +2099,11 @@
               "url": "https://stripe.com/blog/idempotency",
               "summary": "Stripe explains that after a network failure the client often can't tell whether an operation such as a charge succeeded, so a blind retry is dangerous. Stripe lets clients send a unique value in an Idempotency-Key header on mutating (POST) requests, which guarantees the operation's side effects happen only once however many times it's retried. It also recommends clients retry with exponential backoff.",
               "lesson": "Ambiguous failures are normal in distributed systems. Make mutations idempotent so the safe client behaviour, retrying, is also the simple one."
-            }
+            },
+            "related": [
+              "sd-availability",
+              "sd-ratelimit"
+            ]
           }
         }
       ]

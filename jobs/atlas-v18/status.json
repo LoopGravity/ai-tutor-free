@@ -1,0 +1,15 @@
+{
+ "job": "atlas-v18",
+ "owner_bot": "executor",
+ "machine": "box",
+ "pid": 3368906,
+ "step": "8/8 committed locally (see git log)",
+ "last_update": "2026-11-26T22:07:52-05:00",
+ "next_step": "none; not pushed (no remote/token)",
+ "resume_cmd": "cd /workspace/ai-learning-atlas && nohup timeout 2400 python3 scripts/v18/sdp_links.py /workspace/sdp/system-design-primer/README.md docs/sdp_linkcheck.csv > jobs/atlas-v18/linkcheck.log 2>&1 &",
+ "log": "jobs/atlas-v18/linkcheck.log",
+ "restarts": 2,
+ "state": "done",
+ "atlas_linkcheck_pid": 3375785,
+ "atlas_linkcheck_log": "jobs/atlas-v18/atlas_linkcheck.log"
+}

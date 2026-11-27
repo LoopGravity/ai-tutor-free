@@ -1077,6 +1077,20 @@
               "kind": "docs",
               "level": "reference",
               "why": "Amazon Bedrock docs: foundation model access, Knowledge Bases, Agents, Guardrails, model evaluation and data automation. Check here for what is managed vs what you build."
+            },
+            {
+              "title": "Azure API Management: llm-token-limit policy",
+              "url": "https://learn.microsoft.com/en-us/azure/api-management/llm-token-limit-policy",
+              "kind": "docs",
+              "level": "intermediate",
+              "why": "Gateway policy for per-key token rate limits and quotas with Retry-After and remaining-token headers; shows how a gateway counts tokens and where concurrency can overshoot."
+            },
+            {
+              "title": "Azure OpenAI quota management",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota",
+              "kind": "docs",
+              "level": "intermediate",
+              "why": "Explains tokens-per-minute quota allocated per subscription, region, model and deployment type and the proportional requests-per-minute limit that gateways must respect."
             }
           ],
           "project": "Sketch a gateway: routes, cache key design, tenant isolation, and fallback chain.",
@@ -1214,7 +1228,10 @@
             "lang": "python",
             "code": "import hashlib, time\n# Gateway core: auth -> budget -> exact cache -> route -> log. Provider calls are stubbed.\nBUDGET = {\"team-a\": 5.00}; SPENT = {\"team-a\": 0.0}; CACHE = {}\nROUTES = {\"cheap\": (\"small-model\", 0.0002), \"smart\": (\"large-model\", 0.003)}\ndef call_provider(model, prompt): return f\"[{model}] answer to: {prompt[:30]}\"\ndef handle(team, prompt, tier=\"cheap\"):\n    if SPENT.get(team, 0) >= BUDGET.get(team, 0): return {\"error\": \"budget_exceeded\"}\n    key = hashlib.sha256(f\"{tier}|{prompt}\".encode()).hexdigest()\n    if key in CACHE: return {\"text\": CACHE[key], \"cached\": True}\n    model, usd_per_ktok = ROUTES[tier]; t0 = time.perf_counter()\n    text = call_provider(model, prompt)\n    SPENT[team] += usd_per_ktok * (len(prompt) + len(text)) / 4 / 1000   # ~4 chars/token\n    CACHE[key] = text\n    print({\"team\": team, \"model\": model, \"ms\": round((time.perf_counter()-t0)*1000, 2)})\n    return {\"text\": text, \"cached\": False}\nprint(handle(\"team-a\", \"Summarize ticket 123\"))\nprint(handle(\"team-a\", \"Summarize ticket 123\"))   # served from cache",
             "related": [
-              "rf-baton"
+              "rf-baton",
+              "sd-primer",
+              "sd-edge",
+              "sd-ratelimit"
             ]
           }
         },
@@ -2080,7 +2097,9 @@
             "related": [
               "rf-verify",
               "rf-harnessmm",
-              "rf-baton"
+              "rf-baton",
+              "sd-primer",
+              "sd-ratelimit"
             ]
           }
         },

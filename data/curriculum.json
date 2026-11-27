@@ -4,7 +4,7 @@
     "subtitle": "0→100 expert paths for 13 agentic AI roles: explainers, diagrams, labs, capstones and learning paths",
     "audience": "Working engineers leveling into any of 13 enterprise agentic-AI roles",
     "as_of": "2026-10",
-    "version": "17.0.0",
+    "version": "18.0.0",
     "credit": "Sapient Edge",
     "license_content": "CC BY 4.0",
     "license_code": "MIT"
@@ -1730,7 +1730,10 @@
                   "url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
                   "summary": "Cloudflare deployed a new WAF managed rule containing a regular expression that backtracked enormously. It exhausted CPU on every core handling HTTP/HTTPS traffic across its network, bringing down core proxying, CDN and WAF functionality for 27 minutes. The post-mortem explains regex backtracking in detail and the process gaps that slowed the response.",
                   "lesson": "Algorithmic complexity is an availability risk. Use linear-time matching for untrusted input, and stage global rule rollouts."
-                }
+                },
+                "related": [
+                  "sd-lld"
+                ]
               }
             },
             {
@@ -2109,6 +2112,13 @@
                   "kind": "case",
                   "level": "intermediate",
                   "why": "Why GitHub added GraphQL: the REST API drove over 60% of database-tier requests, partly because hypermedia navigation forces repeated round trips."
+                },
+                {
+                  "title": "The System Design Primer (Donne Martin)",
+                  "url": "https://github.com/donnemartin/system-design-primer",
+                  "kind": "guide",
+                  "level": "intro",
+                  "why": "The primer's communication section covers HTTP, TCP, UDP, RPC and REST in one place, useful background for the REST, GraphQL and gRPC comparison here."
                 }
               ],
               "project": "Expose the same 'customer with last 5 orders' data as a REST endpoint, a GraphQL query and a gRPC method, then compare round trips, payload bytes and the tokens each response would cost an agent.",
@@ -2238,7 +2248,10 @@
                   "url": "https://github.blog/news-insights/the-library/the-github-graphql-api/",
                   "summary": "GitHub announced a GraphQL API alongside its widely copied REST API. One motivation was scalability: the REST API was responsible for over 60% of the requests made to its database tier, partly because hypermedia navigation requires clients to make repeated requests to collect what they need. GitHub implemented the schema with the graphql-ruby gem and used Shopify's graphql-batch to fetch related records efficiently.",
                   "lesson": "When clients need connected data, letting them ask for exactly what they need in one request can cut round trips and backend load. You then have to handle batching and query cost."
-                }
+                },
+                "related": [
+                  "sd-edge"
+                ]
               }
             },
             {
@@ -2281,6 +2294,13 @@
                   "kind": "case",
                   "level": "advanced",
                   "why": "How Notion split its Postgres monolith into 480 logical shards on 32 physical databases, with double-writes, an audit log and a short maintenance window."
+                },
+                {
+                  "title": "The System Design Primer (Donne Martin)",
+                  "url": "https://github.com/donnemartin/system-design-primer",
+                  "kind": "guide",
+                  "level": "intro",
+                  "why": "The primer's relational database section covers ACID, replication, federation, sharding, denormalization and SQL tuning; use it as a map before the PostgreSQL-specific detail."
                 }
               ],
               "project": "Design a schema for conversations, messages and document chunks with embeddings in Postgres. Add B-tree, GIN and HNSW indexes, prove each one with EXPLAIN ANALYZE, and implement an idempotent ingestion upsert inside a transaction.",
@@ -2410,7 +2430,10 @@
                   "url": "https://www.notion.com/blog/sharding-postgres-at-notion",
                   "summary": "Notion sharded its monolithic Postgres database into 480 logical shards, each a Postgres schema, spread evenly across 32 physical databases (15 per database), partitioned so related data stays together. The migration used double-writes with an audit log and a catch-up script. The final cutover took Notion down for five minutes of scheduled maintenance.",
                   "lesson": "Choose partition keys that keep related data and transactions on one host, and plan migrations around double-writes and verification."
-                }
+                },
+                "related": [
+                  "sd-datastores"
+                ]
               }
             },
             {
@@ -2575,7 +2598,10 @@
                   "url": "https://discord.com/blog/how-discord-stores-billions-of-messages",
                   "summary": "Discord's first version, built in under two months in early 2015, stored everything in a single MongoDB replica set, deliberately planned for easy migration. Around November 2015 it reached 100 million stored messages. The data and index no longer fit in RAM and latencies became unpredictable. Discord moved messages to Cassandra, bucketing each channel's messages by time (about 10 days per bucket) to keep partitions under about 100 MB.",
                   "lesson": "Start with what lets you iterate quickly, but plan the migration path. Model unbounded, growing data with buckets from the start."
-                }
+                },
+                "related": [
+                  "sd-datastores"
+                ]
               }
             }
           ]
@@ -2789,6 +2815,13 @@
                   "kind": "case",
                   "level": "advanced",
                   "why": "How Slack put Kafka in front of its Redis-based job queue after an outage, while handling over 1.4 billion jobs on peak days at up to 33,000 per second."
+                },
+                {
+                  "title": "The System Design Primer (Donne Martin)",
+                  "url": "https://github.com/donnemartin/system-design-primer",
+                  "kind": "guide",
+                  "level": "intro",
+                  "why": "The primer's asynchronism section introduces message queues, task queues and back pressure in a page; a quick read before the Atlas lesson on background jobs."
                 }
               ],
               "project": "Move document ingestion out of the upload request into a queue with workers. Cache embeddings by content hash, add retries with a dead-letter queue, and expose job status to the UI.",
@@ -3304,6 +3337,13 @@
                   "kind": "article",
                   "level": "intro",
                   "why": "The circuit breaker pattern explained with state transitions (closed, open, half-open) and why remote calls that hang need it."
+                },
+                {
+                  "title": "Anthropic API documentation: Rate limits",
+                  "url": "https://platform.claude.com/docs/en/api/rate-limits",
+                  "kind": "docs",
+                  "level": "intro",
+                  "why": "Token bucket rate limiting for a model API, with organization and workspace limits and response headers a client should read before retrying."
                 }
               ],
               "project": "Wrap an LLM and a payments call in a client with per-call timeouts, a deadline budget, retries with full jitter limited to retryable errors, idempotency keys and a circuit breaker. Then put a token-bucket limiter in front of your own API and load-test it.",
@@ -3433,7 +3473,11 @@
                   "url": "https://stripe.com/blog/idempotency",
                   "summary": "Stripe explains that after a network failure the client often can't tell whether an operation such as a charge succeeded, so a blind retry is dangerous. Stripe lets clients send a unique value in an Idempotency-Key header on mutating (POST) requests, which guarantees the operation's side effects happen only once however many times it's retried. It also recommends clients retry with exponential backoff.",
                   "lesson": "Ambiguous failures are normal in distributed systems. Make mutations idempotent so the safe client behaviour, retrying, is also the simple one."
-                }
+                },
+                "related": [
+                  "sd-availability",
+                  "sd-ratelimit"
+                ]
               }
             }
           ]
@@ -5499,7 +5543,8 @@
                 "enterpriseLabel": "Illustrative scenario",
                 "related": [
                   "a-scale",
-                  "sd-shortener"
+                  "sd-shortener",
+                  "sd-primer"
                 ]
               }
             },
@@ -5536,6 +5581,20 @@
                   "kind": "paper",
                   "level": "advanced",
                   "why": "The analysis behind power-of-two-choices: sampling two servers and picking the less loaded one sharply reduces maximum load compared with one random choice."
+                },
+                {
+                  "title": "The System Design Primer (Donne Martin)",
+                  "url": "https://github.com/donnemartin/system-design-primer",
+                  "kind": "guide",
+                  "level": "intro",
+                  "why": "The primer's load balancer, reverse proxy and horizontal-scaling sections give a short, free overview of layer 4 versus layer 7 and balancing methods; read it before the deeper reading here."
+                },
+                {
+                  "title": "NGINX documentation: Reverse Proxy",
+                  "url": "https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/",
+                  "kind": "docs",
+                  "level": "intro",
+                  "why": "Primary documentation for proxy_pass, header handling and buffering; shows exactly what a reverse proxy changes about a request."
                 }
               ],
               "project": "Put three instances of a small HTTP service behind NGINX or Envoy. Add an endpoint whose latency varies 50x. Load-test round-robin, least-request and power-of-two-choices, chart p50/p99, then kill an instance mid-test and measure how long the balancer takes to eject it.",
@@ -5692,7 +5751,9 @@
                 },
                 "related": [
                   "b-resilience",
-                  "i-gateway"
+                  "i-gateway",
+                  "sd-primer",
+                  "sd-edge"
                 ]
               }
             },
@@ -5729,6 +5790,13 @@
                   "kind": "docs",
                   "level": "intro",
                   "why": "Clear reference for Cache-Control, ETag, revalidation and shared versus private caches, which is what CDNs and browsers actually obey."
+                },
+                {
+                  "title": "The System Design Primer (Donne Martin)",
+                  "url": "https://github.com/donnemartin/system-design-primer",
+                  "kind": "guide",
+                  "level": "intro",
+                  "why": "The primer's cache section lists where to cache and the update strategies cache-aside, write-through and write-behind, with trade-offs; good revision alongside this lesson."
                 }
               ],
               "project": "Add Redis cache-aside to a slow API endpoint. Measure hit rate and p99 before and after. Then reproduce a stampede by expiring a hot key under load, fix it with a single-flight lock or lease, and add Cache-Control headers so a CDN can serve the static parts.",
@@ -5886,7 +5954,10 @@
                 },
                 "related": [
                   "b-async",
-                  "e-cache"
+                  "e-cache",
+                  "sd-primer",
+                  "sd-edge",
+                  "sd-lld"
                 ]
               }
             },
@@ -5923,6 +5994,13 @@
                   "kind": "book",
                   "level": "intermediate",
                   "why": "The standard text on replication, partitioning, transactions, consistency and stream processing; most chapters of this track map onto one of its chapters."
+                },
+                {
+                  "title": "The System Design Primer (Donne Martin)",
+                  "url": "https://github.com/donnemartin/system-design-primer",
+                  "kind": "guide",
+                  "level": "intro",
+                  "why": "The primer's database section covers master-slave and master-master replication, federation and failover with plain diagrams; a quick refresher before the formal treatment."
                 }
               ],
               "project": "Run PostgreSQL with one streaming replica. Measure replication lag under a write load, reproduce a read-your-writes violation by reading from the replica right after a write, then fix it with leader routing for a short window. Finally promote the replica and measure how many committed writes were lost with asynchronous replication.",
@@ -6080,7 +6158,10 @@
                 },
                 "related": [
                   "a-scale",
-                  "b-postgres"
+                  "b-postgres",
+                  "sd-primer",
+                  "sd-datastores",
+                  "sd-availability"
                 ]
               }
             },
@@ -6117,6 +6198,13 @@
                   "kind": "book",
                   "level": "intermediate",
                   "why": "The standard text on replication, partitioning, transactions, consistency and stream processing; most chapters of this track map onto one of its chapters."
+                },
+                {
+                  "title": "The System Design Primer (Donne Martin)",
+                  "url": "https://github.com/donnemartin/system-design-primer",
+                  "kind": "guide",
+                  "level": "intro",
+                  "why": "The primer's sharding, federation and denormalization notes summarise the classic partitioning techniques and their drawbacks, such as joins across shards and rebalancing."
                 }
               ],
               "project": "Build a small key-value service with three nodes behind a consistent-hash ring with virtual nodes. Load it with a Zipf-distributed key workload, measure per-node load, add a fourth node and measure how many keys move, then add hot-key mitigation (key splitting or a request-coalescing layer) and measure again.",
@@ -6274,7 +6362,9 @@
                 },
                 "related": [
                   "a-scale",
-                  "b-docstore"
+                  "b-docstore",
+                  "sd-primer",
+                  "sd-datastores"
                 ]
               }
             },
@@ -6311,6 +6401,13 @@
                   "kind": "article",
                   "level": "intermediate",
                   "why": "Argues that CAP labels hide what systems actually guarantee and proposes describing latency sensitivity and specific consistency guarantees instead."
+                },
+                {
+                  "title": "The System Design Primer (Donne Martin)",
+                  "url": "https://github.com/donnemartin/system-design-primer",
+                  "kind": "guide",
+                  "level": "intro",
+                  "why": "The primer's CAP, consistency-pattern and availability-pattern sections are a concise introduction, including weak, eventual and strong consistency and the nines table."
                 }
               ],
               "project": "Take one product you know (a marketplace, a chat app) and list ten operations. For each, write the consistency model it needs, what happens during a partition (reject, queue, accept and reconcile), and the latency cost in the normal case. Defend two of the choices in a short design review.",
@@ -6470,7 +6567,10 @@
                 },
                 "related": [
                   "a-scale",
-                  "b-docstore"
+                  "b-docstore",
+                  "sd-primer",
+                  "sd-datastores",
+                  "sd-availability"
                 ]
               }
             }
@@ -8072,6 +8172,13 @@
                   "kind": "newsletter",
                   "level": "intermediate",
                   "why": "Neo Kim's newsletter of real-world case studies (Kafka, Google Docs, WhatsApp, Uber and more); the source of this track's case-study list."
+                },
+                {
+                  "title": "The System Design Primer (Donne Martin)",
+                  "url": "https://github.com/donnemartin/system-design-primer",
+                  "kind": "guide",
+                  "level": "intro",
+                  "why": "The primer's web crawler solution walks through a crawl queue, link store and page-signature de-duplication; compare it with the larger search design in this lesson."
                 }
               ],
               "project": "Crawl 50,000 pages from a seed set that you are allowed to crawl (for example a documentation site or Common Crawl sample), build an inverted index and a PageRank over the link graph, and serve queries that blend BM25 with PageRank. Measure index size, build time and p95 query latency, and write the design doc for scaling it 1,000x.",
@@ -10179,7 +10286,9 @@
                   "e-cache",
                   "i-batch",
                   "i-gateway",
-                  "i-engines"
+                  "i-engines",
+                  "sd-edge",
+                  "sd-ratelimit"
                 ]
               }
             },
@@ -10595,7 +10704,8 @@
                   "t-durable",
                   "a-scale",
                   "g-mcp",
-                  "t-agentattacks"
+                  "t-agentattacks",
+                  "sd-availability"
                 ]
               }
             },
@@ -10782,7 +10892,1197 @@
                 "related": [
                   "a-ref",
                   "sd-estimate",
-                  "a-solarch"
+                  "a-solarch",
+                  "sd-primer",
+                  "sd-lld"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "sd-l6",
+          "name": "L6 Primer Gaps and 2026 Extensions",
+          "subjects": [
+            {
+              "id": "sd-primer",
+              "title": "Reading the System Design Primer in 2026: What Holds Up, What Is Dated, What Is Missing",
+              "why": "The System Design Primer is the most starred system design guide on GitHub. It is excellent for fundamentals and interview structure, but its content stopped at the pre-cloud-native era. This lesson is the Atlas review: verified facts, a sound-versus-dated table and a map to the lessons that fill the gaps.",
+              "explainer": "The primer (donnemartin/system-design-primer, CC BY 4.0) teaches system design through an index of building blocks, a four-step interview method, back-of-the-envelope tables, eight system design solutions and six object-oriented ones, plus three Anki decks. It is not archived. At review time the repository had 379,381 stars and 646 open issues and pull requests, and its 2026 commits on master were all link or grammar fixes.\n\nUse it for fundamentals: scalability, CAP, replication, sharding, caching and queues. Do not use it for current practice. Its text has no mention of Kubernetes, containers, serverless, gRPC, observability, circuit breakers, multi-tenancy, vector search or LLMs, which the rest of this track and the Atlas cover.",
+              "resources": [
+                {
+                  "title": "The System Design Primer (Donne Martin)",
+                  "url": "https://github.com/donnemartin/system-design-primer",
+                  "kind": "guide",
+                  "level": "intro",
+                  "why": "Free, widely read guide with building blocks, back-of-the-envelope tables, eight worked designs and Anki decks; the Atlas v18 review explains what is still sound and what is dated."
+                },
+                {
+                  "title": "System Design Primer: solutions folder",
+                  "url": "https://github.com/donnemartin/system-design-primer/tree/master/solutions",
+                  "kind": "repo",
+                  "level": "intro",
+                  "why": "Contains the eight system design solutions (Pastebin, Twitter, web crawler, Mint, social graph, query cache, sales rank, scaling on AWS) and six OO designs, with code where provided."
+                },
+                {
+                  "title": "Dynamo: Amazon's Highly Available Key-value Store",
+                  "url": "https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html",
+                  "kind": "paper",
+                  "level": "advanced",
+                  "why": "The paper the primer links on its DynamoDB row; reading it shows the row describes the internal Dynamo key-value store, which is a good example of why to verify references."
+                },
+                {
+                  "title": "Designing Data-Intensive Applications (Martin Kleppmann) — book site",
+                  "url": "https://dataintensive.net/",
+                  "kind": "book",
+                  "level": "intermediate",
+                  "why": "The standard text on replication, partitioning, transactions, consistency and stream processing; most chapters of this track map onto one of its chapters."
+                }
+              ],
+              "project": "Read the primer's scalability and database sections, then open the matching Atlas lessons (sd-replication, sd-partition, sd-datastores). For each primer claim, write whether it still holds, what changed, and one 2026 consideration it omits. Finish by turning one of your findings into a flashcard using the Atlas Anki CSV in docs/anki_system_design.csv.",
+              "topics": [
+                {
+                  "id": "sd-primer-great",
+                  "title": "What the primer is great for",
+                  "explainer": "The primer's strengths are structure and breadth. It gives a four-step interview method (use cases and constraints, high-level design, core components, scale), a back-of-the-envelope section, and a topic index that covers scalability, CAP, consistency and availability patterns, DNS, CDNs, load balancers, databases, caches, queues and communication. It includes eight worked system design solutions (Pastebin, Twitter timeline, web crawler, Mint, social graph, query cache, sales rank and scaling on AWS) and six object-oriented solutions with code. Three Anki decks are included: the review counted 42 notes in the System Design deck, 8 in the exercises deck and 6 in the OO deck. Each topic lists trade-offs and further reading, which makes it a good map before deeper sources.",
+                  "subtopics": [
+                    {
+                      "id": "sd-primer-great-s1",
+                      "title": "Interview method and estimation",
+                      "text": "A four-step method plus powers-of-two and latency tables give a repeatable structure for the first ten minutes."
+                    },
+                    {
+                      "id": "sd-primer-great-s2",
+                      "title": "Worked solutions",
+                      "text": "Eight system designs and six OO designs show requirements, estimates, a design and scaling steps; use them to compare with your own."
+                    },
+                    {
+                      "id": "sd-primer-great-s3",
+                      "title": "Anki decks",
+                      "text": "Three decks (42, 8 and 6 notes counted from the .apkg files) support spaced repetition of definitions and exercises."
+                    }
+                  ]
+                },
+                {
+                  "id": "sd-primer-dated",
+                  "title": "What is dated, with evidence",
+                  "explainer": "Maintenance: the repository is not archived, but 2026 master commits (seven, 8 to 19 March) are link and grammar fixes only, and the latest master commit in the review clone is 19 March 2026. Content: no mention of Kubernetes, containers, serverless, gRPC, circuit breakers, observability, multi-tenancy, vector search or LLMs; the company architecture table links 22 High Scalability posts dated 2009 to 2017; its security section says it could use some updates. Links: in the link check of 294 unique external links, 222 returned a 2xx, 2 returned 404, 49 were bot-blocked (not verified), 6 sit behind a login wall and 13 could not be reached over https from the review box (spot checks found some alive, so not counted as dead). 146 README links use plain http. The DynamoDB row links the Dynamo paper, which describes an internal key-value store.",
+                  "subtopics": [
+                    {
+                      "id": "sd-primer-dated-s1",
+                      "title": "Maintenance state",
+                      "text": "Not archived; recent commits repair links; 291 open issues and 354 open pull requests were counted by search at review time."
+                    },
+                    {
+                      "id": "sd-primer-dated-s2",
+                      "title": "Missing topics",
+                      "text": "Zero mentions of Kubernetes, gRPC, circuit breakers, observability, multi-tenancy, vector search or LLMs in the README text."
+                    },
+                    {
+                      "id": "sd-primer-dated-s3",
+                      "title": "Rot and mislabels",
+                      "text": "Old architecture posts (2009 to 2017), http links and a DynamoDB row that links the Dynamo paper; verify any link before relying on it."
+                    }
+                  ]
+                },
+                {
+                  "id": "sd-primer-map",
+                  "title": "Gap map: from the primer to the Atlas to 2026 AI engineering",
+                  "explainer": "Map each primer block to a lesson. Estimation: sd-estimate. Load balancers: sd-lb. Reverse proxy, DNS and service discovery were thin in the Atlas, so v18 adds sd-edge. Caching: sd-cache and e-cache. Replication, sharding and CAP: sd-replication, sd-partition and sd-cap. SQL versus NoSQL families, federation and denormalization: new sd-datastores. Availability patterns: new sd-availability. Queues and back pressure: sd-kafka, b-async and t-durable. Rate limiting: b-resilience plus new sd-ratelimit. Object-oriented designs: new sd-lld. For 2026 the primer lacks LLM serving (i-batch, i-pd, concept kv-cache), model gateways (a-gateway), vector retrieval (e-vector, sd-ai-rag), agent platforms (sd-ai-agents, t-durable), observability and evals (t-agentops, t-evalfound), and cost (a-cost).",
+                  "subtopics": [
+                    {
+                      "id": "sd-primer-map-s1",
+                      "title": "Covered already",
+                      "text": "Estimation, load balancing, caching, replication, partitioning, CAP, queues and the Twitter, crawler and URL-shortener style designs."
+                    },
+                    {
+                      "id": "sd-primer-map-s2",
+                      "title": "Filled in v18",
+                      "text": "Edge and discovery, datastore families, availability math, rate limits and quotas, low-level design, plus this review lesson."
+                    },
+                    {
+                      "id": "sd-primer-map-s3",
+                      "title": "2026 extensions elsewhere",
+                      "text": "LLM serving, gateways, vector retrieval, agent durability, observability, evals and cost live in the inference, architect, trust and agentic tracks."
+                    }
+                  ]
+                }
+              ],
+              "quiz": [
+                {
+                  "q": "Which statement about the primer's maintenance state is supported by the review's evidence?",
+                  "choices": [
+                    "Not archived, and its 2026 master commits were link or grammar fixes",
+                    "Archived in 2025",
+                    "Rewritten for Kubernetes in 2026",
+                    "Added an LLM chapter in 2026"
+                  ],
+                  "answer": 0,
+                  "why": "The review read the commit log: seven commits in March 2026, all link or grammar fixes, and the repository metadata shows archived false."
+                },
+                {
+                  "q": "Which topic does the primer's README text not mention at all?",
+                  "choices": [
+                    "Kubernetes",
+                    "Load balancers",
+                    "Caching",
+                    "CAP theorem"
+                  ],
+                  "answer": 0,
+                  "why": "A text search of the README found zero mentions of Kubernetes, containers, serverless, gRPC, vector search and LLMs."
+                },
+                {
+                  "q": "A reader needs rate limits for an LLM gateway. Where should they go after the primer?",
+                  "choices": [
+                    "sd-ratelimit and the vendor quota docs",
+                    "The primer's Pastebin solution",
+                    "The primer's DNS section",
+                    "Nothing is needed"
+                  ],
+                  "answer": 0,
+                  "why": "The primer has one line on rate limiting; the lesson and the Stripe, Anthropic and Azure sources cover limiters, token budgets and shedding."
+                },
+                {
+                  "q": "How many notes does the primer's main System Design Anki deck contain, according to the review?",
+                  "choices": [
+                    "42",
+                    "4",
+                    "420",
+                    "4,200"
+                  ],
+                  "answer": 0,
+                  "why": "The review opened the .apkg file and counted 42 notes; the exercises deck has 8 and the OO deck 6."
+                }
+              ],
+              "conceptIds": [],
+              "lesson": {
+                "intuition": "Treat the primer as a map of the fundamentals and an interview structure, not as a current reference. It is sound where physics and trade-offs do not change: CAP, replication, sharding, caching, queues. It is dated where practice moved: containers, managed cloud services, observability, and everything about AI systems. Read it first, verify its links, then go to the Atlas lessons and primary sources for the 2026 layer.",
+                "how": [
+                  "Read the primer's topic you need and its trade-offs; skim the solution for structure.",
+                  "Open the matching Atlas lesson (the gap map names it) and compare.",
+                  "Verify every outbound link before relying on it; expect some rot.",
+                  "Add the 2026 layer: operability, quotas, tenancy, cost and evaluation.",
+                  "Turn what you learned into flashcards and one design you can defend."
+                ],
+                "example": "A reader preparing for an architect interview in 2026 works through the primer's database and cache sections, builds the lesson's sales-rank sketch with a heap and a streaming heavy-hitter counter, then uses sd-datastores and sd-availability to explain Azure service choices. In the interview the candidate can state both the classic trade-off and what a modern managed service changes about it.",
+                "mistakes": [
+                  "Treating a 379,000-star repository as proof every section is current.",
+                  "Memorising the solutions instead of the method and trade-offs.",
+                  "Following company architecture links from 2009 to 2017 as current practice.",
+                  "Stopping at the primer and skipping operability, quotas and cost, which are absent from it."
+                ],
+                "enterprise": "Illustrative scenario: an Azure AI architect uses the primer to rehearse the fundamentals, then writes a design review that adds what the primer omits: regional model quota, token-based rate limits, an agent-chain availability estimate, tenant isolation and an eval pipeline gate.",
+                "takeaways": [
+                  "Great for fundamentals, structure and spaced repetition.",
+                  "Dated in cloud-native practice and silent on AI systems.",
+                  "Verify links; not every reference is what its label says.",
+                  "Use the gap map to move from the primer to the Atlas and primary sources."
+                ],
+                "diagram": "flowchart LR\n  P[\"Primer: fundamentals and interview method\"] --> A[\"Atlas building blocks: sd-estimate, sd-lb, sd-cache, sd-replication, sd-partition, sd-cap\"]\n  P --> N[\"v18 additions: sd-edge, sd-datastores, sd-availability, sd-ratelimit, sd-lld\"]\n  N --> X[\"2026 AI layer: i-batch, a-gateway, e-vector, t-durable, t-agentops, a-cost\"]\n  A --> X\n  X --> D[\"Defensible design review\"]",
+                "diagramAlt": "Flow from the primer's fundamentals through Atlas building blocks and v18 additions to the 2026 AI layer and a defensible design review.",
+                "lang": "python",
+                "code": "# Sales-rank style top-K per category (one of the primer's worked designs), exact version plus a streaming heavy-hitter sketch\nimport heapq, random\nfrom collections import Counter, defaultdict\nrandom.seed(11)\ncats = [\"books\", \"toys\", \"tools\"]\norders = [(random.choice(cats), f\"sku-{int(random.paretovariate(1.2))}\") for _ in range(20_000)]   # skewed: few hot items\n\n# exact: count per (category, item), then keep K best per category with a heap\ncounts = defaultdict(Counter)\nfor cat, item in orders: counts[cat][item] += 1\ndef topk(cat, k=3): return heapq.nlargest(k, counts[cat].items(), key=lambda kv: (kv[1], kv[0]))\nfor cat in cats: print(cat, topk(cat))\n\n# streaming approximation with bounded memory: Misra-Gries keeps at most m-1 counters and never misses an item above n/m\ndef misra_gries(stream, m):\n    c = {}\n    for x in stream:\n        if x in c: c[x] += 1\n        elif len(c) < m - 1: c[x] = 1\n        else:\n            for y in list(c):\n                c[y] -= 1\n                if c[y] == 0: del c[y]\n    return c\napprox = misra_gries([i for cat, i in orders if cat == \"books\"], m=6)\nexact_books = counts[\"books\"]\nn = sum(exact_books.values())\nprint(\"candidates:\", sorted(approx))\nassert all(exact_books[i] <= n / 6 or i in approx for i in exact_books), \"an item above n/m was missed\"\nprint(\"guarantee holds: every item above n/6 is among the\", len(approx), \"candidates\")\n\n# what the primer's rank design needs at scale: MapReduce-style per-day partials merged into a rolling window\ndays = [Counter({\"sku-1\": 90, \"sku-2\": 40}), Counter({\"sku-1\": 10, \"sku-3\": 70}), Counter({\"sku-2\": 55, \"sku-3\": 20})]\nwindow = sum(days[-2:], Counter())                       # rolling 2-day window = merge the last two partials\nprint(\"2-day window:\", window.most_common(2))\n",
+                "enterpriseLabel": "Illustrative scenario",
+                "related": [
+                  "sd-interview",
+                  "sd-estimate",
+                  "sd-lb",
+                  "sd-cache",
+                  "sd-replication",
+                  "sd-partition",
+                  "sd-cap",
+                  "sd-edge",
+                  "sd-datastores",
+                  "sd-availability",
+                  "sd-ratelimit",
+                  "sd-lld",
+                  "a-gateway",
+                  "i-batch",
+                  "e-vector",
+                  "t-durable",
+                  "t-agentops",
+                  "a-cost"
+                ]
+              }
+            },
+            {
+              "id": "sd-edge",
+              "title": "The Request Path: DNS, Reverse Proxies, API Gateways and Service Discovery",
+              "why": "Every request crosses names, proxies and registries before it reaches your code. The System Design Primer covers these as separate building blocks; an AI platform adds one more layer, the model gateway, built from the same parts.",
+              "explainer": "A request first resolves a name (DNS), then reaches a public entry point (a reverse proxy or API gateway), which picks a healthy instance of a service it found through a registry (service discovery). Each layer answers a different question: where is the service, who may call it, and which copy should serve this call.\n\nDNS routes coarsely and caches by TTL, so it is a poor tool for fast failover. A reverse proxy terminates TLS, buffers slow clients, routes by path and balances load. An API gateway adds identity, quotas and versioning. Inside a cluster, service discovery replaces hard-coded addresses. An LLM gateway is a reverse proxy that routes by model and enforces token budgets.",
+              "resources": [
+                {
+                  "title": "NGINX documentation: Reverse Proxy",
+                  "url": "https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/",
+                  "kind": "docs",
+                  "level": "intro",
+                  "why": "Primary documentation for proxy_pass, header handling and response buffering; shows exactly what a reverse proxy changes about a request."
+                },
+                {
+                  "title": "Kubernetes: DNS for Services and Pods",
+                  "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/",
+                  "kind": "docs",
+                  "level": "intermediate",
+                  "why": "Explains Service DNS names, namespaces, headless Services and SRV records, the discovery mechanism most container platforms use."
+                },
+                {
+                  "title": "Amazon Route 53: Choosing a routing policy",
+                  "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
+                  "kind": "docs",
+                  "level": "intro",
+                  "why": "One-page catalogue of DNS routing policies (failover, latency, weighted, geolocation and more) that shows what DNS can and cannot decide."
+                },
+                {
+                  "title": "Azure API Management: llm-token-limit policy",
+                  "url": "https://learn.microsoft.com/en-us/azure/api-management/llm-token-limit-policy",
+                  "kind": "docs",
+                  "level": "intermediate",
+                  "why": "Shows an API gateway acting as an LLM gateway: per-key token rate limits and quotas, Retry-After headers and 429 or 403 responses."
+                },
+                {
+                  "title": "The System Design Primer (Donne Martin)",
+                  "url": "https://github.com/donnemartin/system-design-primer",
+                  "kind": "guide",
+                  "level": "intro",
+                  "why": "Free, widely read guide with building blocks, back-of-the-envelope tables, eight worked designs and Anki decks; the Atlas v18 review explains what is still sound and what is dated."
+                }
+              ],
+              "project": "Draw the request path for an internal chat assistant: public DNS name, edge proxy, API gateway, chat service, embeddings service and two model backends. For each hop write what it knows, what it caches, how long a stale answer lives and what the client sees when it fails. Then add a second region and decide which hop does the failover.",
+              "topics": [
+                {
+                  "id": "sd-edge-dns",
+                  "title": "DNS: naming, TTLs and routing policies",
+                  "explainer": "DNS maps names to addresses and is the first routing decision in most systems. Answers are cached by resolvers for the record's time to live (TTL), so a change propagates only as fast as caches expire, which makes DNS a slow failover tool. Managed DNS services add routing policies on top of plain answers. Amazon Route 53, for example, documents simple, failover, geolocation, geoproximity, latency, weighted, multivalue and other policies. Use weighted records for gradual migrations, latency or geolocation records to steer users to a nearby region, and health-checked failover for active-passive setups. Keep TTLs short on records you may need to move, and remember clients can ignore TTLs.",
+                  "subtopics": [
+                    {
+                      "id": "sd-edge-dns-s1",
+                      "title": "Caching and TTL",
+                      "text": "A low TTL speeds up change but raises query volume; a high TTL is cheap and slow to fix. Pick per record, not per zone."
+                    },
+                    {
+                      "id": "sd-edge-dns-s2",
+                      "title": "Routing policies",
+                      "text": "Weighted, latency, geolocation and failover policies are all answers computed at query time; none of them sees an individual request."
+                    },
+                    {
+                      "id": "sd-edge-dns-s3",
+                      "title": "DNS is not a load balancer",
+                      "text": "Round-robin answers spread new connections roughly evenly but cannot drain a bad node or react to load; use a proxy for that."
+                    }
+                  ]
+                },
+                {
+                  "id": "sd-edge-proxy",
+                  "title": "Reverse proxies and API gateways",
+                  "explainer": "A reverse proxy sits in front of servers and forwards client requests to them. The NGINX documentation describes the core loop: send the request to a proxied server, fetch the response, return it to the client, with optional header rewriting and response buffering. Buffering protects application workers from slow clients; disabling it suits streaming responses such as token-by-token model output. The same component usually terminates TLS, compresses, caches static answers, and balances across a named group of servers. An API gateway is a reverse proxy with product features: authentication, per-key quotas, request transformation, versioning and analytics. Keep business logic out of both, because they sit on every request path.",
+                  "subtopics": [
+                    {
+                      "id": "sd-edge-proxy-s1",
+                      "title": "What the proxy does",
+                      "text": "Terminate TLS, route by host and path, rewrite headers, buffer or stream responses, balance across upstreams."
+                    },
+                    {
+                      "id": "sd-edge-proxy-s2",
+                      "title": "Buffering versus streaming",
+                      "text": "Buffering shields workers from slow clients; streaming LLM tokens needs buffering off on that route or the user sees nothing until the end."
+                    },
+                    {
+                      "id": "sd-edge-proxy-s3",
+                      "title": "Gateway concerns",
+                      "text": "Identity, rate limits, quotas, schema and version routing; these are policy, so keep them declarative and auditable."
+                    }
+                  ]
+                },
+                {
+                  "id": "sd-edge-discovery",
+                  "title": "Service discovery and the model gateway",
+                  "explainer": "Instances come and go, so callers need a way to find healthy ones. Client-side discovery has the caller query a registry and choose an instance; server-side discovery hides this behind a proxy or virtual address. Kubernetes publishes DNS names for Services (my-svc.my-namespace.svc.cluster-domain.example), and a headless Service resolves to the set of pod IPs rather than one virtual address. Registries stay accurate through heartbeats or health checks with a TTL, so dead instances age out. An LLM gateway applies the same pattern with extra keys: route by model alias, fall back to another deployment or region, and attach per-tenant policy. The alias gives you freedom to swap backends without touching clients.",
+                  "subtopics": [
+                    {
+                      "id": "sd-edge-discovery-s1",
+                      "title": "Registration and expiry",
+                      "text": "Heartbeat with a TTL, or health-check from the registry; remove after failures, add after consecutive passes."
+                    },
+                    {
+                      "id": "sd-edge-discovery-s2",
+                      "title": "Kubernetes DNS names",
+                      "text": "Normal Services resolve to a cluster IP; headless Services resolve to pod IPs and leave selection to the client."
+                    },
+                    {
+                      "id": "sd-edge-discovery-s3",
+                      "title": "Model aliases",
+                      "text": "Clients ask for 'smart' or 'fast'; the gateway maps that to a deployment and region and can change the mapping during an incident."
+                    }
+                  ]
+                }
+              ],
+              "quiz": [
+                {
+                  "q": "A DNS record has a 1-hour TTL and you need to fail over in under a minute. What is the best fix?",
+                  "choices": [
+                    "Put a health-checked proxy or low-TTL record in front and fail over there",
+                    "Wait for the TTL to expire",
+                    "Add more DNS servers",
+                    "Switch to UDP"
+                  ],
+                  "answer": 0,
+                  "why": "Resolvers cache answers for the TTL, so fast failover needs a layer that does not depend on cache expiry, or a short TTL chosen in advance."
+                },
+                {
+                  "q": "Which route should have proxy buffering turned off?",
+                  "choices": [
+                    "Streaming token output from a model",
+                    "Static images",
+                    "A JSON health endpoint",
+                    "A login page"
+                  ],
+                  "answer": 0,
+                  "why": "Buffering holds the response until it is complete, which defeats token streaming; the NGINX docs describe disabling it for fast interactive clients."
+                },
+                {
+                  "q": "In Kubernetes, what does a headless Service resolve to?",
+                  "choices": [
+                    "The set of IPs of the pods behind it",
+                    "A single cluster IP",
+                    "The node IP",
+                    "Nothing"
+                  ],
+                  "answer": 0,
+                  "why": "The Kubernetes DNS docs state that headless Services resolve to all selected pod IPs and clients choose among them."
+                },
+                {
+                  "q": "An instance stops heartbeating. What should the registry do?",
+                  "choices": [
+                    "Expire it after the TTL so it stops receiving traffic",
+                    "Keep routing to it",
+                    "Restart the cluster",
+                    "Double its weight"
+                  ],
+                  "answer": 0,
+                  "why": "TTL expiry is how a registry converts silence into a failure signal without a human in the loop."
+                }
+              ],
+              "conceptIds": [],
+              "lesson": {
+                "intuition": "Three layers answer three questions. DNS tells a client roughly where to go and is cached by TTL. A reverse proxy or gateway is the single front door that terminates TLS, applies policy and picks an instance. Service discovery keeps the list of healthy instances current. Confusing the layers, for example using DNS as a fast failover mechanism, is the classic way to build an outage into the design.",
+                "how": [
+                  "Resolve the public name with a deliberate TTL and, if needed, a routing policy for region choice.",
+                  "Terminate TLS at a reverse proxy and route by host and path; decide per route whether to buffer or stream.",
+                  "Put identity, quotas and versioning in the API gateway, not in each service.",
+                  "Register instances with heartbeats or health checks so the proxy only sees healthy ones.",
+                  "For model traffic, route by alias with ordered fallbacks and per-tenant token limits."
+                ],
+                "example": "A team runs two chat instances and one embeddings instance behind a proxy. When one chat instance stops heartbeating, the registry expires it after ten seconds and every request goes to the survivor; when every instance has expired the proxy returns 503, which is the signal to page someone. The same table drives model routing: the alias 'smart' prefers a European deployment and falls back to a US one while the first is marked down.",
+                "mistakes": [
+                  "Using DNS round-robin as the only load balancing and failover mechanism.",
+                  "Leaving response buffering on for streaming model output so users wait for the whole answer.",
+                  "Hard-coding instance addresses in clients so scaling or replacement requires redeploys.",
+                  "Putting business rules into the gateway, which then becomes a deploy bottleneck on every request path."
+                ],
+                "enterprise": "Illustrative scenario: an Azure-based AI platform puts Azure Front Door or Application Gateway at the edge, API Management as the policy layer with per-key token limits, and AKS Services for internal discovery. The architecture review should state, per hop, what is cached, for how long, and what the caller sees when that hop fails.",
+                "takeaways": [
+                  "DNS is coarse routing with caching; it is not a fast failover tool.",
+                  "A reverse proxy is the one place for TLS, routing, buffering and balancing; keep it free of business logic.",
+                  "An LLM gateway is the same pattern with model aliases, fallbacks and token budgets.",
+                  "Service discovery turns silence into failure through heartbeats and TTLs."
+                ],
+                "diagram": "flowchart LR\n  C[\"Client\"] --> D[\"DNS: name to region, cached by TTL\"]\n  D --> E[\"Edge proxy: TLS, routing, buffering\"]\n  E --> G[\"API gateway: identity, quotas, versions\"]\n  G --> R[(\"Registry: healthy instances\")]\n  R --> S1[\"Chat instance 1\"]\n  R --> S2[\"Chat instance 2\"]\n  G --> M[\"Model gateway: alias to backend with fallback\"]\n  M --> B1[\"Deployment EU\"]\n  M --> B2[\"Deployment US\"]",
+                "diagramAlt": "Flow from client through DNS, edge proxy and API gateway to a registry of service instances and a model gateway with two deployments.",
+                "lang": "python",
+                "code": "# A tiny edge: service registry with heartbeat TTL, path-prefix routing, health-aware least-connections, and model fallback\nimport itertools\n\nclass Registry:\n    \"\"\"Service discovery: instances heartbeat; entries expire after ttl so dead instances stop receiving traffic.\"\"\"\n    def __init__(self, ttl): self.ttl, self.seen = ttl, {}\n    def heartbeat(self, svc, addr, now): self.seen[(svc, addr)] = now\n    def healthy(self, svc, now): return sorted(a for (s, a), t in self.seen.items() if s == svc and now - t <= self.ttl)\n\nclass Proxy:\n    \"\"\"Reverse proxy: one public entry point, routes by path prefix, balances across healthy instances.\"\"\"\n    def __init__(self, registry, routes): self.reg, self.routes, self.inflight = registry, routes, {}\n    def handle(self, path, now):\n        for prefix, svc in self.routes:                     # longest-prefix wins because routes are sorted by length\n            if path.startswith(prefix):\n                pool = self.reg.healthy(svc, now)\n                if not pool: return 503, f\"{svc}: no healthy instance\"\n                pick = min(pool, key=lambda a: (self.inflight.get(a, 0), a))   # least outstanding requests\n                self.inflight[pick] = self.inflight.get(pick, 0) + 1\n                return 200, f\"{svc} -> {pick}\"\n        return 404, \"no route\"\n\nreg = Registry(ttl=10)\nfor t in (0, 5):                                              # two chat instances and one embeddings instance heartbeat\n    reg.heartbeat(\"chat\", \"10.0.0.1:8000\", t); reg.heartbeat(\"chat\", \"10.0.0.2:8000\", t); reg.heartbeat(\"embed\", \"10.0.1.1:8000\", t)\nproxy = Proxy(reg, sorted([(\"/v1/chat\", \"chat\"), (\"/v1/embeddings\", \"embed\")], key=lambda r: -len(r[0])))\nfor i in range(4): print(\"t=6\", proxy.handle(\"/v1/chat/completions\", 6))\nreg.heartbeat(\"chat\", \"10.0.0.1:8000\", 14)                     # instance .2 stops heartbeating at t=5\nprint(\"t=16 healthy chat:\", reg.healthy(\"chat\", 16))\nprint(\"t=16\", proxy.handle(\"/v1/chat/completions\", 16), proxy.handle(\"/v1/unknown\", 16))\nprint(\"t=40\", proxy.handle(\"/v1/embeddings\", 40))              # everything expired -> 503, the signal to alert and fail over\n\n# LLM gateway = reverse proxy with a model-aware route table and ordered fallback\nMODEL_ROUTES = {\"fast\": [\"small-eu\", \"small-us\"], \"smart\": [\"large-eu\", \"large-us\"]}\ndown = {\"large-eu\"}\ndef route_model(alias):\n    for backend in MODEL_ROUTES[alias]:\n        if backend not in down: return backend\n    return None\nprint(\"smart ->\", route_model(\"smart\"), \"| fast ->\", route_model(\"fast\"))\n",
+                "enterpriseLabel": "Illustrative scenario",
+                "related": [
+                  "sd-lb",
+                  "sd-cache",
+                  "a-gateway",
+                  "b-apis",
+                  "sd-ai-chat",
+                  "sd-primer"
+                ]
+              }
+            },
+            {
+              "id": "sd-datastores",
+              "title": "Choosing a Datastore: Relational, Key-Value, Document, Wide-Column, Graph and Vector",
+              "why": "The primer explains the four classic NoSQL families and the SQL-versus-NoSQL choice. In 2026 you also choose where embeddings live. This lesson gives one decision frame for all of them, with a runnable comparison.",
+              "explainer": "Pick the store from the access pattern, not from fashion. Relational databases give joins, constraints and transactions. Key-value stores give primary-key lookups at scale. Document stores keep nested records that are read as a unit. Wide-column stores spread rows by partition key and favour queries you designed up front. Graph stores make multi-hop traversals cheap. Vector indexes answer 'what is most similar to this embedding'.\n\nTwo techniques cut across the families. Denormalization copies data to make reads cheap and makes updates harder. Federation splits databases by function, such as users, products and orders, which relieves write pressure but turns cross-database joins into application code.",
+              "resources": [
+                {
+                  "title": "Dynamo: Amazon's Highly Available Key-value Store (Werner Vogels' post with the full paper)",
+                  "url": "https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html",
+                  "kind": "paper",
+                  "level": "advanced",
+                  "why": "The original paper: primary-key interface, quorums, sloppy quorum with hinted handoff, versioning and application-assisted conflict resolution, with the shopping cart as the running example."
+                },
+                {
+                  "title": "Azure Cosmos DB documentation overview",
+                  "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/choose-api",
+                  "kind": "docs",
+                  "level": "intermediate",
+                  "why": "Shows one managed service exposing NoSQL, MongoDB, Cassandra, Gremlin, Table and PostgreSQL APIs plus vector search, a practical view of how the families blur."
+                },
+                {
+                  "title": "Designing Data-Intensive Applications (Martin Kleppmann) — book site",
+                  "url": "https://dataintensive.net/",
+                  "kind": "book",
+                  "level": "intermediate",
+                  "why": "The standard text on replication, partitioning, transactions, consistency and stream processing; most chapters of this track map onto one of its chapters."
+                },
+                {
+                  "title": "The System Design Primer (Donne Martin)",
+                  "url": "https://github.com/donnemartin/system-design-primer",
+                  "kind": "guide",
+                  "level": "intro",
+                  "why": "Free, widely read guide with building blocks, back-of-the-envelope tables, eight worked designs and Anki decks; the Atlas v18 review explains what is still sound and what is dated."
+                }
+              ],
+              "project": "Take a support assistant that stores users, tickets, a knowledge base and conversation history. For each data set, write the dominant access pattern, whether you need joins or transactions, the growth rate and the consistency you can tolerate. Choose a store family for each, then justify keeping two of them in one engine if you can.",
+              "topics": [
+                {
+                  "id": "sd-datastores-families",
+                  "title": "The five families and when each wins",
+                  "explainer": "Match each family to its strength. Relational: structured data with joins, constraints and ACID transactions, scaled by replicas, federation and sharding. Key-value: lookups by key for sessions and carts at very high throughput. Document: self-contained records such as profiles or catalogue entries, queried by fields. Wide-column: massive write volumes partitioned by key, with tables designed around specific queries. Graph: relationships as first-class data, where friends-of-friends or fraud rings are traversals rather than repeated joins. Vector: nearest-neighbour search over embeddings for retrieval. Many platforms offer several in one service; Azure Cosmos DB lists NoSQL, MongoDB, Cassandra, Gremlin, Table and PostgreSQL APIs plus vector search.",
+                  "subtopics": [
+                    {
+                      "id": "sd-datastores-families-s1",
+                      "title": "Relational",
+                      "text": "Joins, constraints and transactions; scale reads with replicas, writes with federation or sharding."
+                    },
+                    {
+                      "id": "sd-datastores-families-s2",
+                      "title": "Key-value, document, wide-column",
+                      "text": "Increasing structure: key only, nested record, query-first partitioned rows. All trade ad-hoc queries for scale."
+                    },
+                    {
+                      "id": "sd-datastores-families-s3",
+                      "title": "Graph and vector",
+                      "text": "Graph for multi-hop relationships; vector for similarity. Both can also live as a feature of a general-purpose engine."
+                    }
+                  ]
+                },
+                {
+                  "id": "sd-datastores-tradeoffs",
+                  "title": "Denormalization, federation and the cost of copies",
+                  "explainer": "Denormalization stores redundant copies, for example the author name inside every post row, so reads avoid joins. It speeds read-heavy workloads and moves complexity into writes: every copy must be updated or tolerated as stale. Federation splits a database by function, so users, products and orders each get their own database. Writes and storage are spread out and each database stays small enough to cache, but joins across databases move into application code and some transactions become distributed. The lesson's code renames a user and shows the denormalized copy going stale while the join stays correct. Decide deliberately which fields may be stale and for how long.",
+                  "subtopics": [
+                    {
+                      "id": "sd-datastores-tradeoffs-s1",
+                      "title": "Why denormalize",
+                      "text": "Read paths dominate many products; one precomputed row beats a five-table join at peak."
+                    },
+                    {
+                      "id": "sd-datastores-tradeoffs-s2",
+                      "title": "The write tax",
+                      "text": "Each copy needs an update path (trigger, event, rebuild job) or an accepted staleness window."
+                    },
+                    {
+                      "id": "sd-datastores-tradeoffs-s3",
+                      "title": "Federation",
+                      "text": "Split by function to scale writes and shrink working sets, at the price of application-side joins and harder transactions."
+                    }
+                  ]
+                },
+                {
+                  "id": "sd-datastores-dynamo",
+                  "title": "Dynamo's lesson: availability, versions and application-level merging",
+                  "explainer": "The Dynamo paper explains why Amazon built a primary-key store: services such as shopping carts, session management, sales rank and product catalogue did not need relational queries, and a relational database would limit scale and availability. Dynamo accepts writes even when some replicas are unreachable, using quorum settings (R, W, N) and a sloppy quorum with hinted handoff, and it keeps multiple versions of an object so the application can merge them. The cart example shows the principle: an add must never be lost, so conflicting carts are merged rather than rejected. Remember that the primer's table labels this paper as DynamoDB; the paper describes the internal Dynamo store.",
+                  "subtopics": [
+                    {
+                      "id": "sd-datastores-dynamo-s1",
+                      "title": "Quorums",
+                      "text": "R plus W greater than N gives quorum-like reads and writes; setting W to 1 maximises write availability at the cost of consistency."
+                    },
+                    {
+                      "id": "sd-datastores-dynamo-s2",
+                      "title": "Versions and merging",
+                      "text": "Divergent versions are kept and merged by the application, as with shopping carts, instead of being rejected."
+                    },
+                    {
+                      "id": "sd-datastores-dynamo-s3",
+                      "title": "Mapping to your design",
+                      "text": "If an operation must never fail, design the merge rule first; the storage choice follows from it."
+                    }
+                  ]
+                }
+              ],
+              "quiz": [
+                {
+                  "q": "A workload reads a user's cart by id at very high rates and never queries across carts. Which family fits best?",
+                  "choices": [
+                    "Key-value",
+                    "Graph",
+                    "Relational with five joins",
+                    "Vector"
+                  ],
+                  "answer": 0,
+                  "why": "Pure primary-key access is the key-value sweet spot; the Dynamo paper cites carts and sessions as exactly this pattern."
+                },
+                {
+                  "q": "What is the main cost of denormalization?",
+                  "choices": [
+                    "Every copy must be kept in sync or tolerated as stale",
+                    "Slower reads",
+                    "No indexes allowed",
+                    "Loss of SQL"
+                  ],
+                  "answer": 0,
+                  "why": "Reads get cheaper while writes must update or reconcile every copy, as the lesson's stale-author example shows."
+                },
+                {
+                  "q": "You need 'documents most similar to this question' for retrieval-augmented generation. Which capability is required?",
+                  "choices": [
+                    "Vector similarity search",
+                    "A graph traversal",
+                    "A foreign key",
+                    "A larger TTL"
+                  ],
+                  "answer": 0,
+                  "why": "Similarity over embeddings is what vector indexes provide, either in a dedicated store or as a feature of a general-purpose database."
+                },
+                {
+                  "q": "Which statement about the primer's DynamoDB row is accurate?",
+                  "choices": [
+                    "It links the Dynamo paper, which describes an internal key-value store",
+                    "It links the DynamoDB pricing page",
+                    "It describes a graph database",
+                    "It links a 2026 benchmark"
+                  ],
+                  "answer": 0,
+                  "why": "The linked paper is titled 'Dynamo: Amazon's Highly Available Key-value Store', and Werner Vogels' post says Dynamo is internal technology, not an external service."
+                }
+              ],
+              "conceptIds": [],
+              "lesson": {
+                "intuition": "There is no best database, only a best fit for an access pattern. Ask five questions: how is the data read, do you need joins or transactions, how fast does it grow, what staleness is acceptable, and does a query mean similarity rather than equality. The answers point at a family, and the same engine can often serve two of them, which reduces operational surface.",
+                "how": [
+                  "List each data set with its dominant read and write pattern.",
+                  "Mark where joins, constraints or multi-row transactions are required; those favour relational.",
+                  "Mark primary-key-only paths; those can use key-value or document stores.",
+                  "Mark multi-hop relationships and similarity queries; consider graph and vector capabilities.",
+                  "Decide what you will denormalize or federate, and write down the staleness you accept."
+                ],
+                "example": "A support assistant keeps customers, tickets and billing in a relational database because it needs joins and transactions. Conversation state is read by id and expires, so it lives in a key-value store. The knowledge base needs semantic search, so its embeddings sit in a vector column or index next to the source text. The ticket list page copies the customer name into a denormalized view, and a rename event refreshes it within a minute.",
+                "mistakes": [
+                  "Choosing a store because it is popular rather than from the access pattern.",
+                  "Denormalizing without an update path, then discovering stale copies in production.",
+                  "Running a separate specialised store for each need and paying the operational cost of five systems for a small data set.",
+                  "Treating a vector index as exact search; approximate indexes trade recall for speed and need evaluation."
+                ],
+                "enterprise": "Illustrative scenario: an Azure architect compares Azure SQL for transactional data, Cosmos DB for key-based and document access, and a vector index for retrieval. The decision record names the dominant access pattern per data set, the consistency level accepted and the cost driver, rather than a single 'standard database'.",
+                "takeaways": [
+                  "Choose from access patterns, not from fashion.",
+                  "Denormalization trades write complexity for read speed; always pair it with an update path.",
+                  "Federation splits by function and moves joins into the application.",
+                  "Vector search is another access pattern, often a feature of an existing store."
+                ],
+                "diagram": "flowchart TD\n  A[\"Dominant access pattern\"] --> B{\"Joins or transactions?\"}\n  B -->|yes| R[\"Relational\"]\n  B -->|no| C{\"Similarity query?\"}\n  C -->|yes| V[\"Vector index\"]\n  C -->|no| D{\"Multi-hop relationships?\"}\n  D -->|yes| G[\"Graph\"]\n  D -->|no| E{\"By key only?\"}\n  E -->|yes| K[\"Key-value or document\"]\n  E -->|no| W[\"Wide-column with query-first keys\"]",
+                "diagramAlt": "Decision tree from access pattern to relational, vector, graph, key-value or document, and wide-column stores.",
+                "lang": "python",
+                "code": "# Five access patterns, five engines: key-value, relational join vs denormalised row, graph traversal, vector search\nimport sqlite3, math\n\n# 1) Key-value: primary-key access only (sessions, carts). O(1), no ad-hoc queries.\nkv = {\"cart:42\": [\"sku-1\", \"sku-9\"], \"cart:43\": []}\nprint(\"kv get:\", kv[\"cart:42\"])\n\n# 2) Relational: normalised join vs denormalised read (the trade-off the primer calls denormalization)\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\nCREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE posts(id INTEGER PRIMARY KEY, user_id INTEGER, body TEXT);\nINSERT INTO users VALUES (1,'ana'),(2,'bo');\nINSERT INTO posts VALUES (1,1,'hello'),(2,2,'hi'),(3,1,'again');\nCREATE TABLE feed_denorm(post_id INTEGER, author TEXT, body TEXT);   -- copies the author name into every row\nINSERT INTO feed_denorm SELECT p.id, u.name, p.body FROM posts p JOIN users u ON u.id = p.user_id;\n\"\"\")\nprint(\"join   :\", db.execute(\"SELECT p.id,u.name,p.body FROM posts p JOIN users u ON u.id=p.user_id ORDER BY p.id\").fetchall())\nprint(\"denorm :\", db.execute(\"SELECT * FROM feed_denorm ORDER BY post_id\").fetchall())\ndb.execute(\"UPDATE users SET name='ana-renamed' WHERE id=1\")           # the cost: the copy is now stale\nprint(\"stale denorm authors:\", sorted({a for _, a, _ in db.execute(\"SELECT * FROM feed_denorm\")}), \"vs live join:\",\n      sorted({n for (n,) in db.execute(\"SELECT u.name FROM posts p JOIN users u ON u.id=p.user_id\")}))\n\n# 3) Graph: friends-of-friends is a traversal, not a join per hop\nfollows = {\"ana\": {\"bo\", \"cy\"}, \"bo\": {\"di\"}, \"cy\": {\"di\", \"ed\"}, \"di\": set(), \"ed\": {\"ana\"}}\ndef fof(u):\n    direct = follows[u]; return sorted({f2 for f in direct for f2 in follows[f]} - direct - {u})\nprint(\"friends-of-friends(ana):\", fof(\"ana\"))\n\n# 4) Vector: nearest neighbours by cosine similarity (brute force; production systems use ANN indexes such as HNSW)\ndocs = {\"refund policy\": (0.9, 0.1, 0.0), \"gpu pricing\": (0.1, 0.9, 0.1), \"invoice dispute\": (0.8, 0.2, 0.1)}\ndef cos(a, b): return sum(x*y for x, y in zip(a, b)) / (math.sqrt(sum(x*x for x in a)) * math.sqrt(sum(y*y for y in b)))\nq = (0.85, 0.15, 0.05)\nprint(\"top-2 for query:\", sorted(docs, key=lambda d: -cos(q, docs[d]))[:2])\n\n# 5) A first-pass chooser: map workload facts to a store family (a conversation starter, not an oracle)\ndef choose(access, needs_joins, graph_hops, similarity):\n    if similarity: return \"vector index (or vector column in your main store)\"\n    if graph_hops > 2: return \"graph database\"\n    if needs_joins: return \"relational\"\n    return \"key-value / document\" if access == \"by-key\" else \"wide-column (query-first partition keys)\"\nfor case in [(\"by-key\", False, 0, False), (\"range\", False, 0, False), (\"ad-hoc\", True, 1, False), (\"ad-hoc\", True, 4, False), (\"n/a\", False, 0, True)]:\n    print(case, \"->\", choose(*case))\n",
+                "enterpriseLabel": "Illustrative scenario",
+                "case": {
+                  "org": "Amazon",
+                  "title": "Dynamo: Amazon's Highly Available Key-value Store (SOSP 2007)",
+                  "url": "https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html",
+                  "summary": "Amazon built Dynamo because many services, such as shopping carts, session management and sales rank, needed only primary-key access and a relational database would limit their scale and availability. Dynamo keeps accepting writes during failures by using quorum settings with a sloppy quorum and hinted handoff. It stores multiple versions of an object and lets the application merge them, as the shopping cart does. The paper describes this as trading consistency for availability under certain failure scenarios.",
+                  "lesson": "sd-datastores"
+                },
+                "related": [
+                  "sd-replication",
+                  "sd-partition",
+                  "sd-cap",
+                  "b-postgres",
+                  "b-docstore",
+                  "e-vector",
+                  "sd-primer"
+                ]
+              }
+            },
+            {
+              "id": "sd-availability",
+              "title": "Availability in Numbers: Nines, Composite SLAs and the Agent-Chain Penalty",
+              "why": "The primer introduces availability in nines and series versus parallel components. Cloud architects need to turn that into a number for a whole workload, and AI agents make the series problem worse because one task chains many fallible calls.",
+              "explainer": "Availability is the fraction of time a system works. Nines are shorthand: 99.9% allows about 43 minutes of downtime in a 30-day month, 99.99% about four. Components in series, where all must work, multiply: two services at 99.95% and 99.99% give about 99.94%. Components in parallel, where either suffices, multiply their unavailabilities: a fallback path raises the combined figure sharply, if failures are independent.\n\nAn agent that must complete twenty tool and model calls in sequence is a series system. Even at 99.9% per call the chain succeeds about 98% of the time, so retries, fallbacks, checkpoints and durable execution matter more than another nine on any one component.",
+              "resources": [
+                {
+                  "title": "Azure Well-Architected Framework: define reliability targets",
+                  "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/metrics",
+                  "kind": "docs",
+                  "level": "intermediate",
+                  "why": "Microsoft's guidance on SLOs versus SLAs, composite targets as a product of dependencies, and which components belong in the calculation; directly usable for Azure design reviews."
+                },
+                {
+                  "title": "Azure reliable-web-app pattern: SLA calculation",
+                  "url": "https://github.com/Azure/reliable-web-app-pattern-dotnet/blob/main/assets/sla-calculation.md",
+                  "kind": "repo",
+                  "level": "intermediate",
+                  "why": "A worked composite SLA for a hot-path web app across one and two regions, with shared and regional services tabulated; a template for your own reliability review."
+                },
+                {
+                  "title": "Microsoft Azure resiliency whitepaper (composite SLA section)",
+                  "url": "https://azure.microsoft.com/mediahandler/files/resourcefiles/resilience-in-azure-whitepaper/resiliency-whitepaper-2022.pdf",
+                  "kind": "paper",
+                  "level": "intermediate",
+                  "why": "Contains the web app plus SQL Database example and the queue fallback that raises the composite, including the trade-offs of the added complexity."
+                },
+                {
+                  "title": "The System Design Primer (Donne Martin)",
+                  "url": "https://github.com/donnemartin/system-design-primer",
+                  "kind": "guide",
+                  "level": "intro",
+                  "why": "Free, widely read guide with building blocks, back-of-the-envelope tables, eight worked designs and Anki decks; the Atlas v18 review explains what is still sound and what is dated."
+                }
+              ],
+              "project": "Take an agent workflow with eight steps: gateway, retrieval, model call, tool call, second model call, database write, queue publish and notification. Assign each a success rate from your own telemetry, compute the chain probability, then add one retry or fallback to the three weakest steps and recompute. Note which assumptions (independence, shared regions) make the new number optimistic.",
+              "topics": [
+                {
+                  "id": "sd-availability-nines",
+                  "title": "Nines, error budgets and what they cost",
+                  "explainer": "Convert any availability target into allowed downtime by multiplying the unavailability by the window length. 99.9% over a 30-day month is about 43 minutes, 99.95% about 22 minutes, 99.99% about 4.3 minutes and 99.999% about 26 seconds, which matches Microsoft's published table within rounding. An error budget is that allowance treated as spendable: deploys, experiments and incidents all draw from it. Distinguish an SLA, a contract with financial consequences, from an SLO, an internal target. The Azure guidance advises setting the workload objective from the business need, not just from the product of vendor SLAs, and measuring it with SLIs over a defined window.",
+                  "subtopics": [
+                    {
+                      "id": "sd-availability-nines-s1",
+                      "title": "From nines to minutes",
+                      "text": "Downtime allowed equals (1 minus availability) times the window; a table in your head beats a calculator mid-incident."
+                    },
+                    {
+                      "id": "sd-availability-nines-s2",
+                      "title": "SLA versus SLO versus SLI",
+                      "text": "SLA is contractual, SLO is the internal target, SLI is the measurement; alert on SLIs that predict an SLO breach."
+                    },
+                    {
+                      "id": "sd-availability-nines-s3",
+                      "title": "Error budgets",
+                      "text": "Treat allowed downtime as budget; when it is spent, reliability work outranks features."
+                    }
+                  ]
+                },
+                {
+                  "id": "sd-availability-composite",
+                  "title": "Series, parallel and composite availability",
+                  "explainer": "For components that all must work, multiply their availabilities. Microsoft's example: App Service at 99.95% and SQL Database at 99.99% gives 99.94%. For redundant independent paths, multiply the unavailabilities and subtract from one: database or queue gives 1 minus 0.0001 times 0.001, which is 99.99999%, and the whole system is about 99.95%. Include only components on the customer-critical path, and include shared dependencies such as identity, DNS or the front door once, not per region. Redundancy inside one region or behind one provider is not independent, so the parallel formula overstates the benefit there. Recompute published example totals yourself; the lesson's code shows a figure that does not reproduce.",
+                  "subtopics": [
+                    {
+                      "id": "sd-availability-composite-s1",
+                      "title": "Series: multiply",
+                      "text": "Every extra hard dependency lowers the ceiling; count only the ones that sit on the critical path."
+                    },
+                    {
+                      "id": "sd-availability-composite-s2",
+                      "title": "Parallel: multiply the failures",
+                      "text": "Independent fallbacks help enormously; shared infrastructure silently breaks the independence assumption."
+                    },
+                    {
+                      "id": "sd-availability-composite-s3",
+                      "title": "Shared versus regional",
+                      "text": "Compute shared services once and regional services per region, then combine as shared times parallel of regions."
+                    }
+                  ]
+                },
+                {
+                  "id": "sd-availability-agents",
+                  "title": "The agent-chain penalty and how to beat it",
+                  "explainer": "Agents turn availability into a long series: each model call, tool call and write must succeed. With independence assumed, n steps at success rate p succeed with probability p to the power n, so 20 steps at 99.9% succeed about 98.0% of the time and at 99% only about 81.8%. Retries lift per-step success, but only for transient errors, and they add latency and cost. Better levers are durable execution that resumes after the failed step rather than restarting, idempotency keys so retries do not repeat side effects, fallback models or providers, and shorter chains. Measure end-to-end task success as its own SLI, because per-call dashboards hide the multiplication.",
+                  "subtopics": [
+                    {
+                      "id": "sd-availability-agents-s1",
+                      "title": "Chain success",
+                      "text": "p to the n: the longer the plan, the more each step's reliability matters."
+                    },
+                    {
+                      "id": "sd-availability-agents-s2",
+                      "title": "Retries and their limit",
+                      "text": "Retries fix transient faults, not provider outages, and retry storms can cause the next outage."
+                    },
+                    {
+                      "id": "sd-availability-agents-s3",
+                      "title": "Resume, do not restart",
+                      "text": "Checkpoint after each step so a failure costs one step, not the whole run; pair with idempotency keys."
+                    }
+                  ]
+                }
+              ],
+              "quiz": [
+                {
+                  "q": "Two hard dependencies have 99.95% and 99.99% availability. What is the approximate composite?",
+                  "choices": [
+                    "99.94%",
+                    "99.99%",
+                    "99.97%",
+                    "100%"
+                  ],
+                  "answer": 0,
+                  "why": "Series availability multiplies: 0.9995 times 0.9999 is about 0.9994."
+                },
+                {
+                  "q": "A fallback queue (99.9%) is added in parallel to a database (99.99%). The combined path is approximately:",
+                  "choices": [
+                    "99.99999%",
+                    "99.9%",
+                    "99.95%",
+                    "99.89%"
+                  ],
+                  "answer": 0,
+                  "why": "Parallel paths multiply unavailabilities: 1 minus (0.0001 times 0.001) is 99.99999%, provided failures are independent."
+                },
+                {
+                  "q": "An agent chains 20 calls at 99.9% each. Assuming independence, task success is about:",
+                  "choices": [
+                    "98.0%",
+                    "99.9%",
+                    "99.0%",
+                    "90%"
+                  ],
+                  "answer": 0,
+                  "why": "0.999 to the power 20 is about 0.980."
+                },
+                {
+                  "q": "Why can two deployments in the same region overstate the parallel formula?",
+                  "choices": [
+                    "Shared dependencies make failures correlated",
+                    "Parallel is always exact",
+                    "Regions do not exist in Azure",
+                    "Retries are free"
+                  ],
+                  "answer": 0,
+                  "why": "The formula assumes independence; shared regions, networks or pipelines correlate failures, as the Azure guidance warns."
+                }
+              ],
+              "conceptIds": [],
+              "lesson": {
+                "intuition": "Availability numbers compose. Hard dependencies multiply and push the total down; independent fallbacks multiply failures and push it up. The calculation is only as honest as its assumptions: which components are really on the critical path, and whether failures are really independent. Agents add the twist that one user task is a long series, so the per-step number matters more than it looks.",
+                "how": [
+                  "Define the critical user flow and list every service it needs.",
+                  "Multiply the availabilities of dependencies that must all work.",
+                  "For each independent fallback, replace the pair with 1 minus the product of their unavailabilities.",
+                  "Count shared services once, regional services per region, and note any correlation.",
+                  "For agent workflows compute p to the n, then add checkpoints, idempotent retries and fallbacks and recompute."
+                ],
+                "example": "A web app on App Service with SQL Database computes to about 99.94%. Adding a queue that buffers writes when the database is down lifts the pair to 99.99999%, so the total is bounded by the web tier at about 99.95%. The same team then models an eight-step agent flow at 99.9% per step, gets about 99.2%, and decides durable execution with a fallback model is worth more than upgrading any single component.",
+                "mistakes": [
+                  "Multiplying every service in the architecture diagram, including ones off the critical path.",
+                  "Counting two instances behind the same dependency as independent.",
+                  "Quoting vendor SLAs as your own SLO without checking what each SLA actually covers.",
+                  "Adding retries without idempotency, which turns an availability fix into duplicated side effects."
+                ],
+                "enterprise": "Illustrative scenario: an architecture review for an Azure AI workload tabulates Front Door, Entra ID, API Management, the model deployment and the database, computes the single-region composite, and shows that adding a second region only helps once the shared services are counted once and the model quota is available in both regions.",
+                "takeaways": [
+                  "Series multiplies, parallel multiplies failures; independence is the hidden assumption.",
+                  "Set the workload SLO from the business need, then check it against the composite.",
+                  "Agents are long series; measure end-to-end task success.",
+                  "Durable execution, idempotency and fallbacks beat chasing another nine on one component."
+                ],
+                "diagram": "flowchart LR\n  U[\"User request\"] --> W[\"Web tier 99.95%\"]\n  W --> P{\"Data path\"}\n  P --> D[\"Database 99.99%\"]\n  P --> Q[\"Queue fallback 99.9%\"]\n  D --> OK[\"Request served\"]\n  Q --> OK\n  OK --> A[\"Agent step 1 .. n: each must succeed\"]",
+                "diagramAlt": "Series web tier feeding a parallel database or queue path, followed by an agent chain of steps that must all succeed.",
+                "lang": "python",
+                "code": "# Nines, composite availability (series and parallel), and the cost of chaining many fallible calls\nSEC = {\"week\": 7*86400, \"month\": 30*86400, \"year\": 365*86400}\nprint(\"target  | downtime/week | /month | /year\")\nfor a in (0.999, 0.9995, 0.9999, 0.99999):\n    d = {k: (1 - a) * v for k, v in SEC.items()}\n    print(f\"{a*100:7.3f}% | {d['week']/60:8.2f} min  | {d['month']/60:6.2f} | {d['year']/3600:6.2f} h\")\n\ndef series(*a):\n    p = 1.0\n    for x in a: p *= x\n    return p\ndef parallel(*a):\n    q = 1.0\n    for x in a: q *= (1 - x)\n    return 1 - q\n\n# Worked example from Microsoft's published guidance: App Service 99.95% + SQL Database 99.99%\nprint(\"web app AND sql   :\", f\"{series(.9995, .9999)*100:.4f}%\")\nprint(\"sql OR queue      :\", f\"{parallel(.9999, .999)*100:.5f}%\")\nprint(\"web AND (sql|queue):\", f\"{series(.9995, parallel(.9999, .999))*100:.4f}%\")\n\n# Microsoft's reliable-web-app two-region table: shared services once, regional services in two regions\nshared = series(.9999, .9999, 1.0)\nregional = series(.9999, .9995, .9999, .999, .9999, .99995, .9999, .999, .9999, .9999, .9999, .999, .9999)\ncombined = series(shared, parallel(regional, regional))\nprint(f\"shared {shared*100:.3f}%  regional {regional*100:.3f}%  two regions {combined*100:.4f}%\")\nassert abs(shared - .9998) < 1e-7                      # the shared-services figure reproduces exactly\nprint(\"the published example states regional 99.546% and two regions 99.9779%; recomputing its table gives the numbers above, so always recompute\")\n\n# The agent-chain penalty: n sequential model/tool calls that must all succeed (independence ASSUMED, numbers illustrative)\nprint(\"\\nper-call success | calls | chain success | chain FAILURE with 2 retries per call\")\nfor p in (0.99, 0.999):\n    for n in (5, 20, 50):\n        with_retry = parallel(p, p, p)               # up to 3 independent attempts\n        print(f\"{p:16.3f} | {n:5d} | {p**n*100:12.2f}% | {(1 - with_retry**n)*100:10.2e}%\")\nprint(\"retries only help if failures are independent; a shared provider outage defeats them (Azure: shared regions reduce independence)\")\n",
+                "enterpriseLabel": "Illustrative scenario",
+                "case": {
+                  "org": "Microsoft",
+                  "title": "Reliable web app pattern: composite SLA calculation",
+                  "url": "https://github.com/Azure/reliable-web-app-pattern-dotnet/blob/main/assets/sla-calculation.md",
+                  "summary": "The pattern sets a requirement that the combined SLA of all components on the hot path exceeds 99.9%. It tabulates each Azure service's SLA, such as App Service, Redis, SQL, Storage, Key Vault and App Configuration, plus Private Link for each. Because the single-region result is below the target, it deploys to two regions, with shared services such as Front Door, Entra ID and Private DNS counted once. The document reports a combined two-region figure above the 99.9% target.",
+                  "lesson": "sd-availability"
+                },
+                "related": [
+                  "sd-cap",
+                  "sd-replication",
+                  "b-resilience",
+                  "t-durable",
+                  "sd-ai-agents",
+                  "i-slo",
+                  "sd-primer"
+                ]
+              }
+            },
+            {
+              "id": "sd-ratelimit",
+              "title": "Rate Limiters, Load Shedding and Token Quotas for LLM APIs",
+              "why": "The primer mentions rate limiting in one line. Production APIs, and above all model APIs billed in tokens, need request limits, concurrency limits, token budgets, tenant fairness and load shedding working together.",
+              "explainer": "A rate limiter controls how fast one caller may use a service; a load shedder protects the whole service by dropping low-priority work when it is overloaded. Stripe runs four kinds in production: a request rate limiter, a concurrent requests limiter, a fleet usage load shedder and a worker utilization load shedder, and uses the token bucket algorithm.\n\nModel APIs add a twist: cost is measured in tokens, and the output length is unknown until the answer is generated. Providers publish requests-per-minute and tokens-per-minute limits, and Azure OpenAI assigns tokens-per-minute quota per subscription, region, model and deployment type. A good design reserves tokens at admission, settles with real usage, returns 429 with Retry-After, and keeps one tenant from starving the rest.",
+              "resources": [
+                {
+                  "title": "Stripe: Scaling your API with rate limiters",
+                  "url": "https://stripe.com/blog/rate-limiters",
+                  "kind": "blog",
+                  "level": "intermediate",
+                  "why": "Describes four limiter types in production, the token bucket on Redis, failing open, kill switches and dark launches; the best short read on operating limiters safely."
+                },
+                {
+                  "title": "Anthropic API documentation: Rate limits",
+                  "url": "https://platform.claude.com/docs/en/api/rate-limits",
+                  "kind": "docs",
+                  "level": "intro",
+                  "why": "States the token bucket algorithm, organization and workspace limits, spend limits and the rate-limit response headers a client should read before backing off."
+                },
+                {
+                  "title": "Azure OpenAI quota management",
+                  "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota",
+                  "kind": "docs",
+                  "level": "intermediate",
+                  "why": "Explains tokens-per-minute quota assigned per subscription, region, model and deployment type and the proportional requests-per-minute limit."
+                },
+                {
+                  "title": "Azure API Management: llm-token-limit policy",
+                  "url": "https://learn.microsoft.com/en-us/azure/api-management/llm-token-limit-policy",
+                  "kind": "docs",
+                  "level": "intermediate",
+                  "why": "Gateway policy for per-key token rate limits and quotas with estimation, Retry-After and remaining-token headers; shows the concurrency caveat of counting after the fact."
+                },
+                {
+                  "title": "The System Design Primer (Donne Martin)",
+                  "url": "https://github.com/donnemartin/system-design-primer",
+                  "kind": "guide",
+                  "level": "intro",
+                  "why": "Free, widely read guide with building blocks, back-of-the-envelope tables, eight worked designs and Anki decks; the Atlas v18 review explains what is still sound and what is dated."
+                }
+              ],
+              "project": "Design the limiter layer for a multi-tenant internal LLM gateway with three tenants (interactive chat, a nightly batch job, an evaluation pipeline). Specify the keys you count on, the algorithm per limit, what is reserved at admission and settled after, what the client sees on rejection, how classes are shed in an incident, and the dashboards that tell you a limit is too tight or too loose.",
+              "topics": [
+                {
+                  "id": "sd-ratelimit-bucket",
+                  "title": "Token bucket and the four limiter types",
+                  "explainer": "The token bucket keeps a bucket that refills at a steady rate up to a maximum burst; each request removes tokens and an empty bucket rejects or delays. It allows short bursts while holding the long-run average, and the Anthropic documentation says its API uses this algorithm, so capacity replenishes continuously rather than resetting on fixed intervals. Stripe's four limiters complement each other: the request rate limiter caps requests per second per user, the concurrent limiter caps in-flight expensive calls, the fleet usage load shedder reserves a share of the fleet for critical traffic, and the worker utilization shedder is the last line of defence. Start with the request rate limiter and add the others as you scale.",
+                  "subtopics": [
+                    {
+                      "id": "sd-ratelimit-bucket-s1",
+                      "title": "Token bucket",
+                      "text": "Refill rate sets the sustained limit, bucket size sets the burst; the time to the next token gives Retry-After."
+                    },
+                    {
+                      "id": "sd-ratelimit-bucket-s2",
+                      "title": "Concurrency limit",
+                      "text": "Caps simultaneous expensive calls; fits long-running model requests better than a per-second rate."
+                    },
+                    {
+                      "id": "sd-ratelimit-bucket-s3",
+                      "title": "Load shedders",
+                      "text": "Decide on global state, not on the caller: reserve capacity for critical traffic and shed test or batch traffic first."
+                    }
+                  ]
+                },
+                {
+                  "id": "sd-ratelimit-tokens",
+                  "title": "Token budgets: TPM, RPM, quotas and estimate-then-settle",
+                  "explainer": "Model APIs limit more than request counts. Azure OpenAI assigns quota in tokens per minute to a subscription per region, per model and per deployment type, then splits it across deployments, with requests per minute set proportionally. Azure API Management's llm-token-limit policy limits tokens per minute and an optional quota per period, keyed by something like a subscription id, returning 429 when the rate is exceeded and 403 when the quota is. Because actual usage is known only after the response, the policy can estimate prompt tokens up front and reconcile later, and concurrent requests can briefly overshoot. A robust design reserves the worst case, then refunds the unused part.",
+                  "subtopics": [
+                    {
+                      "id": "sd-ratelimit-tokens-s1",
+                      "title": "Two kinds of limit",
+                      "text": "A rate (tokens per minute) smooths load; a quota (tokens per day or month) caps spend. Return different errors so clients react correctly."
+                    },
+                    {
+                      "id": "sd-ratelimit-tokens-s2",
+                      "title": "Estimate then settle",
+                      "text": "Reserve prompt tokens plus max output at admission, refund the difference after the answer; streaming makes estimates unavoidable."
+                    },
+                    {
+                      "id": "sd-ratelimit-tokens-s3",
+                      "title": "Per-region, per-model pools",
+                      "text": "Capacity is carved by region, model and deployment type, so a gateway must know which pool a request spends from."
+                    }
+                  ]
+                },
+                {
+                  "id": "sd-ratelimit-fairness",
+                  "title": "Fairness, failing open and rolling limits out safely",
+                  "explainer": "Limits fail in two ways: they block good traffic, or they break and take the API with them. Stripe's advice covers both: fail open if the limiter or its Redis store is down, return an actionable 429 or 503, build kill switches, and dark launch each limiter to see what it would block before enforcing. For multi-tenant model traffic add fairness: separate budgets per tenant or class so a nightly batch job cannot starve interactive users, and priority classes so batch is shed first. Clients should honour Retry-After with jittered exponential backoff, otherwise retries become a second wave of load. Track rejection rates per tenant and per limit to tune thresholds.",
+                  "subtopics": [
+                    {
+                      "id": "sd-ratelimit-fairness-s1",
+                      "title": "Fail open and kill switches",
+                      "text": "A limiter bug or a store outage should not become your outage; keep a human escape valve."
+                    },
+                    {
+                      "id": "sd-ratelimit-fairness-s2",
+                      "title": "Dark launch",
+                      "text": "Log what the limiter would reject for a period, then enforce once the thresholds look right."
+                    },
+                    {
+                      "id": "sd-ratelimit-fairness-s3",
+                      "title": "Per-tenant budgets and classes",
+                      "text": "Isolate tenants with separate buckets and shed batch and evaluation traffic before interactive traffic."
+                    }
+                  ]
+                }
+              ],
+              "quiz": [
+                {
+                  "q": "What does a token bucket allow that a fixed per-second counter does not?",
+                  "choices": [
+                    "Short bursts while holding the long-run average",
+                    "Unlimited traffic",
+                    "Exact fairness across tenants",
+                    "No state"
+                  ],
+                  "answer": 0,
+                  "why": "The bucket accumulates unused capacity up to its size, so brief bursts pass while the refill rate caps the sustained rate."
+                },
+                {
+                  "q": "A model request's output length is unknown at admission. What is the most robust approach?",
+                  "choices": [
+                    "Reserve prompt plus max output tokens, then refund unused tokens after the response",
+                    "Ignore output tokens",
+                    "Reject all long prompts",
+                    "Count only requests"
+                  ],
+                  "answer": 0,
+                  "why": "Reserving the worst case prevents overshoot, and settling with real usage returns the unused part to the budget."
+                },
+                {
+                  "q": "Which response fits 'rate exceeded, retry soon' versus 'monthly quota exhausted' in Azure API Management's llm-token-limit policy?",
+                  "choices": [
+                    "429 for the rate, 403 for the quota",
+                    "500 for both",
+                    "200 for both",
+                    "404 and 410"
+                  ],
+                  "answer": 0,
+                  "why": "The policy documentation states 429 Too Many Requests when the token rate is exceeded and 403 Forbidden when the quota is exceeded."
+                },
+                {
+                  "q": "The limiter's Redis store goes down. What does Stripe recommend?",
+                  "choices": [
+                    "Fail open so requests continue",
+                    "Reject all requests",
+                    "Restart the fleet",
+                    "Raise limits to infinity forever"
+                  ],
+                  "answer": 0,
+                  "why": "Stripe's post says rate limiter bugs or Redis failures should not affect requests, so errors are caught and the limiter fails open."
+                }
+              ],
+              "conceptIds": [],
+              "lesson": {
+                "intuition": "Rate limiting protects a service from one caller; load shedding protects it from everyone at once. For model APIs the unit is the token, so the limiter must reason about cost it cannot yet see. Reserve at admission, settle after the answer, and give every tenant its own budget so a batch job cannot take the chat service down with it.",
+                "how": [
+                  "Pick the key to count on: API key, tenant, user, model deployment or a combination.",
+                  "Start with a token bucket per key; set refill from the sustained limit and size from the burst you will allow.",
+                  "Add a concurrency limit for expensive, long-running calls.",
+                  "For token budgets reserve prompt plus max output, then refund after the response.",
+                  "Add priority classes and a fleet-level shedder; fail open, keep a kill switch and dark launch before enforcing."
+                ],
+                "example": "Two tenants share a gateway. The chat tenant sends small requests; the batch tenant sends large ones and has its own 30,000 tokens-per-minute slice, so after its slice is spent about two thirds of its requests are rejected while every chat request is admitted. When the fleet passes 90% load the shedder drops batch first and interactive next, and a rejected client waits the number of seconds in Retry-After instead of retrying immediately.",
+                "mistakes": [
+                  "Using one global limit so a single tenant can starve all others.",
+                  "Counting requests when cost is dominated by tokens or output length.",
+                  "Letting the limiter fail closed, so its own outage becomes an API outage.",
+                  "Clients that retry immediately on 429 and create a retry storm."
+                ],
+                "enterprise": "Illustrative scenario: an enterprise gateway on Azure API Management applies llm-token-limit keyed by application subscription, with a monthly quota per business unit, in front of Azure OpenAI deployments that each hold a slice of the regional tokens-per-minute quota. Finance reads the consumed-token metrics for chargeback.",
+                "takeaways": [
+                  "Token bucket gives bursts with a sustained cap; Retry-After comes from the refill time.",
+                  "Rate limits smooth load, quotas cap spend, shedders protect the fleet.",
+                  "Reserve then settle for token budgets.",
+                  "Isolate tenants, fail open, and dark launch."
+                ],
+                "diagram": "flowchart LR\n  C[\"Client with tenant key\"] --> B[\"Per-tenant token bucket\"]\n  B -->|\"tokens available\"| CC[\"Concurrency cap\"]\n  B -->|\"empty\"| R[\"429 with Retry-After\"]\n  CC --> SH{\"Fleet load shedder\"}\n  SH -->|\"low priority and high load\"| X[\"503 shed batch first\"]\n  SH -->|\"admit\"| M[\"Model deployment\"]\n  M --> ST[\"Settle: refund unused tokens\"]\n  ST --> B",
+                "diagramAlt": "Request flow through a per-tenant token bucket, concurrency cap and fleet load shedder to a model deployment, then settling unused tokens.",
+                "lang": "python",
+                "code": "# Token bucket + token-budget (TPM) limiter with estimate-then-reconcile + concurrency cap + priority load shedding. Pure stdlib, injected clock.\nclass Bucket:\n    def __init__(self, rate_per_s, burst): self.rate, self.cap, self.tokens, self.t = rate_per_s, burst, burst, 0.0\n    def _fill(self, now): self.tokens = min(self.cap, self.tokens + (now - self.t) * self.rate); self.t = now\n    def take(self, n, now):\n        self._fill(now)\n        if self.tokens >= n: self.tokens -= n; return True, 0.0\n        return False, (n - self.tokens) / self.rate          # seconds to put in a Retry-After header\n    def refund(self, n, now): self._fill(now); self.tokens = min(self.cap, self.tokens + n)\n\nclass TokenBudget:\n    \"\"\"Admission by estimated tokens; settle with the real usage after the model answers.\"\"\"\n    def __init__(self, tpm): self.b = Bucket(tpm / 60, tpm)\n    def admit(self, est_in, max_out, now): return self.b.take(est_in + max_out, now)     # reserve the worst case\n    def settle(self, est_in, max_out, actual_in, actual_out, now): self.b.refund(est_in + max_out - actual_in - actual_out, now)\n\nclass Concurrency:\n    def __init__(self, n): self.n, self.cur = n, 0\n    def enter(self):\n        if self.cur >= self.n: return False\n        self.cur += 1; return True\n    def leave(self): self.cur -= 1\n\ndef shed(priority, load):\n    \"\"\"Fleet-level shedding: drop low classes first as load rises (load in 0..1).\"\"\"\n    limits = {\"critical\": 1.00, \"interactive\": 0.90, \"batch\": 0.70}\n    return load <= limits[priority]\n\n# two tenants share a 60k tokens-per-minute pool: a noisy batch tenant vs a small interactive tenant\ntenants = {\"batch\": TokenBudget(30_000), \"chat\": TokenBudget(30_000)}   # per-tenant slices keep the noisy one from starving the other\nlog = {\"batch\": [0, 0], \"chat\": [0, 0]}\nfor sec in range(60):\n    for name, est, mx in ((\"batch\", 2000, 2000), (\"chat\", 300, 200)):\n        ok, wait = tenants[name].admit(est, mx, float(sec))\n        log[name][0 if ok else 1] += 1\n        if ok: tenants[name].settle(est, mx, est, int(mx * 0.4), float(sec))     # answers were shorter than max_tokens\nprint(\"admitted/rejected in 60 s ->\", log)\nsmall = TokenBudget(6000)                                               # 100 tokens/s, burst 6000\nprint(\"first big request :\", small.admit(2000, 2000, 0.0))\nprint(\"second big request:\", small.admit(2000, 2000, 0.0), \"<- (False, seconds to wait): put this in Retry-After\")\nc = Concurrency(2); print(\"concurrency:\", [c.enter() for _ in range(3)])\nprint(\"shed at 0.8 load:\", {p: shed(p, 0.8) for p in (\"critical\", \"interactive\", \"batch\")}, \"| at 0.95:\", {p: shed(p, 0.95) for p in (\"critical\", \"interactive\", \"batch\")})\n",
+                "enterpriseLabel": "Illustrative scenario",
+                "case": {
+                  "org": "Stripe",
+                  "title": "Scaling your API with rate limiters",
+                  "url": "https://stripe.com/blog/rate-limiters",
+                  "summary": "Stripe describes four limiters it runs in production: a request rate limiter, a concurrent requests limiter, a fleet usage load shedder and a worker utilization load shedder. It implements them with the token bucket algorithm on Redis. The post recommends starting with the request rate limiter and failing open if the limiter breaks. It also advises kill switches, clear 429 or 503 errors and dark launching each limiter before enforcing it.",
+                  "lesson": "sd-ratelimit"
+                },
+                "related": [
+                  "b-resilience",
+                  "a-gateway",
+                  "sd-ai-chat",
+                  "i-batch",
+                  "a-cost",
+                  "sd-edge",
+                  "sd-primer"
+                ]
+              }
+            },
+            {
+              "id": "sd-lld",
+              "title": "Low-Level Design Interviews: LRU Cache and Parking Lot",
+              "why": "The primer ships object-oriented design exercises (LRU cache, parking lot, call center, deck of cards, hash table, chat). System design interviews often include one. This lesson teaches the method with runnable, self-checking code.",
+              "explainer": "Low-level design asks you to turn a vague problem into classes with clear responsibilities and a few operations that are correct at the edges. The method is the same each time: clarify requirements, list the nouns as candidate classes and the verbs as methods, decide who owns each piece of state, write the core operation, then test the edge cases.\n\nAn LRU cache shows why data-structure choice is design: a hash map gives O(1) lookup and a doubly linked list gives O(1) reordering and eviction. A parking lot shows modelling: vehicles, spots and sizes, and an allocation rule that you can state and test.",
+              "resources": [
+                {
+                  "title": "System Design Primer: object-oriented design solutions",
+                  "url": "https://github.com/donnemartin/system-design-primer/tree/master/solutions/object_oriented_design",
+                  "kind": "repo",
+                  "level": "intro",
+                  "why": "The primer's six OO exercises (call center, deck of cards, hash table, LRU cache, online chat, parking lot) with Python code and notebooks to compare with your own solution."
+                },
+                {
+                  "title": "Python documentation: collections.OrderedDict",
+                  "url": "https://docs.python.org/3/library/collections.html#collections.OrderedDict",
+                  "kind": "docs",
+                  "level": "intro",
+                  "why": "Documents move_to_end and popitem, the built-in tools for an LRU cache, and explains order semantics; compare with the hand-written list version."
+                },
+                {
+                  "title": "Python documentation: enum",
+                  "url": "https://docs.python.org/3/library/enum.html",
+                  "kind": "docs",
+                  "level": "intro",
+                  "why": "Reference for Enum, used here to model vehicle and spot sizes as a closed set of values instead of loose strings."
+                },
+                {
+                  "title": "The System Design Primer (Donne Martin)",
+                  "url": "https://github.com/donnemartin/system-design-primer",
+                  "kind": "guide",
+                  "level": "intro",
+                  "why": "Free, widely read guide with building blocks, back-of-the-envelope tables, eight worked designs and Anki decks; the Atlas v18 review explains what is still sound and what is dated."
+                }
+              ],
+              "project": "Pick one of the primer's other OO exercises (call center, deck of cards or online chat). Write requirements and non-goals, list classes and responsibilities, implement the core operation in about 60 lines of stdlib Python, and add five assert-based tests covering one failure case, one boundary and one concurrency question you would raise with the interviewer.",
+              "topics": [
+                {
+                  "id": "sd-lld-method",
+                  "title": "A repeatable method for low-level design",
+                  "explainer": "Start by clarifying: what operations, which constraints, what scale, and what is out of scope. Extract nouns as candidate classes and verbs as methods, then ask who owns each piece of state; the owner is where invariants are enforced. Prefer small classes with one reason to change. Write the core operation first and the simplest allocation or eviction rule you can defend, then test edge cases: empty, full, duplicates, repeated release, capacity of one. Mention extensions without building them: thread safety, persistence, pricing rules. Interviewers grade the reasoning and the correctness of the core path more than the number of classes.",
+                  "subtopics": [
+                    {
+                      "id": "sd-lld-method-s1",
+                      "title": "Clarify and bound",
+                      "text": "Write operations, limits and non-goals before any code; it prevents over-design."
+                    },
+                    {
+                      "id": "sd-lld-method-s2",
+                      "title": "Nouns, verbs, ownership",
+                      "text": "Classes from nouns, methods from verbs, invariants enforced by the class that owns the state."
+                    },
+                    {
+                      "id": "sd-lld-method-s3",
+                      "title": "Test the edges",
+                      "text": "Empty, full, duplicate, repeat-release and capacity-one cases catch most bugs."
+                    }
+                  ]
+                },
+                {
+                  "id": "sd-lld-lru",
+                  "title": "LRU cache: hash map plus doubly linked list",
+                  "explainer": "A least-recently-used cache evicts the entry that has gone unused the longest when it is full. Both get and put must run in constant time. A hash map from key to node gives constant-time lookup; a doubly linked list ordered by recency gives constant-time move-to-front on access and constant-time removal of the tail on eviction. Sentinel head and tail nodes remove the special cases for empty and single-element lists. Updating an existing key must also refresh its recency. Python's OrderedDict offers this behaviour built in, which is fine in production, but implementing it by hand shows the invariant: the map and the list always contain exactly the same keys.",
+                  "subtopics": [
+                    {
+                      "id": "sd-lld-lru-s1",
+                      "title": "Why two structures",
+                      "text": "The map finds a node fast; the list reorders and evicts fast; neither alone does both."
+                    },
+                    {
+                      "id": "sd-lld-lru-s2",
+                      "title": "Sentinels",
+                      "text": "Dummy head and tail nodes mean unlink and push-front never check for null."
+                    },
+                    {
+                      "id": "sd-lld-lru-s3",
+                      "title": "Invariant",
+                      "text": "Map keys equal list nodes at all times; every operation must preserve this, including update and eviction."
+                    }
+                  ]
+                },
+                {
+                  "id": "sd-lld-lot",
+                  "title": "Parking lot: modelling and allocation rules",
+                  "explainer": "The parking lot problem is about modelling choices. Vehicles have a size, spots have a size, and a vehicle fits a spot that is at least as large and currently empty. The allocation rule is a design decision you must state: best fit takes the smallest spot that fits, which preserves large spots for large vehicles. Keep a plate-to-spot index so leaving is constant time rather than a scan. Separate concerns: spots know whether they fit, the lot decides allocation, and pricing is a separate policy object added later. Edge cases to test include a full lot, a compact car taking a large spot only when compact spots are full, and releasing a plate twice.",
+                  "subtopics": [
+                    {
+                      "id": "sd-lld-lot-s1",
+                      "title": "Entities",
+                      "text": "Vehicle with size, Spot with size and occupancy, Lot with allocation and an index by plate."
+                    },
+                    {
+                      "id": "sd-lld-lot-s2",
+                      "title": "Allocation as a policy",
+                      "text": "Best fit by smallest sufficient size keeps scarce large spots available; say so explicitly."
+                    },
+                    {
+                      "id": "sd-lld-lot-s3",
+                      "title": "Extensions",
+                      "text": "Pricing, multiple levels, reservations and concurrency are separate responsibilities to add, not to hide inside the lot."
+                    }
+                  ]
+                }
+              ],
+              "quiz": [
+                {
+                  "q": "Why does an LRU cache use both a hash map and a doubly linked list?",
+                  "choices": [
+                    "Map for O(1) lookup, list for O(1) reorder and eviction",
+                    "To save memory",
+                    "Because Python requires it",
+                    "To sort keys"
+                  ],
+                  "answer": 0,
+                  "why": "Each structure covers one of the two operations that must be constant time."
+                },
+                {
+                  "q": "What must happen when put() is called with a key that already exists?",
+                  "choices": [
+                    "Update the value and mark it most recently used",
+                    "Raise an error",
+                    "Evict the oldest entry",
+                    "Ignore the call"
+                  ],
+                  "answer": 0,
+                  "why": "An update is an access, so the node moves to the front, and capacity is unchanged."
+                },
+                {
+                  "q": "In the parking lot, which allocation rule preserves large spots?",
+                  "choices": [
+                    "Pick the smallest free spot that fits",
+                    "Pick the first free spot",
+                    "Pick a random spot",
+                    "Pick the largest spot"
+                  ],
+                  "answer": 0,
+                  "why": "Best fit keeps large spots free for vehicles that need them."
+                },
+                {
+                  "q": "What do interviewers grade most in a low-level design round?",
+                  "choices": [
+                    "Reasoning, clear responsibilities and a correct core path",
+                    "The number of classes",
+                    "Use of design-pattern names",
+                    "Typing speed"
+                  ],
+                  "answer": 0,
+                  "why": "Clear ownership of state and correct handling of edge cases show design skill; extra classes do not."
+                }
+              ],
+              "conceptIds": [],
+              "lesson": {
+                "intuition": "Low-level design is system design at class scale. You decide who owns state, which operation must be fast, and what rule resolves a choice. The LRU cache and the parking lot are small enough to finish in an interview and rich enough to show whether you reason about invariants, edge cases and extension points.",
+                "how": [
+                  "Clarify operations, constraints and non-goals.",
+                  "List nouns as classes and verbs as methods; assign each piece of state an owner.",
+                  "Choose data structures from the required complexity (hash map plus linked list for LRU).",
+                  "Write the core operation, then state the allocation or eviction rule out loud.",
+                  "Test empty, full, duplicate, repeat-release and capacity-one cases, then discuss extensions."
+                ],
+                "example": "In the lesson code the LRU cache is created with capacity two, holds a and b, reads a, then adds c; b is evicted because it is the least recently used. The parking lot places a motorcycle in spot 1, a compact car in spot 2, a second compact car in the large spot 3 once compact spots are full, rejects a large vehicle when nothing fits, and reuses spot 2 after the first compact car leaves.",
+                "mistakes": [
+                  "Starting to code before clarifying operations and limits.",
+                  "Creating many classes with no clear owner for state.",
+                  "Forgetting that updating an existing key counts as an access in an LRU cache.",
+                  "Hiding pricing or concurrency inside the core class instead of noting it as an extension."
+                ],
+                "enterprise": "Illustrative scenario: a platform team builds an in-process cache for model tokenizer results and a slot allocator for GPU workers. Both are the same patterns as the interview exercises, and the team reviews them for the invariant, the eviction or allocation rule and the edge cases before adding locks.",
+                "takeaways": [
+                  "Method beats memorisation: clarify, model, own state, test edges.",
+                  "LRU is a hash map plus a doubly linked list with sentinels.",
+                  "State your allocation rule; best fit is a defensible default.",
+                  "Mention extensions without building them."
+                ],
+                "diagram": "flowchart LR\n  G[\"get(k)\"] --> M{\"In map?\"}\n  M -->|\"no\"| N[\"return None\"]\n  M -->|\"yes\"| F[\"move node to front\"]\n  P[\"put(k,v)\"] --> E{\"Key exists?\"}\n  E -->|\"yes\"| U[\"update value, move to front\"]\n  E -->|\"no\"| CAP{\"At capacity?\"}\n  CAP -->|\"yes\"| EV[\"evict tail, delete from map\"]\n  CAP -->|\"no\"| A[\"add node at front\"]\n  EV --> A",
+                "diagramAlt": "Flow of LRU get and put operations: lookup, move to front, update, evict the tail at capacity, and add a node at the front.",
+                "lang": "python",
+                "code": "# Low-level design drill: an LRU cache (O(1) get/put) and a parking lot with clear responsibilities. Includes self-checks.\nclass Node:\n    __slots__ = (\"k\", \"v\", \"prev\", \"next\")\n    def __init__(self, k=None, v=None): self.k, self.v, self.prev, self.next = k, v, None, None\n\nclass LRUCache:\n    def __init__(self, capacity):\n        assert capacity > 0\n        self.cap, self.map = capacity, {}\n        self.head, self.tail = Node(), Node()                     # sentinels remove edge cases\n        self.head.next, self.tail.prev = self.tail, self.head\n    def _unlink(self, n): n.prev.next, n.next.prev = n.next, n.prev\n    def _push_front(self, n): n.next, n.prev = self.head.next, self.head; self.head.next.prev = n; self.head.next = n\n    def get(self, k):\n        n = self.map.get(k)\n        if n is None: return None\n        self._unlink(n); self._push_front(n); return n.v\n    def put(self, k, v):\n        if k in self.map: n = self.map[k]; n.v = v; self._unlink(n); self._push_front(n); return\n        if len(self.map) == self.cap:\n            lru = self.tail.prev; self._unlink(lru); del self.map[lru.k]\n        n = Node(k, v); self.map[k] = n; self._push_front(n)\n\nc = LRUCache(2); c.put(\"a\", 1); c.put(\"b\", 2); c.get(\"a\"); c.put(\"c\", 3)\nassert c.get(\"b\") is None and c.get(\"a\") == 1 and c.get(\"c\") == 3\nprint(\"LRU ok: evicted 'b', kept 'a' and 'c'\")\n\nfrom enum import Enum\nclass Size(Enum): MOTORCYCLE = 1; COMPACT = 2; LARGE = 3\nclass Vehicle:\n    def __init__(self, plate, size): self.plate, self.size = plate, size\nclass Spot:\n    def __init__(self, sid, size): self.sid, self.size, self.vehicle = sid, size, None\n    def fits(self, v): return self.vehicle is None and self.size.value >= v.size.value\nclass ParkingLot:\n    def __init__(self, spots): self.spots, self.by_plate = spots, {}\n    def park(self, v):\n        spot = min((s for s in self.spots if s.fits(v)), key=lambda s: (s.size.value, s.sid), default=None)   # smallest spot that fits\n        if spot is None: return None\n        spot.vehicle = v; self.by_plate[v.plate] = spot; return spot.sid\n    def leave(self, plate): spot = self.by_plate.pop(plate); spot.vehicle = None; return spot.sid\n\nlot = ParkingLot([Spot(1, Size.MOTORCYCLE), Spot(2, Size.COMPACT), Spot(3, Size.LARGE)])\nassert lot.park(Vehicle(\"M-1\", Size.MOTORCYCLE)) == 1\nassert lot.park(Vehicle(\"C-1\", Size.COMPACT)) == 2\nassert lot.park(Vehicle(\"C-2\", Size.COMPACT)) == 3          # compact car takes the large spot only when compact is full\nassert lot.park(Vehicle(\"L-1\", Size.LARGE)) is None\nassert lot.leave(\"C-1\") == 2 and lot.park(Vehicle(\"C-3\", Size.COMPACT)) == 2\nprint(\"parking lot ok\")\n",
+                "enterpriseLabel": "Illustrative scenario",
+                "related": [
+                  "b-dsa",
+                  "sd-interview",
+                  "sd-cache",
+                  "sd-primer"
                 ]
               }
             }
@@ -11869,6 +13169,20 @@
                   "kind": "docs",
                   "level": "reference",
                   "why": "Amazon Bedrock docs: foundation model access, Knowledge Bases, Agents, Guardrails, model evaluation and data automation. Check here for what is managed vs what you build."
+                },
+                {
+                  "title": "Azure API Management: llm-token-limit policy",
+                  "url": "https://learn.microsoft.com/en-us/azure/api-management/llm-token-limit-policy",
+                  "kind": "docs",
+                  "level": "intermediate",
+                  "why": "Gateway policy for per-key token rate limits and quotas with Retry-After and remaining-token headers; shows how a gateway counts tokens and where concurrency can overshoot."
+                },
+                {
+                  "title": "Azure OpenAI quota management",
+                  "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota",
+                  "kind": "docs",
+                  "level": "intermediate",
+                  "why": "Explains tokens-per-minute quota allocated per subscription, region, model and deployment type and the proportional requests-per-minute limit that gateways must respect."
                 }
               ],
               "project": "Sketch a gateway: routes, cache key design, tenant isolation, and fallback chain.",
@@ -12006,7 +13320,10 @@
                 "lang": "python",
                 "code": "import hashlib, time\n# Gateway core: auth -> budget -> exact cache -> route -> log. Provider calls are stubbed.\nBUDGET = {\"team-a\": 5.00}; SPENT = {\"team-a\": 0.0}; CACHE = {}\nROUTES = {\"cheap\": (\"small-model\", 0.0002), \"smart\": (\"large-model\", 0.003)}\ndef call_provider(model, prompt): return f\"[{model}] answer to: {prompt[:30]}\"\ndef handle(team, prompt, tier=\"cheap\"):\n    if SPENT.get(team, 0) >= BUDGET.get(team, 0): return {\"error\": \"budget_exceeded\"}\n    key = hashlib.sha256(f\"{tier}|{prompt}\".encode()).hexdigest()\n    if key in CACHE: return {\"text\": CACHE[key], \"cached\": True}\n    model, usd_per_ktok = ROUTES[tier]; t0 = time.perf_counter()\n    text = call_provider(model, prompt)\n    SPENT[team] += usd_per_ktok * (len(prompt) + len(text)) / 4 / 1000   # ~4 chars/token\n    CACHE[key] = text\n    print({\"team\": team, \"model\": model, \"ms\": round((time.perf_counter()-t0)*1000, 2)})\n    return {\"text\": text, \"cached\": False}\nprint(handle(\"team-a\", \"Summarize ticket 123\"))\nprint(handle(\"team-a\", \"Summarize ticket 123\"))   # served from cache",
                 "related": [
-                  "rf-baton"
+                  "rf-baton",
+                  "sd-primer",
+                  "sd-edge",
+                  "sd-ratelimit"
                 ]
               }
             },
@@ -12872,7 +14189,9 @@
                 "related": [
                   "rf-verify",
                   "rf-harnessmm",
-                  "rf-baton"
+                  "rf-baton",
+                  "sd-primer",
+                  "sd-ratelimit"
                 ]
               }
             },
@@ -16560,7 +17879,9 @@
                 "related": [
                   "rf-decisionrag",
                   "rf-sysone",
-                  "rf-embgemma"
+                  "rf-embgemma",
+                  "sd-primer",
+                  "sd-datastores"
                 ]
               }
             },
@@ -20479,7 +21800,11 @@
                 },
                 "enterpriseLabel": "Illustrative scenario",
                 "lang": "python",
-                "code": "import random\n# Static vs continuous batching simulation (iterations needed to finish all requests).\nrng = random.Random(0); lengths = [rng.choice([20, 50, 400]) for _ in range(64)]; B = 8\nstatic = sum(max(lengths[i:i+B]) for i in range(0, len(lengths), B))   # batch waits for its longest\nqueue, active, steps = list(lengths), [], 0\nwhile queue or active:\n    while queue and len(active) < B: active.append(queue.pop(0))       # refill free slots every step\n    active = [r - 1 for r in active if r > 1]; steps += 1\nprint(f\"static: {static} steps, continuous: {steps} steps, speedup {static/steps:.1f}x\")"
+                "code": "import random\n# Static vs continuous batching simulation (iterations needed to finish all requests).\nrng = random.Random(0); lengths = [rng.choice([20, 50, 400]) for _ in range(64)]; B = 8\nstatic = sum(max(lengths[i:i+B]) for i in range(0, len(lengths), B))   # batch waits for its longest\nqueue, active, steps = list(lengths), [], 0\nwhile queue or active:\n    while queue and len(active) < B: active.append(queue.pop(0))       # refill free slots every step\n    active = [r - 1 for r in active if r > 1]; steps += 1\nprint(f\"static: {static} steps, continuous: {steps} steps, speedup {static/steps:.1f}x\")",
+                "related": [
+                  "sd-primer",
+                  "sd-ratelimit"
+                ]
               }
             },
             {
@@ -22311,7 +23636,10 @@
                 "diagramAlt": "Diagram: load shape and per-replica goodput give a replica count with headroom, autoscaling with a warm pool, and admission control, priority lanes and fallback models when over capacity.",
                 "enterpriseLabel": "Illustrative scenario",
                 "lang": "python",
-                "code": "import math\n# Erlang-C: probability a request waits, and replicas needed to meet a wait-time SLO.\ndef erlang_c(servers, load):\n    s = sum(load**k / math.factorial(k) for k in range(servers))\n    top = load**servers / math.factorial(servers) * servers / (servers - load)\n    return top / (s + top)\ndef replicas_for(rps, service_s, slo_wait_s, target=0.95):\n    load = rps * service_s; c = math.floor(load) + 1\n    while True:\n        pw = erlang_c(c, load)\n        if 1 - pw * math.exp(-(c - load) * slo_wait_s / service_s) >= target: return c\n        c += 1\nprint(\"slots needed:\", replicas_for(rps=10, service_s=4, slo_wait_s=0.5))"
+                "code": "import math\n# Erlang-C: probability a request waits, and replicas needed to meet a wait-time SLO.\ndef erlang_c(servers, load):\n    s = sum(load**k / math.factorial(k) for k in range(servers))\n    top = load**servers / math.factorial(servers) * servers / (servers - load)\n    return top / (s + top)\ndef replicas_for(rps, service_s, slo_wait_s, target=0.95):\n    load = rps * service_s; c = math.floor(load) + 1\n    while True:\n        pw = erlang_c(c, load)\n        if 1 - pw * math.exp(-(c - load) * slo_wait_s / service_s) >= target: return c\n        c += 1\nprint(\"slots needed:\", replicas_for(rps=10, service_s=4, slo_wait_s=0.5))",
+                "related": [
+                  "sd-availability"
+                ]
               }
             }
           ]
@@ -32528,7 +33856,8 @@
                 "lang": "python",
                 "code": "import time, uuid, json, contextlib\n# Minimal tracing: nested spans with ids, durations and attributes (OpenTelemetry-shaped).\nSPANS, STACK = [], []\n@contextlib.contextmanager\ndef span(name, **attrs):\n    sid = uuid.uuid4().hex[:8]; parent = STACK[-1] if STACK else None; STACK.append(sid); t0 = time.perf_counter()\n    try: yield\n    finally:\n        STACK.pop(); SPANS.append({\"id\": sid, \"parent\": parent, \"name\": name, \"ms\": round((time.perf_counter()-t0)*1000, 2), **attrs})\nwith span(\"agent.run\", task=\"refund\"):\n    with span(\"llm.call\", model=\"mid-tier\", input_tokens=812, output_tokens=95): time.sleep(0.01)\n    with span(\"tool.call\", tool=\"get_order\"): time.sleep(0.005)\nfor s in SPANS: print(json.dumps(s))",
                 "related": [
-                  "rf-harnessmm"
+                  "rf-harnessmm",
+                  "sd-primer"
                 ]
               }
             },
@@ -32958,7 +34287,11 @@
                 "diagramAlt": "Diagram: workers pull from a queue with a dead-letter queue, running durable workflows whose activities call models via a gateway and tools with idempotency keys, while an event history allows replay after crashes.",
                 "enterpriseLabel": "Illustrative scenario",
                 "lang": "python",
-                "code": "import json, os, tempfile\n# Durable execution in miniature: journal each completed step so a restart skips finished work.\nJ = os.path.join(tempfile.gettempdir(), \"wf_journal.json\")\ndef run_workflow(steps, crash_at=None):\n    done = json.load(open(J)) if os.path.exists(J) else {}\n    for name, fn in steps:\n        if name in done: continue                       # replay: use recorded result\n        if name == crash_at: raise SystemExit(f\"crashed before {name}\")\n        done[name] = fn(); json.dump(done, open(J, \"w\"))\n    return done\nsteps = [(\"charge_card\", lambda: \"ch_1\"), (\"send_email\", lambda: \"msg_9\"), (\"update_crm\", lambda: \"ok\")]\ntry: run_workflow(steps, crash_at=\"send_email\")\nexcept SystemExit as e: print(e)\nprint(run_workflow(steps)); os.remove(J)      # card is NOT charged twice"
+                "code": "import json, os, tempfile\n# Durable execution in miniature: journal each completed step so a restart skips finished work.\nJ = os.path.join(tempfile.gettempdir(), \"wf_journal.json\")\ndef run_workflow(steps, crash_at=None):\n    done = json.load(open(J)) if os.path.exists(J) else {}\n    for name, fn in steps:\n        if name in done: continue                       # replay: use recorded result\n        if name == crash_at: raise SystemExit(f\"crashed before {name}\")\n        done[name] = fn(); json.dump(done, open(J, \"w\"))\n    return done\nsteps = [(\"charge_card\", lambda: \"ch_1\"), (\"send_email\", lambda: \"msg_9\"), (\"update_crm\", lambda: \"ok\")]\ntry: run_workflow(steps, crash_at=\"send_email\")\nexcept SystemExit as e: print(e)\nprint(run_workflow(steps)); os.remove(J)      # card is NOT charged twice",
+                "related": [
+                  "sd-primer",
+                  "sd-availability"
+                ]
               }
             },
             {
@@ -39848,6 +41181,120 @@
           "Paper 10 (study only): EmbeddingGemma 2"
         ]
       ]
+    },
+    {
+      "id": "sysdesign-primer",
+      "title": "System Design Primer, 2026 edition",
+      "untimed": true,
+      "emoji": "▦",
+      "who": "Untimed path that follows the System Design Primer's building blocks in order, swaps in the Atlas lesson for each, adds the pieces the primer lacks (edge and discovery, datastore families, availability math, rate limits and quotas, low-level design) and finishes with the 2026 AI layer. Move on when you can explain each design's numbers and trade-offs.",
+      "steps": [
+        [
+          "sysdesign",
+          "sd-primer",
+          "Start: what the primer is, and what it is not"
+        ],
+        [
+          "sysdesign",
+          "sd-estimate",
+          "Primer: back-of-the-envelope estimation"
+        ],
+        [
+          "sysdesign",
+          "sd-lb",
+          "Primer: load balancer"
+        ],
+        [
+          "sysdesign",
+          "sd-edge",
+          "Primer gap: DNS, reverse proxy, service discovery"
+        ],
+        [
+          "sysdesign",
+          "sd-cache",
+          "Primer: cache and CDN"
+        ],
+        [
+          "sysdesign",
+          "sd-datastores",
+          "Primer gap: SQL versus NoSQL families, federation, denormalization"
+        ],
+        [
+          "sysdesign",
+          "sd-replication",
+          "Primer: replication"
+        ],
+        [
+          "sysdesign",
+          "sd-partition",
+          "Primer: sharding"
+        ],
+        [
+          "sysdesign",
+          "sd-cap",
+          "Primer: CAP and consistency"
+        ],
+        [
+          "sysdesign",
+          "sd-availability",
+          "Primer gap: availability in numbers"
+        ],
+        [
+          "backend",
+          "b-async",
+          "Primer: asynchronism, queues and back pressure"
+        ],
+        [
+          "sysdesign",
+          "sd-ratelimit",
+          "Primer gap: rate limits, shedding and token quotas"
+        ],
+        [
+          "sysdesign",
+          "sd-lld",
+          "Primer: object-oriented design"
+        ],
+        [
+          "architect",
+          "a-gateway",
+          "2026: the model gateway"
+        ],
+        [
+          "engineer",
+          "e-vector",
+          "2026: vector retrieval"
+        ],
+        [
+          "sysdesign",
+          "sd-ai-chat",
+          "2026: LLM chat at scale"
+        ],
+        [
+          "sysdesign",
+          "sd-ai-agents",
+          "2026: agent platforms"
+        ],
+        [
+          "trust",
+          "t-durable",
+          "2026: durable execution"
+        ],
+        [
+          "trust",
+          "t-agentops",
+          "2026: tracing and SLOs"
+        ],
+        [
+          "architect",
+          "a-cost",
+          "2026: cost modelling"
+        ],
+        [
+          "sysdesign",
+          "sd-interview",
+          "Finish: the interview method"
+        ]
+      ]
     }
   ],
   "glossary": [
@@ -39890,6 +41337,10 @@
     {
       "term": "ANN",
       "def": "Approximate nearest neighbor search: fast vector search trading a little recall for speed."
+    },
+    {
+      "term": "API gateway",
+      "def": "A reverse proxy with product features: authentication, per-key quotas, request transformation, versioning and analytics."
     },
     {
       "term": "API-first fallback routing",
@@ -39996,6 +41447,10 @@
       "def": "scikit-learn component that applies different preprocessing to different columns inside a pipeline."
     },
     {
+      "term": "Composite SLA",
+      "def": "The availability of a workload computed from its parts: multiply for components in series, multiply unavailabilities for independent parallel paths."
+    },
+    {
       "term": "Confidential computing",
       "def": "Hardware TEEs that encrypt data in use and attest the environment."
     },
@@ -40084,6 +41539,10 @@
       "def": "A fairness criterion requiring similar positive-outcome rates across groups."
     },
     {
+      "term": "Denormalization",
+      "def": "Storing redundant copies of data to avoid joins on read, at the cost of keeping the copies in sync."
+    },
+    {
       "term": "Diffusion model",
       "def": "A generative model that creates data by iteratively removing noise."
     },
@@ -40132,6 +41591,10 @@
       "def": "Vector representation of text or other data where similar items are close."
     },
     {
+      "term": "Error budget",
+      "def": "The downtime or error allowance implied by an availability target, treated as a budget that releases and incidents spend."
+    },
+    {
       "term": "Event sourcing",
       "def": "Storing state as an append-only sequence of events and rebuilding current state by replaying them."
     },
@@ -40162,6 +41625,10 @@
     {
       "term": "Feature engineering",
       "def": "Turning raw data into informative model inputs such as ratios, windows, recency and encodings."
+    },
+    {
+      "term": "Federation (database)",
+      "def": "Splitting a database by function, such as users, products and orders, so each has its own database."
     },
     {
       "term": "Firehose",
@@ -40350,6 +41817,10 @@
     {
       "term": "LLM-as-judge",
       "def": "Using a model to grade outputs against a rubric."
+    },
+    {
+      "term": "Load shedding",
+      "def": "Deliberately dropping low-priority requests during overload so critical traffic keeps working."
     },
     {
       "term": "Logistic regression",
@@ -40580,6 +42051,10 @@
       "def": "Model that reorders retrieved candidates by relevance."
     },
     {
+      "term": "Reverse proxy",
+      "def": "A server in front of application servers that forwards client requests to them, and can terminate TLS, buffer responses, route by path and balance load."
+    },
+    {
       "term": "Reward hacking",
       "def": "A policy maximizing the reward signal without achieving the intended task."
     },
@@ -40646,6 +42121,10 @@
     {
       "term": "Semantic layer",
       "def": "A layer that defines metrics and dimensions once and compiles requests into correct SQL."
+    },
+    {
+      "term": "Service discovery",
+      "def": "The mechanism by which callers find healthy instances of a service, via a registry with heartbeats or a platform DNS name."
     },
     {
       "term": "Set-of-Mark prompting",
@@ -43709,6 +45188,23 @@
         ],
         "postLabel": "DeepLearning.AI short courses",
         "labelNote": "The post called these free one-hour courses. They are free to take, but not all are one hour, and certificates are not included."
+      },
+      {
+        "group": "Repos",
+        "title": "donnemartin/system-design-primer",
+        "by": "Donne Martin",
+        "url": "https://github.com/donnemartin/system-design-primer",
+        "kind": "repo",
+        "cost": "Free",
+        "note": "Free, widely read guide to system design interviews: topic index with trade-offs, a four-step interview method, back-of-the-envelope tables, eight system design solutions, six object-oriented designs and three Anki decks. Atlas v18 review (26 Nov 2026): not archived, but 2026 master commits are link and grammar fixes only; no mention of Kubernetes, gRPC, observability, vector search or LLMs; some outbound links are dead or blocked (see docs/sdp_linkcheck.csv). Great for fundamentals and interview structure, dated for cloud-native and AI systems; the track's L6 lessons fill the gaps.",
+        "lessons": [
+          "sd-primer",
+          "sd-interview",
+          "sd-estimate",
+          "sd-cap"
+        ],
+        "postLabel": "System Design Primer (link sent by the user)",
+        "labelNote": "Review result: sound on fundamentals, dated on cloud-native and AI practice; verify outbound links before relying on them."
       }
     ],
     "deduped": [
@@ -46049,6 +47545,1378 @@
     "gapsOpen": [
       "There is still no dedicated Atlas lesson that is a full Claude Code practicum (CLAUDE.md, skills/slash commands, git worktrees, sub-agents). g-harness covers harness ideas; Claude Academy courses are now attached as resources. A later batch could turn that into a full lesson.",
       "There is still no hands-on Microsoft Agent Framework lesson (only the updated mention in g-frameworks plus the Learn overview). A later batch could add one, using the Learn docs rather than a GitHub URL this environment could not confirm."
+    ]
+  },
+  "sdp": {
+    "source": "User-sent link https://github.com/donnemartin/system-design-primer, reviewed 26 Nov 2026 (America/New_York) from a depth-50 clone (master ae9bbd7, 2026-03-19), GitHub repository metadata, and an outbound link check of the README. Lesson sources fetched the same day: Stripe, Anthropic, Microsoft Learn, NGINX, Kubernetes, AWS Route 53, Amazon Dynamo paper post, Azure reliable-web-app pattern.",
+    "checkedOn": "2026-11-26",
+    "url": "https://github.com/donnemartin/system-design-primer",
+    "repo": {
+      "fetched_at": "2026-11-26T21:43-05:00",
+      "source": "cursor-github get_repository + search_issues/search_pull_requests (GitHub REST via authorised app); git clone --depth 50",
+      "full_name": "donnemartin/system-design-primer",
+      "description": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards.",
+      "archived": false,
+      "disabled": false,
+      "license_spdx": "NOASSERTION",
+      "license_name": "Other",
+      "license_file_text": "CC BY 4.0 declared in LICENSE.txt (Copyright 2017 Donne Martin); GitHub reports NOASSERTION because the file is custom-worded",
+      "stars": 379381,
+      "forks": 59387,
+      "watchers_subscribers": 6892,
+      "open_issues_and_prs_count_field": 646,
+      "open_issues_search_total": 291,
+      "open_prs_search_total": 354,
+      "pushed_at_utc": "2026-09-15T01:10:09Z",
+      "created_at_utc": "2017-02-26T16:15:28Z",
+      "default_branch": "master",
+      "last_commit_master": "ae9bbd7b02d90b9866215de185217d33f39ab733 2026-03-19T21:52:18-04:00 Fix link for UDP vs TCP (#1153)",
+      "commits_2026_all_link_or_typo_fixes": "7 commits in 2026 (8-19 Mar), all link or grammar fixes, verified with git log: UDP vs TCP link (#1153); PayPal Developer Blog link (#1189); latency vs throughput link (#1163); Layer 4 load balancing URL (#1181); push/pull CDN link (#1190); Motivation grammar (#1203); key-value store like Redis link (#1197)",
+      "notes": [
+        "pushed_at (2026-09-15 UTC) is later than the last commit on master in the clone (2026-03-19). The cause was not determined (the clone was depth 50 and only master was fetched); maintenance is judged from master commits and flagged as a discrepancy.",
+        "Open issues sampled at fetch time included an advertisement-style issue and a self-promotional pull request; the Atlas does not link or endorse them."
+      ]
+    },
+    "measured": {
+      "clone_head": "ae9bbd7b02d90b9866215de185217d33f39ab733",
+      "clone_head_date": "2026-03-19T21:52:18-04:00",
+      "clone_head_subject": "Fix link for UDP vs TCP (#1153)",
+      "readme_lines": 1840,
+      "readme_http_links": 146,
+      "readme_https_links": 206,
+      "readme_term_mentions": {
+        "kubernetes": 0,
+        "docker": 0,
+        "container": 0,
+        "serverless": 0,
+        "lambda": 0,
+        "grpc": 0,
+        "kafka": 2,
+        "raft": 3,
+        "paxos": 0,
+        "consistent hashing": 3,
+        "crdt": 0,
+        "vector": 0,
+        "machine learning": 0,
+        "llm": 0,
+        "rate limit": 1,
+        "circuit breaker": 0,
+        "idempotent": 1,
+        "idempotency": 0,
+        "saga": 0,
+        "service mesh": 0,
+        "opentelemetry": 0,
+        "observability": 0,
+        "load shedding": 0,
+        "back pressure": 4,
+        "azure": 0,
+        "aws": 14,
+        "websocket": 0,
+        "graphql": 0,
+        "quic": 0,
+        "tls": 0,
+        "oauth": 0,
+        "multi-tenant": 0,
+        "microservice": 9,
+        "memcached": 15,
+        "redis": 12,
+        "cassandra": 10,
+        "mongo": 8,
+        "mapreduce": 3
+      },
+      "company_architecture_highscalability_years": {
+        "2009": 1,
+        "2010": 2,
+        "2011": 4,
+        "2012": 3,
+        "2013": 5,
+        "2014": 1,
+        "2015": 2,
+        "2016": 3,
+        "2017": 1
+      },
+      "company_architecture_dated_links": 22,
+      "anki_decks": {
+        "OO Design.apkg": {
+          "bytes": 18501,
+          "notes": 6
+        },
+        "System Design Exercises.apkg": {
+          "bytes": 64943,
+          "notes": 8
+        },
+        "System Design.apkg": {
+          "bytes": 46227,
+          "notes": 42
+        }
+      },
+      "solutions": {
+        "system_design": [
+          "mint",
+          "pastebin",
+          "query_cache",
+          "sales_rank",
+          "scaling_aws",
+          "social_graph",
+          "template",
+          "twitter",
+          "web_crawler"
+        ],
+        "object_oriented_design": [
+          "call_center",
+          "deck_of_cards",
+          "hash_table",
+          "lru_cache",
+          "online_chat",
+          "parking_lot"
+        ]
+      },
+      "system_design_solutions": 8,
+      "oo_solutions": 6,
+      "license_head": "I am providing code and resources in this repository to you under an open source\nlicense.  Because this is my personal repository, the license you receive to my\ncode and resources is from me and not my employer (Facebook).\n\nCopyright 2017 Donne Martin\n\nCreative Commons Attribution 4.0 International License (CC BY 4.0)\n\nhttp://creativecommons.org/licenses/by/4.0/\n",
+      "security_section_self_assessment": "This section could use some updates.  Consider [contributing](#contributing)!",
+      "under_development": [
+        "* Distributed computing with MapReduce",
+        "* Consistent hashing",
+        "* Scatter gather",
+        "* [Contribute](#contributing)"
+      ],
+      "commits_since_2026": 7,
+      "commits_since_2025": 11,
+      "shallow_clone_note": "clone depth 50: commit counts are lower bounds beyond the window",
+      "toc_sections": [
+        "Motivation",
+        "Anki flashcards",
+        "Contributing",
+        "Index of system design topics",
+        "Study guide",
+        "How to approach a system design interview question",
+        "System design interview questions with solutions",
+        "Object-oriented design interview questions with solutions",
+        "System design topics: start here",
+        "Performance vs scalability",
+        "Latency vs throughput",
+        "Availability vs consistency",
+        "Consistency patterns",
+        "Availability patterns",
+        "Domain name system",
+        "Content delivery network",
+        "Load balancer",
+        "Reverse proxy (web server)",
+        "Application layer",
+        "Database",
+        "Cache",
+        "Asynchronism",
+        "Communication",
+        "Security",
+        "Appendix",
+        "Under development",
+        "Credits",
+        "Contact info",
+        "License"
+      ]
+    },
+    "linkcheck": {
+      "total_unique_links": 294,
+      "by_status": {
+        "000": 13,
+        "200": 221,
+        "202": 1,
+        "400": 7,
+        "403": 49,
+        "404": 2,
+        "500": 1
+      },
+      "ok": 222,
+      "dead_404": 2,
+      "bot_blocked_unverified": 49,
+      "login_wall": 6,
+      "https_unreachable_from_box": 13,
+      "other": 2,
+      "moved_to_other_host": 36,
+      "unique_http_urls": 126,
+      "readme_http_link_occurrences": 146,
+      "by_kind": {
+        "eng-blogs": {
+          "links": 40,
+          "ok": 26,
+          "dead": 0,
+          "https_unreachable": 0,
+          "bot_blocked": 13,
+          "login_wall": 1,
+          "other": 0,
+          "moved_to_other_host": 20
+        },
+        "real-world": {
+          "links": 46,
+          "ok": 45,
+          "dead": 0,
+          "https_unreachable": 0,
+          "bot_blocked": 1,
+          "login_wall": 0,
+          "other": 0,
+          "moved_to_other_host": 1
+        },
+        "topic-reading": {
+          "links": 208,
+          "ok": 151,
+          "dead": 2,
+          "https_unreachable": 13,
+          "bot_blocked": 35,
+          "login_wall": 5,
+          "other": 2,
+          "moved_to_other_host": 15
+        }
+      },
+      "method": "Plain http:// links were checked through their https:// upgrade because the review box's egress proxy returns HTTP 500 for every plain-http request (example.com included); the original scheme stays in docs/sdp_linkcheck.csv. 401/403/406/429 count as bot-blocked, not dead; status 000 means the https check failed from the review box (TLS, certificate or proxy) and is NOT proof of rot, see spot_checks.",
+      "spot_checks": [
+        {
+          "url": "http://ksat.me/a-plain-english-introduction-to-cap-theorem",
+          "box": "000 (https upgrade: certificate hostname mismatch)",
+          "second_network": "loaded over http",
+          "verdict": "alive; site has no valid https"
+        },
+        {
+          "url": "http://buildnewgames.com/real-time-multiplayer/",
+          "box": "000 (TLS error on https upgrade)",
+          "second_network": "loaded over http (article dated Jul 2012)",
+          "verdict": "alive; https upgrade fails"
+        },
+        {
+          "url": "https://web.archive.org/web/20220530193911/https://www.lecloud.net/post/7295452622/scalability-for-dummies-part-1-clones",
+          "box": "000 (TLS error)",
+          "second_network": "loaded (Scalability for Dummies, part 1)",
+          "verdict": "alive; box proxy failure, not rot"
+        },
+        {
+          "url": "https://web.archive.org/web/20210505130322/https://www.palantir.com/2011/10/how-to-rock-a-systems-design-interview/",
+          "box": "000 (TLS error)",
+          "second_network": "loaded",
+          "verdict": "alive; box proxy failure, not rot"
+        },
+        {
+          "url": "http://qnimate.com/overview-of-redis-architecture/",
+          "box": "404",
+          "second_network": "404",
+          "verdict": "dead (confirmed on two networks)"
+        },
+        {
+          "url": "http://restcookbook.com/Basics/hateoas/",
+          "box": "404",
+          "second_network": "404",
+          "verdict": "dead (confirmed on two networks)"
+        },
+        {
+          "url": "http://stackoverflow.com/questions/5970383/difference-between-tcp-and-udp",
+          "box": "403",
+          "second_network": "loaded",
+          "verdict": "alive; 403 was bot blocking"
+        },
+        {
+          "url": "https://www.nginx.com/resources/glossary/layer-4-load-balancing/",
+          "box": "403",
+          "second_network": "returned the generic F5 NGINX Enterprise landing page, not a glossary article",
+          "verdict": "rotted: the glossary content is gone or moved"
+        },
+        {
+          "url": "http://techblog.netflix.com/",
+          "box": "403 (final URL https://netflixtechblog.com/)",
+          "second_network": "404",
+          "verdict": "moved: the old host no longer serves the blog; the new home is netflixtechblog.com"
+        },
+        {
+          "url": "http://aiddroid.com/10-tips-optimizing-mysql-queries-dont-suck/",
+          "box": "500",
+          "second_network": "403",
+          "verdict": "unverified (blocked on both networks)"
+        },
+        {
+          "url": "https://infolab.stanford.edu/~backrub/google.html",
+          "box": "000 (TLS error)",
+          "second_network": "500",
+          "verdict": "unverified (failed on both networks)"
+        }
+      ],
+      "dead": [
+        {
+          "url": "http://qnimate.com/overview-of-redis-architecture/",
+          "status": "404",
+          "kind": "topic-reading",
+          "section": "Key-value store",
+          "title": "Redis architecture"
+        },
+        {
+          "url": "http://restcookbook.com/Basics/hateoas/",
+          "status": "404",
+          "kind": "topic-reading",
+          "section": "Representational state transfer (REST)",
+          "title": "HATEOAS"
+        }
+      ],
+      "moved": [
+        {
+          "url": "http://blog.cloudera.com/",
+          "final_url": "https://www.cloudera.com/blog.html",
+          "status": "200",
+          "kind": "eng-blogs",
+          "title": "Cloudera Developer Blog"
+        },
+        {
+          "url": "http://codeascraft.com/",
+          "final_url": "https://www.etsy.com/codeascraft",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Etsy Code as Craft"
+        },
+        {
+          "url": "http://engineering.foursquare.com/",
+          "final_url": "https://foursquare.com/resources/#blog",
+          "status": "200",
+          "kind": "eng-blogs",
+          "title": "Foursquare Engineering Blog"
+        },
+        {
+          "url": "http://engineering.linkedin.com/blog",
+          "final_url": "https://www.linkedin.com/blog/engineering",
+          "status": "200",
+          "kind": "eng-blogs",
+          "title": "LinkedIn Engineering"
+        },
+        {
+          "url": "http://googleresearch.blogspot.com/",
+          "final_url": "https://research.google/blog/",
+          "status": "200",
+          "kind": "eng-blogs",
+          "title": "Google Research Blog"
+        },
+        {
+          "url": "http://nerds.airbnb.com/",
+          "final_url": "https://medium.com/airbnb-engineering",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Airbnb Engineering"
+        },
+        {
+          "url": "http://product.hubspot.com/blog/topic/engineering",
+          "final_url": "https://hubspot.engineering/blog/",
+          "status": "200",
+          "kind": "eng-blogs",
+          "title": "Hubspot Engineering Blog"
+        },
+        {
+          "url": "http://techblog.netflix.com/",
+          "final_url": "https://netflixtechblog.com/",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Netflix Tech Blog"
+        },
+        {
+          "url": "http://www.ebaytechblog.com/",
+          "final_url": "https://innovation.ebayinc.com/stories/",
+          "status": "200",
+          "kind": "eng-blogs",
+          "title": "Ebay Tech Blog"
+        },
+        {
+          "url": "http://www.redditblog.com/",
+          "final_url": "https://redditinc.com/news",
+          "status": "200",
+          "kind": "eng-blogs",
+          "title": "Reddit Blog"
+        },
+        {
+          "url": "https://blog.evernote.com/tech/",
+          "final_url": "https://evernote.com/en-us/blog",
+          "status": "200",
+          "kind": "eng-blogs",
+          "title": "Evernote Tech Blog"
+        },
+        {
+          "url": "https://blog.twitter.com/engineering/",
+          "final_url": "https://blog.x.com/engineering",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Twitter Engineering"
+        },
+        {
+          "url": "https://blogs.janestreet.com/category/ocaml/",
+          "final_url": "https://blog.janestreet.com/",
+          "status": "200",
+          "kind": "eng-blogs",
+          "title": "Jane Street Tech Blog"
+        },
+        {
+          "url": "https://blogs.msdn.microsoft.com/pythonengineering/",
+          "final_url": "https://devblogs.microsoft.com/python/",
+          "status": "200",
+          "kind": "eng-blogs",
+          "title": "Microsoft Python Engineering"
+        },
+        {
+          "url": "https://developer.atlassian.com/blog/",
+          "final_url": "https://atlassianblog.wpengine.com/",
+          "status": "200",
+          "kind": "eng-blogs",
+          "title": "Atlassian Developers"
+        },
+        {
+          "url": "https://engineering.groupon.com/",
+          "final_url": "https://medium.com/groupon-eng",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Groupon Engineering Blog"
+        },
+        {
+          "url": "https://engineering.heroku.com/",
+          "final_url": "https://www.heroku.com/blog/category/engineering/?utm_source=redirect&utm_campaign=engineering",
+          "status": "200",
+          "kind": "eng-blogs",
+          "title": "Heroku Engineering Blog"
+        },
+        {
+          "url": "https://engineering.microsoft.com/",
+          "final_url": "https://learn.microsoft.com/en-us/devops/",
+          "status": "200",
+          "kind": "eng-blogs",
+          "title": "Microsoft Engineering"
+        },
+        {
+          "url": "https://stripe.com/blog/engineering",
+          "final_url": "https://stripe.dev/blog/topic/engineering",
+          "status": "200",
+          "kind": "eng-blogs",
+          "title": "Stripe Engineering Blog"
+        },
+        {
+          "url": "https://tech.dropbox.com/",
+          "final_url": "https://dropbox.tech/",
+          "status": "200",
+          "kind": "eng-blogs",
+          "title": "Dropbox Tech Blog"
+        },
+        {
+          "url": "http://research.google.com/archive/spanner-osdi2012.pdf",
+          "final_url": "https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf",
+          "status": "200",
+          "kind": "real-world",
+          "title": "research.google.com"
+        },
+        {
+          "url": "http://dyn.com/blog/dyn-analysis-summary-of-friday-october-21-attack/",
+          "final_url": "https://blogs.oracle.com/",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "DDoS attack"
+        },
+        {
+          "url": "http://programmers.stackexchange.com/a/181186",
+          "final_url": "https://softwareengineering.stackexchange.com/questions/181176/when-are-rpc-ish-approaches-more-appropriate-than-rest/181186#181186",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "When are RPC-ish approaches more appropriate than REST?"
+        },
+        {
+          "url": "http://programmers.stackexchange.com/questions/38324/interview-question-how-would-you-implement-google-search",
+          "final_url": "https://softwareengineering.stackexchange.com/questions/38324/interview-question-how-would-you-implement-google-search",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "stackexchange.com"
+        },
+        {
+          "url": "http://www.puncsky.com/blog/2016-02-13-crack-the-system-design-interview",
+          "final_url": "https://tianpan.co/notes/2016-02-13-crack-the-system-design-interview",
+          "status": "200",
+          "kind": "topic-reading",
+          "title": "Crack the system design interview"
+        },
+        {
+          "url": "https://blog.twitter.com/2010/announcing-snowflake",
+          "final_url": "https://blog.x.com/2010/announcing-snowflake",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "blog.twitter.com"
+        },
+        {
+          "url": "https://blog.twitter.com/2010/introducing-flockdb",
+          "final_url": "https://blog.x.com/2010/introducing-flockdb",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "FlockDB"
+        },
+        {
+          "url": "https://coreos.com/etcd/docs/latest",
+          "final_url": "https://etcd.io/",
+          "status": "200",
+          "kind": "topic-reading",
+          "title": "Etcd"
+        },
+        {
+          "url": "https://developers.google.com/protocol-buffers/",
+          "final_url": "https://protobuf.dev/",
+          "status": "200",
+          "kind": "topic-reading",
+          "title": "Protobuf"
+        },
+        {
+          "url": "https://docs.celeryproject.org/en/stable/",
+          "final_url": "https://docs.celeryq.dev/en/stable/",
+          "status": "200",
+          "kind": "topic-reading",
+          "title": "Celery"
+        },
+        {
+          "url": "https://technet.microsoft.com/en-us/library/dd197427(v=ws.10).aspx",
+          "final_url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd197427(v=ws.10)?redirectedfrom=MSDN",
+          "status": "200",
+          "kind": "topic-reading",
+          "title": "DNS architecture"
+        },
+        {
+          "url": "https://www.consul.io/docs/index.html",
+          "final_url": "https://developer.hashicorp.com/consul/docs",
+          "status": "200",
+          "kind": "topic-reading",
+          "title": "Consul"
+        },
+        {
+          "url": "https://www.consul.io/intro/getting-started/checks.html",
+          "final_url": "https://developer.hashicorp.com/consul/tutorials/get-started-vms/virtual-machine-gs-service-discovery",
+          "status": "200",
+          "kind": "topic-reading",
+          "title": "Health checks"
+        },
+        {
+          "url": "https://www.owasp.org/index.php/OWASP_Top_Ten_Cheat_Sheet",
+          "final_url": "https://wiki.owasp.org/index.php/OWASP_Top_Ten_Cheat_Sheet",
+          "status": "200",
+          "kind": "topic-reading",
+          "title": "OWASP top ten"
+        },
+        {
+          "url": "https://www.varnish-cache.org/",
+          "final_url": "https://www.varnish.org/",
+          "status": "200",
+          "kind": "topic-reading",
+          "title": "Varnish"
+        },
+        {
+          "url": "https://youtu.be/b1e4t2k2KJY",
+          "final_url": "https://www.youtube.com/watch?v=b1e4t2k2KJY&feature=youtu.be",
+          "status": "200",
+          "kind": "topic-reading",
+          "title": "Jane Street"
+        }
+      ],
+      "blocked": [
+        {
+          "url": "http://codeascraft.com/",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Etsy Code as Craft"
+        },
+        {
+          "url": "http://engineeringblog.yelp.com/",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Yelp Engineering Blog"
+        },
+        {
+          "url": "http://instagram-engineering.tumblr.com/",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Instagram Engineering"
+        },
+        {
+          "url": "http://nerds.airbnb.com/",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Airbnb Engineering"
+        },
+        {
+          "url": "http://techblog.netflix.com/",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Netflix Tech Blog"
+        },
+        {
+          "url": "http://word.bitly.com/",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Bitly Engineering Blog"
+        },
+        {
+          "url": "http://yahooeng.tumblr.com/",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Yahoo Engineering Blog"
+        },
+        {
+          "url": "https://blog.twitter.com/engineering/",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Twitter Engineering"
+        },
+        {
+          "url": "https://developer.salesforce.com/blogs/engineering/",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Salesforce Engineering Blog"
+        },
+        {
+          "url": "https://engineering.groupon.com/",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Groupon Engineering Blog"
+        },
+        {
+          "url": "https://medium.com/@Pinterest_Engineering",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Pinterest Engineering Blog"
+        },
+        {
+          "url": "https://software.intel.com/en-us/blogs/",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Intel Software Blog"
+        },
+        {
+          "url": "https://www.quora.com/q/quoraengineering",
+          "status": "403",
+          "kind": "eng-blogs",
+          "title": "Engineering at Quora"
+        },
+        {
+          "url": "http://instagram-engineering.tumblr.com/post/13649370142/what-powers-instagram-hundreds-of-instances",
+          "status": "403",
+          "kind": "real-world",
+          "title": "What powers Instagram"
+        },
+        {
+          "url": "http://dev.mysql.com/doc/refman/5.7/en/slow-query-log.html",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "slow query log"
+        },
+        {
+          "url": "http://dyn.com/blog/dyn-analysis-summary-of-friday-october-21-attack/",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "DDoS attack"
+        },
+        {
+          "url": "http://programmers.stackexchange.com/a/181186",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "When are RPC-ish approaches more appropriate than REST?"
+        },
+        {
+          "url": "http://programmers.stackexchange.com/questions/38324/interview-question-how-would-you-implement-google-search",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "stackexchange.com"
+        },
+        {
+          "url": "http://queue.acm.org/detail.cfm?id=988407",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "queue.acm.org"
+        },
+        {
+          "url": "http://snarfed.org/transactions_across_datacenters_io.html",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "Transactions across data centers"
+        },
+        {
+          "url": "http://snikolov.wordpress.com/2012/11/14/early-detection-of-twitter-trends/",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "snikolov .wordpress.com"
+        },
+        {
+          "url": "http://stackoverflow.com/questions/1017239/how-do-null-values-affect-performance-in-a-database-search",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "improve search performance"
+        },
+        {
+          "url": "http://stackoverflow.com/questions/1217466/is-there-a-good-reason-i-see-varchar255-used-so-often-as-opposed-to-another-l",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "Is there a good reason i see VARCHAR(255) used so often?"
+        },
+        {
+          "url": "http://stackoverflow.com/questions/15056878/rest-vs-json-rpc",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "REST vs JSON-RPC"
+        },
+        {
+          "url": "http://stackoverflow.com/questions/3342497/explanation-of-base-terminology",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "Explanation of base terminology"
+        },
+        {
+          "url": "http://stackoverflow.com/questions/4056093/what-are-the-disadvantages-of-using-a-key-value-table-over-nullable-columns-or",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "Disadvantages of key-value stores"
+        },
+        {
+          "url": "http://stackoverflow.com/questions/5145637/querying-data-by-joining-two-tables-in-two-database-on-different-servers",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "server link"
+        },
+        {
+          "url": "http://stackoverflow.com/questions/5970383/difference-between-tcp-and-udp",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "Difference between TCP and UDP"
+        },
+        {
+          "url": "http://superuser.com/questions/472695/who-controls-the-dns-servers/472729",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "governments, ISPs, and large companies"
+        },
+        {
+          "url": "http://www.cyberciti.biz/faq/key-differences-between-tcp-and-udp-protocols/",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "Key differences between TCP and UDP protocols"
+        },
+        {
+          "url": "http://www.quora.com/Activity-Streams/What-are-the-scaling-issues-to-keep-in-mind-while-developing-a-social-network-feed",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "quora.com"
+        },
+        {
+          "url": "http://www.quora.com/What-are-best-practices-for-building-something-like-a-News-Feed",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "quora.com"
+        },
+        {
+          "url": "https://blog.couchdb.org/2016/08/01/couchdb-2-0-architecture/",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "CouchDB"
+        },
+        {
+          "url": "https://blog.twitter.com/2010/announcing-snowflake",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "blog.twitter.com"
+        },
+        {
+          "url": "https://blog.twitter.com/2010/introducing-flockdb",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "FlockDB"
+        },
+        {
+          "url": "https://cloudncode.wordpress.com/2016/07/22/msa-getting-started/",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "Here's what you need to know about building microservices"
+        },
+        {
+          "url": "https://community.cadence.com/cadence_blogs_8/b/fv/posts/understanding-latency-vs-throughput",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "Understanding latency vs throughput"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/5.7/en/query-cache.html",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "query cache"
+        },
+        {
+          "url": "https://leetcode.com/discuss/career/229177/My-System-Design-Template",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "System design template"
+        },
+        {
+          "url": "https://medium.com/baqend-blog/nosql-databases-a-survey-and-decision-guidance-ea7823a822d#.wskogqenq",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "NoSQL databases a survey and decision guidance"
+        },
+        {
+          "url": "https://www.nginx.com/blog/inside-nginx-how-we-designed-for-performance-scale/",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "NGINX architecture"
+        },
+        {
+          "url": "https://www.nginx.com/resources/glossary/http/",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "What is HTTP?"
+        },
+        {
+          "url": "https://www.nginx.com/resources/glossary/layer-4-load-balancing/",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "Layer 4 load balancing"
+        },
+        {
+          "url": "https://www.nginx.com/resources/glossary/layer-7-load-balancing/",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "Layer 7 load balancing"
+        },
+        {
+          "url": "https://www.nginx.com/resources/glossary/reverse-proxy-vs-load-balancer/",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "Reverse proxy vs load balancer"
+        },
+        {
+          "url": "https://www.quora.com/How-can-I-build-a-web-crawler-from-scratch",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "quora.com"
+        },
+        {
+          "url": "https://www.quora.com/What-are-the-drawbacks-of-using-RESTful-APIs",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "What are the drawbacks of using REST"
+        },
+        {
+          "url": "https://www.quora.com/What-is-the-difference-between-HTTP-protocol-and-TCP-protocol",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "Difference between HTTP and TCP"
+        },
+        {
+          "url": "https://www.quora.com/What-is-the-difference-between-a-message-queue-and-a-task-queue-Why-would-a-task-queue-require-a-message-broker-like-RabbitMQ-Redis-Celery-or-IronMQ-to-function",
+          "status": "403",
+          "kind": "topic-reading",
+          "title": "What is the difference between a message queue and a task queue?"
+        }
+      ],
+      "https_unreachable": [
+        {
+          "url": "http://buildnewgames.com/real-time-multiplayer/",
+          "kind": "topic-reading",
+          "title": "buildnewgames.com"
+        },
+        {
+          "url": "http://infolab.stanford.edu/~backrub/google.html",
+          "kind": "topic-reading",
+          "title": "stanford.edu"
+        },
+        {
+          "url": "http://ksat.me/a-plain-english-introduction-to-cap-theorem",
+          "kind": "topic-reading",
+          "title": "A plain english introduction to CAP theorem"
+        },
+        {
+          "url": "https://web.archive.org/web/20170406065247/http://tech.hulu.com/blog/2011/09/19/recommendation-system.html",
+          "kind": "topic-reading",
+          "title": "hulu.com"
+        },
+        {
+          "url": "https://web.archive.org/web/20170608193645/http://etherealbits.com/2012/12/debunking-the-myths-of-rpc-rest/",
+          "kind": "topic-reading",
+          "title": "RPC calls are properly cached"
+        },
+        {
+          "url": "https://web.archive.org/web/20180929181117/http://www.indieflashblog.com/how-to-create-an-asynchronous-multiplayer-game.html",
+          "kind": "topic-reading",
+          "title": "indieflashblog.com"
+        },
+        {
+          "url": "https://web.archive.org/web/20210505130322/https://www.palantir.com/2011/10/how-to-rock-a-systems-design-interview/",
+          "kind": "topic-reading",
+          "title": "How to ace a systems design interview"
+        },
+        {
+          "url": "https://web.archive.org/web/20220530193911/https://www.lecloud.net/post/7295452622/scalability-for-dummies-part-1-clones",
+          "kind": "topic-reading",
+          "title": "Clones"
+        },
+        {
+          "url": "https://web.archive.org/web/20220602114024/https://www.lecloud.net/post/7994751381/scalability-for-dummies-part-2-database",
+          "kind": "topic-reading",
+          "title": "Databases"
+        },
+        {
+          "url": "https://web.archive.org/web/20220926171507/https://www.lecloud.net/post/9699762917/scalability-for-dummies-part-4-asynchronism",
+          "kind": "topic-reading",
+          "title": "Asynchronism"
+        },
+        {
+          "url": "https://web.archive.org/web/20221030091841/http://www.lecloud.net/tagged/scalability/chrono",
+          "kind": "topic-reading",
+          "title": "Scalability"
+        },
+        {
+          "url": "https://web.archive.org/web/20230126233752/https://www.lecloud.net/post/9246290032/scalability-for-dummies-part-3-cache",
+          "kind": "topic-reading",
+          "title": "Caches"
+        },
+        {
+          "url": "https://web.archive.org/web/20240117134735/https://www.nginx.com/resources/glossary/layer-4-load-balancing/",
+          "kind": "topic-reading",
+          "title": "Network Address Translation (NAT)"
+        }
+      ]
+    },
+    "gapMap": [
+      {
+        "primer": "Back-of-the-envelope estimation, powers of two, latency numbers",
+        "atlasBefore": "sd-estimate",
+        "status": "covered",
+        "lessons": [
+          "sd-estimate"
+        ],
+        "action": "None. The primer's latency table is the classic set; hardware numbers have moved, treat as orders of magnitude."
+      },
+      {
+        "primer": "Performance vs scalability, latency vs throughput",
+        "atlasBefore": "sd-estimate, i-slo",
+        "status": "covered",
+        "lessons": [
+          "sd-estimate",
+          "i-slo"
+        ],
+        "action": "None."
+      },
+      {
+        "primer": "CAP theorem and consistency patterns",
+        "atlasBefore": "sd-cap, sd-replication",
+        "status": "covered",
+        "lessons": [
+          "sd-cap",
+          "sd-replication"
+        ],
+        "action": "None."
+      },
+      {
+        "primer": "Availability patterns (nines, failover, series and parallel)",
+        "atlasBefore": "scattered mentions",
+        "status": "filled in v18",
+        "lessons": [
+          "sd-availability"
+        ],
+        "action": "New lesson sd-availability: nines table, composite SLA, agent-chain penalty."
+      },
+      {
+        "primer": "DNS",
+        "atlasBefore": "no dedicated lesson",
+        "status": "filled in v18",
+        "lessons": [
+          "sd-edge"
+        ],
+        "action": "New lesson sd-edge."
+      },
+      {
+        "primer": "Content delivery network",
+        "atlasBefore": "sd-cache",
+        "status": "covered",
+        "lessons": [
+          "sd-cache"
+        ],
+        "action": "None."
+      },
+      {
+        "primer": "Load balancer",
+        "atlasBefore": "sd-lb",
+        "status": "covered",
+        "lessons": [
+          "sd-lb"
+        ],
+        "action": "None."
+      },
+      {
+        "primer": "Reverse proxy",
+        "atlasBefore": "0 mentions",
+        "status": "filled in v18",
+        "lessons": [
+          "sd-edge"
+        ],
+        "action": "New lesson sd-edge, with the LLM gateway as a reverse proxy."
+      },
+      {
+        "primer": "Application layer: microservices, service discovery",
+        "atlasBefore": "b-apis, 1 mention of discovery",
+        "status": "filled in v18",
+        "lessons": [
+          "sd-edge",
+          "b-apis"
+        ],
+        "action": "sd-edge covers discovery with a runnable registry."
+      },
+      {
+        "primer": "RDBMS: replication, sharding, SQL tuning",
+        "atlasBefore": "sd-replication, sd-partition, b-postgres",
+        "status": "covered",
+        "lessons": [
+          "sd-replication",
+          "sd-partition",
+          "b-postgres"
+        ],
+        "action": "None."
+      },
+      {
+        "primer": "RDBMS: federation and denormalization",
+        "atlasBefore": "1 unit each (thin)",
+        "status": "filled in v18",
+        "lessons": [
+          "sd-datastores"
+        ],
+        "action": "New lesson sd-datastores with a runnable stale-copy demonstration."
+      },
+      {
+        "primer": "NoSQL: key-value, document, wide-column, graph",
+        "atlasBefore": "b-docstore for documents; others scattered",
+        "status": "filled in v18",
+        "lessons": [
+          "sd-datastores",
+          "b-docstore"
+        ],
+        "action": "sd-datastores adds one decision frame plus vector."
+      },
+      {
+        "primer": "SQL or NoSQL decision guide",
+        "atlasBefore": "0 mentions",
+        "status": "filled in v18",
+        "lessons": [
+          "sd-datastores"
+        ],
+        "action": "Decision tree and the Dynamo case."
+      },
+      {
+        "primer": "Cache: cache-aside, write-through, write-behind",
+        "atlasBefore": "sd-cache (all three present)",
+        "status": "covered",
+        "lessons": [
+          "sd-cache",
+          "e-cache"
+        ],
+        "action": "None."
+      },
+      {
+        "primer": "Cache: refresh-ahead",
+        "atlasBefore": "0 mentions",
+        "status": "open",
+        "lessons": [],
+        "action": "Not filled in v18; minor."
+      },
+      {
+        "primer": "Asynchronism: message queues, task queues, back pressure",
+        "atlasBefore": "sd-kafka, b-async, t-durable",
+        "status": "covered",
+        "lessons": [
+          "sd-kafka",
+          "b-async",
+          "t-durable"
+        ],
+        "action": "None."
+      },
+      {
+        "primer": "Communication: HTTP, REST, RPC",
+        "atlasBefore": "b-apis",
+        "status": "covered",
+        "lessons": [
+          "b-apis"
+        ],
+        "action": "None."
+      },
+      {
+        "primer": "Communication: TCP versus UDP",
+        "atlasBefore": "thin (sd-chat, f-net)",
+        "status": "open",
+        "lessons": [
+          "sd-chat",
+          "f-net"
+        ],
+        "action": "Not filled in v18."
+      },
+      {
+        "primer": "Security (primer says it could use updates)",
+        "atlasBefore": "t-cloudsec, b-auth, sc-sec and others",
+        "status": "covered",
+        "lessons": [
+          "t-cloudsec",
+          "b-auth"
+        ],
+        "action": "None; the Atlas goes well beyond the primer here."
+      },
+      {
+        "primer": "Solution: Design Pastebin.com / Bit.ly",
+        "atlasBefore": "sd-shortener",
+        "status": "partial",
+        "lessons": [
+          "sd-shortener"
+        ],
+        "action": "Not built as a separate design."
+      },
+      {
+        "primer": "Solution: Twitter timeline and search",
+        "atlasBefore": "sd-feeds",
+        "status": "covered",
+        "lessons": [
+          "sd-feeds"
+        ],
+        "action": "None."
+      },
+      {
+        "primer": "Solution: web crawler",
+        "atlasBefore": "sd-websearch",
+        "status": "covered",
+        "lessons": [
+          "sd-websearch"
+        ],
+        "action": "None."
+      },
+      {
+        "primer": "Solution: Mint.com (transaction categorisation)",
+        "atlasBefore": "none",
+        "status": "open",
+        "lessons": [],
+        "action": "Not built in v18."
+      },
+      {
+        "primer": "Solution: social network data structures",
+        "atlasBefore": "sd-bluesky (thin)",
+        "status": "partial",
+        "lessons": [
+          "sd-bluesky"
+        ],
+        "action": "The friends-of-friends traversal appears in sd-datastores code only."
+      },
+      {
+        "primer": "Solution: sales rank by category",
+        "atlasBefore": "none",
+        "status": "partial",
+        "lessons": [
+          "sd-primer"
+        ],
+        "action": "Top-K with a heap and a Misra-Gries sketch in the sd-primer code; no full lesson."
+      },
+      {
+        "primer": "Solution: query cache for a search engine",
+        "atlasBefore": "sd-cache",
+        "status": "covered",
+        "lessons": [
+          "sd-cache"
+        ],
+        "action": "None."
+      },
+      {
+        "primer": "Solution: scaling to millions of users on AWS",
+        "atlasBefore": "a-scale",
+        "status": "covered",
+        "lessons": [
+          "a-scale"
+        ],
+        "action": "None."
+      },
+      {
+        "primer": "Object-oriented design (six exercises)",
+        "atlasBefore": "none",
+        "status": "filled in v18",
+        "lessons": [
+          "sd-lld"
+        ],
+        "action": "New lesson sd-lld covers LRU cache and parking lot; call centre, deck of cards, hash table and chat remain exercises."
+      },
+      {
+        "primer": "Anki flashcards",
+        "atlasBefore": "none",
+        "status": "filled in v18",
+        "lessons": [
+          "sd-primer"
+        ],
+        "action": "docs/anki_system_design.csv exports every quiz question of the System Design track as flashcards."
+      },
+      {
+        "primer": "Under development: MapReduce",
+        "atlasBefore": "0 mentions",
+        "status": "open",
+        "lessons": [],
+        "action": "Not filled in v18."
+      },
+      {
+        "primer": "Under development: consistent hashing and scatter-gather",
+        "atlasBefore": "sd-partition, sd-lb",
+        "status": "covered",
+        "lessons": [
+          "sd-partition",
+          "sd-lb"
+        ],
+        "action": "None."
+      }
+    ],
+    "extrapolation": [
+      {
+        "topic": "LLM serving: KV cache, batching, prefill/decode, routing",
+        "status": "covered",
+        "lessons": [
+          "i-batch",
+          "i-pd",
+          "i-mem",
+          "sd-ai-chat"
+        ],
+        "note": "Existing lessons."
+      },
+      {
+        "topic": "Model gateway, routing and fallbacks",
+        "status": "covered + extended",
+        "lessons": [
+          "a-gateway",
+          "sd-edge"
+        ],
+        "note": "sd-edge adds the gateway-as-reverse-proxy view."
+      },
+      {
+        "topic": "Vector and hybrid retrieval infrastructure",
+        "status": "covered",
+        "lessons": [
+          "e-vector",
+          "sd-ai-rag",
+          "sd-searchidx"
+        ],
+        "note": "Existing lessons; sd-datastores places vector among the families."
+      },
+      {
+        "topic": "Agent platform: durable execution, queues, idempotency",
+        "status": "covered",
+        "lessons": [
+          "t-durable",
+          "sd-ai-agents",
+          "b-resilience",
+          "sd-txn"
+        ],
+        "note": "Existing lessons."
+      },
+      {
+        "topic": "Rate limits and quotas for model APIs",
+        "status": "filled in v18",
+        "lessons": [
+          "sd-ratelimit",
+          "b-resilience"
+        ],
+        "note": "sd-ratelimit adds token budgets, quotas, fairness and shedding."
+      },
+      {
+        "topic": "Availability of chained agent calls",
+        "status": "filled in v18",
+        "lessons": [
+          "sd-availability"
+        ],
+        "note": "p to the n with illustrative numbers."
+      },
+      {
+        "topic": "Multi-tenant isolation",
+        "status": "partial",
+        "lessons": [
+          "sd-ai-agents",
+          "a-gateway",
+          "a-scale"
+        ],
+        "note": "Per-tenant budgets in sd-ratelimit; a full isolation lesson (data, compute, keys) is still open."
+      },
+      {
+        "topic": "Observability and eval pipelines",
+        "status": "covered",
+        "lessons": [
+          "t-agentops",
+          "t-evalfound",
+          "f-obs"
+        ],
+        "note": "Existing lessons."
+      },
+      {
+        "topic": "Cost modelling",
+        "status": "covered",
+        "lessons": [
+          "a-cost",
+          "f-econ"
+        ],
+        "note": "Existing lessons."
+      }
+    ],
+    "datedVsSound": [
+      {
+        "verdict": "Sound",
+        "item": "Scalability, CAP, replication, sharding, caching and queue trade-offs",
+        "evidence": "These rest on physics and trade-offs, not products; the Atlas lessons teach the same ideas."
+      },
+      {
+        "verdict": "Sound",
+        "item": "Four-step interview method and estimation habit",
+        "evidence": "Structure is tool-independent and still how interviews run."
+      },
+      {
+        "verdict": "Dated",
+        "item": "No mention of Kubernetes, containers, serverless, gRPC, circuit breakers, observability, multi-tenancy, vector search or LLMs",
+        "evidence": "Counted in README text (docs/sdp_facts.json readme_term_mentions)."
+      },
+      {
+        "verdict": "Dated",
+        "item": "Company architecture table: 22 High Scalability posts dated 2009 to 2017",
+        "evidence": "Useful history, not current practice."
+      },
+      {
+        "verdict": "Dated",
+        "item": "Security section says 'This section could use some updates.'",
+        "evidence": "The primer's own statement."
+      },
+      {
+        "verdict": "Dated",
+        "item": "146 README links use plain http",
+        "evidence": "Counted from README; modern browsers upgrade or warn, and some targets have moved."
+      },
+      {
+        "verdict": "Mislabel",
+        "item": "The DynamoDB row links the Dynamo paper",
+        "evidence": "The paper is titled 'Dynamo: Amazon's Highly Available Key-value Store' and Werner Vogels' post says Dynamo is internal and not an external service."
+      },
+      {
+        "verdict": "Maintenance",
+        "item": "7 master commits in 2026, all link or grammar fixes; last 2026-03-19",
+        "evidence": "git log of the review clone; pushed_at metadata (2026-09-15) is later and unexplained."
+      }
+    ],
+    "bestSectionsForAzureArchitect": [
+      {
+        "section": "How to approach a system design interview and Back-of-the-envelope",
+        "why": "A repeatable structure and estimate habit; map each step to an Azure design review (requirements, estimate, components, scale)."
+      },
+      {
+        "section": "CAP, consistency and availability patterns (including the nines)",
+        "why": "Gives the vocabulary behind Azure SLAs and Cosmos DB consistency choices; pair with sd-availability to compute composites."
+      },
+      {
+        "section": "Database: replication, federation, sharding, denormalization",
+        "why": "The decisions behind picking and partitioning Azure SQL, Cosmos DB or PostgreSQL; pair with sd-datastores."
+      },
+      {
+        "section": "Cache: where to cache and the update strategies",
+        "why": "Cache-aside, write-through and write-behind map directly onto Azure Cache for Redis designs and semantic caches for LLMs."
+      },
+      {
+        "section": "Asynchronism: queues, task queues and back pressure",
+        "why": "The seed of durable agent workflows and Service Bus style buffering; pair with t-durable and sd-ratelimit."
+      }
+    ],
+    "openGaps": [
+      "Cache: refresh-ahead",
+      "Communication: TCP versus UDP",
+      "Solution: Mint.com (transaction categorisation)",
+      "Under development: MapReduce",
+      "Multi-tenant isolation"
     ]
   }
 }

@@ -129,6 +129,7 @@ https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/,200,ht
 https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/,200,https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/,AWS Builders' Library: Making retries safe with idempotent APIs
 https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/,200,https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter,"AWS Builders' Library: Timeouts, retries, and backoff with jitter"
 https://aws.amazon.com/training/learn-about/ai/,200,https://aws.amazon.com/training/learn-about/ai/,AWS Training: AI learning resources
+https://azure.microsoft.com/mediahandler/files/resourcefiles/resilience-in-azure-whitepaper/resiliency-whitepaper-2022.pdf,200,https://azure.microsoft.com/mediahandler/files/resourcefiles/resilience-in-azure-whitepaper/resiliency-whitepaper-2022.pdf,Microsoft Azure resiliency whitepaper (composite SLA section)
 https://backstage.io/docs/overview/what-is-backstage,200,https://backstage.io/docs/overview/what-is-backstage/,Backstage (developer portal)
 https://bitol-io.github.io/open-data-contract-standard/latest/,200,https://bitol-io.github.io/open-data-contract-standard/latest/,Open Data Contract Standard (Bitol)
 https://bitol-io.github.io/open-data-product-standard/latest/,200,https://bitol-io.github.io/open-data-product-standard/latest/,Open Data Product Standard (Bitol)
@@ -195,6 +196,7 @@ https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview
 https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html,200,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html,Amazon SQS: dead-letter queues
 https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html,200,https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html,AWS ElastiCache: caching strategies
 https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html,200,https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html,AWS S3 Object Lock
+https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html,200,https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html,Amazon Route 53: Choosing a routing policy
 https://docs.aws.amazon.com/bedrock/,200,https://docs.aws.amazon.com/bedrock/,AWS Bedrock
 https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html,200,https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html,Amazon Bedrock model evaluation
 https://docs.aws.amazon.com/bedrock/latest/userguide/security.html,200,https://docs.aws.amazon.com/bedrock/latest/userguide/security.html,AWS Bedrock security
@@ -229,6 +231,7 @@ https://docs.litellm.ai/docs/proxy/reliability,200,https://docs.litellm.ai/docs/
 https://docs.litellm.ai/docs/proxy/users,200,https://docs.litellm.ai/docs/proxy/users,LiteLLM budgets and rate limits
 https://docs.litellm.ai/docs/simple_proxy,200,https://docs.litellm.ai/docs/simple_proxy,LiteLLM proxy docs
 https://docs.livekit.io/agents/,200,https://docs.livekit.io/agents/,LiveKit Agents docs
+https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/,200,https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/,NGINX documentation: Reverse Proxy
 https://docs.nvidia.com/cuda/,200,https://docs.nvidia.com/cuda/,CUDA docs
 https://docs.nvidia.com/cuda/gpudirect-rdma/index.html,200,https://docs.nvidia.com/cuda/gpudirect-rdma/index.html,GPUDirect RDMA
 https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html,200,https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html,NVIDIA GPU Operator
@@ -240,8 +243,10 @@ https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/troubleshooting.html,2
 https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/index.html,200,https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/latest/index.html,GPU memory error management
 https://docs.nvidia.com/deploy/xid-errors/index.html,200,https://docs.nvidia.com/deploy/xid-errors/latest/index.html,NVIDIA Xid errors
 https://docs.nvidia.com/nim/benchmarking/llm/latest/index.html,200,https://docs.nvidia.com/nim/benchmarking/llm/overview,NVIDIA NIM LLM benchmarking guide
-https://docs.open-metadata.org/,200,https://docs.open-metadata.org/v2.0.x,OpenMetadata docs
+https://docs.open-metadata.org/,200,https://docs.open-metadata.org/v2.1.x,OpenMetadata docs
 https://docs.pydantic.dev/latest/,200,https://pydantic.dev/docs/validation/latest/get-started/,Pydantic documentation
+https://docs.python.org/3/library/collections.html#collections.OrderedDict,200,https://docs.python.org/3/library/collections.html#collections.OrderedDict,Python documentation: collections.OrderedDict
+https://docs.python.org/3/library/enum.html,200,https://docs.python.org/3/library/enum.html,Python documentation: enum
 https://docs.python.org/3/library/heapq.html,200,https://docs.python.org/3/library/heapq.html,heapq: heap queue algorithm (Python docs)
 https://docs.python.org/3/library/pdb.html,200,https://docs.python.org/3/library/pdb.html,pdb: The Python Debugger (Python docs)
 https://docs.python.org/3/tutorial/,200,https://docs.python.org/3/tutorial/,The Python Tutorial (official)
@@ -270,7 +275,7 @@ https://dspy.ai/,200,https://dspy.ai/current/,DSPy
 https://e2b.dev/docs,200,https://docs.e2b.dev/,E2B
 https://engineering.atspotify.com/2016/02/spotifys-event-delivery-the-road-to-the-cloud-part-i,200,https://engineering.atspotify.com/2016/02/spotifys-event-delivery-the-road-to-the-cloud-part-i,Spotify's event delivery: the road to the cloud (part I)
 https://eugeneyan.com/writing/llm-evaluators/,200,https://eugeneyan.com/writing/llm-evaluators,Eugene Yan: Evaluating LLM-evaluators
-https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744,202,https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744,"Digital Omnibus on AI, Regulation (EU) 2026/1744 (EUR-Lex)"
+https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744,200,https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744,"Digital Omnibus on AI, Regulation (EU) 2026/1744 (EUR-Lex)"
 https://experimentguide.com/,200,https://experimentguide.com/,"Trustworthy Online Controlled Experiments (Kohavi, Tang, Xu)"
 https://fairlearn.org/,200,https://fairlearn.org/,Fairlearn
 https://fastapi.tiangolo.com/,200,https://fastapi.tiangolo.com/,FastAPI documentation
@@ -284,6 +289,7 @@ https://github.blog/news-insights/research/research-quantifying-github-copilots-
 https://github.blog/news-insights/the-library/the-github-graphql-api/,200,https://github.blog/developer-skills/github/the-github-graphql-api/,GitHub: The GitHub GraphQL API (2016)
 https://github.com/AnswerDotAI/byaldi,200,https://github.com/AnswerDotAI/byaldi,Byaldi (ColPali made easy)
 https://github.com/Azure/PyRIT,200,https://github.com/Azure/PyRIT,Microsoft PyRIT
+https://github.com/Azure/reliable-web-app-pattern-dotnet/blob/main/assets/sla-calculation.md,200,https://github.com/Azure/reliable-web-app-pattern-dotnet/blob/main/assets/sla-calculation.md,Azure reliable-web-app pattern: SLA calculation
 https://github.com/Dao-AILab/flash-attention,200,https://github.com/Dao-AILab/flash-attention,FlashAttention GitHub
 https://github.com/EleutherAI/lm-evaluation-harness,200,https://github.com/EleutherAI/lm-evaluation-harness,lm-evaluation-harness
 https://github.com/GokuMohandas/Made-With-ML,200,https://github.com/GokuMohandas/Made-With-ML,GokuMohandas/Made-With-ML
@@ -308,6 +314,8 @@ https://github.com/docling-project/docling,200,https://github.com/docling-projec
 https://github.com/donnemartin/system-design-primer,200,https://github.com/donnemartin/system-design-primer,The System Design Primer (Donne Martin)
 https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/pastebin/README.md,200,https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/pastebin/README.md,System Design Primer: design Pastebin / a URL shortener
 https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/twitter/README.md,200,https://github.com/donnemartin/system-design-primer/blob/master/solutions/system_design/twitter/README.md,System Design Primer: design the Twitter timeline and search
+https://github.com/donnemartin/system-design-primer/tree/master/solutions,200,https://github.com/donnemartin/system-design-primer/tree/master/solutions,System Design Primer: solutions folder
+https://github.com/donnemartin/system-design-primer/tree/master/solutions/object_oriented_design,200,https://github.com/donnemartin/system-design-primer/tree/master/solutions/object_oriented_design,System Design Primer: object-oriented design solutions
 https://github.com/facebookresearch/faiss/wiki,200,https://github.com/facebookresearch/faiss/wiki,Faiss wiki
 https://github.com/ggml-org/llama.cpp,200,https://github.com/ggml-org/llama.cpp,llama.cpp
 https://github.com/google/A2A,200,https://github.com/a2aproject/A2A,A2A GitHub
@@ -376,6 +384,7 @@ https://kserve.github.io/website/,200,https://kserve.github.io/website/,KServe d
 https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/,200,https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/,Kubernetes Device Plugins
 https://kubernetes.io/docs/concepts/scheduling-eviction/,200,https://kubernetes.io/docs/concepts/scheduling-eviction/,K8s scheduling
 https://kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation/,200,https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/,Kubernetes Dynamic Resource Allocation
+https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/,200,https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/,Kubernetes: DNS for Services and Pods
 https://kueue.sigs.k8s.io/,200,https://kueue.sigs.k8s.io/,Kueue
 https://kueue.sigs.k8s.io/docs/overview/,200,https://kueue.sigs.k8s.io/docs/overview/,Kueue overview
 https://langchain-ai.github.io/langgraph/,200,https://langchain-ai.github.io/langgraph/,LangGraph docs
@@ -386,10 +395,14 @@ https://langfuse.com/docs,200,https://langfuse.com/docs,Langfuse docs
 https://learn.microsoft.com/en-us/agent-framework/overview/,200,https://learn.microsoft.com/en-us/agent-framework/overview/,Microsoft Agent Framework overview
 https://learn.microsoft.com/en-us/azure/ai-foundry/,200,https://learn.microsoft.com/en-us/azure/foundry/,Azure AI Foundry
 https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview,200,https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview,Azure AI Content Safety
-https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview,200,https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview,Azure AI Document Intelligence
+https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview,200,https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-4.0.0,Azure AI Document Intelligence
+https://learn.microsoft.com/en-us/azure/api-management/llm-token-limit-policy,200,https://learn.microsoft.com/en-us/azure/api-management/llm-token-limit-policy,Azure API Management: llm-token-limit policy
 https://learn.microsoft.com/en-us/azure/architecture/ai-ml/,200,https://learn.microsoft.com/en-us/azure/architecture/ai-ml/,Azure AI architecture
+https://learn.microsoft.com/en-us/azure/cosmos-db/choose-api,200,https://learn.microsoft.com/en-us/azure/cosmos-db/,Azure Cosmos DB documentation overview
+https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota,200,https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota,Azure OpenAI quota management
 https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview,200,https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview,Microsoft Learn: RAG and generative AI with Azure AI Search
 https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways,200,https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways,Azure VPN Gateway overview
+https://learn.microsoft.com/en-us/azure/well-architected/reliability/metrics,200,https://learn.microsoft.com/en-us/azure/well-architected/reliability/metrics,Azure Well-Architected Framework: define reliability targets
 https://learn.microsoft.com/en-us/entra/agent-id/,200,https://learn.microsoft.com/en-us/entra/agent-id/,Microsoft Entra Agent ID
 https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on,200,https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on,Microsoft Entra ID: What is single sign-on?
 https://learn.microsoft.com/en-us/graph/permissions-overview,200,https://learn.microsoft.com/en-us/graph/permissions-overview,Microsoft Graph permissions overview
@@ -442,6 +455,7 @@ https://pages.nist.gov/OSCAL/,200,https://pages.nist.gov/OSCAL/,OSCAL (NIST)
 https://pair.withgoogle.com/guidebook/,200,https://pair.withgoogle.com/guidebook/,Google PAIR Guidebook
 https://pandas.pydata.org/docs/getting_started/index.html,200,https://pandas.pydata.org/docs/getting_started/index.html,pandas: Getting started
 https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html,200,https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html,"Hidden Technical Debt in Machine Learning Systems (Sculley et al., NeurIPS 2015)"
+https://platform.claude.com/docs/en/api/rate-limits,200,https://platform.claude.com/docs/en/api/rate-limits,Anthropic API documentation: Rate limits
 https://platform.openai.com/docs/guides/batch,200,https://developers.openai.com/api/docs/guides/batch,OpenAI Batch API
 https://platform.openai.com/docs/guides/evals,200,https://developers.openai.com/api/docs/guides/evals,OpenAI Evals guide
 https://platform.openai.com/docs/guides/realtime,200,https://developers.openai.com/api/docs/guides/realtime,OpenAI Realtime API guide
@@ -505,6 +519,7 @@ https://www.3blue1brown.com/topics/calculus,200,https://www.3blue1brown.com/?top
 https://www.3blue1brown.com/topics/neural-networks,200,https://www.3blue1brown.com/?topic=neural-networks,3Blue1Brown: Neural networks series
 https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2,200,https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services,AICPA: SOC suite of services
 https://www.alignmentforum.org/,403,https://www.alignmentforum.org/,AI Alignment Forum
+https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html,200,https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html,Dynamo: Amazon's Highly Available Key-value Store (Werner Vogels' post with the full paper)
 https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf,200,https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf,"Dynamo: Amazon's Highly Available Key-value Store (DeCandia et al., SOSP 2007)"
 https://www.anthropic.com/engineering/building-effective-agents,200,https://www.anthropic.com/research/building-effective-agents,Anthropic Building Effective Agents
 https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents,200,https://www.anthropic.com/research/demystifying-evals-for-ai-agents,Anthropic: Demystifying evals for AI agents

@@ -1,0 +1,1372 @@
+{
+  "source": "User-sent link https://github.com/donnemartin/system-design-primer, reviewed 26 Nov 2026 (America/New_York) from a depth-50 clone (master ae9bbd7, 2026-03-19), GitHub repository metadata, and an outbound link check of the README. Lesson sources fetched the same day: Stripe, Anthropic, Microsoft Learn, NGINX, Kubernetes, AWS Route 53, Amazon Dynamo paper post, Azure reliable-web-app pattern.",
+  "checkedOn": "2026-11-26",
+  "url": "https://github.com/donnemartin/system-design-primer",
+  "repo": {
+    "fetched_at": "2026-11-26T21:43-05:00",
+    "source": "cursor-github get_repository + search_issues/search_pull_requests (GitHub REST via authorised app); git clone --depth 50",
+    "full_name": "donnemartin/system-design-primer",
+    "description": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards.",
+    "archived": false,
+    "disabled": false,
+    "license_spdx": "NOASSERTION",
+    "license_name": "Other",
+    "license_file_text": "CC BY 4.0 declared in LICENSE.txt (Copyright 2017 Donne Martin); GitHub reports NOASSERTION because the file is custom-worded",
+    "stars": 379381,
+    "forks": 59387,
+    "watchers_subscribers": 6892,
+    "open_issues_and_prs_count_field": 646,
+    "open_issues_search_total": 291,
+    "open_prs_search_total": 354,
+    "pushed_at_utc": "2026-09-15T01:10:09Z",
+    "created_at_utc": "2017-02-26T16:15:28Z",
+    "default_branch": "master",
+    "last_commit_master": "ae9bbd7b02d90b9866215de185217d33f39ab733 2026-03-19T21:52:18-04:00 Fix link for UDP vs TCP (#1153)",
+    "commits_2026_all_link_or_typo_fixes": "7 commits in 2026 (8-19 Mar), all link or grammar fixes, verified with git log: UDP vs TCP link (#1153); PayPal Developer Blog link (#1189); latency vs throughput link (#1163); Layer 4 load balancing URL (#1181); push/pull CDN link (#1190); Motivation grammar (#1203); key-value store like Redis link (#1197)",
+    "notes": [
+      "pushed_at (2026-09-15 UTC) is later than the last commit on master in the clone (2026-03-19). The cause was not determined (the clone was depth 50 and only master was fetched); maintenance is judged from master commits and flagged as a discrepancy.",
+      "Open issues sampled at fetch time included an advertisement-style issue and a self-promotional pull request; the Atlas does not link or endorse them."
+    ]
+  },
+  "measured": {
+    "clone_head": "ae9bbd7b02d90b9866215de185217d33f39ab733",
+    "clone_head_date": "2026-03-19T21:52:18-04:00",
+    "clone_head_subject": "Fix link for UDP vs TCP (#1153)",
+    "readme_lines": 1840,
+    "readme_http_links": 146,
+    "readme_https_links": 206,
+    "readme_term_mentions": {
+      "kubernetes": 0,
+      "docker": 0,
+      "container": 0,
+      "serverless": 0,
+      "lambda": 0,
+      "grpc": 0,
+      "kafka": 2,
+      "raft": 3,
+      "paxos": 0,
+      "consistent hashing": 3,
+      "crdt": 0,
+      "vector": 0,
+      "machine learning": 0,
+      "llm": 0,
+      "rate limit": 1,
+      "circuit breaker": 0,
+      "idempotent": 1,
+      "idempotency": 0,
+      "saga": 0,
+      "service mesh": 0,
+      "opentelemetry": 0,
+      "observability": 0,
+      "load shedding": 0,
+      "back pressure": 4,
+      "azure": 0,
+      "aws": 14,
+      "websocket": 0,
+      "graphql": 0,
+      "quic": 0,
+      "tls": 0,
+      "oauth": 0,
+      "multi-tenant": 0,
+      "microservice": 9,
+      "memcached": 15,
+      "redis": 12,
+      "cassandra": 10,
+      "mongo": 8,
+      "mapreduce": 3
+    },
+    "company_architecture_highscalability_years": {
+      "2009": 1,
+      "2010": 2,
+      "2011": 4,
+      "2012": 3,
+      "2013": 5,
+      "2014": 1,
+      "2015": 2,
+      "2016": 3,
+      "2017": 1
+    },
+    "company_architecture_dated_links": 22,
+    "anki_decks": {
+      "OO Design.apkg": {
+        "bytes": 18501,
+        "notes": 6
+      },
+      "System Design Exercises.apkg": {
+        "bytes": 64943,
+        "notes": 8
+      },
+      "System Design.apkg": {
+        "bytes": 46227,
+        "notes": 42
+      }
+    },
+    "solutions": {
+      "system_design": [
+        "mint",
+        "pastebin",
+        "query_cache",
+        "sales_rank",
+        "scaling_aws",
+        "social_graph",
+        "template",
+        "twitter",
+        "web_crawler"
+      ],
+      "object_oriented_design": [
+        "call_center",
+        "deck_of_cards",
+        "hash_table",
+        "lru_cache",
+        "online_chat",
+        "parking_lot"
+      ]
+    },
+    "system_design_solutions": 8,
+    "oo_solutions": 6,
+    "license_head": "I am providing code and resources in this repository to you under an open source\nlicense.  Because this is my personal repository, the license you receive to my\ncode and resources is from me and not my employer (Facebook).\n\nCopyright 2017 Donne Martin\n\nCreative Commons Attribution 4.0 International License (CC BY 4.0)\n\nhttp://creativecommons.org/licenses/by/4.0/\n",
+    "security_section_self_assessment": "This section could use some updates.  Consider [contributing](#contributing)!",
+    "under_development": [
+      "* Distributed computing with MapReduce",
+      "* Consistent hashing",
+      "* Scatter gather",
+      "* [Contribute](#contributing)"
+    ],
+    "commits_since_2026": 7,
+    "commits_since_2025": 11,
+    "shallow_clone_note": "clone depth 50: commit counts are lower bounds beyond the window",
+    "toc_sections": [
+      "Motivation",
+      "Anki flashcards",
+      "Contributing",
+      "Index of system design topics",
+      "Study guide",
+      "How to approach a system design interview question",
+      "System design interview questions with solutions",
+      "Object-oriented design interview questions with solutions",
+      "System design topics: start here",
+      "Performance vs scalability",
+      "Latency vs throughput",
+      "Availability vs consistency",
+      "Consistency patterns",
+      "Availability patterns",
+      "Domain name system",
+      "Content delivery network",
+      "Load balancer",
+      "Reverse proxy (web server)",
+      "Application layer",
+      "Database",
+      "Cache",
+      "Asynchronism",
+      "Communication",
+      "Security",
+      "Appendix",
+      "Under development",
+      "Credits",
+      "Contact info",
+      "License"
+    ]
+  },
+  "linkcheck": {
+    "total_unique_links": 294,
+    "by_status": {
+      "000": 13,
+      "200": 221,
+      "202": 1,
+      "400": 7,
+      "403": 49,
+      "404": 2,
+      "500": 1
+    },
+    "ok": 222,
+    "dead_404": 2,
+    "bot_blocked_unverified": 49,
+    "login_wall": 6,
+    "https_unreachable_from_box": 13,
+    "other": 2,
+    "moved_to_other_host": 36,
+    "unique_http_urls": 126,
+    "readme_http_link_occurrences": 146,
+    "by_kind": {
+      "eng-blogs": {
+        "links": 40,
+        "ok": 26,
+        "dead": 0,
+        "https_unreachable": 0,
+        "bot_blocked": 13,
+        "login_wall": 1,
+        "other": 0,
+        "moved_to_other_host": 20
+      },
+      "real-world": {
+        "links": 46,
+        "ok": 45,
+        "dead": 0,
+        "https_unreachable": 0,
+        "bot_blocked": 1,
+        "login_wall": 0,
+        "other": 0,
+        "moved_to_other_host": 1
+      },
+      "topic-reading": {
+        "links": 208,
+        "ok": 151,
+        "dead": 2,
+        "https_unreachable": 13,
+        "bot_blocked": 35,
+        "login_wall": 5,
+        "other": 2,
+        "moved_to_other_host": 15
+      }
+    },
+    "method": "Plain http:// links were checked through their https:// upgrade because the review box's egress proxy returns HTTP 500 for every plain-http request (example.com included); the original scheme stays in docs/sdp_linkcheck.csv. 401/403/406/429 count as bot-blocked, not dead; status 000 means the https check failed from the review box (TLS, certificate or proxy) and is NOT proof of rot, see spot_checks.",
+    "spot_checks": [
+      {
+        "url": "http://ksat.me/a-plain-english-introduction-to-cap-theorem",
+        "box": "000 (https upgrade: certificate hostname mismatch)",
+        "second_network": "loaded over http",
+        "verdict": "alive; site has no valid https"
+      },
+      {
+        "url": "http://buildnewgames.com/real-time-multiplayer/",
+        "box": "000 (TLS error on https upgrade)",
+        "second_network": "loaded over http (article dated Jul 2012)",
+        "verdict": "alive; https upgrade fails"
+      },
+      {
+        "url": "https://web.archive.org/web/20220530193911/https://www.lecloud.net/post/7295452622/scalability-for-dummies-part-1-clones",
+        "box": "000 (TLS error)",
+        "second_network": "loaded (Scalability for Dummies, part 1)",
+        "verdict": "alive; box proxy failure, not rot"
+      },
+      {
+        "url": "https://web.archive.org/web/20210505130322/https://www.palantir.com/2011/10/how-to-rock-a-systems-design-interview/",
+        "box": "000 (TLS error)",
+        "second_network": "loaded",
+        "verdict": "alive; box proxy failure, not rot"
+      },
+      {
+        "url": "http://qnimate.com/overview-of-redis-architecture/",
+        "box": "404",
+        "second_network": "404",
+        "verdict": "dead (confirmed on two networks)"
+      },
+      {
+        "url": "http://restcookbook.com/Basics/hateoas/",
+        "box": "404",
+        "second_network": "404",
+        "verdict": "dead (confirmed on two networks)"
+      },
+      {
+        "url": "http://stackoverflow.com/questions/5970383/difference-between-tcp-and-udp",
+        "box": "403",
+        "second_network": "loaded",
+        "verdict": "alive; 403 was bot blocking"
+      },
+      {
+        "url": "https://www.nginx.com/resources/glossary/layer-4-load-balancing/",
+        "box": "403",
+        "second_network": "returned the generic F5 NGINX Enterprise landing page, not a glossary article",
+        "verdict": "rotted: the glossary content is gone or moved"
+      },
+      {
+        "url": "http://techblog.netflix.com/",
+        "box": "403 (final URL https://netflixtechblog.com/)",
+        "second_network": "404",
+        "verdict": "moved: the old host no longer serves the blog; the new home is netflixtechblog.com"
+      },
+      {
+        "url": "http://aiddroid.com/10-tips-optimizing-mysql-queries-dont-suck/",
+        "box": "500",
+        "second_network": "403",
+        "verdict": "unverified (blocked on both networks)"
+      },
+      {
+        "url": "https://infolab.stanford.edu/~backrub/google.html",
+        "box": "000 (TLS error)",
+        "second_network": "500",
+        "verdict": "unverified (failed on both networks)"
+      }
+    ],
+    "dead": [
+      {
+        "url": "http://qnimate.com/overview-of-redis-architecture/",
+        "status": "404",
+        "kind": "topic-reading",
+        "section": "Key-value store",
+        "title": "Redis architecture"
+      },
+      {
+        "url": "http://restcookbook.com/Basics/hateoas/",
+        "status": "404",
+        "kind": "topic-reading",
+        "section": "Representational state transfer (REST)",
+        "title": "HATEOAS"
+      }
+    ],
+    "moved": [
+      {
+        "url": "http://blog.cloudera.com/",
+        "final_url": "https://www.cloudera.com/blog.html",
+        "status": "200",
+        "kind": "eng-blogs",
+        "title": "Cloudera Developer Blog"
+      },
+      {
+        "url": "http://codeascraft.com/",
+        "final_url": "https://www.etsy.com/codeascraft",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Etsy Code as Craft"
+      },
+      {
+        "url": "http://engineering.foursquare.com/",
+        "final_url": "https://foursquare.com/resources/#blog",
+        "status": "200",
+        "kind": "eng-blogs",
+        "title": "Foursquare Engineering Blog"
+      },
+      {
+        "url": "http://engineering.linkedin.com/blog",
+        "final_url": "https://www.linkedin.com/blog/engineering",
+        "status": "200",
+        "kind": "eng-blogs",
+        "title": "LinkedIn Engineering"
+      },
+      {
+        "url": "http://googleresearch.blogspot.com/",
+        "final_url": "https://research.google/blog/",
+        "status": "200",
+        "kind": "eng-blogs",
+        "title": "Google Research Blog"
+      },
+      {
+        "url": "http://nerds.airbnb.com/",
+        "final_url": "https://medium.com/airbnb-engineering",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Airbnb Engineering"
+      },
+      {
+        "url": "http://product.hubspot.com/blog/topic/engineering",
+        "final_url": "https://hubspot.engineering/blog/",
+        "status": "200",
+        "kind": "eng-blogs",
+        "title": "Hubspot Engineering Blog"
+      },
+      {
+        "url": "http://techblog.netflix.com/",
+        "final_url": "https://netflixtechblog.com/",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Netflix Tech Blog"
+      },
+      {
+        "url": "http://www.ebaytechblog.com/",
+        "final_url": "https://innovation.ebayinc.com/stories/",
+        "status": "200",
+        "kind": "eng-blogs",
+        "title": "Ebay Tech Blog"
+      },
+      {
+        "url": "http://www.redditblog.com/",
+        "final_url": "https://redditinc.com/news",
+        "status": "200",
+        "kind": "eng-blogs",
+        "title": "Reddit Blog"
+      },
+      {
+        "url": "https://blog.evernote.com/tech/",
+        "final_url": "https://evernote.com/en-us/blog",
+        "status": "200",
+        "kind": "eng-blogs",
+        "title": "Evernote Tech Blog"
+      },
+      {
+        "url": "https://blog.twitter.com/engineering/",
+        "final_url": "https://blog.x.com/engineering",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Twitter Engineering"
+      },
+      {
+        "url": "https://blogs.janestreet.com/category/ocaml/",
+        "final_url": "https://blog.janestreet.com/",
+        "status": "200",
+        "kind": "eng-blogs",
+        "title": "Jane Street Tech Blog"
+      },
+      {
+        "url": "https://blogs.msdn.microsoft.com/pythonengineering/",
+        "final_url": "https://devblogs.microsoft.com/python/",
+        "status": "200",
+        "kind": "eng-blogs",
+        "title": "Microsoft Python Engineering"
+      },
+      {
+        "url": "https://developer.atlassian.com/blog/",
+        "final_url": "https://atlassianblog.wpengine.com/",
+        "status": "200",
+        "kind": "eng-blogs",
+        "title": "Atlassian Developers"
+      },
+      {
+        "url": "https://engineering.groupon.com/",
+        "final_url": "https://medium.com/groupon-eng",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Groupon Engineering Blog"
+      },
+      {
+        "url": "https://engineering.heroku.com/",
+        "final_url": "https://www.heroku.com/blog/category/engineering/?utm_source=redirect&utm_campaign=engineering",
+        "status": "200",
+        "kind": "eng-blogs",
+        "title": "Heroku Engineering Blog"
+      },
+      {
+        "url": "https://engineering.microsoft.com/",
+        "final_url": "https://learn.microsoft.com/en-us/devops/",
+        "status": "200",
+        "kind": "eng-blogs",
+        "title": "Microsoft Engineering"
+      },
+      {
+        "url": "https://stripe.com/blog/engineering",
+        "final_url": "https://stripe.dev/blog/topic/engineering",
+        "status": "200",
+        "kind": "eng-blogs",
+        "title": "Stripe Engineering Blog"
+      },
+      {
+        "url": "https://tech.dropbox.com/",
+        "final_url": "https://dropbox.tech/",
+        "status": "200",
+        "kind": "eng-blogs",
+        "title": "Dropbox Tech Blog"
+      },
+      {
+        "url": "http://research.google.com/archive/spanner-osdi2012.pdf",
+        "final_url": "https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf",
+        "status": "200",
+        "kind": "real-world",
+        "title": "research.google.com"
+      },
+      {
+        "url": "http://dyn.com/blog/dyn-analysis-summary-of-friday-october-21-attack/",
+        "final_url": "https://blogs.oracle.com/",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "DDoS attack"
+      },
+      {
+        "url": "http://programmers.stackexchange.com/a/181186",
+        "final_url": "https://softwareengineering.stackexchange.com/questions/181176/when-are-rpc-ish-approaches-more-appropriate-than-rest/181186#181186",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "When are RPC-ish approaches more appropriate than REST?"
+      },
+      {
+        "url": "http://programmers.stackexchange.com/questions/38324/interview-question-how-would-you-implement-google-search",
+        "final_url": "https://softwareengineering.stackexchange.com/questions/38324/interview-question-how-would-you-implement-google-search",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "stackexchange.com"
+      },
+      {
+        "url": "http://www.puncsky.com/blog/2016-02-13-crack-the-system-design-interview",
+        "final_url": "https://tianpan.co/notes/2016-02-13-crack-the-system-design-interview",
+        "status": "200",
+        "kind": "topic-reading",
+        "title": "Crack the system design interview"
+      },
+      {
+        "url": "https://blog.twitter.com/2010/announcing-snowflake",
+        "final_url": "https://blog.x.com/2010/announcing-snowflake",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "blog.twitter.com"
+      },
+      {
+        "url": "https://blog.twitter.com/2010/introducing-flockdb",
+        "final_url": "https://blog.x.com/2010/introducing-flockdb",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "FlockDB"
+      },
+      {
+        "url": "https://coreos.com/etcd/docs/latest",
+        "final_url": "https://etcd.io/",
+        "status": "200",
+        "kind": "topic-reading",
+        "title": "Etcd"
+      },
+      {
+        "url": "https://developers.google.com/protocol-buffers/",
+        "final_url": "https://protobuf.dev/",
+        "status": "200",
+        "kind": "topic-reading",
+        "title": "Protobuf"
+      },
+      {
+        "url": "https://docs.celeryproject.org/en/stable/",
+        "final_url": "https://docs.celeryq.dev/en/stable/",
+        "status": "200",
+        "kind": "topic-reading",
+        "title": "Celery"
+      },
+      {
+        "url": "https://technet.microsoft.com/en-us/library/dd197427(v=ws.10).aspx",
+        "final_url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd197427(v=ws.10)?redirectedfrom=MSDN",
+        "status": "200",
+        "kind": "topic-reading",
+        "title": "DNS architecture"
+      },
+      {
+        "url": "https://www.consul.io/docs/index.html",
+        "final_url": "https://developer.hashicorp.com/consul/docs",
+        "status": "200",
+        "kind": "topic-reading",
+        "title": "Consul"
+      },
+      {
+        "url": "https://www.consul.io/intro/getting-started/checks.html",
+        "final_url": "https://developer.hashicorp.com/consul/tutorials/get-started-vms/virtual-machine-gs-service-discovery",
+        "status": "200",
+        "kind": "topic-reading",
+        "title": "Health checks"
+      },
+      {
+        "url": "https://www.owasp.org/index.php/OWASP_Top_Ten_Cheat_Sheet",
+        "final_url": "https://wiki.owasp.org/index.php/OWASP_Top_Ten_Cheat_Sheet",
+        "status": "200",
+        "kind": "topic-reading",
+        "title": "OWASP top ten"
+      },
+      {
+        "url": "https://www.varnish-cache.org/",
+        "final_url": "https://www.varnish.org/",
+        "status": "200",
+        "kind": "topic-reading",
+        "title": "Varnish"
+      },
+      {
+        "url": "https://youtu.be/b1e4t2k2KJY",
+        "final_url": "https://www.youtube.com/watch?v=b1e4t2k2KJY&feature=youtu.be",
+        "status": "200",
+        "kind": "topic-reading",
+        "title": "Jane Street"
+      }
+    ],
+    "blocked": [
+      {
+        "url": "http://codeascraft.com/",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Etsy Code as Craft"
+      },
+      {
+        "url": "http://engineeringblog.yelp.com/",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Yelp Engineering Blog"
+      },
+      {
+        "url": "http://instagram-engineering.tumblr.com/",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Instagram Engineering"
+      },
+      {
+        "url": "http://nerds.airbnb.com/",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Airbnb Engineering"
+      },
+      {
+        "url": "http://techblog.netflix.com/",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Netflix Tech Blog"
+      },
+      {
+        "url": "http://word.bitly.com/",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Bitly Engineering Blog"
+      },
+      {
+        "url": "http://yahooeng.tumblr.com/",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Yahoo Engineering Blog"
+      },
+      {
+        "url": "https://blog.twitter.com/engineering/",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Twitter Engineering"
+      },
+      {
+        "url": "https://developer.salesforce.com/blogs/engineering/",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Salesforce Engineering Blog"
+      },
+      {
+        "url": "https://engineering.groupon.com/",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Groupon Engineering Blog"
+      },
+      {
+        "url": "https://medium.com/@Pinterest_Engineering",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Pinterest Engineering Blog"
+      },
+      {
+        "url": "https://software.intel.com/en-us/blogs/",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Intel Software Blog"
+      },
+      {
+        "url": "https://www.quora.com/q/quoraengineering",
+        "status": "403",
+        "kind": "eng-blogs",
+        "title": "Engineering at Quora"
+      },
+      {
+        "url": "http://instagram-engineering.tumblr.com/post/13649370142/what-powers-instagram-hundreds-of-instances",
+        "status": "403",
+        "kind": "real-world",
+        "title": "What powers Instagram"
+      },
+      {
+        "url": "http://dev.mysql.com/doc/refman/5.7/en/slow-query-log.html",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "slow query log"
+      },
+      {
+        "url": "http://dyn.com/blog/dyn-analysis-summary-of-friday-october-21-attack/",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "DDoS attack"
+      },
+      {
+        "url": "http://programmers.stackexchange.com/a/181186",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "When are RPC-ish approaches more appropriate than REST?"
+      },
+      {
+        "url": "http://programmers.stackexchange.com/questions/38324/interview-question-how-would-you-implement-google-search",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "stackexchange.com"
+      },
+      {
+        "url": "http://queue.acm.org/detail.cfm?id=988407",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "queue.acm.org"
+      },
+      {
+        "url": "http://snarfed.org/transactions_across_datacenters_io.html",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "Transactions across data centers"
+      },
+      {
+        "url": "http://snikolov.wordpress.com/2012/11/14/early-detection-of-twitter-trends/",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "snikolov .wordpress.com"
+      },
+      {
+        "url": "http://stackoverflow.com/questions/1017239/how-do-null-values-affect-performance-in-a-database-search",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "improve search performance"
+      },
+      {
+        "url": "http://stackoverflow.com/questions/1217466/is-there-a-good-reason-i-see-varchar255-used-so-often-as-opposed-to-another-l",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "Is there a good reason i see VARCHAR(255) used so often?"
+      },
+      {
+        "url": "http://stackoverflow.com/questions/15056878/rest-vs-json-rpc",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "REST vs JSON-RPC"
+      },
+      {
+        "url": "http://stackoverflow.com/questions/3342497/explanation-of-base-terminology",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "Explanation of base terminology"
+      },
+      {
+        "url": "http://stackoverflow.com/questions/4056093/what-are-the-disadvantages-of-using-a-key-value-table-over-nullable-columns-or",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "Disadvantages of key-value stores"
+      },
+      {
+        "url": "http://stackoverflow.com/questions/5145637/querying-data-by-joining-two-tables-in-two-database-on-different-servers",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "server link"
+      },
+      {
+        "url": "http://stackoverflow.com/questions/5970383/difference-between-tcp-and-udp",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "Difference between TCP and UDP"
+      },
+      {
+        "url": "http://superuser.com/questions/472695/who-controls-the-dns-servers/472729",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "governments, ISPs, and large companies"
+      },
+      {
+        "url": "http://www.cyberciti.biz/faq/key-differences-between-tcp-and-udp-protocols/",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "Key differences between TCP and UDP protocols"
+      },
+      {
+        "url": "http://www.quora.com/Activity-Streams/What-are-the-scaling-issues-to-keep-in-mind-while-developing-a-social-network-feed",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "quora.com"
+      },
+      {
+        "url": "http://www.quora.com/What-are-best-practices-for-building-something-like-a-News-Feed",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "quora.com"
+      },
+      {
+        "url": "https://blog.couchdb.org/2016/08/01/couchdb-2-0-architecture/",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "CouchDB"
+      },
+      {
+        "url": "https://blog.twitter.com/2010/announcing-snowflake",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "blog.twitter.com"
+      },
+      {
+        "url": "https://blog.twitter.com/2010/introducing-flockdb",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "FlockDB"
+      },
+      {
+        "url": "https://cloudncode.wordpress.com/2016/07/22/msa-getting-started/",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "Here's what you need to know about building microservices"
+      },
+      {
+        "url": "https://community.cadence.com/cadence_blogs_8/b/fv/posts/understanding-latency-vs-throughput",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "Understanding latency vs throughput"
+      },
+      {
+        "url": "https://dev.mysql.com/doc/refman/5.7/en/query-cache.html",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "query cache"
+      },
+      {
+        "url": "https://leetcode.com/discuss/career/229177/My-System-Design-Template",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "System design template"
+      },
+      {
+        "url": "https://medium.com/baqend-blog/nosql-databases-a-survey-and-decision-guidance-ea7823a822d#.wskogqenq",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "NoSQL databases a survey and decision guidance"
+      },
+      {
+        "url": "https://www.nginx.com/blog/inside-nginx-how-we-designed-for-performance-scale/",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "NGINX architecture"
+      },
+      {
+        "url": "https://www.nginx.com/resources/glossary/http/",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "What is HTTP?"
+      },
+      {
+        "url": "https://www.nginx.com/resources/glossary/layer-4-load-balancing/",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "Layer 4 load balancing"
+      },
+      {
+        "url": "https://www.nginx.com/resources/glossary/layer-7-load-balancing/",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "Layer 7 load balancing"
+      },
+      {
+        "url": "https://www.nginx.com/resources/glossary/reverse-proxy-vs-load-balancer/",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "Reverse proxy vs load balancer"
+      },
+      {
+        "url": "https://www.quora.com/How-can-I-build-a-web-crawler-from-scratch",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "quora.com"
+      },
+      {
+        "url": "https://www.quora.com/What-are-the-drawbacks-of-using-RESTful-APIs",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "What are the drawbacks of using REST"
+      },
+      {
+        "url": "https://www.quora.com/What-is-the-difference-between-HTTP-protocol-and-TCP-protocol",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "Difference between HTTP and TCP"
+      },
+      {
+        "url": "https://www.quora.com/What-is-the-difference-between-a-message-queue-and-a-task-queue-Why-would-a-task-queue-require-a-message-broker-like-RabbitMQ-Redis-Celery-or-IronMQ-to-function",
+        "status": "403",
+        "kind": "topic-reading",
+        "title": "What is the difference between a message queue and a task queue?"
+      }
+    ],
+    "https_unreachable": [
+      {
+        "url": "http://buildnewgames.com/real-time-multiplayer/",
+        "kind": "topic-reading",
+        "title": "buildnewgames.com"
+      },
+      {
+        "url": "http://infolab.stanford.edu/~backrub/google.html",
+        "kind": "topic-reading",
+        "title": "stanford.edu"
+      },
+      {
+        "url": "http://ksat.me/a-plain-english-introduction-to-cap-theorem",
+        "kind": "topic-reading",
+        "title": "A plain english introduction to CAP theorem"
+      },
+      {
+        "url": "https://web.archive.org/web/20170406065247/http://tech.hulu.com/blog/2011/09/19/recommendation-system.html",
+        "kind": "topic-reading",
+        "title": "hulu.com"
+      },
+      {
+        "url": "https://web.archive.org/web/20170608193645/http://etherealbits.com/2012/12/debunking-the-myths-of-rpc-rest/",
+        "kind": "topic-reading",
+        "title": "RPC calls are properly cached"
+      },
+      {
+        "url": "https://web.archive.org/web/20180929181117/http://www.indieflashblog.com/how-to-create-an-asynchronous-multiplayer-game.html",
+        "kind": "topic-reading",
+        "title": "indieflashblog.com"
+      },
+      {
+        "url": "https://web.archive.org/web/20210505130322/https://www.palantir.com/2011/10/how-to-rock-a-systems-design-interview/",
+        "kind": "topic-reading",
+        "title": "How to ace a systems design interview"
+      },
+      {
+        "url": "https://web.archive.org/web/20220530193911/https://www.lecloud.net/post/7295452622/scalability-for-dummies-part-1-clones",
+        "kind": "topic-reading",
+        "title": "Clones"
+      },
+      {
+        "url": "https://web.archive.org/web/20220602114024/https://www.lecloud.net/post/7994751381/scalability-for-dummies-part-2-database",
+        "kind": "topic-reading",
+        "title": "Databases"
+      },
+      {
+        "url": "https://web.archive.org/web/20220926171507/https://www.lecloud.net/post/9699762917/scalability-for-dummies-part-4-asynchronism",
+        "kind": "topic-reading",
+        "title": "Asynchronism"
+      },
+      {
+        "url": "https://web.archive.org/web/20221030091841/http://www.lecloud.net/tagged/scalability/chrono",
+        "kind": "topic-reading",
+        "title": "Scalability"
+      },
+      {
+        "url": "https://web.archive.org/web/20230126233752/https://www.lecloud.net/post/9246290032/scalability-for-dummies-part-3-cache",
+        "kind": "topic-reading",
+        "title": "Caches"
+      },
+      {
+        "url": "https://web.archive.org/web/20240117134735/https://www.nginx.com/resources/glossary/layer-4-load-balancing/",
+        "kind": "topic-reading",
+        "title": "Network Address Translation (NAT)"
+      }
+    ]
+  },
+  "gapMap": [
+    {
+      "primer": "Back-of-the-envelope estimation, powers of two, latency numbers",
+      "atlasBefore": "sd-estimate",
+      "status": "covered",
+      "lessons": [
+        "sd-estimate"
+      ],
+      "action": "None. The primer's latency table is the classic set; hardware numbers have moved, treat as orders of magnitude."
+    },
+    {
+      "primer": "Performance vs scalability, latency vs throughput",
+      "atlasBefore": "sd-estimate, i-slo",
+      "status": "covered",
+      "lessons": [
+        "sd-estimate",
+        "i-slo"
+      ],
+      "action": "None."
+    },
+    {
+      "primer": "CAP theorem and consistency patterns",
+      "atlasBefore": "sd-cap, sd-replication",
+      "status": "covered",
+      "lessons": [
+        "sd-cap",
+        "sd-replication"
+      ],
+      "action": "None."
+    },
+    {
+      "primer": "Availability patterns (nines, failover, series and parallel)",
+      "atlasBefore": "scattered mentions",
+      "status": "filled in v18",
+      "lessons": [
+        "sd-availability"
+      ],
+      "action": "New lesson sd-availability: nines table, composite SLA, agent-chain penalty."
+    },
+    {
+      "primer": "DNS",
+      "atlasBefore": "no dedicated lesson",
+      "status": "filled in v18",
+      "lessons": [
+        "sd-edge"
+      ],
+      "action": "New lesson sd-edge."
+    },
+    {
+      "primer": "Content delivery network",
+      "atlasBefore": "sd-cache",
+      "status": "covered",
+      "lessons": [
+        "sd-cache"
+      ],
+      "action": "None."
+    },
+    {
+      "primer": "Load balancer",
+      "atlasBefore": "sd-lb",
+      "status": "covered",
+      "lessons": [
+        "sd-lb"
+      ],
+      "action": "None."
+    },
+    {
+      "primer": "Reverse proxy",
+      "atlasBefore": "0 mentions",
+      "status": "filled in v18",
+      "lessons": [
+        "sd-edge"
+      ],
+      "action": "New lesson sd-edge, with the LLM gateway as a reverse proxy."
+    },
+    {
+      "primer": "Application layer: microservices, service discovery",
+      "atlasBefore": "b-apis, 1 mention of discovery",
+      "status": "filled in v18",
+      "lessons": [
+        "sd-edge",
+        "b-apis"
+      ],
+      "action": "sd-edge covers discovery with a runnable registry."
+    },
+    {
+      "primer": "RDBMS: replication, sharding, SQL tuning",
+      "atlasBefore": "sd-replication, sd-partition, b-postgres",
+      "status": "covered",
+      "lessons": [
+        "sd-replication",
+        "sd-partition",
+        "b-postgres"
+      ],
+      "action": "None."
+    },
+    {
+      "primer": "RDBMS: federation and denormalization",
+      "atlasBefore": "1 unit each (thin)",
+      "status": "filled in v18",
+      "lessons": [
+        "sd-datastores"
+      ],
+      "action": "New lesson sd-datastores with a runnable stale-copy demonstration."
+    },
+    {
+      "primer": "NoSQL: key-value, document, wide-column, graph",
+      "atlasBefore": "b-docstore for documents; others scattered",
+      "status": "filled in v18",
+      "lessons": [
+        "sd-datastores",
+        "b-docstore"
+      ],
+      "action": "sd-datastores adds one decision frame plus vector."
+    },
+    {
+      "primer": "SQL or NoSQL decision guide",
+      "atlasBefore": "0 mentions",
+      "status": "filled in v18",
+      "lessons": [
+        "sd-datastores"
+      ],
+      "action": "Decision tree and the Dynamo case."
+    },
+    {
+      "primer": "Cache: cache-aside, write-through, write-behind",
+      "atlasBefore": "sd-cache (all three present)",
+      "status": "covered",
+      "lessons": [
+        "sd-cache",
+        "e-cache"
+      ],
+      "action": "None."
+    },
+    {
+      "primer": "Cache: refresh-ahead",
+      "atlasBefore": "0 mentions",
+      "status": "open",
+      "lessons": [],
+      "action": "Not filled in v18; minor."
+    },
+    {
+      "primer": "Asynchronism: message queues, task queues, back pressure",
+      "atlasBefore": "sd-kafka, b-async, t-durable",
+      "status": "covered",
+      "lessons": [
+        "sd-kafka",
+        "b-async",
+        "t-durable"
+      ],
+      "action": "None."
+    },
+    {
+      "primer": "Communication: HTTP, REST, RPC",
+      "atlasBefore": "b-apis",
+      "status": "covered",
+      "lessons": [
+        "b-apis"
+      ],
+      "action": "None."
+    },
+    {
+      "primer": "Communication: TCP versus UDP",
+      "atlasBefore": "thin (sd-chat, f-net)",
+      "status": "open",
+      "lessons": [
+        "sd-chat",
+        "f-net"
+      ],
+      "action": "Not filled in v18."
+    },
+    {
+      "primer": "Security (primer says it could use updates)",
+      "atlasBefore": "t-cloudsec, b-auth, sc-sec and others",
+      "status": "covered",
+      "lessons": [
+        "t-cloudsec",
+        "b-auth"
+      ],
+      "action": "None; the Atlas goes well beyond the primer here."
+    },
+    {
+      "primer": "Solution: Design Pastebin.com / Bit.ly",
+      "atlasBefore": "sd-shortener",
+      "status": "partial",
+      "lessons": [
+        "sd-shortener"
+      ],
+      "action": "Not built as a separate design."
+    },
+    {
+      "primer": "Solution: Twitter timeline and search",
+      "atlasBefore": "sd-feeds",
+      "status": "covered",
+      "lessons": [
+        "sd-feeds"
+      ],
+      "action": "None."
+    },
+    {
+      "primer": "Solution: web crawler",
+      "atlasBefore": "sd-websearch",
+      "status": "covered",
+      "lessons": [
+        "sd-websearch"
+      ],
+      "action": "None."
+    },
+    {
+      "primer": "Solution: Mint.com (transaction categorisation)",
+      "atlasBefore": "none",
+      "status": "open",
+      "lessons": [],
+      "action": "Not built in v18."
+    },
+    {
+      "primer": "Solution: social network data structures",
+      "atlasBefore": "sd-bluesky (thin)",
+      "status": "partial",
+      "lessons": [
+        "sd-bluesky"
+      ],
+      "action": "The friends-of-friends traversal appears in sd-datastores code only."
+    },
+    {
+      "primer": "Solution: sales rank by category",
+      "atlasBefore": "none",
+      "status": "partial",
+      "lessons": [
+        "sd-primer"
+      ],
+      "action": "Top-K with a heap and a Misra-Gries sketch in the sd-primer code; no full lesson."
+    },
+    {
+      "primer": "Solution: query cache for a search engine",
+      "atlasBefore": "sd-cache",
+      "status": "covered",
+      "lessons": [
+        "sd-cache"
+      ],
+      "action": "None."
+    },
+    {
+      "primer": "Solution: scaling to millions of users on AWS",
+      "atlasBefore": "a-scale",
+      "status": "covered",
+      "lessons": [
+        "a-scale"
+      ],
+      "action": "None."
+    },
+    {
+      "primer": "Object-oriented design (six exercises)",
+      "atlasBefore": "none",
+      "status": "filled in v18",
+      "lessons": [
+        "sd-lld"
+      ],
+      "action": "New lesson sd-lld covers LRU cache and parking lot; call centre, deck of cards, hash table and chat remain exercises."
+    },
+    {
+      "primer": "Anki flashcards",
+      "atlasBefore": "none",
+      "status": "filled in v18",
+      "lessons": [
+        "sd-primer"
+      ],
+      "action": "docs/anki_system_design.csv exports every quiz question of the System Design track as flashcards."
+    },
+    {
+      "primer": "Under development: MapReduce",
+      "atlasBefore": "0 mentions",
+      "status": "open",
+      "lessons": [],
+      "action": "Not filled in v18."
+    },
+    {
+      "primer": "Under development: consistent hashing and scatter-gather",
+      "atlasBefore": "sd-partition, sd-lb",
+      "status": "covered",
+      "lessons": [
+        "sd-partition",
+        "sd-lb"
+      ],
+      "action": "None."
+    }
+  ],
+  "extrapolation": [
+    {
+      "topic": "LLM serving: KV cache, batching, prefill/decode, routing",
+      "status": "covered",
+      "lessons": [
+        "i-batch",
+        "i-pd",
+        "i-mem",
+        "sd-ai-chat"
+      ],
+      "note": "Existing lessons."
+    },
+    {
+      "topic": "Model gateway, routing and fallbacks",
+      "status": "covered + extended",
+      "lessons": [
+        "a-gateway",
+        "sd-edge"
+      ],
+      "note": "sd-edge adds the gateway-as-reverse-proxy view."
+    },
+    {
+      "topic": "Vector and hybrid retrieval infrastructure",
+      "status": "covered",
+      "lessons": [
+        "e-vector",
+        "sd-ai-rag",
+        "sd-searchidx"
+      ],
+      "note": "Existing lessons; sd-datastores places vector among the families."
+    },
+    {
+      "topic": "Agent platform: durable execution, queues, idempotency",
+      "status": "covered",
+      "lessons": [
+        "t-durable",
+        "sd-ai-agents",
+        "b-resilience",
+        "sd-txn"
+      ],
+      "note": "Existing lessons."
+    },
+    {
+      "topic": "Rate limits and quotas for model APIs",
+      "status": "filled in v18",
+      "lessons": [
+        "sd-ratelimit",
+        "b-resilience"
+      ],
+      "note": "sd-ratelimit adds token budgets, quotas, fairness and shedding."
+    },
+    {
+      "topic": "Availability of chained agent calls",
+      "status": "filled in v18",
+      "lessons": [
+        "sd-availability"
+      ],
+      "note": "p to the n with illustrative numbers."
+    },
+    {
+      "topic": "Multi-tenant isolation",
+      "status": "partial",
+      "lessons": [
+        "sd-ai-agents",
+        "a-gateway",
+        "a-scale"
+      ],
+      "note": "Per-tenant budgets in sd-ratelimit; a full isolation lesson (data, compute, keys) is still open."
+    },
+    {
+      "topic": "Observability and eval pipelines",
+      "status": "covered",
+      "lessons": [
+        "t-agentops",
+        "t-evalfound",
+        "f-obs"
+      ],
+      "note": "Existing lessons."
+    },
+    {
+      "topic": "Cost modelling",
+      "status": "covered",
+      "lessons": [
+        "a-cost",
+        "f-econ"
+      ],
+      "note": "Existing lessons."
+    }
+  ],
+  "datedVsSound": [
+    {
+      "verdict": "Sound",
+      "item": "Scalability, CAP, replication, sharding, caching and queue trade-offs",
+      "evidence": "These rest on physics and trade-offs, not products; the Atlas lessons teach the same ideas."
+    },
+    {
+      "verdict": "Sound",
+      "item": "Four-step interview method and estimation habit",
+      "evidence": "Structure is tool-independent and still how interviews run."
+    },
+    {
+      "verdict": "Dated",
+      "item": "No mention of Kubernetes, containers, serverless, gRPC, circuit breakers, observability, multi-tenancy, vector search or LLMs",
+      "evidence": "Counted in README text (docs/sdp_facts.json readme_term_mentions)."
+    },
+    {
+      "verdict": "Dated",
+      "item": "Company architecture table: 22 High Scalability posts dated 2009 to 2017",
+      "evidence": "Useful history, not current practice."
+    },
+    {
+      "verdict": "Dated",
+      "item": "Security section says 'This section could use some updates.'",
+      "evidence": "The primer's own statement."
+    },
+    {
+      "verdict": "Dated",
+      "item": "146 README links use plain http",
+      "evidence": "Counted from README; modern browsers upgrade or warn, and some targets have moved."
+    },
+    {
+      "verdict": "Mislabel",
+      "item": "The DynamoDB row links the Dynamo paper",
+      "evidence": "The paper is titled 'Dynamo: Amazon's Highly Available Key-value Store' and Werner Vogels' post says Dynamo is internal and not an external service."
+    },
+    {
+      "verdict": "Maintenance",
+      "item": "7 master commits in 2026, all link or grammar fixes; last 2026-03-19",
+      "evidence": "git log of the review clone; pushed_at metadata (2026-09-15) is later and unexplained."
+    }
+  ],
+  "bestSectionsForAzureArchitect": [
+    {
+      "section": "How to approach a system design interview and Back-of-the-envelope",
+      "why": "A repeatable structure and estimate habit; map each step to an Azure design review (requirements, estimate, components, scale)."
+    },
+    {
+      "section": "CAP, consistency and availability patterns (including the nines)",
+      "why": "Gives the vocabulary behind Azure SLAs and Cosmos DB consistency choices; pair with sd-availability to compute composites."
+    },
+    {
+      "section": "Database: replication, federation, sharding, denormalization",
+      "why": "The decisions behind picking and partitioning Azure SQL, Cosmos DB or PostgreSQL; pair with sd-datastores."
+    },
+    {
+      "section": "Cache: where to cache and the update strategies",
+      "why": "Cache-aside, write-through and write-behind map directly onto Azure Cache for Redis designs and semantic caches for LLMs."
+    },
+    {
+      "section": "Asynchronism: queues, task queues and back pressure",
+      "why": "The seed of durable agent workflows and Service Bus style buffering; pair with t-durable and sd-ratelimit."
+    }
+  ],
+  "openGaps": [
+    "Cache: refresh-ahead",
+    "Communication: TCP versus UDP",
+    "Solution: Mint.com (transaction categorisation)",
+    "Under development: MapReduce",
+    "Multi-tenant isolation"
+  ]
+}

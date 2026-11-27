@@ -1,6 +1,6 @@
-# Sapient Edge — AI Learning Atlas (v17)
+# Sapient Edge — AI Learning Atlas (v18)
 
-**A free, offline "Khan Academy for AI engineering", centered on agentic AI.** 194 full lessons, each with an intuition, a step-by-step walkthrough, a diagram, a worked example, runnable code (or a note that it is conceptual), common mistakes, a real sourced case study where one exists (otherwise a labelled illustrative scenario), key takeaways, a quiz with explanations, and annotated resources. There are 11 interactive explainers. Mastery levels go Familiar → Proficient → Mastered.
+**A free, offline "Khan Academy for AI engineering", centered on agentic AI.** 200 full lessons, each with an intuition, a step-by-step walkthrough, a diagram, a worked example, runnable code (or a note that it is conceptual), common mistakes, a real sourced case study where one exists (otherwise a labelled illustrative scenario), key takeaways, a quiz with explanations, and annotated resources. There are 11 interactive explainers. Mastery levels go Familiar → Proficient → Mastered.
 
 **0→100 expert learning paths for 13 enterprise agentic-AI roles**, organized as 11 tracks plus a Shared Core.
 
@@ -16,32 +16,51 @@ Everything is centered on agentic AI and on the data engineering agents depend o
 
 ## At a glance
 
-| | v3 | v7 | v8 | v9 | v10 | v12 | v13 | v14 | v15 | v16 | v17 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 |
-| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 |
-| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 |
-| Subtopic explanations | – | 0 | **782** | 782 | **918** | **1,054** | **1,306** | 1,306 | **1,308** | **1,368** | **1,370** |
-| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) | **426** unique (685 entries) | **510** unique (801 entries) | **527** unique (819 entries) | 527 unique (819 entries) | **559** unique (859 entries) | **574** unique (877 entries) |
-| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** | **217,073** | **269,189** | **272,138** | **281,004** | **311,222** | **316,978** |
-| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) | **62** (47 sources) | **86** (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) |
-| Lessons with code (v13: Python 146, YAML 13, bash 6, SQL 2, Rego 1; v12: Python 119, YAML 13, bash 6, SQL 2, Rego 1; v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** | **141** | **168** | 168 | 168 | **178** | 178 |
-| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** | 15 | **16** | 16 | 16 | 16 | 16 |
-| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
-| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | 10 | **11** | 11 |
-| Subjects | 91 | **129** | 129 | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 |
-| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** | **396** | **480** | 480 | 480 | **500** | 500 |
-| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** | **1,916** | **2,168** | 2,168 | **2,170** | **2,230** | **2,231** |
-| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** | **503** | **615** | 615 | 615 | **655** | 655 |
-| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** | **426** (430 incl. free courses) | **510** (514 incl. free courses) | **527** (541 incl. free courses and Library) | 527 (541 incl. free courses and Library) | **559** (593 incl. free courses, Library and paper links) | **574** (610 incl. free courses, Library and paper links) |
-| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** | **62** | **64** | 64 | 64 | **65** | 65 |
-| Capstone projects | 6 | **8** | 8 | 8 | **9** | **10** | **11** | 11 | 11 | 11 | 11 |
-| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 |
-| Learning paths | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | **11** | **12** | 12 |
-| Glossary terms | 104 | **143** | 143 | 143 | **159** | **199** | **232** | 232 | 232 | 232 | 232 |
-| Library items (Videos / Repos / Guides / Books, free or paid tag) | – | – | – | – | – | – | – | **28** | 28 | 28 | **44** |
-| Interview-prep modules / practice questions | – | – | – | – | – | – | – | – | **17 / 103** | 17 / 103 | 17 / 103 |
-| Research Frontier lessons (papers verified against arXiv; numbers cross-checked) | – | – | – | – | – | – | – | – | – | **10** (90 checked results) | 10 (90 checked results) |
+| | v3 | v7 | v8 | v9 | v10 | v12 | v13 | v14 | v15 | v16 | v17 | v18 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 | **200** |
+| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 | **200** |
+| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 |
+| Subtopic explanations | – | 0 | **782** | 782 | **918** | **1,054** | **1,306** | 1,306 | **1,308** | **1,368** | **1,370** | **1,424** |
+| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) | **426** unique (685 entries) | **510** unique (801 entries) | **527** unique (819 entries) | 527 unique (819 entries) | **559** unique (859 entries) | **574** unique (877 entries) | **589** unique (916 entries) |
+| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** | **217,073** | **269,189** | **272,138** | **281,004** | **311,222** | **316,978** | **332,908** |
+| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) | **62** (47 sources) | **86** (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) | **89** (73 sources) |
+| Lessons with code (v13: Python 146, YAML 13, bash 6, SQL 2, Rego 1; v12: Python 119, YAML 13, bash 6, SQL 2, Rego 1; v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** | **141** | **168** | 168 | 168 | **178** | 178 | **184** |
+| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** | 15 | **16** | 16 | 16 | 16 | 16 | 16 |
+| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
+| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | 10 | **11** | 11 | 11 |
+| Subjects | 91 | **129** | 129 | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 | **200** |
+| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** | **396** | **480** | 480 | 480 | **500** | 500 | **518** |
+| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** | **1,916** | **2,168** | 2,168 | **2,170** | **2,230** | **2,231** | **2,285** |
+| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** | **503** | **615** | 615 | 615 | **655** | 655 | **679** |
+| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** | **426** (430 incl. free courses) | **510** (514 incl. free courses) | **527** (541 incl. free courses and Library) | 527 (541 incl. free courses and Library) | **559** (593 incl. free courses, Library and paper links) | **574** (610 incl. free courses, Library and paper links) | **589** (625 incl. free courses, Library and paper links) |
+| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** | **62** | **64** | 64 | 64 | **65** | 65 | 65 |
+| Capstone projects | 6 | **8** | 8 | 8 | **9** | **10** | **11** | 11 | 11 | 11 | 11 | 11 |
+| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 |
+| Learning paths | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | **11** | **12** | 12 | **13** |
+| Glossary terms | 104 | **143** | 143 | 143 | **159** | **199** | **232** | 232 | 232 | 232 | 232 | **240** |
+| Library items (Videos / Repos / Guides / Books, free or paid tag) | – | – | – | – | – | – | – | **28** | 28 | 28 | **44** | **45** |
+| Interview-prep modules / practice questions | – | – | – | – | – | – | – | – | **17 / 103** | 17 / 103 | 17 / 103 | 17 / 103 |
+| Research Frontier lessons (papers verified against arXiv; numbers cross-checked) | – | – | – | – | – | – | – | – | – | **10** (90 checked results) | 10 (90 checked results) | 10 (90 checked results) |
+
+## What's new in v18: System Design Primer review (`donnemartin/system-design-primer`)
+
+Source: the repository link sent on 26 Nov 2026, reviewed the same day from a depth-50 clone (master `ae9bbd7`, 19 Mar 2026), GitHub repository metadata and an outbound link check of the README. Full record: `docs/sdp_verification.json` (also `docs/sdp_repo_meta.json`, `docs/sdp_facts.json`, per-link results in `docs/sdp_linkcheck.csv`).
+
+- **Verdict.** Great for fundamentals and interview structure (topic index with trade-offs, a four-step method, estimation tables, 8 system design and 6 object-oriented solutions, three Anki decks with 42, 8 and 6 notes). Dated for cloud-native and AI practice: the README text has no mention of Kubernetes, containers, serverless, gRPC, circuit breakers, observability, multi-tenancy, vector search or LLMs, and its company-architecture table links 22 High Scalability posts from 2009 to 2017.
+- **Maintenance (evidence).** Not archived; 379,381 stars; 646 open issues and PRs in GitHub's counter (291 issues and 354 PRs by search). The 7 master commits of 2026 (8 to 19 March) are all link or grammar fixes. GitHub's `pushed_at` (15 Sep 2026) is later than the last master commit and is unexplained. License: CC BY 4.0 in `LICENSE.txt`; GitHub reports it as "Other" (NOASSERTION).
+- **Link check** (294 unique external links, `scripts/v18/sdp_links.py`): 222 returned 2xx, 2 are dead (404, both confirmed from a second network), 49 are bot-blocked and unverified, 6 sit behind a login wall, 13 could not be reached over https from the review box (spot checks found several alive, so they are not counted dead) and 36 redirect to a different host (for example `techblog.netflix.com`, `blog.twitter.com`, `coreos.com/etcd`, `developers.google.com/protocol-buffers`). The README has 146 plain `http://` link occurrences. The box's egress returns a proxy 500 for every plain `http://` request, so `http://` links were checked via their `https://` upgrade; the first run (before this was understood) was discarded and the checker was rerun.
+- **One wrong label.** The primer's "DynamoDB" row links the Dynamo paper, which describes Amazon's internal key-value store, not the AWS service.
+- **New level L6 "Primer Gaps and 2026 Extensions"** in the System Design track, six lessons with a diagram, runnable stdlib code, quiz and sources: `sd-primer` (reading the primer in 2026, with the sound-versus-dated table and gap map), `sd-edge` (DNS, reverse proxies, API gateways, service discovery, the LLM gateway), `sd-datastores` (relational, key-value, document, wide-column, graph and vector, federation and denormalization, Dynamo case), `sd-availability` (nines, composite SLAs, the agent-chain penalty, Azure reliable-web-app case), `sd-ratelimit` (token bucket, TPM/RPM quotas, load shedding, Stripe case), `sd-lld` (LRU cache and parking lot).
+- **Primer attached** (clean link) to 9 more lessons (`sd-lb`, `sd-cache`, `sd-replication`, `sd-partition`, `sd-cap`, `sd-websearch`, `b-async`, `b-apis`, `b-postgres`; it was already on 4), to the Library (Repos) with the review note, and a new untimed path "System Design Primer, 2026 edition". Verified Microsoft, NGINX, Anthropic and Stripe sources were attached to `a-gateway`, `b-resilience` and `sd-lb`; 38 reverse links point back to the new lessons; 8 glossary terms added.
+- **Still open (not built in v18):** multi-tenant isolation as its own lesson, refresh-ahead caching, TCP versus UDP fundamentals, the primer's Mint design, and MapReduce. `docs/anki_system_design.csv` exports all 136 quiz questions of the System Design track as flashcards.
+
+Build: `python3 scripts/build_v18.py` (applies on top of the committed v17 data and is idempotent; two runs give identical files). QA: `scripts/qa/qa18.py` (desktop and mobile) takes screenshots 41 to 46; qa13, qa14, qa16 and qa17 still pass except a pre-existing mobile `jump_ok` false in qa14. Audit: 24 new rows (436 rows, all covered). Link check: all 18 distinct v18 resource URLs returned 200.
+
+![The primer review lesson](docs/screenshots/41-desktop-sd-primer.png)
+![Rate limiter lesson diagram](docs/screenshots/42-desktop-sd-ratelimit.png)
+![Primer in the Library](docs/screenshots/44-desktop-library-primer.png)
+![L6 on mobile](docs/screenshots/45-mobile-sysdesign-l6.png)
 
 ## What's new in v17: Kirisando's 24-link list (Library and `#/free`)
 
@@ -330,6 +349,7 @@ Progress, XP, rank and streaks are saved in your browser (`localStorage`). Use *
 | `scripts/qa/qa9.py` | Headless-Chrome QA of all lessons (desktop + mobile) |
 | `scripts/build_v13.py`, `scripts/v13/` | v13 build: System Design track (28 lessons, snippets in `scripts/v13/code/`), extras, cross-links; `scripts/qa/qa13.py` checks it and takes screenshots 28–29 |
 | `scripts/build_v16.py`, `scripts/v16/` | v16 build: Research Frontier (10 paper lessons in `rf16a/b5/b/c.py`, exercises in `scripts/v16/code/`, extras in `extras16.py`); `scripts/v16/verify_papers.py` re-checks every lesson figure against arXiv and writes `docs/research_verification.json`; `scripts/qa/qa16.py` checks it and takes screenshots 33–36 |
+| `scripts/build_v18.py`, `scripts/v18/`, `docs/sdp_verification.json` | v18 build: System Design Primer review (L6 lessons in `sd18a.py`/`sd18b.py`, snippets in `scripts/v18/code/`, extras in `extras18.py`); `sdp_links.py` checks the README links, `verify_sdp.py` measures the clone; `scripts/qa/qa18.py` checks it and takes screenshots 41–46 |
 | `scripts/build_v17.py`, `scripts/v17/`, `docs/kirisando_verification.json` | v17 build: Kirisando 24-link review (Library + `#/free` + lesson resources + AutoGen wording fix) from `scripts/v17/extras17.py`; writes the per-link verification record; `scripts/qa/qa17.py` checks it and takes screenshots 37–40 |
 | `scripts/build_v14.py`, `scripts/v14/` | v14 build: Library (28 items) and 18 lesson resources from `scripts/v14/extras14.py`; `scripts/qa/qa14.py` checks it and takes screenshot 30 |
 | `scripts/build_v8.py` | v8 build: runs the v7→v3 chain, merges `scripts/v8/lessons/*` and resource notes, validates the lesson bar, re-embeds `index.html` |
@@ -343,17 +363,7 @@ Progress, XP, rank and streaks are saved in your browser (`localStorage`). Use *
 
 ## Link check
 
-All 610 unique URLs (lesson resources, the free-course catalogue, the Library and each research lesson's paper abstract, HTML and PDF links) were re-checked on 2026-11-23 for v17, and 607 passed the automated curl check. Every URL added in v17 returned 200. The three exceptions are the same known bot-blocked or flaky ones as before, none of them added in v17: openai.com/index/morgan-stanley was previously 403 and is no longer in the failing set this run; alignmentforum.org still returns 403 to curl; iso.org/standard/81230 (ISO/IEC 42001) still returns 403 to curl; and nlp.stanford.edu/IR-book returned 000 (timeout) from this box. None of those three is a v17 link. The v17 Atlas pages themselves contain no affiliate tracking URLs.
-
-- openai.com/index/morgan-stanley returns 403 to curl and was verified earlier with a browser-style fetch.
-- alignmentforum.org returns 403 to curl and 200 in a headless browser.
-- iso.org/standard/81230 (ISO/IEC 42001) passed in v13 but now returns 403 to curl. A browser-style fetch loads the page.
-
-There are also two Library caveats. The Kaggle whitepaper pages return 200 to curl but serve a reCAPTCHA page, so their content was verified in a headless browser. The O'Reilly book pages sometimes return 403 (Akamai) and were verified by retrying in a browser or with a browser-style fetch. Both passed in this run. The Stanford CS229 video has embedding disabled (oEmbed returns 401), so its title comes from the watch page.
-
-The case-study source URLs were checked when the cases were written. Some sources block curl, so they are used only as case links and were verified with a browser-style fetch: Uber, OpenAI, DoorDash, and in v13 the WhatsApp blog, blog.x.com and Airbnb's Medium post.
-
-See `docs/resources_linkcheck.csv`.
+All 625 unique URLs (lesson resources, the free-course catalogue, the Library and each research lesson's paper abstract, HTML and PDF links) were re-checked on 2026-11-26 for v18, and 622 passed the automated curl check. Every URL added in v18 returned 200. The three exceptions are the same known ones as in v17, none added in v18: nlp.stanford.edu/IR-book returned 000 (TLS error, status 35) from this box, and alignmentforum.org and iso.org/standard/81230 return 403 to curl. The 294 outbound links of the System Design Primer README are reported separately in `docs/sdp_linkcheck.csv` (see v18 above).
 
 ## GitHub Pages
 
