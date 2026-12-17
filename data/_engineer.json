@@ -808,7 +808,9 @@
             "lang": "python",
             "code": "import json\n# Validate a model's tool call against a JSON-schema-like spec before executing it.\nTOOLS = {\"get_order\": {\"required\": {\"order_id\": str}, \"optional\": {\"include_items\": bool}}}\ndef validate(call):\n    spec = TOOLS.get(call.get(\"name\"))\n    if not spec: return f\"unknown tool {call.get('name')!r}\"\n    args = call.get(\"arguments\", {})\n    for k, t in spec[\"required\"].items():\n        if not isinstance(args.get(k), t): return f\"missing/invalid {k}\"\n    extra = set(args) - set(spec[\"required\"]) - set(spec[\"optional\"])\n    return f\"unexpected args {sorted(extra)}\" if extra else None\nraw = '{\"name\": \"get_order\", \"arguments\": {\"order_id\": \"A-17\", \"verbose\": true}}'\nerr = validate(json.loads(raw))\nprint(\"error fed back to the model:\" if err else \"ok\", err)",
             "related": [
-              "g-calls"
+              "g-calls",
+              "g-genui",
+              "g-pydanticai"
             ]
           }
         },
@@ -1477,7 +1479,9 @@
             "lang": "python",
             "code": "# Assertion-style evals (cheap, deterministic) run on every prompt change.\ncases = [\n  {\"input\": \"list homes in Detroit under 300k\", \"output\": \"Found 3 listings in Detroit ...\", \"must\": [\"Detroit\"], \"must_not\": [\"Chicago\"]},\n  {\"input\": \"email the client\",                \"output\": \"I sent the email to {client}\",   \"must\": [],        \"must_not\": [\"{\", \"}\"]},\n]\ndef check(c):\n    fails = [f\"missing {m!r}\" for m in c[\"must\"] if m not in c[\"output\"]]\n    fails += [f\"contains {m!r}\" for m in c[\"must_not\"] if m in c[\"output\"]]\n    return fails\nfor c in cases:\n    f = check(c); print(\"PASS\" if not f else \"FAIL\", c[\"input\"], f)",
             "related": [
-              "g-rleval"
+              "g-rleval",
+              "m-bandits",
+              "e-prm"
             ]
           }
         },
@@ -1879,7 +1883,10 @@
             "related": [
               "rf-unified",
               "m-rlpg",
-              "e-grpo"
+              "e-grpo",
+              "g-tot",
+              "e-prm",
+              "e-distill"
             ]
           }
         }
@@ -2579,7 +2586,8 @@
             "related": [
               "rf-sysone",
               "rf-unified",
-              "e-rlhf"
+              "e-rlhf",
+              "e-distill"
             ]
           }
         },
@@ -3299,7 +3307,8 @@
             "lang": "python",
             "code": "# Cascade routing: try the cheap model; escalate when its confidence is low.\ndef small(q): return (\"Paris\", 0.97) if \"capital of France\" in q else (\"not sure\", 0.40)\ndef large(q): return (\"A detailed answer\", 0.90)\nCOST = {\"small\": 0.1, \"large\": 1.0}\ndef route(q, threshold=0.8):\n    ans, conf = small(q)\n    if conf >= threshold: return ans, COST[\"small\"]\n    return large(q)[0], COST[\"small\"] + COST[\"large\"]\nfor q in [\"capital of France?\", \"explain our Q3 churn drivers\"]:\n    print(q, \"->\", route(q))",
             "related": [
-              "rf-baton"
+              "rf-baton",
+              "g-blackboard"
             ]
           }
         },
@@ -3682,7 +3691,11 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Will a model fit on the device? weights + KV cache + runtime overhead vs available RAM.\ndef fits(params_b, bits, ctx, layers, kv_heads, head_dim, ram_gb, overhead_gb=0.5):\n    weights = params_b * 1e9 * bits / 8 / 1e9\n    kv = 2 * layers * kv_heads * head_dim * ctx * 2 / 1e9\n    total = weights + kv + overhead_gb\n    return round(total, 2), total <= ram_gb\nprint(\"3B @3.7 bits, 4k ctx:\", fits(3, 3.7, 4096, 26, 8, 128, ram_gb=4))\nprint(\"8B @16 bits, 4k ctx:\", fits(8, 16, 4096, 32, 8, 128, ram_gb=4))"
+            "code": "# Will a model fit on the device? weights + KV cache + runtime overhead vs available RAM.\ndef fits(params_b, bits, ctx, layers, kv_heads, head_dim, ram_gb, overhead_gb=0.5):\n    weights = params_b * 1e9 * bits / 8 / 1e9\n    kv = 2 * layers * kv_heads * head_dim * ctx * 2 / 1e9\n    total = weights + kv + overhead_gb\n    return round(total, 2), total <= ram_gb\nprint(\"3B @3.7 bits, 4k ctx:\", fits(3, 3.7, 4096, 26, 8, 128, ram_gb=4))\nprint(\"8B @16 bits, 4k ctx:\", fits(8, 16, 4096, 32, 8, 128, ram_gb=4))",
+            "related": [
+              "e-voice",
+              "i-hw"
+            ]
           }
         },
         {
@@ -4141,7 +4154,10 @@
             "diagramAlt": "Sequence diagram: caller speech goes through voice activity detection to speech-to-text, the LLM streams its first sentence to text-to-speech, audio starts, and a user interruption stops audio and cancels generation.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Voice-agent latency budget: each stage adds up before the user hears anything.\nbudget_ms = {\"endpointing (VAD silence)\": 300, \"STT final\": 150, \"LLM time-to-first-token\": 350,\n             \"TTS first audio\": 120, \"network + jitter buffer\": 100}\ntotal = sum(budget_ms.values())\nfor k, v in budget_ms.items(): print(f\"{k:<28}{v:>5} ms\")\nprint(f\"{'total':<28}{total:>5} ms  ->\", \"feels natural\" if total <= 1000 else \"feels slow\")\n# Streaming every stage and barge-in (stop TTS when the user speaks) matter more than any single model."
+            "code": "# Voice-agent latency budget: each stage adds up before the user hears anything.\nbudget_ms = {\"endpointing (VAD silence)\": 300, \"STT final\": 150, \"LLM time-to-first-token\": 350,\n             \"TTS first audio\": 120, \"network + jitter buffer\": 100}\ntotal = sum(budget_ms.values())\nfor k, v in budget_ms.items(): print(f\"{k:<28}{v:>5} ms\")\nprint(f\"{'total':<28}{total:>5} ms  ->\", \"feels natural\" if total <= 1000 else \"feels slow\")\n# Streaming every stage and barge-in (stop TTS when the user speaks) matter more than any single model.",
+            "related": [
+              "sd-tcpudp"
+            ]
           }
         }
       ]
@@ -4366,7 +4382,9 @@
               "rf-unified",
               "m-rlpg",
               "e-rlhf",
-              "e-grpo"
+              "e-grpo",
+              "e-gae",
+              "e-distill"
             ]
           }
         },
@@ -4955,7 +4973,11 @@
             "diagramAlt": "Diagram: random noise is denoised over N steps guided by a text prompt, decoded from latent space into an image, passed through a safety filter with C2PA provenance, and reviewed by a human.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import math, random\n# The core of diffusion: the forward noising process x_t = sqrt(a_bar)*x0 + sqrt(1-a_bar)*eps.\nT = 1000\nbetas = [1e-4 + (0.02 - 1e-4) * t / (T - 1) for t in range(T)]   # linear schedule (DDPM)\na_bar, p = [], 1.0\nfor b in betas: p *= (1 - b); a_bar.append(p)\nx0, rng = 1.0, random.Random(0)\nfor t in (0, 250, 500, 999):\n    eps = rng.gauss(0, 1)\n    xt = math.sqrt(a_bar[t]) * x0 + math.sqrt(1 - a_bar[t]) * eps\n    print(f\"t={t:>4} signal={math.sqrt(a_bar[t]):.3f} x_t={xt:+.3f}\")\n# A model learns to predict eps from x_t; sampling runs this backwards."
+            "code": "import math, random\n# The core of diffusion: the forward noising process x_t = sqrt(a_bar)*x0 + sqrt(1-a_bar)*eps.\nT = 1000\nbetas = [1e-4 + (0.02 - 1e-4) * t / (T - 1) for t in range(T)]   # linear schedule (DDPM)\na_bar, p = [], 1.0\nfor b in betas: p *= (1 - b); a_bar.append(p)\nx0, rng = 1.0, random.Random(0)\nfor t in (0, 250, 500, 999):\n    eps = rng.gauss(0, 1)\n    xt = math.sqrt(a_bar[t]) * x0 + math.sqrt(1 - a_bar[t]) * eps\n    print(f\"t={t:>4} signal={math.sqrt(a_bar[t]):.3f} x_t={xt:+.3f}\")\n# A model learns to predict eps from x_t; sampling runs this backwards.",
+            "related": [
+              "e-multimodal-app",
+              "e-vision"
+            ]
           }
         }
       ]
@@ -5149,7 +5171,9 @@
               "g-train",
               "rf-unified",
               "m-rlpg",
-              "e-grpo"
+              "e-grpo",
+              "e-gae",
+              "e-prm"
             ]
           }
         },
@@ -5352,7 +5376,527 @@
               "g-train",
               "e-post",
               "m-rlpg",
-              "g-rleval"
+              "g-rleval",
+              "e-gae",
+              "e-prm"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "e-l7",
+      "name": "L7 Advantages, Process Rewards, Distillation and Search",
+      "subjects": [
+        {
+          "id": "e-gae",
+          "title": "Generalized Advantage Estimation: The Bias-Variance Dial Inside PPO",
+          "why": "Policy-gradient fine-tuning, including PPO in RLHF, does not push on raw rewards; it pushes on advantages, an estimate of how much better an action was than expected. GAE is the standard way to compute them, and its lambda parameter is a dial between a biased low-variance estimate and an unbiased noisy one.",
+          "explainer": "Define the TD residual delta_t = r_t + gamma V(s_{t+1}) - V(s_t). Schulman et al. define GAE as the exponentially weighted sum of future residuals, A_t = sum over l of (gamma lambda)^l delta_{t+l}. With lambda = 0 it is just delta_t, which is low variance but biased whenever V is wrong. With lambda = 1 it is the discounted return minus V(s_t), which is unbiased but high variance. In practice it is computed backwards in one pass: A_t = delta_t + gamma lambda A_{t+1}, resetting at episode ends.\n\nCommon mistake: forgetting the done mask, so advantages bootstrap across the boundary into the next episode.",
+          "resources": [
+            {
+              "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation (Schulman et al., ICLR 2016), arXiv 1506.02438",
+              "url": "https://arxiv.org/abs/1506.02438",
+              "kind": "paper",
+              "level": "advanced",
+              "why": "The GAE paper. Equations 16 to 18 define the estimator and its two limits, and section 3 explains why lambda adds bias only through an inaccurate critic; the code checks these identities."
+            },
+            {
+              "title": "Proximal Policy Optimization Algorithms (Schulman et al., 2017), arXiv 1707.06347",
+              "url": "https://arxiv.org/abs/1707.06347",
+              "kind": "paper",
+              "level": "intermediate",
+              "why": "PPO, the algorithm where most engineers meet GAE: its section on the algorithm uses a truncated version of generalized advantage estimation over fixed-length segments."
+            },
+            {
+              "title": "OpenAI Spinning Up: Vanilla Policy Gradient",
+              "url": "https://spinningup.openai.com/en/latest/algorithms/vpg.html",
+              "kind": "tutorial",
+              "level": "intermediate",
+              "why": "A clear walkthrough of advantage-based policy gradients with pseudocode and a reference implementation that computes GAE-lambda advantages; good for connecting the math to a training loop."
+            }
+          ],
+          "project": "Drill: in the code, replace the half-trained critic with a critic that is exact everywhere, and rerun the lambda sweep. Report the mean and standard deviation of A_0 for each lambda and explain, using the paper's statement about when lambda introduces bias, why the mean errors change.",
+          "topics": [
+            {
+              "id": "e-gae-def",
+              "title": "From TD residuals to GAE",
+              "explainer": "An advantage answers: was this action better or worse than the critic expected? The one-step residual delta_t is a cheap answer that leans entirely on the critic's estimate of the next state. Summing more residuals uses more real rewards and less critic. GAE weights the residual l steps ahead by (gamma lambda)^l. The paper's equations 17 and 18 give the two ends: lambda = 0 is the one-step residual and lambda = 1 is the Monte Carlo return minus the baseline. The code asserts both identities exactly.",
+              "subtopics": [
+                {
+                  "id": "e-gae-def-s1",
+                  "title": "Backward recursion",
+                  "text": "One reverse pass over the rollout computes every advantage in linear time."
+                },
+                {
+                  "id": "e-gae-def-s2",
+                  "title": "Returns for the critic",
+                  "text": "Value targets are often A_t + V(s_t), so the same pass also trains the critic."
+                }
+              ]
+            },
+            {
+              "id": "e-gae-bias",
+              "title": "Bias, variance and the critic",
+              "explainer": "The paper notes that lambda below 1 introduces bias only when the value function is inaccurate, and that empirically the best lambda is much lower than the best gamma. The code makes this concrete with a critic that is right at the first step and half the true value elsewhere. With lambda = 0 the mean of A_0 is -3.70 although the true advantage is 0; with lambda = 1 it is +0.02. The price is variance: the standard deviation rises from 0.50 to 1.53. Values around 0.95 trade between the two.",
+              "subtopics": [
+                {
+                  "id": "e-gae-bias-s1",
+                  "title": "Good critic",
+                  "text": "With an accurate critic, a lower lambda gives low variance at little bias."
+                },
+                {
+                  "id": "e-gae-bias-s2",
+                  "title": "Bad critic",
+                  "text": "Early in training, a higher lambda leans less on wrong value estimates."
+                }
+              ]
+            },
+            {
+              "id": "e-gae-ppo",
+              "title": "Where GAE sits in PPO",
+              "explainer": "The PPO paper describes advantage estimators that use a learned state-value function, for example generalized advantage estimation, and uses a truncated version of GAE over fixed-length segments of T timesteps. Each PPO iteration collects rollouts, computes advantages with GAE, normalises them, then runs several epochs of clipped-objective minibatch updates. In RLHF the rewards come from a reward model, often only at the final token, so GAE is what spreads that single score back across the tokens of the response.",
+              "subtopics": [
+                {
+                  "id": "e-gae-ppo-s1",
+                  "title": "Truncation",
+                  "text": "Rollouts end at a fixed horizon; the critic's value of the last state bootstraps the tail."
+                },
+                {
+                  "id": "e-gae-ppo-s2",
+                  "title": "Alternatives",
+                  "text": "GRPO drops the critic and uses group-relative rewards as advantages, which removes GAE entirely."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "What is GAE with lambda = 0?",
+              "choices": [
+                "Zero",
+                "The reward only",
+                "The one-step TD residual r + gamma V(s') - V(s)",
+                "The Monte Carlo return minus V(s)"
+              ],
+              "answer": 2,
+              "why": "Equation 17 of Schulman et al."
+            },
+            {
+              "q": "According to the GAE paper, when does lambda below 1 introduce bias?",
+              "choices": [
+                "Never",
+                "Only when gamma equals 1",
+                "Only when the value function is inaccurate",
+                "Always, by a fixed amount"
+              ],
+              "answer": 2,
+              "why": "The paper states lambda < 1 introduces bias only when the value function is inaccurate."
+            },
+            {
+              "q": "In the code's sweep with a half-trained critic, what happens as lambda goes from 0 to 1?",
+              "choices": [
+                "Mean bias shrinks toward 0 and the standard deviation grows",
+                "Both bias and variance shrink",
+                "Both grow",
+                "Nothing changes"
+              ],
+              "answer": 0,
+              "why": "Mean A_0 moves from -3.70 to +0.02 while the std rises from 0.50 to 1.53."
+            },
+            {
+              "q": "Why multiply by (1 - done) in the backward recursion?",
+              "choices": [
+                "To stop bootstrapping across an episode boundary",
+                "To discount rewards",
+                "To normalise advantages",
+                "To clip the policy ratio"
+              ],
+              "answer": 0,
+              "why": "Without the mask, the next episode's value leaks into the last step of the previous one."
+            }
+          ],
+          "conceptIds": [],
+          "lesson": {
+            "intuition": "A coach watching a match can judge a pass by the very next touch (quick, but depends on the coach's guess about what happens next) or by whether the team eventually scored (honest, but noisy because so much else happened). GAE blends the two: mostly trust the next few moments, and fade out the far future. Lambda sets how quickly that trust fades.",
+            "how": [
+              "Run the policy to collect rewards, values and done flags for a rollout.",
+              "Compute residuals delta_t = r_t + gamma (1 - done_t) V(s_{t+1}) - V(s_t).",
+              "Sweep backward: A_t = delta_t + gamma lambda (1 - done_t) A_{t+1}.",
+              "Form value targets A_t + V(s_t) and normalise advantages before the policy update.",
+              "Tune lambda with gamma; start near 0.95 and lower it as the critic improves."
+            ],
+            "example": "The code computes GAE for a four-step rollout and asserts lambda = 0 equals the residuals and lambda = 1 equals returns minus values. A done flag in a two-episode rollout gives [1.855, 1.0], with no leakage. Then 2,000 noisy episodes with a half-trained critic give mean A_0 of -3.698, -3.452, -1.504 and +0.015 for lambda 0, 0.5, 0.95 and 1, with standard deviations 0.500, 0.566, 1.153 and 1.528.",
+            "mistakes": [
+              "Bootstrapping across episode boundaries by forgetting the done mask.",
+              "Using a very low lambda early in training when the critic is still poor.",
+              "Not normalising advantages, so the step size depends on reward scale.",
+              "Treating gamma and lambda as the same knob."
+            ],
+            "enterprise": "Illustrative scenario: an RLHF team sees PPO training stall while its value loss stays high. Raising lambda from 0.9 to 0.97 reduces their reliance on the critic until it catches up, and they track value-loss and advantage statistics on the same dashboard as reward.",
+            "takeaways": [
+              "Advantages, not rewards, drive policy-gradient updates.",
+              "Lambda trades bias from an imperfect critic against variance from real returns.",
+              "Compute GAE in one backward pass with a done mask."
+            ],
+            "diagram": "flowchart TD\n  R[\"Rollout: rewards, values, done flags\"] --> D[\"delta_t equals r plus gamma V next minus V\"]\n  D --> B[\"Backward pass: A_t equals delta_t plus gamma lambda A next\"]\n  B --> L{\"lambda\"}\n  L -- \"0\" --> LB[\"Low variance, biased if critic is wrong\"]\n  L -- \"1\" --> HV[\"Unbiased, high variance\"]\n  B --> P[\"Normalise, then PPO clipped update\"]",
+            "diagramAlt": "Flowchart: a rollout gives rewards, values and done flags; TD residuals are computed and summed in a backward pass into GAE advantages; lambda 0 gives low variance but bias from a wrong critic, lambda 1 gives unbiased but high-variance estimates; advantages are normalised and fed to the PPO update.",
+            "lang": "python",
+            "code": "\"\"\"Generalized Advantage Estimation (Schulman et al., ICLR 2016, eqs. 16-18): A_t = sum_l (gamma*lambda)^l * delta_{t+l},\ndelta_t = r_t + gamma*V(s_{t+1}) - V(s_t). Check the two special cases, the backward recursion, and measure bias/variance. Pure Python.\"\"\"\nimport random, statistics\n\ndef gae(rewards, values, gamma, lam, last_value=0.0, dones=None):\n    \"\"\"Backward recursion used in practice: A_t = delta_t + gamma*lam*(1-done_t)*A_{t+1}.\"\"\"\n    T = len(rewards); adv = [0.0] * T; nxt_adv = 0.0\n    dones = dones or [False] * T\n    for t in reversed(range(T)):\n        nxt_v = last_value if t == T - 1 else values[t + 1]\n        nonterm = 0.0 if dones[t] else 1.0\n        delta = rewards[t] + gamma * nxt_v * nonterm - values[t]\n        nxt_adv = delta + gamma * lam * nonterm * nxt_adv\n        adv[t] = nxt_adv\n    return adv\n\nr = [0.0, 1.0, 0.0, 2.0]; V = [0.5, 0.4, 0.9, 1.1]; g = 0.9\na0, a1 = gae(r, V, g, 0.0), gae(r, V, g, 1.0)\ndeltas = [r[t] + g * (V[t + 1] if t < 3 else 0.0) - V[t] for t in range(4)]\nmc = [sum(g ** k * r[t + k] for k in range(4 - t)) - V[t] for t in range(4)]\nassert all(abs(x - y) < 1e-12 for x, y in zip(a0, deltas)), \"lambda=0 must equal the one-step TD residual (eq. 17)\"\nassert all(abs(x - y) < 1e-12 for x, y in zip(a1, mc)), \"lambda=1 must equal discounted return minus V (eq. 18)\"\ndirect = [sum((g * 0.95) ** l * deltas[t + l] for l in range(4 - t)) for t in range(4)]\nassert all(abs(x - y) < 1e-12 for x, y in zip(gae(r, V, g, 0.95), direct)), \"recursion must match the sum in eq. 16\"\nprint(\"lambda=0 :\", [round(x, 3) for x in a0]); print(\"lambda=1 :\", [round(x, 3) for x in a1])\n\n# Episode boundary: never bootstrap across 'done'.\nA = gae([1.0, 1.0], [0.0, 0.0], 0.9, 0.95, last_value=100.0, dones=[False, True])\nassert A == [1.0 + 0.9 * 0.95 * 1.0, 1.0], A; print(\"done mask stops bootstrapping from the next episode:\", [round(x, 3) for x in A])\n\n# Bias/variance: rewards are fair coin flips (mean 0.5). V is right at t=0 but the critic is half-trained elsewhere\n# (it predicts half the true value), so any estimator that bootstraps from V(s_1), V(s_2)... inherits that error.\nrng = random.Random(0); gamma, T = 0.95, 30\ntrue_v = lambda t: sum(gamma ** k * 0.5 for k in range(T - t))          # expected discounted future reward from step t\nres = {}\nfor lam in (0.0, 0.5, 0.95, 1.0):\n    ests = []\n    for _ in range(2000):\n        rew = [rng.choice((0.0, 1.0)) for _ in range(T)]\n        vals = [true_v(0)] + [0.5 * true_v(t) for t in range(1, T)]\n        ests.append(gae(rew, vals, gamma, lam)[0])\n    res[lam] = (statistics.mean(ests), statistics.pstdev(ests))\n    print(f\"lambda={lam:4}: mean A_0 {res[lam][0]:+.3f} (true advantage is 0), std {res[lam][1]:.3f}\")\nassert abs(res[1.0][0]) < 0.1 < abs(res[0.0][0])          # lambda=1 ignores V(s_{t+1}...) so the critic's error does not bias it\nassert res[1.0][1] > res[0.0][1]                          # ...but it pays in variance: the paper's bias-variance knob\n",
+            "enterpriseLabel": "Illustrative scenario",
+            "related": [
+              "m-rlpg",
+              "e-rlhf",
+              "e-grpo",
+              "m-rlapprox",
+              "e-prm",
+              "e-post"
+            ]
+          }
+        },
+        {
+          "id": "e-prm",
+          "title": "Process Reward Models: Rewarding Steps, Not Just Answers",
+          "why": "Reasoning models are trained and selected with reward signals. If the signal only checks the final answer, a solution with a lucky wrong step scores the same as a sound one. Process reward models score each step, which matters when the reasoning itself is what users rely on.",
+          "explainer": "Outcome supervision gives feedback on the final result; process supervision gives feedback on each intermediate step. A process reward model (PRM) is trained on step-level labels and scores a solution, for example by combining per-step probabilities of correctness. PRMs are used to rank sampled solutions (best-of-n), to guide search over partial solutions, and as a reward in RL. Lightman et al. found process supervision significantly outperformed outcome supervision on MATH; Uesato et al. found similar final-answer error on GSM8K but far fewer reasoning errors with process-based feedback.\n\nCommon mistake: judging a reward model only by final-answer accuracy, which hides wrong reasoning.",
+          "resources": [
+            {
+              "title": "Let's Verify Step by Step (Lightman et al., 2023), arXiv 2305.20050",
+              "url": "https://arxiv.org/abs/2305.20050",
+              "kind": "paper",
+              "level": "advanced",
+              "why": "OpenAI's comparison of process and outcome supervision on MATH: process supervision wins, the process-supervised model solves 78% of a representative MATH test subset, and the PRM800K dataset is released."
+            },
+            {
+              "title": "Solving math word problems with process- and outcome-based feedback (Uesato et al., 2022), arXiv 2211.14275 (DeepMind; study only)",
+              "url": "https://arxiv.org/abs/2211.14275",
+              "kind": "paper",
+              "level": "advanced",
+              "why": "Study only: the first comprehensive comparison on GSM8K. Final-answer error 16.8% to 12.7% and reasoning error 14.0% to 3.4% among final-answer-correct solutions."
+            },
+            {
+              "title": "openai/prm800k on GitHub",
+              "url": "https://github.com/openai/prm800k",
+              "kind": "dataset",
+              "level": "advanced",
+              "why": "The released step-level labels with the data format and grading code, useful for seeing what a process label actually looks like before designing your own."
+            }
+          ],
+          "project": "Drill: in the code, raise the step error rate from 0.25 to 0.4 and rerun. Report final-answer accuracy and all-steps-right accuracy for both rewards, and the lucky-sample count. Does the gap between the two rewards grow or shrink?",
+          "topics": [
+            {
+              "id": "e-prm-two",
+              "title": "Outcome versus process supervision",
+              "explainer": "Both approaches start from sampled step-by-step solutions. Outcome supervision labels each solution as right or wrong by its final answer, which is cheap and can be automated when answers are checkable. Process supervision labels every step, which is expensive and usually needs people or a strong checker. Uesato et al., working on GSM8K, report that pure outcome supervision gives similar final-answer error with less labelling, but that correct reasoning steps needed process-based supervision or a learned reward model that emulates it.",
+              "subtopics": [
+                {
+                  "id": "e-prm-two-s1",
+                  "title": "Reasoning error",
+                  "text": "A final-answer-correct solution with at least one wrong step."
+                },
+                {
+                  "id": "e-prm-two-s2",
+                  "title": "Cost",
+                  "text": "Step labels cost more per solution; active learning can choose which solutions to label."
+                }
+              ]
+            },
+            {
+              "id": "e-prm-prm",
+              "title": "Training and using a PRM",
+              "explainer": "Lightman et al. collected PRM800K, 800,000 step-level human labels, trained a PRM on them, and used it to choose among many sampled solutions. Their process-supervised model solved 78% of problems from a representative subset of the MATH test set, and active learning improved the efficiency of process supervision. At inference time a PRM can rank complete solutions, prune bad partial solutions during search, or stop generation early when a step scores low.",
+              "subtopics": [
+                {
+                  "id": "e-prm-prm-s1",
+                  "title": "Best-of-n",
+                  "text": "Sample n solutions and keep the one the reward model scores highest."
+                },
+                {
+                  "id": "e-prm-prm-s2",
+                  "title": "Search",
+                  "text": "Score partial solutions and expand only the promising ones, as in beam or tree search."
+                }
+              ]
+            },
+            {
+              "id": "e-prm-pitfalls",
+              "title": "Pitfalls and the toy's limits",
+              "explainer": "A reward model is a learned proxy, so optimising hard against it invites reward hacking: solutions that score well without being right. Step granularity is a design choice and changes what gets rewarded. The code here uses exact arithmetic checks as a stand-in for a learned PRM, so it shows the selection effect cleanly but cannot show learned-model errors. In it, outcome-based best-of-8 picked 297 of 300 right final answers but only 283 with every step right, because 43 of 2,000 single samples got the right answer through two errors that cancel.",
+              "subtopics": [
+                {
+                  "id": "e-prm-pitfalls-s1",
+                  "title": "Proxy risk",
+                  "text": "Measure on held-out human-checked solutions, not only with the reward model itself."
+                },
+                {
+                  "id": "e-prm-pitfalls-s2",
+                  "title": "Verifiers",
+                  "text": "Where answers can be executed, such as code with tests, a verifier is a strong outcome signal."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "What does a process reward model score?",
+              "choices": [
+                "Each intermediate reasoning step",
+                "Only the final answer",
+                "The length of the response",
+                "The user's satisfaction"
+              ],
+              "answer": 0,
+              "why": "Process supervision provides feedback for each intermediate step."
+            },
+            {
+              "q": "On GSM8K, what did Uesato et al. find about pure outcome supervision?",
+              "choices": [
+                "Much worse final-answer error",
+                "No reasoning errors",
+                "It needs more labels than process supervision",
+                "Similar final-answer error with less labelling, but more reasoning errors"
+              ],
+              "answer": 3,
+              "why": "From the abstract: similar final-answer error with less label supervision; correct reasoning needed process-based feedback."
+            },
+            {
+              "q": "What is PRM800K?",
+              "choices": [
+                "A GSM8K variant",
+                "800,000 step-level human feedback labels released by Lightman et al.",
+                "800,000 math problems",
+                "A model with 800K parameters"
+              ],
+              "answer": 1,
+              "why": "The abstract describes it as the complete dataset of 800,000 step-level labels."
+            },
+            {
+              "q": "In the code, why does outcome-based selection pick more right answers than fully correct solutions?",
+              "choices": [
+                "The outcome reward is random",
+                "Process reward rejects right answers",
+                "Best-of-8 is too small",
+                "Some samples reach the right answer through errors that cancel"
+              ],
+              "answer": 3,
+              "why": "43 of 2,000 samples had the right answer with a wrong step; outcome reward cannot see that."
+            }
+          ],
+          "conceptIds": [],
+          "lesson": {
+            "intuition": "A maths teacher who only checks the boxed answer will give full marks to a student who made two mistakes that happened to cancel. A teacher who marks every line catches it. Process reward models are the line-by-line teacher for a model's reasoning: more expensive to build, but they reward the reasoning you actually want to see, not just lucky answers.",
+            "how": [
+              "Sample several step-by-step solutions per problem from the model.",
+              "Label steps as correct or not, by people, a checker or a stronger model, and train a PRM on those labels.",
+              "Score a solution by combining its step scores, for example their product or minimum.",
+              "Use the PRM to rank best-of-n samples, prune search, or as an RL reward.",
+              "Audit selections on held-out, human-checked solutions for both answer and reasoning correctness."
+            ],
+            "example": "The code generates 300 arithmetic problems and a sloppy solver whose steps are wrong 25% of the time. Choosing the best of 8 samples with an outcome reward gives 297 right answers but only 283 fully correct solutions; with a process reward it gives 295 right answers, all 295 fully correct. Separately, 43 of 2,000 single samples reach the right answer through a wrong step.",
+            "mistakes": [
+              "Measuring only final-answer accuracy and missing reasoning errors.",
+              "Optimising hard against a learned reward model without held-out human checks.",
+              "Choosing step boundaries arbitrarily, so the PRM rewards formatting instead of reasoning.",
+              "Treating a toy with exact checks as evidence about learned PRMs."
+            ],
+            "enterprise": "Illustrative scenario: a tutoring product shows students worked solutions. The team adds a step-level checker before display and finds that a few percent of right-answer solutions contain a wrong step, which they now regenerate instead of showing.",
+            "takeaways": [
+              "Outcome rewards cannot see lucky wrong reasoning; process rewards can.",
+              "PRMs rank samples, guide search and serve as RL rewards.",
+              "Any learned reward is a proxy and needs independent checks."
+            ],
+            "diagram": "flowchart TD\n  P[\"Problem\"] --> S[\"Sample n step-by-step solutions\"]\n  S --> O[\"Outcome reward: final answer only\"]\n  S --> R[\"Process reward: score every step\"]\n  O --> B1[\"Best-of-n may keep lucky wrong steps\"]\n  R --> B2[\"Best-of-n keeps sound solutions\"]\n  B2 --> U[\"Rank, guide search, or reward RL\"]",
+            "diagramAlt": "Flowchart: from a problem, n step-by-step solutions are sampled; an outcome reward checks only the final answer and may select solutions with lucky wrong steps, while a process reward scores every step and selects sound solutions for ranking, search or RL reward.",
+            "lang": "python",
+            "code": "\"\"\"Outcome vs process reward for best-of-n selection on arithmetic chains. Pure Python, deterministic.\nA 'solution' is a list of steps 'a op b = c'. An outcome reward checks only the final answer; a process reward checks every step.\nToy only: the published comparisons (Lightman et al. 2023, Uesato et al. 2022) use learned reward models on MATH and GSM8K.\"\"\"\nimport random\nrng = random.Random(0)\n\ndef make_problem():\n    nums = [rng.randint(2, 9) for _ in range(4)]\n    return nums, ((nums[0] + nums[1]) * nums[2]) - nums[3]\n\ndef sample_solution(nums, p_err=0.25):              # a sloppy solver: each step can be wrong; two errors can cancel\n    a, b, c, d = nums; steps = []\n    s1 = a + b + (rng.choice((-1, 1)) if rng.random() < p_err else 0); steps.append((a, \"+\", b, s1))\n    s2 = s1 * c + (rng.choice((-c, c)) if rng.random() < p_err else 0); steps.append((s1, \"*\", c, s2))\n    s3 = s2 - d + (rng.choice((-1, 1)) if rng.random() < p_err else 0); steps.append((s2, \"-\", d, s3))\n    return steps\n\ndef correct_step(x, op, y, z): return {\"+\": x + y, \"*\": x * y, \"-\": x - y}[op] == z\ndef outcome_reward(steps, answer): return 1.0 if steps[-1][3] == answer else 0.0\ndef process_reward(steps, answer):                   # PRM-style: probability-like product over steps (here exact checks)\n    score = 1.0\n    for st in steps: score *= 1.0 if correct_step(*st) else 0.0\n    return score * outcome_reward(steps, answer)\n\ndef best_of_n(nums, answer, n, scorer):\n    cands = [sample_solution(nums) for _ in range(n)]\n    return max(cands, key=lambda c: scorer(c, answer))\n\nstats = {\"outcome\": [0, 0], \"process\": [0, 0]}         # [final answer right, every step right]\nP = 300\nfor _ in range(P):\n    nums, ans = make_problem()\n    for name, sc in ((\"outcome\", outcome_reward), (\"process\", process_reward)):\n        sol = best_of_n(nums, ans, 8, sc)\n        stats[name][0] += sol[-1][3] == ans; stats[name][1] += all(correct_step(*s) for s in sol)\nfor k, (fa, allok) in stats.items():\n    print(f\"best-of-8 with {k:7} reward: final answer right {fa}/{P}, all steps right {allok}/{P}\")\n# Lucky cancellations: right answer, wrong reasoning. Outcome reward cannot tell them apart.\nlucky = 0\nfor _ in range(2000):\n    nums, ans = make_problem(); s = sample_solution(nums)\n    lucky += outcome_reward(s, ans) == 1.0 and not all(correct_step(*x) for x in s)\nprint(f\"single samples with the right answer but a wrong step: {lucky}/2000\")\nassert stats[\"process\"][1] >= stats[\"outcome\"][1] and lucky > 0\n",
+            "enterpriseLabel": "Illustrative scenario",
+            "case": {
+              "org": "OpenAI",
+              "title": "Let's Verify Step by Step",
+              "url": "https://arxiv.org/abs/2305.20050",
+              "summary": "OpenAI researchers compared outcome and process supervision for training reward models on the MATH dataset. Process supervision significantly outperformed outcome supervision, and their process-supervised model solved 78% of problems from a representative subset of the MATH test set. They released PRM800K, 800,000 step-level human feedback labels.",
+              "lesson": "e-prm"
+            },
+            "related": [
+              "e-reasoning",
+              "e-rlhf",
+              "e-grpo",
+              "g-rlhack",
+              "e-gae",
+              "e-eval"
+            ]
+          }
+        },
+        {
+          "id": "e-distill",
+          "title": "Distillation and Tree Search: Making Small Models Act Like Big Ones",
+          "why": "Many production models are distilled: a small student is trained to imitate a large teacher so it is cheaper to serve. Tree search is the complementary trick at inference time, spending more compute on a hard decision. Together they explain how reasoning systems trade training cost, serving cost and accuracy.",
+          "explainer": "Hinton, Vinyals and Dean train a student on the teacher's softened output distribution, using a temperature above 1 so that the probabilities of wrong classes carry information. For language models, the divergence matters: forward KL from teacher to student makes the student cover every mode, while reverse KL makes it commit to one. GKD trains the student on its own generated sequences with teacher feedback and allows alternative divergences. Monte Carlo tree search builds a search tree by selecting with a bandit rule (UCT), expanding, simulating and backing up results; AlphaZero combined search with a learned network.\n\nCommon mistake: distilling only on teacher-written text, so the student never learns to recover from its own mistakes.",
+          "resources": [
+            {
+              "title": "Distilling the Knowledge in a Neural Network (Hinton, Vinyals and Dean, 2015), arXiv 1503.02531 (Google; study only)",
+              "url": "https://arxiv.org/abs/1503.02531",
+              "kind": "paper",
+              "level": "intermediate",
+              "why": "Study only: the paper that popularised soft-target distillation with temperature, including distilling an ensemble into one model and specialist models for confusable classes."
+            },
+            {
+              "title": "On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes (Agarwal et al., GKD), arXiv 2306.13649 (Google DeepMind; study only)",
+              "url": "https://arxiv.org/abs/2306.13649",
+              "kind": "paper",
+              "level": "advanced",
+              "why": "Study only: Generalized Knowledge Distillation trains the student on its own outputs with teacher feedback and supports alternative divergences, addressing train-inference mismatch for autoregressive models."
+            },
+            {
+              "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm (Silver et al., AlphaZero), arXiv 1712.01815 (DeepMind; study only)",
+              "url": "https://arxiv.org/abs/1712.01815",
+              "kind": "paper",
+              "level": "advanced",
+              "why": "Study only: tree search guided by a network trained by self-play, reaching superhuman play in chess, shogi and Go within 24 hours; the clearest example of search plus learning."
+            },
+            {
+              "title": "Hugging Face TRL: GKD Trainer documentation",
+              "url": "https://huggingface.co/docs/trl/main/en/gkd_trainer",
+              "kind": "docs",
+              "level": "advanced",
+              "why": "An open-source implementation of on-policy distillation with configurable divergence and student-sample ratio, useful for trying the idea on your own models."
+            }
+          ],
+          "project": "Drill: in the code, set the student's width in the forward-KL fit to 1.0 instead of 2.5 and report where the best mean lands and the KL value. Then change LEAF_P so that R's children pay 0.6 and 0.65 and report whether UCT still picks M after 2,000 simulations.",
+          "topics": [
+            {
+              "id": "e-distill-kd",
+              "title": "Soft targets and temperature",
+              "explainer": "A classifier's output for one image might put most probability on 'dog' and a little on 'wolf' and almost none on 'car'. Those small numbers say a lot about how the teacher sees similarity, but at temperature 1 they are tiny. Dividing logits by a temperature T greater than 1 before the softmax spreads the distribution, and the student is trained to match it, usually mixed with the normal loss on true labels. In the code, logits [2, 1, 0.1] give probabilities [0.659, 0.242, 0.099] at T = 1 and [0.502, 0.304, 0.194] at T = 2.",
+              "subtopics": [
+                {
+                  "id": "e-distill-kd-s1",
+                  "title": "Why it works",
+                  "text": "The student learns the teacher's similarity structure, not just its top answer."
+                },
+                {
+                  "id": "e-distill-kd-s2",
+                  "title": "Ensembles",
+                  "text": "Hinton et al. distil an ensemble into a single deployable model."
+                }
+              ]
+            },
+            {
+              "id": "e-distill-kl",
+              "title": "Which divergence, and whose samples",
+              "explainer": "When the teacher's distribution has several modes and the student cannot represent them all, the choice of divergence decides what the student learns. Minimising forward KL(teacher || student) punishes the student for missing any teacher mode, so it spreads between them; reverse KL(student || teacher) punishes it for putting mass where the teacher has none, so it picks one mode. The code shows a forward-KL student centred at 4.5, between modes, and a reverse-KL student at 1.5, on one mode. GKD's paper argues that training on fixed teacher outputs causes a train-inference mismatch and trains on the student's own samples instead.",
+              "subtopics": [
+                {
+                  "id": "e-distill-kl-s1",
+                  "title": "Mode covering",
+                  "text": "Forward KL: broad, may put mass in low-quality regions between modes."
+                },
+                {
+                  "id": "e-distill-kl-s2",
+                  "title": "Mode seeking",
+                  "text": "Reverse KL: sharp, may ignore valid alternatives."
+                }
+              ]
+            },
+            {
+              "id": "e-distill-mcts",
+              "title": "Tree search at inference time",
+              "explainer": "Monte Carlo tree search repeats four steps: select a path from the root using UCT, which is the UCB1 bandit rule applied at each node; expand an unvisited child; simulate an outcome; and back the result up the path. Visit counts concentrate on the best moves. In the code a tiny game tree has a first move M whose average over random play is only 0.5, but whose best continuation pays 0.9; after 2,000 simulations M has 1,909 of the root's visits. AlphaZero used search guided by a network trained by self-play and reached superhuman play in chess, shogi and Go within 24 hours of training.",
+              "subtopics": [
+                {
+                  "id": "e-distill-mcts-s1",
+                  "title": "UCT",
+                  "text": "Mean value plus c sqrt(ln N(parent) / N(child)), the same idea as UCB1."
+                },
+                {
+                  "id": "e-distill-mcts-s2",
+                  "title": "Search plus learning",
+                  "text": "A learned model proposes and evaluates; search refines its choice."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Why use a temperature above 1 when distilling a classifier?",
+              "choices": [
+                "To soften the teacher's distribution so small probabilities carry information",
+                "To speed up training",
+                "To make the student larger",
+                "To remove wrong classes"
+              ],
+              "answer": 0,
+              "why": "Hinton et al. use soft targets at a raised temperature."
+            },
+            {
+              "q": "A student that cannot represent both teacher modes is trained with reverse KL. What does it tend to do?",
+              "choices": [
+                "Output uniform probabilities",
+                "Commit to one mode",
+                "Spread between both modes",
+                "Copy the teacher exactly"
+              ],
+              "answer": 1,
+              "why": "Reverse KL is mode seeking; the code's reverse-KL student sits at 1.5, on one mode."
+            },
+            {
+              "q": "What problem does GKD target in sequence distillation?",
+              "choices": [
+                "Mismatch between sequences seen in training and those the student generates",
+                "Teacher models being too small",
+                "Lack of labelled data",
+                "Slow tokenisers"
+              ],
+              "answer": 0,
+              "why": "The GKD abstract describes the distribution mismatch and training on self-generated sequences."
+            },
+            {
+              "q": "What rule does UCT use to select children during tree search?",
+              "choices": [
+                "Random choice",
+                "The child with the fewest visits only",
+                "A UCB1-style mean plus exploration bonus",
+                "Always the most recent child"
+              ],
+              "answer": 2,
+              "why": "UCT applies the UCB1 bandit idea at each node."
+            }
+          ],
+          "conceptIds": [],
+          "lesson": {
+            "intuition": "An apprentice who only reads the master's finished work learns less than one who tries the job and gets corrected. Distillation is the apprenticeship: the small model imitates the large one, ideally on its own attempts. Tree search is the chess player's habit of thinking several moves ahead before a hard move, spending more effort exactly where it pays.",
+            "how": [
+              "Pick a teacher and a smaller student; collect prompts that match your traffic.",
+              "Train the student to match the teacher's softened distribution, with a temperature and the normal label loss.",
+              "Choose the divergence deliberately and, for generation, include the student's own samples with teacher feedback.",
+              "At inference, add search for hard decisions: select with UCT, expand, simulate, back up.",
+              "Compare cost and accuracy: distilled model alone, with search, and the teacher."
+            ],
+            "example": "Part 1 fits a single-bump student to a two-bump teacher: forward KL puts its mean at 4.5, between the modes, and reverse KL at 1.5, on one mode; raising temperature from 1 to 2 lifts the smallest class probability from 0.099 to 0.194. Part 2 runs 2,000 UCT simulations on a tiny tree: root visits are L 33, M 1,909 and R 58, so search picks M, whose best child pays 0.9.",
+            "mistakes": [
+              "Distilling only on teacher-written text, so the student never sees its own errors.",
+              "Ignoring which divergence is used when the student is much smaller than the teacher.",
+              "Adding search without a budget, so latency explodes on easy inputs.",
+              "Evaluating the student only on the teacher's outputs instead of on the real task."
+            ],
+            "enterprise": "Illustrative scenario: a support team distils a large model's ticket classifications into a small model for every request, and keeps the large model with a short search only for tickets where the student's confidence is low.",
+            "takeaways": [
+              "Distillation transfers a teacher's behaviour into a cheaper student.",
+              "Divergence and whose samples you train on change what the student learns.",
+              "Tree search spends inference compute on hard decisions, guided by a bandit rule."
+            ],
+            "diagram": "flowchart TD\n  T[\"Teacher model\"] --> S[\"Soft targets at temperature T\"]\n  ST[\"Student samples\"] --> F[\"Teacher feedback on student outputs\"]\n  S --> D[\"Train student with chosen divergence\"]\n  F --> D\n  D --> M[\"Small model in production\"]\n  M --> H{\"Hard decision?\"}\n  H -- yes --> X[\"Tree search: select by UCT, expand, simulate, back up\"]\n  H -- no --> A[\"Answer directly\"]",
+            "diagramAlt": "Flowchart: a teacher's soft targets and teacher feedback on the student's own samples train the student with a chosen divergence; the small model serves production, answering directly on easy inputs and using UCT tree search on hard decisions.",
+            "lang": "python",
+            "code": "\"\"\"Distillation (forward vs reverse KL) and Monte Carlo tree search (UCT). Pure Python, deterministic.\"\"\"\nimport math, random\n\n# ---- Part 1: distil a bimodal teacher into a one-mode student. Forward KL(teacher||student) covers both modes;\n# reverse KL(student||teacher), one of the divergences GKD-style on-policy distillation can use on the student's own samples, picks one mode.\nX = list(range(10))\nteacher = [0.02, 0.2, 0.25, 0.02, 0.01, 0.01, 0.02, 0.25, 0.2, 0.02]; Z = sum(teacher); teacher = [t / Z for t in teacher]\ndef student(mu, s=1.0):\n    w = [math.exp(-((x - mu) ** 2) / (2 * s * s)) for x in X]; z = sum(w); return [v / z for v in w]\ndef kl(p, q): return sum(pi * math.log(pi / qi) for pi, qi in zip(p, q) if pi > 0)\ngrid = [m / 10 for m in range(0, 91)]\nfwd = min(grid, key=lambda m: kl(teacher, student(m, 2.5)))     # student must spread out to cover the teacher\nrev = min(grid, key=lambda m: kl(student(m, 1.0), teacher))      # student sits on one mode\nprint(f\"forward-KL best student mean {fwd:.1f} (between the modes at ~1.5 and ~7.5); reverse-KL best mean {rev:.1f} (on one mode)\")\nassert 3.5 < fwd < 5.5 and (rev < 3 or rev > 6)\nT = 2.0                                                             # temperature softens logits before matching (Hinton et al.)\nlogits = [2.0, 1.0, 0.1]; soft = lambda z, t: [math.exp(v / t) / sum(math.exp(u / t) for u in z) for v in z]\nprint(\"teacher probs T=1:\", [round(p, 3) for p in soft(logits, 1)], \" T=2:\", [round(p, 3) for p in soft(logits, T)])\nassert soft(logits, T)[2] > soft(logits, 1)[2]                    # higher T exposes 'dark knowledge' about wrong classes\n\n# ---- Part 2: UCT on a tiny game tree. Leaves pay 1 with a hidden probability; MCTS should find the best first move.\nrng = random.Random(0)\nLEAF_P = {(\"L\", \"L\"): 0.2, (\"L\", \"R\"): 0.3, (\"M\", \"L\"): 0.9, (\"M\", \"R\"): 0.1, (\"R\", \"L\"): 0.5, (\"R\", \"R\"): 0.55}\nN, W = {}, {}\ndef children(path): return [] if len(path) == 2 else [path + (m,) for m in ((\"L\", \"M\", \"R\") if not path else (\"L\", \"R\"))]\ndef uct(parent, c=1.4):\n    return max(children(parent), key=lambda ch: float(\"inf\") if N.get(ch, 0) == 0 else W[ch] / N[ch] + c * math.sqrt(math.log(N[parent]) / N[ch]))\ndef simulate():\n    path, visited = (), [()]\n    while children(path):                                  # selection + expansion, tree is tiny so we keep all nodes\n        path = uct(path) if N.get(path, 0) else rng.choice(children(path)); visited.append(path)\n    r = 1.0 if rng.random() < LEAF_P[path] else 0.0        # rollout = sample the leaf outcome\n    for p in visited: N[p] = N.get(p, 0) + 1; W[p] = W.get(p, 0.0) + r   # backup\nfor _ in range(2000): simulate()\nbest = max(children(()), key=lambda ch: N[ch])\nprint(\"root visit counts:\", {ch[0]: N[ch] for ch in children(())}, \"-> best first move\", best[0])\nassert best == (\"M\",)        # M is best because its child L pays 0.9, even though M's average over random play is only 0.5\n",
+            "enterpriseLabel": "Illustrative scenario",
+            "related": [
+              "e-ft",
+              "e-post",
+              "e-reasoning",
+              "m-bandits",
+              "g-tot",
+              "e-prm"
             ]
           }
         }

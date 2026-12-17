@@ -116,45 +116,45 @@
             {
               "q": "A service handles 100 million requests per day. Roughly what is the average QPS?",
               "choices": [
-                "About 1,160",
-                "About 100",
                 "About 11,600",
-                "About 116,000"
+                "About 116,000",
+                "About 1,160",
+                "About 100"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "100M ÷ 86,400 ≈ 1,157 requests per second."
             },
             {
               "q": "Why size capacity for peak rather than average traffic?",
               "choices": [
-                "Traffic follows daily cycles and events, so average sizing overloads the system at the busiest hours",
                 "Peak is always 10x average",
                 "Average traffic cannot be measured",
-                "Databases only report peak load"
+                "Databases only report peak load",
+                "Traffic follows daily cycles and events, so average sizing overloads the system at the busiest hours"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Load varies over the day; capacity must cover the busy periods with headroom."
             },
             {
               "q": "Per Norvig's table, a US-to-Europe round trip is about 150 ms. What does that imply for a 200 ms page budget?",
               "choices": [
-                "At most one cross-continent round trip fits, so keep chatty calls within one region",
-                "Any number of calls fit if the code is fast",
                 "Use more threads to make the round trip faster",
-                "Latency only matters for writes"
+                "Latency only matters for writes",
+                "At most one cross-continent round trip fits, so keep chatty calls within one region",
+                "Any number of calls fit if the code is fast"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Physics bounds the round trip; only architecture (locality, batching) helps."
             },
             {
               "q": "50M uploads per day at 300 KB with 3 replicas for 5 years is roughly how much storage?",
               "choices": [
-                "About 82 PB",
                 "About 82 TB",
                 "About 8 GB",
-                "About 820 PB"
+                "About 820 PB",
+                "About 82 PB"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "50M × 300 KB = 15 TB/day; × 365 × 5 ≈ 27 PB; × 3 replicas ≈ 82 PB."
             }
           ],
@@ -192,7 +192,8 @@
             "related": [
               "a-scale",
               "sd-shortener",
-              "sd-primer"
+              "sd-primer",
+              "sd-tcpudp"
             ]
           }
         },
@@ -318,34 +319,34 @@
             {
               "q": "Requests vary from 0.2 s to 8 s. Which policy usually gives the lowest p99 queueing delay without global state?",
               "choices": [
+                "DNS round-robin",
                 "Power-of-two-choices",
                 "Round-robin",
-                "Random",
-                "DNS round-robin"
+                "Random"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Sampling two backends and picking the lighter one avoids most hot spots."
             },
             {
               "q": "What must be true of application servers for simple horizontal scaling?",
               "choices": [
-                "They are stateless, with sessions and files in shared stores",
-                "They all run on one host",
                 "They share a single CPU",
-                "They never restart"
+                "They never restart",
+                "They are stateless, with sessions and files in shared stores",
+                "They all run on one host"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Any instance must be able to serve any request."
             },
             {
               "q": "Why use connection draining when removing an instance?",
               "choices": [
+                "To reset DNS",
                 "To let in-flight requests and long streams finish instead of being cut off",
                 "To clear the disk",
-                "To rotate TLS keys",
-                "To reset DNS"
+                "To rotate TLS keys"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Draining avoids user-visible errors during deploys and scale-in."
             },
             {
@@ -401,7 +402,8 @@
               "b-resilience",
               "i-gateway",
               "sd-primer",
-              "sd-edge"
+              "sd-edge",
+              "sd-tcpudp"
             ]
           }
         },
@@ -520,45 +522,45 @@
             {
               "q": "In cache-aside, what should a write do to the cache?",
               "choices": [
-                "Delete the key after committing to the database",
                 "Write the new value before the database commit",
                 "Nothing; rely on TTL only",
-                "Flush the whole cache"
+                "Flush the whole cache",
+                "Delete the key after committing to the database"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Delete-after-commit avoids out-of-order sets and lets the next read refill."
             },
             {
               "q": "A hot key expires and the database load spikes 10x for a few seconds. What is this, and a fix?",
               "choices": [
-                "A cache stampede; use leases or single-flight refill",
                 "Write amplification; add indexes",
                 "A partition; add replicas",
-                "Cache poisoning; use HTTPS"
+                "Cache poisoning; use HTTPS",
+                "A cache stampede; use leases or single-flight refill"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Many concurrent misses for one key should collapse into one refill."
             },
             {
               "q": "Which pattern risks losing acknowledged writes if the cache node fails?",
               "choices": [
-                "Write-behind",
                 "Cache-aside",
                 "Write-through",
-                "Read-through"
+                "Read-through",
+                "Write-behind"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Write-behind acknowledges before persisting to the database."
             },
             {
               "q": "Why do versioned asset filenames simplify CDN invalidation?",
               "choices": [
+                "They encrypt assets",
                 "New deploys reference new URLs, so old cached copies never need purging",
                 "CDNs ignore versioned files",
-                "They disable caching",
-                "They encrypt assets"
+                "They disable caching"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Content-addressed URLs make each version immutable."
             }
           ],
@@ -735,23 +737,23 @@
             {
               "q": "A user edits their profile and the page shows the old name. Which guarantee is missing?",
               "choices": [
-                "Read-your-writes",
-                "Linearizable writes",
                 "Durability",
-                "Partition tolerance"
+                "Partition tolerance",
+                "Read-your-writes",
+                "Linearizable writes"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "The read went to a lagging replica; route recent writers to the leader."
             },
             {
               "q": "What is the main risk of promoting an asynchronously replicated follower?",
               "choices": [
+                "Slower reads",
                 "Losing writes the old leader acknowledged but had not replicated",
                 "Doubling storage",
-                "Losing indexes",
-                "Slower reads"
+                "Losing indexes"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Async followers can be behind; their promotion discards the gap."
             },
             {
@@ -809,7 +811,8 @@
               "b-postgres",
               "sd-primer",
               "sd-datastores",
-              "sd-availability"
+              "sd-availability",
+              "sd-mapreduce"
             ]
           }
         },
@@ -928,12 +931,12 @@
             {
               "q": "Adding an 11th node to hash(key) % N moves about what fraction of keys?",
               "choices": [
+                "None",
                 "About 91%",
                 "About 9%",
-                "About 50%",
-                "None"
+                "About 50%"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Almost every key's modulus changes; consistent hashing moves about 1/11 instead."
             },
             {
@@ -950,12 +953,12 @@
             {
               "q": "Messages are queried as 'latest messages in channel X'. Which partition key fits best?",
               "choices": [
+                "random UUID",
                 "(channel_id, time_bucket)",
                 "message_id alone",
-                "sender's country",
-                "random UUID"
+                "sender's country"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "It keeps one channel's recent messages together and bounds partition size."
             },
             {
@@ -1012,7 +1015,9 @@
               "a-scale",
               "b-docstore",
               "sd-primer",
-              "sd-datastores"
+              "sd-datastores",
+              "sd-tenancy",
+              "sd-mapreduce"
             ]
           }
         },
@@ -1131,12 +1136,12 @@
             {
               "q": "During a partition, a CP register on the minority side receives a write. What does it do?",
               "choices": [
+                "Converts it to a read",
                 "Rejects or blocks it because it cannot reach a majority",
                 "Accepts it and merges later",
-                "Forwards it to a cache",
-                "Converts it to a read"
+                "Forwards it to a cache"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Choosing consistency means sacrificing availability on the side without a quorum."
             },
             {
@@ -1153,23 +1158,23 @@
             {
               "q": "Which feature most needs linearizable or strongly consistent writes?",
               "choices": [
+                "Analytics dashboards",
                 "Ensuring a username is unique",
                 "A post's like count",
-                "A trending-topics list",
-                "Analytics dashboards"
+                "A trending-topics list"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Uniqueness is an invariant that concurrent writers must not violate."
             },
             {
               "q": "Per Brewer, why is '2 of 3' misleading?",
               "choices": [
-                "Partitions are rare and the choice can differ per operation, so systems need not forfeit C or A globally",
-                "Because CAP has four letters",
                 "Because availability is always 100%",
-                "Because consistency is impossible"
+                "Because consistency is impossible",
+                "Partitions are rare and the choice can differ per operation, so systems need not forfeit C or A globally",
+                "Because CAP has four letters"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "He recommends explicit partition handling and recovery instead of a global label."
             }
           ],
@@ -1336,23 +1341,23 @@
             {
               "q": "A five-node Raft cluster can tolerate how many failed nodes and still commit writes?",
               "choices": [
+                "Zero",
                 "Two",
                 "One",
-                "Four",
-                "Zero"
+                "Four"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "A majority (three of five) must remain to elect a leader and commit."
             },
             {
               "q": "Why does Raft randomise election timeouts?",
               "choices": [
-                "So one follower usually times out first and wins before others start competing, avoiding split votes",
-                "To save power",
                 "To encrypt votes",
-                "To make logs smaller"
+                "To make logs smaller",
+                "So one follower usually times out first and wins before others start competing, avoiding split votes",
+                "To save power"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Staggered timeouts break symmetry between candidates."
             },
             {
@@ -1369,12 +1374,12 @@
             {
               "q": "When is a Raft log entry committed?",
               "choices": [
+                "When it is written to the leader's disk",
                 "When the leader has stored it on a majority of servers",
                 "When the client sends it",
-                "When every server stores it",
-                "When it is written to the leader's disk"
+                "When every server stores it"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Majority replication guarantees future leaders will have the entry."
             }
           ],
@@ -1551,12 +1556,12 @@
             {
               "q": "How do you keep all events for one order in sequence?",
               "choices": [
+                "Sort them in the consumer",
                 "Use the order ID as the message key so they land in one partition",
                 "Use one partition per message",
-                "Use random keys",
-                "Sort them in the consumer"
+                "Use random keys"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Ordering is only guaranteed within a partition."
             },
             {
@@ -1611,7 +1616,8 @@
             },
             "related": [
               "d-cdc",
-              "b-async"
+              "b-async",
+              "sd-mapreduce"
             ]
           }
         },
@@ -1723,34 +1729,34 @@
             {
               "q": "What is 2PC's main operational weakness?",
               "choices": [
-                "Prepared participants block while holding locks if the coordinator fails",
-                "It cannot handle more than two participants",
                 "It requires eventual consistency",
-                "It loses data on every commit"
+                "It loses data on every commit",
+                "Prepared participants block while holding locks if the coordinator fails",
+                "It cannot handle more than two participants"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Participants that voted yes cannot decide alone."
             },
             {
               "q": "In a saga, payment succeeded but inventory reservation failed. What happens?",
               "choices": [
-                "The payment's compensating action (void or refund) runs",
                 "The database rolls back the payment automatically",
                 "The saga retries forever",
-                "Nothing; the order stays half-done"
+                "Nothing; the order stays half-done",
+                "The payment's compensating action (void or refund) runs"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Completed steps are undone semantically in reverse order."
             },
             {
               "q": "What problem does the transactional outbox solve?",
               "choices": [
+                "Ordering events across partitions",
                 "Atomically updating the database and publishing an event",
                 "Encrypting messages",
-                "Reducing database size",
-                "Ordering events across partitions"
+                "Reducing database size"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "The event is stored in the same transaction, then relayed."
             },
             {
@@ -1807,7 +1813,8 @@
               "b-resilience",
               "t-durable",
               "sd-payments",
-              "g-resume"
+              "g-resume",
+              "d-lakehouse"
             ]
           }
         },
@@ -1930,23 +1937,23 @@
             {
               "q": "Why route channel messages through gateways instead of a direct server-to-client connection per message?",
               "choices": [
+                "Gateways store all history",
                 "Each message crosses the backbone once per gateway, then is pushed locally to many clients",
                 "Gateways encrypt messages",
-                "It makes messages smaller",
-                "Gateways store all history"
+                "It makes messages smaller"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Fan-out is proportional to gateways, not users."
             },
             {
               "q": "A gateway deploy disconnects 500,000 clients at once. What prevents a reconnect storm?",
               "choices": [
+                "Using long-polling only",
                 "Draining plus client reconnect with exponential backoff and jitter",
                 "Raising the TTL",
-                "Disabling presence",
-                "Using long-polling only"
+                "Disabling presence"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Spreading reconnects avoids overwhelming the remaining gateways."
             },
             {
@@ -2001,7 +2008,8 @@
             },
             "related": [
               "e-voice",
-              "sd-chat"
+              "sd-chat",
+              "sd-tcpudp"
             ]
           }
         },
@@ -2120,12 +2128,12 @@
             {
               "q": "Why does applying a remote insert at its original index corrupt a document?",
               "choices": [
+                "Fonts change width",
                 "Local edits have shifted positions since the remote operation was created",
                 "Indexes are always zero",
-                "The network reorders bytes",
-                "Fonts change width"
+                "The network reorders bytes"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "OT transforms positions; CRDTs avoid positions entirely."
             },
             {
@@ -2142,12 +2150,12 @@
             {
               "q": "In Figma's system, what happens when two users change the same property of the same object at the same time?",
               "choices": [
-                "The value that reaches the server last wins",
-                "Both values are concatenated",
                 "The document forks",
-                "The server rejects both"
+                "The server rejects both",
+                "The value that reaches the server last wins",
+                "Both values are concatenated"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Per-property LWW ordered by the server."
             },
             {
@@ -2238,6 +2246,13 @@
               "kind": "docs",
               "level": "intermediate",
               "why": "Official reference for configuring BM25 parameters and alternative similarity functions per field in Elasticsearch."
+            },
+            {
+              "title": "Introduction to Information Retrieval (Manning, Raghavan and Schütze), Cambridge University Press DOI",
+              "url": "https://doi.org/10.1017/CBO9780511809071",
+              "kind": "book",
+              "level": "intermediate",
+              "why": "Publisher record for the same textbook, added in v21 as a fallback because the free online edition at nlp.stanford.edu could not be reached from either of our two networks on 16 Dec 2026; it is not confirmed dead."
             }
           ],
           "project": "Index a few thousand documents (for example, your company's docs) in a hand-written inverted index and in OpenSearch or Elasticsearch. Compare top-10 results for 20 queries using TF-IDF, BM25 with default parameters, and BM25 with tuned k1 and b, then add a vector retriever and fuse the rankings with reciprocal rank fusion.",
@@ -2324,34 +2339,34 @@
             {
               "q": "In BM25, what does the k1 parameter control?",
               "choices": [
-                "How quickly extra occurrences of a term stop adding score (saturation)",
-                "Document length normalisation",
                 "The number of shards",
-                "The stemming language"
+                "The stemming language",
+                "How quickly extra occurrences of a term stop adding score (saturation)",
+                "Document length normalisation"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "b controls length normalisation; k1 controls term-frequency saturation."
             },
             {
               "q": "Why does keyword search still matter in RAG?",
               "choices": [
-                "It matches exact identifiers, codes and names that embeddings may blur",
                 "Vectors cannot be indexed",
                 "It is always more accurate",
-                "LLMs require it"
+                "LLMs require it",
+                "It matches exact identifiers, codes and names that embeddings may blur"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Hybrid retrieval combines lexical precision with semantic recall."
             },
             {
               "q": "Under TF-IDF, a spammy document repeats 'nodes' four times. Why does BM25 rank it less extremely?",
               "choices": [
+                "BM25 uses vectors",
                 "Term-frequency saturation and length normalisation dampen repetition",
                 "BM25 ignores repeated words",
-                "BM25 removes stop words",
-                "BM25 uses vectors"
+                "BM25 removes stop words"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "The tf component approaches an asymptote as tf grows."
             }
           ],
@@ -2391,7 +2406,8 @@
               "e-rag",
               "sd-websearch",
               "rf-decisionrag",
-              "rf-sysone"
+              "rf-sysone",
+              "sd-mapreduce"
             ]
           }
         },
@@ -2503,45 +2519,45 @@
             {
               "q": "Why must a geohash proximity query check neighbouring cells?",
               "choices": [
+                "Neighbours are cheaper",
                 "Nearby points can fall in adjacent cells with different prefixes",
                 "Geohash cells overlap",
-                "Base32 is lossy",
-                "Neighbours are cheaper"
+                "Base32 is lossy"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Cell boundaries split nearby points; checking the 8 neighbours fixes edge cases."
             },
             {
               "q": "What is an advantage of hexagonal cells (H3) for movement and smoothing?",
               "choices": [
+                "They avoid pentagons entirely",
                 "Every neighbour is the same distance away",
                 "They are square",
-                "They need no IDs",
-                "They avoid pentagons entirely"
+                "They need no IDs"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Uniform neighbour distance simplifies rings and reduces quantisation error."
             },
             {
               "q": "Drivers update their location every few seconds. Where should the 'nearby drivers' index live?",
               "choices": [
+                "In DNS",
                 "In memory (for example Redis GEO or an in-memory grid), with history elsewhere",
                 "Only in the data warehouse",
-                "In a nightly batch file",
-                "In DNS"
+                "In a nightly batch file"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "High update rates and low-latency reads favour an in-memory index."
             },
             {
               "q": "A quadtree's main strength over a fixed grid is:",
               "choices": [
-                "Adapting cell size to point density",
                 "Simpler sharding",
                 "Fixed cell IDs",
-                "No need for distance checks"
+                "No need for distance checks",
+                "Adapting cell size to point density"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Dense areas get smaller cells; sparse areas stay coarse."
             }
           ],
@@ -2702,45 +2718,45 @@
             {
               "q": "Why does Kafka let consumers track their own offsets?",
               "choices": [
-                "It removes per-message state from the broker and makes replay a simple seek",
                 "Consumers are more reliable than brokers",
                 "Offsets are secret",
-                "It encrypts data"
+                "It encrypts data",
+                "It removes per-message state from the broker and makes replay a simple seek"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Moving state out of the broker is the core simplification."
             },
             {
               "q": "What does sendfile give Kafka?",
               "choices": [
+                "Exactly-once semantics",
                 "Zero-copy transfer from the page cache to the network socket",
                 "Encryption",
-                "Compression",
-                "Exactly-once semantics"
+                "Compression"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "It avoids copying data through user space."
             },
             {
               "q": "A consumer group is slow and its lag grows. What happens to producers?",
               "choices": [
-                "Nothing; producers keep appending at full speed",
-                "They are blocked",
                 "They switch partitions",
-                "They lose messages"
+                "They lose messages",
+                "Nothing; producers keep appending at full speed",
+                "They are blocked"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "The log decouples producer and consumer speed."
             },
             {
               "q": "In the paper's producer test, what most increased throughput from about 50,000 to about 400,000 messages per second?",
               "choices": [
+                "Disabling the page cache",
                 "Batching 50 messages per request instead of 1",
                 "Adding ZooKeeper",
-                "Using more partitions only",
-                "Disabling the page cache"
+                "Using more partitions only"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Batching amortises per-request overhead."
             }
           ],
@@ -2828,6 +2844,13 @@
               "kind": "guide",
               "level": "intro",
               "why": "The primer's web crawler solution walks through a crawl queue, link store and page-signature de-duplication; compare it with the larger search design in this lesson."
+            },
+            {
+              "title": "Introduction to Information Retrieval (Manning, Raghavan and Schütze), Cambridge University Press DOI",
+              "url": "https://doi.org/10.1017/CBO9780511809071",
+              "kind": "book",
+              "level": "intermediate",
+              "why": "Publisher record for the same textbook, added in v21 as a fallback because the free online edition at nlp.stanford.edu could not be reached from either of our two networks on 16 Dec 2026; it is not confirmed dead."
             }
           ],
           "project": "Crawl 50,000 pages from a seed set that you are allowed to crawl (for example a documentation site or Common Crawl sample), build an inverted index and a PageRank over the link graph, and serve queries that blend BM25 with PageRank. Measure index size, build time and p95 query latency, and write the design doc for scaling it 1,000x.",
@@ -2903,45 +2926,45 @@
             {
               "q": "What value of the PageRank damping factor did Brin and Page report usually using?",
               "choices": [
-                "0.85",
                 "0.5",
                 "0.99",
-                "0.15 for every page"
+                "0.15 for every page",
+                "0.85"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "The paper says 'We usually set d to 0.85'."
             },
             {
               "q": "A query fans out to 500 index shards. What usually sets the response time?",
               "choices": [
-                "The slowest shard, so tail latency matters",
-                "The fastest shard",
                 "The average shard",
-                "The root server's CPU"
+                "The root server's CPU",
+                "The slowest shard, so tail latency matters",
+                "The fastest shard"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Fan-out amplifies tail latency; hedging and partial results help."
             },
             {
               "q": "Why do search systems keep a small fresh index alongside a large stable one?",
               "choices": [
-                "To serve new content quickly without rebuilding the whole index",
-                "To save money on disks",
                 "To avoid PageRank",
-                "Because inverted indexes cannot be updated"
+                "Because inverted indexes cannot be updated",
+                "To serve new content quickly without rebuilding the whole index",
+                "To save money on disks"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Tiered indexes balance precomputation and freshness."
             },
             {
               "q": "How does web search map onto a RAG system?",
               "choices": [
-                "Ingestion and indexing, sharded retrieval with scatter-gather, reranking, then generation",
-                "It doesn't; RAG needs no index",
                 "RAG only uses PageRank",
-                "RAG replaces crawling with SQL"
+                "RAG replaces crawling with SQL",
+                "Ingestion and indexing, sharded retrieval with scatter-gather, reranking, then generation",
+                "It doesn't; RAG needs no index"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "The architecture is the same; embeddings and an LLM are added."
             }
           ],
@@ -3097,45 +3120,45 @@
             {
               "q": "Why do streaming platforms split videos into segments of a few seconds?",
               "choices": [
+                "To simplify comments",
                 "To transcode in parallel and let players switch bitrate per segment",
                 "To save metadata space",
-                "Because CDNs reject large files",
-                "To simplify comments"
+                "Because CDNs reject large files"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Segments enable parallel encoding and adaptive bitrate."
             },
             {
               "q": "What did Vitess change about YouTube's sharding, according to its history page?",
               "choices": [
-                "It moved shard-routing logic from application code into a proxy",
-                "It replaced MySQL with a NoSQL database",
                 "It removed replicas",
-                "It made the database single-node"
+                "It made the database single-node",
+                "It moved shard-routing logic from application code into a proxy",
+                "It replaced MySQL with a NoSQL database"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Routing moved to a proxy between the app and the database."
             },
             {
               "q": "Peak egress is about 4,800 Gbit/s. Where must most of it be served from?",
               "choices": [
-                "CDN edge caches",
                 "The metadata database",
                 "The transcoding cluster",
-                "The origin object store directly"
+                "The origin object store directly",
+                "CDN edge caches"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Only a CDN can absorb that egress economically."
             },
             {
               "q": "Which Spotify features did its engineering blog say depend on its event delivery data?",
               "choices": [
+                "User passwords",
                 "A/B tests and the Discover Weekly playlist",
                 "Payment processing",
-                "Audio encoding",
-                "User passwords"
+                "Audio encoding"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "The post links playback data to A/B tests and Discover Weekly."
             }
           ],
@@ -3291,45 +3314,45 @@
             {
               "q": "How does Google Docs (2010) represent a document?",
               "choices": [
-                "As a revision log of InsertText, DeleteText and ApplyStyle changes replayed to display it",
-                "As a single text blob overwritten on save",
                 "As a CRDT with tombstones",
-                "As a Git repository"
+                "As a Git repository",
+                "As a revision log of InsertText, DeleteText and ApplyStyle changes replayed to display it",
+                "As a single text blob overwritten on save"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "The blog describes a revision log of three change types."
             },
             {
               "q": "John inserts at position 10 while Luiz concurrently inserts two characters at position 0. What must Luiz do with John's operation?",
               "choices": [
-                "Transform it by shifting its position by 2",
-                "Apply it unchanged",
                 "Reject it",
-                "Ask John to resend"
+                "Ask John to resend",
+                "Transform it by shifting its position by 2",
+                "Apply it unchanged"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "That is operational transformation."
             },
             {
               "q": "Why does an OT-based editor route each document to a single session server?",
               "choices": [
-                "So one sequencer orders operations and transforms them consistently",
                 "To save bandwidth",
                 "Because browsers allow one connection",
-                "To avoid snapshots"
+                "To avoid snapshots",
+                "So one sequencer orders operations and transforms them consistently"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Central ordering keeps OT tractable."
             },
             {
               "q": "How should an AI assistant edit a document that humans are also editing?",
               "choices": [
+                "Email the result",
                 "Submit operations through the collaboration server like any participant",
                 "Overwrite the whole file when generation finishes",
-                "Lock the document for minutes",
-                "Email the result"
+                "Lock the document for minutes"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Overwriting would discard concurrent human edits."
             }
           ],
@@ -3477,45 +3500,45 @@
             {
               "q": "WhatsApp's 2012 blog reported how many concurrent TCP connections on one server?",
               "choices": [
+                "1 billion",
                 "Over 2 million (2,277,845 open sockets)",
                 "About 10,000",
-                "About 200,000",
-                "1 billion"
+                "About 200,000"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "The post reports kern.ipc.numopensockets: 2277845."
             },
             {
-              "q": "How does a reconnecting client avoid missing messages?",
+              "q": "In the chat system design, how does a client that reconnects after a network drop catch up on the messages it missed?",
               "choices": [
-                "It resumes from the last sequence number it saw",
-                "It reloads the whole history every time",
                 "It trusts the push notification",
-                "It asks other clients"
+                "It asks other clients",
+                "It resumes from the last sequence number it saw",
+                "It reloads the whole history every time"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Per-conversation sequence numbers make resume simple."
             },
             {
               "q": "Why should receivers deduplicate by message ID?",
               "choices": [
-                "Transport is at-least-once, so retries can deliver a message twice",
                 "To save storage",
                 "To support encryption",
-                "Because sequence numbers are random"
+                "Because sequence numbers are random",
+                "Transport is at-least-once, so retries can deliver a message twice"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Exactly-once to the user = at-least-once + dedup."
             },
             {
               "q": "A connection server with 2 million sockets crashes. What protects the rest of the system?",
               "choices": [
-                "Jittered client backoff and rate-limited handshakes",
-                "Immediate synchronous reconnect by every client",
                 "Disabling presence",
-                "Bigger messages"
+                "Bigger messages",
+                "Jittered client backoff and rate-limited handshakes",
+                "Immediate synchronous reconnect by every client"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Otherwise the reconnection storm causes a cascade."
             }
           ],
@@ -3559,7 +3582,8 @@
             },
             "related": [
               "sd-realtime",
-              "e-voice"
+              "e-voice",
+              "sd-tcpudp"
             ]
           }
         }
@@ -3677,12 +3701,12 @@
             {
               "q": "What does fan-out on write optimise for?",
               "choices": [
+                "Fewer caches",
                 "Cheap timeline reads, at the cost of many inserts per post",
                 "Cheap writes and expensive reads",
-                "Strong consistency",
-                "Fewer caches"
+                "Strong consistency"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Push precomputes timelines so reads are one lookup."
             },
             {
@@ -3699,23 +3723,23 @@
             {
               "q": "Twitter's 2013 record was 143,199 Tweets per second against about 5,700 per second normally. What design lesson follows?",
               "choices": [
-                "Plan capacity and queues for peaks tens of times the average",
                 "Average load is enough",
                 "Drop Tweets during spikes",
-                "Use only fan-out on read"
+                "Use only fan-out on read",
+                "Plan capacity and queues for peaks tens of times the average"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "The spike was about 25x steady state."
             },
             {
               "q": "How did Reddit serve the full r/place board quickly?",
               "choices": [
-                "A Redis bitfield of 4-bit colours, cached at the CDN for 1 second",
                 "A Cassandra full-row read per request",
                 "A SQL join per tile",
-                "Static images rebuilt hourly"
+                "Static images rebuilt hourly",
+                "A Redis bitfield of 4-bit colours, cached at the CDN for 1 second"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Their post describes the bitfield and the 1-second Fastly cache."
             }
           ],
@@ -3891,34 +3915,34 @@
             {
               "q": "What does the relay do?",
               "choices": [
-                "Crawls PDSes and aggregates their commits into a firehose",
                 "Ranks posts with ML",
                 "Stores private messages",
-                "Issues domain names"
+                "Issues domain names",
+                "Crawls PDSes and aggregates their commits into a firehose"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "The relay is the aggregation layer."
             },
             {
               "q": "Why sign the Merkle Search Tree root after every change?",
               "choices": [
-                "So anyone can verify records came from the author, even via third parties",
-                "To compress data",
                 "To speed up search",
-                "To hide records"
+                "To hide records",
+                "So anyone can verify records came from the author, even via third parties",
+                "To compress data"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Authenticated Transfer is the 'AT' in atproto."
             },
             {
               "q": "A new team wants a custom 'ML papers' feed. What do they build?",
               "choices": [
-                "A feed generator that consumes the firehose and returns post references",
                 "A fork of the whole network",
                 "A new PDS for every user",
-                "A browser extension"
+                "A browser extension",
+                "A feed generator that consumes the firehose and returns post references"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Feed generators make ranking pluggable."
             }
           ],
@@ -4067,45 +4091,45 @@
             {
               "q": "What does Uber's DeepETA model predict?",
               "choices": [
-                "The residual between the routing-engine ETA and the actual arrival time",
-                "The whole route from scratch",
                 "The fare",
-                "Driver ratings"
+                "Driver ratings",
+                "The residual between the routing-engine ETA and the actual arrival time",
+                "The whole route from scratch"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Uber calls this ETA post-processing."
             },
             {
               "q": "Why keep the routing engine instead of an end-to-end model?",
               "choices": [
-                "It is fast and reliable, and the model only needs to learn its systematic error within a few-millisecond budget",
                 "Models cannot use maps",
                 "Routing engines are more fashionable",
-                "To avoid GPUs"
+                "To avoid GPUs",
+                "It is fast and reliable, and the model only needs to learn its systematic error within a few-millisecond budget"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "The hybrid gives accuracy within the latency budget."
             },
             {
               "q": "One million drivers send a location every 4 seconds. Roughly how many writes per second?",
               "choices": [
-                "250,000",
-                "4,000",
                 "25,000",
-                "4 million"
+                "4 million",
+                "250,000",
+                "4,000"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "1,000,000 ÷ 4 = 250,000."
             },
             {
               "q": "The ETA model times out. What should the ETA service do?",
               "choices": [
+                "Retry forever",
                 "Return the routing-engine ETA as a fallback",
                 "Fail the trip request",
-                "Return zero",
-                "Retry forever"
+                "Return zero"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "A deterministic fallback keeps the product working."
             }
           ],
@@ -4261,45 +4285,45 @@
             {
               "q": "100 million new URLs per month is roughly how many writes per second?",
               "choices": [
-                "About 39",
                 "About 390",
                 "About 3,900",
-                "About 4"
+                "About 4",
+                "About 39"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "100M ÷ (30 × 86,400) ≈ 38.6."
             },
             {
               "q": "What is the main drawback of encoding a plain counter in base62?",
               "choices": [
-                "Codes are sequential and guessable unless shuffled",
                 "Collisions",
                 "Codes are too long",
-                "It cannot be partitioned"
+                "It cannot be partitioned",
+                "Codes are sequential and guessable unless shuffled"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Counters avoid collisions but leak order."
             },
             {
               "q": "Why use a 302 redirect instead of 301?",
               "choices": [
+                "302 encrypts the URL",
                 "So browsers don't cache the redirect and every click reaches the service for analytics",
                 "302 is faster",
-                "301 is deprecated",
-                "302 encrypts the URL"
+                "301 is deprecated"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "301 can be cached by browsers, hiding repeat clicks."
             },
             {
               "q": "Why do app servers lease blocks of IDs?",
               "choices": [
-                "To avoid coordinating with a central counter on every write",
-                "To make codes longer",
                 "To store URLs",
-                "To encrypt IDs"
+                "To encrypt IDs",
+                "To avoid coordinating with a central counter on every write",
+                "To make codes longer"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "One coordination per block instead of per request."
             }
           ],
@@ -4448,34 +4472,34 @@
             {
               "q": "Why does LMAX run its Business Logic Processor on a single thread?",
               "choices": [
-                "No locks or races, hot caches and deterministic results",
                 "Because the JVM allows only one thread",
                 "To save licences",
-                "Single threads are always faster for every workload"
+                "Single threads are always faster for every workload",
+                "No locks or races, hot caches and deterministic results"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Determinism and no contention are the goals."
             },
             {
               "q": "How is the in-memory state recovered after a crash?",
               "choices": [
-                "By replaying the durably journaled input events (event sourcing)",
                 "From a nightly SQL backup only",
                 "It cannot be",
-                "From client caches"
+                "From client caches",
+                "By replaying the durably journaled input events (event sourcing)"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Fowler's article describes rebuilding state by replay."
             },
             {
               "q": "A buy at 102 for 5 meets asks of 1 at 100 and 5 at 101. What fills under price-time priority?",
               "choices": [
-                "1 at 100, then 4 at 101",
-                "5 at 101",
                 "5 at 102",
-                "Nothing"
+                "Nothing",
+                "1 at 100, then 4 at 101",
+                "5 at 101"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Best price first; the remaining 1 at 101 stays on the book."
             },
             {
@@ -4642,45 +4666,45 @@
             {
               "q": "In Orpheus, why are there no network calls in the Pre-RPC and Post-RPC phases?",
               "choices": [
-                "To avoid mixing database transactions with unreliable network calls",
-                "To save money",
                 "Because PSPs forbid it",
-                "To speed up encryption"
+                "To speed up encryption",
+                "To avoid mixing database transactions with unreliable network calls",
+                "To save money"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Airbnb learned that RPCs inside those phases exhaust connections and break consistency."
             },
             {
               "q": "A PSP call times out. What makes the client's retry safe?",
               "choices": [
-                "The same idempotency key, so the server returns or completes the original attempt",
                 "Waiting 10 seconds",
                 "Using a different card",
-                "Calling a second PSP"
+                "Calling a second PSP",
+                "The same idempotency key, so the server returns or completes the original attempt"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Idempotency turns retries into replays."
             },
             {
               "q": "What can happen if a non-retryable error is mislabelled as retryable?",
               "choices": [
+                "Lower fees",
                 "Double payments",
                 "Nothing",
-                "Faster settlement",
-                "Lower fees"
+                "Faster settlement"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Airbnb's post gives exactly this warning."
             },
             {
               "q": "Why use a double-entry ledger?",
               "choices": [
-                "Every movement is a balanced pair, so errors show up as imbalances and history is auditable",
-                "It is faster than a single table",
                 "It removes the need for reconciliation",
-                "Regulators require two databases"
+                "Regulators require two databases",
+                "Every movement is a balanced pair, so errors show up as imbalances and history is auditable",
+                "It is faster than a single table"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Balanced entries make mistakes detectable."
             }
           ],
@@ -4872,23 +4896,23 @@
             {
               "q": "What did the vLLM paper report for PagedAttention?",
               "choices": [
-                "2 to 4 times higher throughput at the same latency",
-                "Lower accuracy",
                 "No change in memory use",
-                "Only faster training"
+                "Only faster training",
+                "2 to 4 times higher throughput at the same latency",
+                "Lower accuracy"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Near-zero KV waste allows bigger batches."
             },
             {
               "q": "Rate limits for an LLM API should usually be measured in...",
               "choices": [
-                "Tokens per minute as well as requests",
                 "Only requests per day",
                 "Bytes of HTML",
-                "Number of users"
+                "Number of users",
+                "Tokens per minute as well as requests"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Cost and capacity scale with tokens."
             }
           ],
@@ -5078,12 +5102,12 @@
             {
               "q": "What did DiskANN show for a billion points?",
               "choices": [
-                "Search on a single workstation with 64 GB RAM plus SSD at over 5,000 QPS and under 3 ms mean latency",
                 "It needs 100 servers",
                 "It only works for 1 million points",
-                "It requires GPUs for search"
+                "It requires GPUs for search",
+                "Search on a single workstation with 64 GB RAM plus SSD at over 5,000 QPS and under 3 ms mean latency"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "SSD-based indexes with modest RAM reached high recall at low latency."
             },
             {
@@ -5279,34 +5303,34 @@
             {
               "q": "Who should decide whether an agent may call a tool?",
               "choices": [
+                "The end user's browser",
                 "A policy-checked tool gateway, regardless of what the model requests",
                 "The model itself",
-                "The tool's documentation",
-                "The end user's browser"
+                "The tool's documentation"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Prompt injection can make the model ask for anything."
             },
             {
               "q": "Why did AWS build Firecracker, according to its paper?",
               "choices": [
+                "To store data",
                 "To run many customers' workloads with strong isolation and minimal overhead",
                 "To train models faster",
-                "To replace Linux",
-                "To store data"
+                "To replace Linux"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Serverless needed VM-grade isolation at low overhead."
             },
             {
               "q": "What makes a retried 'send email' tool call safe?",
               "choices": [
+                "Asking the model to remember",
                 "An idempotency key derived from run and step",
                 "A longer timeout",
-                "Sending from a different address",
-                "Asking the model to remember"
+                "Sending from a different address"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "The gateway executes each key once."
             }
           ],
@@ -5466,12 +5490,12 @@
             {
               "q": "What should you do first when given a system design prompt?",
               "choices": [
-                "Clarify use cases, scope and non-functional requirements",
                 "Draw Kafka and Kubernetes",
                 "Pick a database",
-                "Write code"
+                "Write code",
+                "Clarify use cases, scope and non-functional requirements"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Requirements determine every later choice."
             },
             {
@@ -5488,23 +5512,23 @@
             {
               "q": "A post promises system design mastery in 3 weeks. What is the realistic view?",
               "choices": [
+                "Case studies are useless",
                 "The case-study list is a good syllabus, but fluency comes from repeated practice, so the path is untimed",
                 "It is guaranteed",
-                "Mastery takes exactly 3 weeks",
-                "Case studies are useless"
+                "Mastery takes exactly 3 weeks"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Use the list; ignore the timeline."
             },
             {
               "q": "Which statement best shows trade-off reasoning?",
               "choices": [
-                "'Push fan-out, because reads outnumber writes 10:1; we pull for accounts with millions of followers'",
-                "'We use microservices because they scale'",
                 "'Kafka is industry standard'",
-                "'NoSQL is faster'"
+                "'NoSQL is faster'",
+                "'Push fan-out, because reads outnumber writes 10:1; we pull for accounts with millions of followers'",
+                "'We use microservices because they scale'"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "It ties the choice to numbers and names the exception."
             }
           ],
@@ -5661,45 +5685,45 @@
             {
               "q": "Which statement about the primer's maintenance state is supported by the review's evidence?",
               "choices": [
+                "Added an LLM chapter in 2026",
                 "Not archived, and its 2026 master commits were link or grammar fixes",
                 "Archived in 2025",
-                "Rewritten for Kubernetes in 2026",
-                "Added an LLM chapter in 2026"
+                "Rewritten for Kubernetes in 2026"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "The review read the commit log: seven commits in March 2026, all link or grammar fixes, and the repository metadata shows archived false."
             },
             {
               "q": "Which topic does the primer's README text not mention at all?",
               "choices": [
-                "Kubernetes",
-                "Load balancers",
                 "Caching",
-                "CAP theorem"
+                "CAP theorem",
+                "Kubernetes",
+                "Load balancers"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "A text search of the README found zero mentions of Kubernetes, containers, serverless, gRPC, vector search and LLMs."
             },
             {
               "q": "A reader needs rate limits for an LLM gateway. Where should they go after the primer?",
               "choices": [
-                "sd-ratelimit and the vendor quota docs",
                 "The primer's Pastebin solution",
                 "The primer's DNS section",
-                "Nothing is needed"
+                "Nothing is needed",
+                "sd-ratelimit and the vendor quota docs"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "The primer has one line on rate limiting; the lesson and the Stripe, Anthropic and Azure sources cover limiters, token budgets and shedding."
             },
             {
               "q": "How many notes does the primer's main System Design Anki deck contain, according to the review?",
               "choices": [
-                "42",
-                "4",
                 "420",
-                "4,200"
+                "4,200",
+                "42",
+                "4"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "The review opened the .apkg file and counted 42 notes; the exercises deck has 8 and the OO deck 6."
             }
           ],
@@ -5880,23 +5904,23 @@
             {
               "q": "Which route should have proxy buffering turned off?",
               "choices": [
-                "Streaming token output from a model",
                 "Static images",
                 "A JSON health endpoint",
-                "A login page"
+                "A login page",
+                "Streaming token output from a model"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Buffering holds the response until it is complete, which defeats token streaming; the NGINX docs describe disabling it for fast interactive clients."
             },
             {
               "q": "In Kubernetes, what does a headless Service resolve to?",
               "choices": [
-                "The set of IPs of the pods behind it",
                 "A single cluster IP",
                 "The node IP",
-                "Nothing"
+                "Nothing",
+                "The set of IPs of the pods behind it"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "The Kubernetes DNS docs state that headless Services resolve to all selected pod IPs and clients choose among them."
             },
             {
@@ -5946,7 +5970,8 @@
               "a-gateway",
               "b-apis",
               "sd-ai-chat",
-              "sd-primer"
+              "sd-primer",
+              "sd-tcpudp"
             ]
           }
         },
@@ -6069,34 +6094,34 @@
             {
               "q": "What is the main cost of denormalization?",
               "choices": [
-                "Every copy must be kept in sync or tolerated as stale",
                 "Slower reads",
                 "No indexes allowed",
-                "Loss of SQL"
+                "Loss of SQL",
+                "Every copy must be kept in sync or tolerated as stale"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Reads get cheaper while writes must update or reconcile every copy, as the lesson's stale-author example shows."
             },
             {
               "q": "You need 'documents most similar to this question' for retrieval-augmented generation. Which capability is required?",
               "choices": [
-                "Vector similarity search",
                 "A graph traversal",
                 "A foreign key",
-                "A larger TTL"
+                "A larger TTL",
+                "Vector similarity search"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Similarity over embeddings is what vector indexes provide, either in a dedicated store or as a feature of a general-purpose database."
             },
             {
               "q": "Which statement about the primer's DynamoDB row is accurate?",
               "choices": [
-                "It links the Dynamo paper, which describes an internal key-value store",
-                "It links the DynamoDB pricing page",
                 "It describes a graph database",
-                "It links a 2026 benchmark"
+                "It links a 2026 benchmark",
+                "It links the Dynamo paper, which describes an internal key-value store",
+                "It links the DynamoDB pricing page"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "The linked paper is titled 'Dynamo: Amazon's Highly Available Key-value Store', and Werner Vogels' post says Dynamo is internal technology, not an external service."
             }
           ],
@@ -6255,45 +6280,45 @@
             {
               "q": "Two hard dependencies have 99.95% and 99.99% availability. What is the approximate composite?",
               "choices": [
-                "99.94%",
                 "99.99%",
                 "99.97%",
-                "100%"
+                "100%",
+                "99.94%"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Series availability multiplies: 0.9995 times 0.9999 is about 0.9994."
             },
             {
               "q": "A fallback queue (99.9%) is added in parallel to a database (99.99%). The combined path is approximately:",
               "choices": [
-                "99.99999%",
-                "99.9%",
                 "99.95%",
-                "99.89%"
+                "99.89%",
+                "99.99999%",
+                "99.9%"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Parallel paths multiply unavailabilities: 1 minus (0.0001 times 0.001) is 99.99999%, provided failures are independent."
             },
             {
               "q": "An agent chains 20 calls at 99.9% each. Assuming independence, task success is about:",
               "choices": [
+                "90%",
                 "98.0%",
                 "99.9%",
-                "99.0%",
-                "90%"
+                "99.0%"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "0.999 to the power 20 is about 0.980."
             },
             {
               "q": "Why can two deployments in the same region overstate the parallel formula?",
               "choices": [
-                "Shared dependencies make failures correlated",
-                "Parallel is always exact",
                 "Regions do not exist in Azure",
-                "Retries are free"
+                "Retries are free",
+                "Shared dependencies make failures correlated",
+                "Parallel is always exact"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "The formula assumes independence; shared regions, networks or pipelines correlate failures, as the Azure guidance warns."
             }
           ],
@@ -6340,7 +6365,8 @@
               "t-durable",
               "sd-ai-agents",
               "i-slo",
-              "sd-primer"
+              "sd-primer",
+              "sd-tenancy"
             ]
           }
         },
@@ -6459,34 +6485,34 @@
             {
               "q": "What does a token bucket allow that a fixed per-second counter does not?",
               "choices": [
-                "Short bursts while holding the long-run average",
                 "Unlimited traffic",
                 "Exact fairness across tenants",
-                "No state"
+                "No state",
+                "Short bursts while holding the long-run average"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "The bucket accumulates unused capacity up to its size, so brief bursts pass while the refill rate caps the sustained rate."
             },
             {
               "q": "A model request's output length is unknown at admission. What is the most robust approach?",
               "choices": [
-                "Reserve prompt plus max output tokens, then refund unused tokens after the response",
-                "Ignore output tokens",
                 "Reject all long prompts",
-                "Count only requests"
+                "Count only requests",
+                "Reserve prompt plus max output tokens, then refund unused tokens after the response",
+                "Ignore output tokens"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Reserving the worst case prevents overshoot, and settling with real usage returns the unused part to the budget."
             },
             {
               "q": "Which response fits 'rate exceeded, retry soon' versus 'monthly quota exhausted' in Azure API Management's llm-token-limit policy?",
               "choices": [
+                "404 and 410",
                 "429 for the rate, 403 for the quota",
                 "500 for both",
-                "200 for both",
-                "404 and 410"
+                "200 for both"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "The policy documentation states 429 Too Many Requests when the token rate is exceeded and 403 Forbidden when the quota is exceeded."
             },
             {
@@ -6545,7 +6571,8 @@
               "a-cost",
               "sd-edge",
               "sd-primer",
-              "g-resume"
+              "g-resume",
+              "sd-tenancy"
             ]
           }
         },
@@ -6657,34 +6684,34 @@
             {
               "q": "Why does an LRU cache use both a hash map and a doubly linked list?",
               "choices": [
-                "Map for O(1) lookup, list for O(1) reorder and eviction",
                 "To save memory",
                 "Because Python requires it",
-                "To sort keys"
+                "To sort keys",
+                "Map for O(1) lookup, list for O(1) reorder and eviction"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Each structure covers one of the two operations that must be constant time."
             },
             {
               "q": "What must happen when put() is called with a key that already exists?",
               "choices": [
-                "Update the value and mark it most recently used",
-                "Raise an error",
                 "Evict the oldest entry",
-                "Ignore the call"
+                "Ignore the call",
+                "Update the value and mark it most recently used",
+                "Raise an error"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "An update is an access, so the node moves to the front, and capacity is unchanged."
             },
             {
               "q": "In the parking lot, which allocation rule preserves large spots?",
               "choices": [
-                "Pick the smallest free spot that fits",
-                "Pick the first free spot",
                 "Pick a random spot",
-                "Pick the largest spot"
+                "Pick the largest spot",
+                "Pick the smallest free spot that fits",
+                "Pick the first free spot"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Best fit keeps large spots free for vehicles that need them."
             },
             {
@@ -6733,6 +6760,531 @@
               "sd-interview",
               "sd-cache",
               "sd-primer"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd-l7",
+      "name": "L7 Foundations Revisited: Tenancy, MapReduce and Transport",
+      "subjects": [
+        {
+          "id": "sd-tenancy",
+          "title": "Multi-Tenant Isolation: Silo, Pool, Row-Level Security and Noisy Neighbours",
+          "why": "Almost every AI product is a multi-tenant SaaS: many customers share the same services, databases and model capacity. Two failures dominate: one tenant seeing another's data, and one tenant's load starving everyone else. Both are design decisions you make early, and both get worse once agents query data on a user's behalf.",
+          "explainer": "AWS's SaaS Lens names three models. Silo gives each tenant dedicated resources, such as its own database; pool shares resources among tenants; bridge mixes the two per service. In a pooled store every row carries a tenant id and every query must filter on it. Enforce that in one place, a repository layer or the database itself: PostgreSQL row-level security attaches a policy to the table so queries only see permitted rows. Azure's architecture guide calls the load problem the noisy-neighbour antipattern and treats it as resource governance: quotas, throttling and rate limits per tenant.\n\nCommon mistake: relying on every developer to remember the WHERE tenant_id clause.",
+          "resources": [
+            {
+              "title": "AWS Well-Architected SaaS Lens: Silo, Pool, and Bridge Models",
+              "url": "https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/silo-pool-and-bridge-models.html",
+              "kind": "docs",
+              "level": "intro",
+              "why": "Defines the silo, pool and bridge models used in this lesson and explains why most SaaS systems mix them per service based on data regulation and noisy-neighbour concerns."
+            },
+            {
+              "title": "AWS whitepaper: SaaS Tenant Isolation Strategies",
+              "url": "https://docs.aws.amazon.com/whitepapers/latest/saas-tenant-isolation-strategies/saas-tenant-isolation-strategies.html",
+              "kind": "docs",
+              "level": "advanced",
+              "why": "A deeper treatment of isolation at the compute, storage and identity layers, with patterns for enforcing tenant context so isolation does not depend on each developer remembering it."
+            },
+            {
+              "title": "PostgreSQL documentation: Row Security Policies",
+              "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+              "kind": "docs",
+              "level": "intermediate",
+              "why": "How to enable row-level security, write CREATE POLICY rules, and which roles bypass them; read the warnings about owners, superusers and BYPASSRLS before relying on RLS for tenant isolation."
+            },
+            {
+              "title": "Azure Architecture Center: Noisy Neighbor antipattern",
+              "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor",
+              "kind": "docs",
+              "level": "intermediate",
+              "why": "Describes how one tenant's load degrades others in shared systems and how to detect and mitigate it with quotas, throttling, rate limiting and per-tenant monitoring."
+            }
+          ],
+          "project": "Drill: add an 'admin' path to the code that lists rows for all tenants, and make it require an explicit flag that is logged. Then add a third tenant and a weighted limiter that gives a premium tenant twice the share; print what each tenant is served.",
+          "topics": [
+            {
+              "id": "sd-tenancy-models",
+              "title": "Silo, pool and bridge",
+              "explainer": "In the silo model tenants get dedicated resources, for example a separate database or a whole stack each, which simplifies isolation and per-tenant cost tracking but costs more to run and operate. In the pool model tenants share scalable infrastructure, the classic multi-tenancy that gives economies of scale. The SaaS Lens adds the bridge model to acknowledge that most systems mix both: some services pooled, others siloed, decided per service by the regulatory profile of the data and noisy-neighbour risk.",
+              "subtopics": [
+                {
+                  "id": "sd-tenancy-models-s1",
+                  "title": "Choose per service",
+                  "text": "A pooled API tier can front siloed databases for regulated customers."
+                },
+                {
+                  "id": "sd-tenancy-models-s2",
+                  "title": "Tiers",
+                  "text": "Premium tenants are often siloed; free tiers pooled."
+                }
+              ]
+            },
+            {
+              "id": "sd-tenancy-rls",
+              "title": "Enforcing data isolation",
+              "explainer": "In a pooled database, isolation is a rule that must hold on every query. The code keeps it in a repository object that binds the tenant id once and adds it to every query, and shows the unsafe direct query returning another tenant's 'secrets' row. PostgreSQL can enforce the rule in the database: enable row level security on the table and CREATE POLICY using a session setting for the current tenant. The docs warn that superusers and roles with BYPASSRLS skip policies, and table owners do too unless you FORCE ROW LEVEL SECURITY.",
+              "subtopics": [
+                {
+                  "id": "sd-tenancy-rls-s1",
+                  "title": "Default deny",
+                  "text": "With RLS enabled and no policy, normal users see no rows."
+                },
+                {
+                  "id": "sd-tenancy-rls-s2",
+                  "title": "Agents",
+                  "text": "Give an agent's database tool a role bound to the user's tenant, never an owner or superuser."
+                }
+              ]
+            },
+            {
+              "id": "sd-tenancy-noisy",
+              "title": "Noisy neighbours and fairness",
+              "explainer": "Azure's guide describes the noisy-neighbour antipattern: because tenants share resources, one tenant's activity can hurt others. Its recommendations are governance controls such as quotas, throttling and rate limiting, plus monitoring per tenant. The code runs two tenants through a shared token-bucket limiter while acme bursts first: acme is served 18 requests and globex 1. With a limiter per tenant, each is served 9. The same idea applies to model capacity: per-tenant token budgets keep one customer's batch job from slowing everyone's chat.",
+              "subtopics": [
+                {
+                  "id": "sd-tenancy-noisy-s1",
+                  "title": "Per-tenant metrics",
+                  "text": "You cannot fix what you only measure in aggregate."
+                },
+                {
+                  "id": "sd-tenancy-noisy-s2",
+                  "title": "Tell clients",
+                  "text": "The guide advises being transparent about throttling and quotas so clients handle them."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "In AWS's SaaS Lens, what does the bridge model mean?",
+              "choices": [
+                "Mixing silo and pool across parts of the system",
+                "A network bridge between tenants",
+                "Copying data between tenants",
+                "A single shared database"
+              ],
+              "answer": 0,
+              "why": "Bridge acknowledges systems are rarely exclusively silo or pool."
+            },
+            {
+              "q": "Which PostgreSQL roles bypass row-level security policies?",
+              "choices": [
+                "No roles",
+                "Any role with SELECT",
+                "Superusers and roles with BYPASSRLS, and table owners unless RLS is forced",
+                "Only read-only roles"
+              ],
+              "answer": 2,
+              "why": "From the PostgreSQL row security documentation."
+            },
+            {
+              "q": "In the code, why does globex get only 1 request with a shared limiter?",
+              "choices": [
+                "Acme's burst uses the shared tokens first",
+                "Globex is rate-limited by design",
+                "The limiter is broken",
+                "Globex sends fewer requests"
+              ],
+              "answer": 0,
+              "why": "A shared bucket is first-come; per-tenant buckets give 9 each."
+            },
+            {
+              "q": "Where should a pooled system's tenant filter be enforced?",
+              "choices": [
+                "In the model prompt",
+                "In one place, such as a repository layer or database policy",
+                "In every query by convention",
+                "Only in the user interface"
+              ],
+              "answer": 1,
+              "why": "A single enforcement point avoids one forgotten WHERE clause leaking data."
+            }
+          ],
+          "conceptIds": [],
+          "lesson": {
+            "intuition": "An apartment building is a pooled system: shared walls, plumbing and lifts. Good buildings give each flat its own lock (data isolation) and limit how much hot water one flat can draw at once (rate limits). A detached house is a silo: more expensive, but nothing your neighbour does reaches you. Most SaaS products are a street with both.",
+            "how": [
+              "Decide silo, pool or bridge per service, based on data sensitivity, cost and noisy-neighbour risk.",
+              "Carry tenant id in every pooled row and in the authenticated request context.",
+              "Enforce the tenant filter in one place: a repository layer or database row-level security.",
+              "Give each tenant quotas and rate limits for requests, storage and model tokens.",
+              "Monitor per tenant and test isolation with a cross-tenant read that must fail."
+            ],
+            "example": "The code stores rows for acme and globex in one SQLite table. A tenant-bound repository returns only acme's roadmap for acme, and acme's search for 'secrets' returns nothing; the unsafe direct query returns both tenants' rows. In the load test, acme bursts first: a shared limiter serves acme 18 and globex 1, while per-tenant limiters serve 9 each. The file also shows the equivalent PostgreSQL policy.",
+            "mistakes": [
+              "Leaving tenant filtering to each query author.",
+              "Connecting as a table owner or superuser, which bypasses row-level security.",
+              "Rate limiting globally instead of per tenant.",
+              "Letting an agent's database tool run with credentials broader than the user's tenant."
+            ],
+            "enterprise": "Illustrative scenario: a document-chat SaaS stores all customers' embeddings in one vector index. They add a mandatory tenant filter in the retrieval service, a cross-tenant test in CI, and per-tenant token budgets after one customer's bulk import slowed every other customer's chat.",
+            "takeaways": [
+              "Silo, pool and bridge are choices per service, not per company.",
+              "Enforce tenant isolation in exactly one place, ideally the database.",
+              "Noisy neighbours are a governance problem: per-tenant quotas and metrics."
+            ],
+            "diagram": "flowchart TD\n  Q[\"Request with tenant id\"] --> A[\"Auth sets tenant context\"]\n  A --> L{\"Per-tenant rate limit OK?\"}\n  L -- no --> X[\"429 with retry hint\"]\n  L -- yes --> M{\"Service model\"}\n  M -- \"pool\" --> P[\"Shared DB, RLS policy on tenant_id\"]\n  M -- \"silo\" --> S[\"Tenant's own database\"]\n  P --> R[\"Rows for this tenant only\"]\n  S --> R",
+            "diagramAlt": "Flowchart: a request carrying a tenant id sets tenant context, passes a per-tenant rate limit or gets a 429, then goes to either a pooled database with a row-level security policy or the tenant's own siloed database, returning only that tenant's rows.",
+            "lang": "python",
+            "code": "\"\"\"Multi-tenant isolation in a pooled database, plus per-tenant rate limits against noisy neighbours. stdlib sqlite3 only.\nsqlite has no row-level security, so the 'policy' is enforced by a repository layer; PostgreSQL can enforce the same rule in the database with RLS.\"\"\"\nimport sqlite3, time\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE docs (tenant_id TEXT NOT NULL, id INTEGER, body TEXT, PRIMARY KEY (tenant_id, id))\")\ndb.executemany(\"INSERT INTO docs VALUES (?,?,?)\", [(\"acme\", 1, \"acme roadmap\"), (\"acme\", 2, \"acme pricing\"), (\"globex\", 1, \"globex secrets\")])\n\nclass TenantRepo:                                   # every query is forced through a tenant-scoped API\n    def __init__(self, conn, tenant): self.c, self.t = conn, tenant\n    def get(self, doc_id):\n        return self.c.execute(\"SELECT body FROM docs WHERE tenant_id = ? AND id = ?\", (self.t, doc_id)).fetchone()\n    def search(self, word):\n        return [r[0] for r in self.c.execute(\"SELECT body FROM docs WHERE tenant_id = ? AND body LIKE ?\", (self.t, f\"%{word}%\"))]\n\ndef unsafe_get(conn, doc_id):                       # the classic bug: id alone is not unique across tenants\n    return conn.execute(\"SELECT body FROM docs WHERE id = ?\", (doc_id,)).fetchall()\n\nacme = TenantRepo(db, \"acme\")\nprint(\"acme get(1):\", acme.get(1), \"| acme search('secrets'):\", acme.search(\"secrets\"))\nprint(\"unsafe get(1) returns:\", unsafe_get(db, 1))\nassert acme.get(1) == (\"acme roadmap\",) and acme.search(\"secrets\") == [] and len(unsafe_get(db, 1)) == 2\n\n# Equivalent rule in PostgreSQL (from the row security docs pattern; run in psql, not here):\nPG_RLS = \"\"\"ALTER TABLE docs ENABLE ROW LEVEL SECURITY;\nCREATE POLICY tenant_isolation ON docs USING (tenant_id = current_setting('app.tenant_id'));\"\"\"\n\nclass TokenBucket:                                   # per-tenant limiter: one tenant's burst cannot starve the rest\n    def __init__(self, rate, burst): self.rate, self.cap, self.tokens, self.t = rate, burst, burst, 0.0\n    def allow(self, now):\n        self.tokens = min(self.cap, self.tokens + (now - self.t) * self.rate); self.t = now\n        if self.tokens >= 1: self.tokens -= 1; return True\n        return False\ndef simulate(per_tenant):\n    shared = TokenBucket(10, 10); buckets = {t: TokenBucket(5, 5) for t in (\"acme\", \"globex\")}\n    served = {\"acme\": 0, \"globex\": 0}\n    for tick in range(20):                            # 1 second in 50 ms ticks; each tick acme fires 9 requests before globex's 1\n        now = tick * 0.05\n        for tenant in [\"acme\"] * 9 + [\"globex\"]:\n            ok = buckets[tenant].allow(now) if per_tenant else shared.allow(now)\n            served[tenant] += ok\n    return served\ns_shared, s_tenant = simulate(False), simulate(True)\nprint(\"shared limiter served:\", s_shared, \"| per-tenant limiters served:\", s_tenant)\nassert s_shared[\"globex\"] <= 1 and s_tenant[\"globex\"] >= 9   # shared: the noisy neighbour drains the bucket first\n",
+            "enterpriseLabel": "Illustrative scenario",
+            "related": [
+              "sd-ratelimit",
+              "b-postgres",
+              "d-perm",
+              "g-secure",
+              "sd-partition",
+              "sd-availability"
+            ]
+          }
+        },
+        {
+          "id": "sd-mapreduce",
+          "title": "MapReduce: Batch Processing, Shuffles and Fault Tolerance by Re-execution",
+          "why": "MapReduce is the pattern behind large batch jobs, from building search indexes to preparing training data. Even if you use Spark, Beam or a warehouse, the ideas carry over: split work into independent tasks, shuffle by key, and survive machine failures by re-running tasks instead of saving state.",
+          "explainer": "Dean and Ghemawat's 2004 paper describes a programming model where users write a map function that turns input records into intermediate key-value pairs and a reduce function that merges all values for a key. The library partitions input, runs map tasks across machines, shuffles intermediate pairs so each key reaches one reducer, and runs reduce tasks. Re-execution is the primary fault-tolerance mechanism: if a worker fails, its tasks run again elsewhere, which only works because map and reduce are deterministic. An optional combiner does partial merging on the map side to cut network traffic.\n\nCommon mistake: writing map functions with side effects, so a re-run doubles them.",
+          "resources": [
+            {
+              "title": "Dean and Ghemawat: MapReduce: Simplified Data Processing on Large Clusters (OSDI 2004) (Google; study only)",
+              "url": "https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf",
+              "kind": "paper",
+              "level": "intermediate",
+              "why": "Study only: the original paper. Read sections 2 and 3 for the programming model, execution, fault tolerance by re-execution, backup tasks and the combiner; the numbers in this lesson are quoted from it."
+            },
+            {
+              "title": "Apache Hadoop MapReduce Tutorial",
+              "url": "https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html",
+              "kind": "docs",
+              "level": "intermediate",
+              "why": "The open-source implementation's word-count walkthrough with Mapper, Combiner and Reducer classes, job configuration and the shuffle and sort phases; useful to see the model as real code."
+            },
+            {
+              "title": "Designing Data-Intensive Applications (Martin Kleppmann, O'Reilly)",
+              "url": "https://dataintensive.net/",
+              "kind": "book",
+              "level": "advanced",
+              "why": "The batch-processing chapter explains MapReduce, joins in batch jobs, and how later dataflow engines improved on materialising every intermediate result."
+            }
+          ],
+          "project": "Drill: in the code, make one reducer fail on its first attempt and re-execute it. Show the final counts are unchanged. Then add a skewed key that appears 1,000 times and measure how many pairs reach the busiest reducer with and without the combiner.",
+          "topics": [
+            {
+              "id": "sd-mapreduce-model",
+              "title": "Map, shuffle, reduce",
+              "explainer": "Map reads one input split and emits pairs, such as (word, 1). The shuffle groups pairs by key, using a partition function such as hash(key) mod R to choose one of R reducers, and sorts them so each reducer sees a key with all its values. Reduce combines those values, such as summing counts. The paper's examples include word count, distributed grep, inverted indexes and distributed sort. Because the user code is only two functions, the library can handle parallelism, distribution and failures in one place.",
+              "subtopics": [
+                {
+                  "id": "sd-mapreduce-model-s1",
+                  "title": "Partitioning",
+                  "text": "hash(key) mod R sends every occurrence of a key to the same reducer."
+                },
+                {
+                  "id": "sd-mapreduce-model-s2",
+                  "title": "Locality",
+                  "text": "The scheduler tries to run map tasks on machines that already store the input."
+                }
+              ]
+            },
+            {
+              "id": "sd-mapreduce-faults",
+              "title": "Failures, re-execution and stragglers",
+              "explainer": "At the scale of thousands of machines, failures are routine. The master pings workers; when one fails, its map tasks are re-run because their output was on the failed machine's local disk, and its in-progress reduce tasks are re-run too. Near the end of a job the master also launches backup copies of the remaining in-progress tasks, because a few slow machines can delay the whole job; the paper reports its sort program takes 44% longer with backup tasks disabled. All of this depends on deterministic map and reduce functions.",
+              "subtopics": [
+                {
+                  "id": "sd-mapreduce-faults-s1",
+                  "title": "Idempotent tasks",
+                  "text": "Re-running a task must produce the same output and no extra side effects."
+                },
+                {
+                  "id": "sd-mapreduce-faults-s2",
+                  "title": "Atomic commit",
+                  "text": "Task outputs are written to temporary files and renamed when complete."
+                }
+              ]
+            },
+            {
+              "id": "sd-mapreduce-today",
+              "title": "Combiners, skew and modern descendants",
+              "explainer": "A combiner runs the reduce logic locally on each map task's output before the shuffle, which is valid when the operation is associative and commutative, such as sums. The code shuffles 14 pairs with a combiner instead of 16. Skew, where one key is far more frequent than others, still overloads one reducer. Hadoop implements the same model as open source, and later engines such as Spark keep the map, shuffle and reduce stages while holding data in memory between them. For AI work this shows up in dataset deduplication, tokenisation and evaluation at scale.",
+              "subtopics": [
+                {
+                  "id": "sd-mapreduce-today-s1",
+                  "title": "Combiner rule",
+                  "text": "Only for associative, commutative reductions; averages need (sum, count) pairs."
+                },
+                {
+                  "id": "sd-mapreduce-today-s2",
+                  "title": "Skew fixes",
+                  "text": "Salt hot keys, pre-aggregate, or handle them separately."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "What is MapReduce's primary mechanism for fault tolerance, according to the paper?",
+              "choices": [
+                "Checkpointing every second",
+                "Asking users to retry",
+                "Re-executing failed tasks",
+                "Replicating every task's memory"
+              ],
+              "answer": 2,
+              "why": "The paper names re-execution as the primary mechanism for fault tolerance."
+            },
+            {
+              "q": "Why must map and reduce functions be deterministic?",
+              "choices": [
+                "So keys are sorted",
+                "So re-executed or backup tasks produce the same output",
+                "So they run faster",
+                "So the combiner can be skipped"
+              ],
+              "answer": 1,
+              "why": "Re-execution and backup tasks only give correct results with deterministic functions."
+            },
+            {
+              "q": "When is a combiner valid?",
+              "choices": [
+                "Only when there is one reducer",
+                "When the reduction is associative and commutative, such as a sum",
+                "Always",
+                "Only for sorting"
+              ],
+              "answer": 1,
+              "why": "Partial merging must not change the final result."
+            },
+            {
+              "q": "How much longer did the paper's sort take with backup tasks disabled?",
+              "choices": [
+                "Twice as long",
+                "No difference",
+                "44% longer",
+                "10% longer"
+              ],
+              "answer": 2,
+              "why": "Reported in the paper's discussion of backup tasks."
+            }
+          ],
+          "conceptIds": [],
+          "lesson": {
+            "intuition": "Counting every word in a library is easy with enough helpers. Give each helper a shelf (map), have them write tallies on cards and sort the cards into boxes by first letter (shuffle), then give each box to one person to add up (reduce). If a helper goes home sick, give their shelf to someone else; that only works because counting the same shelf twice gives the same tally.",
+            "how": [
+              "Split input into independent chunks and write a deterministic map function that emits key-value pairs.",
+              "Optionally add a combiner for associative, commutative reductions.",
+              "Partition intermediate keys to R reducers with hash(key) mod R; sort by key.",
+              "Write a deterministic reduce function that merges all values for a key.",
+              "On worker failure, re-run its tasks; near the end, run backup copies of stragglers."
+            ],
+            "example": "The code counts words in three documents with three map tasks and two reducers. One map task fails on its first attempt and is re-executed; the final counts are unchanged, with 'the' 4 times and 'cat' 2 times. With a combiner, 14 intermediate pairs cross the shuffle instead of 16.",
+            "mistakes": [
+              "Writing map or reduce functions with side effects, so re-execution duplicates them.",
+              "Using a combiner for a non-associative operation such as an average of averages.",
+              "Ignoring key skew, so one reducer runs far longer than the rest.",
+              "Assuming retries are free when task outputs were written to external systems."
+            ],
+            "enterprise": "Illustrative scenario: a team deduplicating a web-scale training corpus hashes each document in a map step, groups by hash in the shuffle, and keeps one document per group in reduce. Failed workers are simply re-run because hashing is deterministic.",
+            "takeaways": [
+              "Two user functions, map and reduce; the system handles distribution and failures.",
+              "Re-execution works because tasks are deterministic.",
+              "Combiners cut shuffle traffic; skew is the usual bottleneck."
+            ],
+            "diagram": "flowchart TD\n  I[\"Input splits\"] --> M1[\"Map task 1\"]\n  I --> M2[\"Map task 2\"]\n  I --> M3[\"Map task 3, failed then re-executed\"]\n  M1 --> C[\"Combiner: local partial sums\"]\n  M2 --> C\n  M3 --> C\n  C --> S[\"Shuffle: hash key mod R\"]\n  S --> R1[\"Reduce 1\"]\n  S --> R2[\"Reduce 2\"]\n  R1 --> O[\"Output files\"]\n  R2 --> O",
+            "diagramAlt": "Flowchart: input splits go to three map tasks, one of which fails and is re-executed; a combiner computes local partial sums; the shuffle partitions keys by hash to two reducers, which write output files.",
+            "lang": "python",
+            "code": "\"\"\"MapReduce in one file: map, combine, partition (shuffle), sort, reduce - with parallel map workers and a re-executed failed task.\nPure Python (multiprocessing optional). Mirrors the word-count example in Dean and Ghemawat (OSDI 2004).\"\"\"\nfrom collections import defaultdict\nfrom concurrent.futures import ThreadPoolExecutor\nimport zlib\n\nDOCS = {\"d1\": \"the cat sat on the mat\", \"d2\": \"the dog sat\", \"d3\": \"a cat and a dog\", \"d4\": \"the end\"}\nR = 3                                                    # number of reduce partitions\n\ndef map_fn(doc_id, text):                                # map: (k1, v1) -> list of (k2, v2)\n    for w in text.split(): yield w, 1\ndef combine(pairs):                                      # combiner: local pre-aggregation before the shuffle\n    acc = defaultdict(int)\n    for k, v in pairs: acc[k] += v\n    return list(acc.items())\ndef partition(key): return zlib.crc32(key.encode()) % R   # hash(key) mod R, stable across processes\ndef reduce_fn(key, values): return key, sum(values)\n\nFAILED_ONCE = {\"d3\"}                                     # simulate a worker crash on its first attempt\ndef run_map_task(doc_id, attempt=0):\n    if doc_id in FAILED_ONCE and attempt == 0: raise RuntimeError(f\"worker died on {doc_id}\")\n    out = [[] for _ in range(R)]\n    for k, v in combine(map_fn(doc_id, DOCS[doc_id])): out[partition(k)].append((k, v))\n    return out                                           # R intermediate files, one per reducer\n\ndef mapreduce(use_combiner=True):\n    intermediate, retries = [], 0\n    with ThreadPoolExecutor(max_workers=2) as pool:\n        futs = {d: pool.submit(run_map_task, d) for d in DOCS}\n        for d, f in futs.items():\n            try: intermediate.append(f.result())\n            except RuntimeError: retries += 1; intermediate.append(run_map_task(d, attempt=1))   # master re-executes the task\n    out = {}\n    for r in range(R):                                   # shuffle: reducer r pulls partition r from every map output\n        groups = defaultdict(list)\n        for part in intermediate:\n            for k, v in part[r]: groups[k].append(v)\n        for k in sorted(groups): out.update([reduce_fn(k, groups[k])])\n    shuffled = sum(len(part[r]) for part in intermediate for r in range(R))\n    return out, retries, shuffled\n\ncounts, retries, shuffled = mapreduce()\nraw_pairs = sum(len(t.split()) for t in DOCS.values())\nprint(\"counts:\", dict(sorted(counts.items())))\nprint(f\"map tasks re-executed: {retries}; pairs shuffled with combiner: {shuffled} (without: {raw_pairs})\")\nassert counts[\"the\"] == 4 and counts[\"cat\"] == 2 and counts[\"a\"] == 2 and retries == 1 and shuffled < raw_pairs\n",
+            "enterpriseLabel": "Illustrative scenario",
+            "case": {
+              "org": "Google (study only)",
+              "title": "MapReduce: Simplified Data Processing on Large Clusters",
+              "url": "https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf",
+              "summary": "Google engineers built MapReduce so programmers could write a map and a reduce function and let a library handle parallelism, distribution and failures. The paper reports that upwards of one thousand MapReduce jobs were executed on Google's clusters every day. It names re-execution as the primary fault-tolerance mechanism. Study only.",
+              "lesson": "sd-mapreduce"
+            },
+            "related": [
+              "sd-partition",
+              "sd-log",
+              "sd-searchidx",
+              "d-found",
+              "d-pipeline",
+              "sd-replication"
+            ]
+          }
+        },
+        {
+          "id": "sd-tcpudp",
+          "title": "TCP vs UDP (and QUIC): Streams, Datagrams and Message Framing",
+          "why": "Every API call, model stream and voice session runs over a transport. TCP gives a reliable ordered byte stream; UDP gives individual datagrams with almost no guarantees. Knowing the difference explains why you need message framing, why voice and video prefer UDP, and why HTTP/3 runs on QUIC.",
+          "explainer": "TCP, specified in RFC 9293, provides a reliable, ordered, connection-oriented byte stream with flow and congestion control. It does not preserve message boundaries: two sends can arrive as one read. UDP, RFC 768, sends self-contained datagrams with ports and a checksum and leaves ordering, reliability and congestion control to the application; Grigorik's High Performance Browser Networking calls it a null protocol. QUIC, RFC 9000, builds reliable multiplexed streams with TLS on top of UDP so a lost packet blocks only its own stream.\n\nCommon mistake: assuming one TCP send equals one receive.",
+          "resources": [
+            {
+              "title": "RFC 9293: Transmission Control Protocol (TCP)",
+              "url": "https://www.rfc-editor.org/rfc/rfc9293",
+              "kind": "spec",
+              "level": "advanced",
+              "why": "The current TCP specification, Internet Standard 7, which consolidates decades of updates and obsoletes RFC 793. Skim the overview and connection state sections first."
+            },
+            {
+              "title": "RFC 768: User Datagram Protocol",
+              "url": "https://www.rfc-editor.org/rfc/rfc768",
+              "kind": "spec",
+              "level": "intro",
+              "why": "The whole UDP specification fits on about three pages: ports, length, checksum and the statement that delivery and duplicate protection are not guaranteed."
+            },
+            {
+              "title": "RFC 9000: QUIC: A UDP-Based Multiplexed and Secure Transport",
+              "url": "https://www.rfc-editor.org/rfc/rfc9000",
+              "kind": "spec",
+              "level": "advanced",
+              "why": "The QUIC transport specification: streams, connection IDs, flow control and loss handling over UDP; the basis of HTTP/3."
+            },
+            {
+              "title": "Grigorik: High Performance Browser Networking, Building Blocks of UDP (free online)",
+              "url": "https://hpbn.co/building-blocks-of-udp/",
+              "kind": "book",
+              "level": "intermediate",
+              "why": "A readable chapter on what UDP omits, why it is called a null protocol, and NAT traversal; pair it with the TCP chapter on head-of-line blocking at hpbn.co/building-blocks-of-tcp."
+            }
+          ],
+          "project": "Drill: in the code, switch the TCP framing from a 4-byte length prefix to newline-delimited JSON and send a message that contains a newline inside a string. Show what breaks and how JSON escaping fixes it. Then drop two UDP datagrams and print the resend request.",
+          "topics": [
+            {
+              "id": "sd-tcpudp-tcp",
+              "title": "TCP: a reliable byte stream",
+              "explainer": "TCP sets up a connection with a handshake, numbers every byte, retransmits what is lost and delivers bytes to the application in order. Flow control stops a fast sender overwhelming a slow receiver and congestion control shares the network. The cost is latency: the handshake adds a round trip, and a lost packet holds back everything after it until it is retransmitted, which HPBN calls head-of-line blocking. Because TCP is a stream, the application must frame its own messages, which the code shows: 'hello' and 'world' arrive as one 'helloworld' read.",
+              "subtopics": [
+                {
+                  "id": "sd-tcpudp-tcp-s1",
+                  "title": "Framing",
+                  "text": "Length-prefix each message or use a delimiter the payload cannot contain."
+                },
+                {
+                  "id": "sd-tcpudp-tcp-s2",
+                  "title": "RFC 9293",
+                  "text": "Consolidates the TCP specification and obsoletes RFC 793."
+                }
+              ]
+            },
+            {
+              "id": "sd-tcpudp-udp",
+              "title": "UDP: datagrams and do-it-yourself reliability",
+              "explainer": "UDP adds little beyond IP: source and destination ports, a length and a checksum. Each datagram is delivered whole or not at all, with no ordering, no retransmission and no congestion control. That suits traffic where late data is useless, such as real-time voice, video and game state, and protocols that build their own reliability. The code numbers datagrams, detects that sequence number 2 is missing and asks for a resend, which is the start of every reliability layer built on UDP.",
+              "subtopics": [
+                {
+                  "id": "sd-tcpudp-udp-s1",
+                  "title": "Message boundaries",
+                  "text": "Preserved: one send is one datagram."
+                },
+                {
+                  "id": "sd-tcpudp-udp-s2",
+                  "title": "Responsibility",
+                  "text": "The application must handle loss, reordering and pacing."
+                }
+              ]
+            },
+            {
+              "id": "sd-tcpudp-quic",
+              "title": "QUIC and HTTP/3",
+              "explainer": "QUIC moves reliability, streams and encryption into a protocol that runs over UDP. RFC 9000 describes it as a UDP-based multiplexed and secure transport. Each stream is ordered independently, so a lost packet delays only its stream, and connection setup combines the transport and TLS handshakes. HTTP/3 runs over QUIC. For AI systems this matters for streaming responses and real-time voice agents on lossy mobile networks, where TCP's head-of-line blocking shows up as stutter.",
+              "subtopics": [
+                {
+                  "id": "sd-tcpudp-quic-s1",
+                  "title": "Streams",
+                  "text": "Independent ordered streams inside one connection."
+                },
+                {
+                  "id": "sd-tcpudp-quic-s2",
+                  "title": "Choosing",
+                  "text": "Use HTTP over TCP or QUIC for APIs; use WebRTC or QUIC-based media for real-time audio and video."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Two TCP sends of 'hello' and 'world' arrive as one read. Why?",
+              "choices": [
+                "UDP was used by mistake",
+                "The receiver buffer was full",
+                "TCP is a byte stream and does not preserve message boundaries",
+                "A bug in the kernel"
+              ],
+              "answer": 2,
+              "why": "Applications must frame messages on top of TCP."
+            },
+            {
+              "q": "Which RFC specifies UDP?",
+              "choices": [
+                "RFC 2616",
+                "RFC 768",
+                "RFC 9293",
+                "RFC 9000"
+              ],
+              "answer": 1,
+              "why": "RFC 768 is the User Datagram Protocol."
+            },
+            {
+              "q": "Why does QUIC reduce head-of-line blocking compared with TCP?",
+              "choices": [
+                "Its streams are ordered independently, so a loss delays only its stream",
+                "It never loses packets",
+                "It uses larger packets",
+                "It disables encryption"
+              ],
+              "answer": 0,
+              "why": "QUIC multiplexes independent streams over UDP."
+            },
+            {
+              "q": "For real-time voice where late audio is useless, which property of UDP helps?",
+              "choices": [
+                "Automatic congestion control",
+                "No retransmission delays, so new data is not held back",
+                "Guaranteed ordering",
+                "Built-in encryption"
+              ],
+              "answer": 1,
+              "why": "UDP does not wait for lost data, which suits real-time media."
+            }
+          ],
+          "conceptIds": [],
+          "lesson": {
+            "intuition": "TCP is a phone call: you connect first, everything you say arrives in order, and if a word is lost the line pauses until it is repeated. UDP is a stack of postcards: each one arrives whole or not at all, possibly out of order, and nobody resends them unless you ask. QUIC is a courier service that sends many numbered parcels in separate vans, so one lost van does not hold up the others.",
+            "how": [
+              "Pick TCP (or QUIC) when every byte matters and order matters; pick UDP when late data is useless.",
+              "On TCP, frame messages: length prefix, or a delimiter the payload cannot contain.",
+              "On UDP, add sequence numbers and decide what to do about loss: ignore, resend or interpolate.",
+              "For APIs and model streaming, use HTTP; prefer HTTP/3 over QUIC on lossy mobile networks if your stack supports it.",
+              "Measure latency and loss on real networks, not only on localhost."
+            ],
+            "example": "The code opens a real TCP connection on localhost and sends 'hello' then 'world' without framing; the receiver reads one chunk, b'helloworld'. With a 4-byte length prefix it reads two messages. It then sends numbered UDP datagrams, receives sequence numbers 0 and 1, and when number 2 is withheld it detects the gap and requests a resend of [2].",
+            "mistakes": [
+              "Assuming one TCP send equals one receive.",
+              "Using a newline delimiter when payloads can contain newlines.",
+              "Building reliable delivery on UDP without congestion control.",
+              "Testing only on localhost, where loss and reordering almost never happen."
+            ],
+            "enterprise": "Illustrative scenario: a voice-agent team streams audio over WebSockets on TCP and hears stutter on mobile networks. Moving the audio to WebRTC over UDP, and keeping control messages on TCP, removes the stalls caused by retransmission waits.",
+            "takeaways": [
+              "TCP: reliable ordered byte stream; frame your messages.",
+              "UDP: datagrams with no guarantees; build what you need on top.",
+              "QUIC brings TCP-like reliability with independent streams over UDP."
+            ],
+            "diagram": "flowchart TD\n  A[\"Application data\"] --> D{\"Need every byte in order?\"}\n  D -- yes --> T[\"TCP or QUIC\"]\n  D -- \"no, late data is useless\" --> U[\"UDP\"]\n  T --> F[\"Frame messages with a length prefix\"]\n  U --> S[\"Add sequence numbers, detect gaps\"]\n  T --> H[\"Head-of-line blocking on loss, QUIC limits it per stream\"]",
+            "diagramAlt": "Flowchart: application data goes to TCP or QUIC when every byte must arrive in order, with messages framed by a length prefix and head-of-line blocking on loss limited per stream in QUIC; otherwise to UDP with sequence numbers and gap detection.",
+            "lang": "python",
+            "code": "\"\"\"TCP vs UDP on localhost with the stdlib socket module: streams need framing; datagrams keep boundaries but promise no delivery.\nRuns offline on 127.0.0.1 only.\"\"\"\nimport socket, struct, threading\n\n# ---- TCP is a byte stream: two sends can arrive as one recv. Length-prefix framing restores message boundaries.\ndef tcp_demo(framed):\n    srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM); srv.bind((\"127.0.0.1\", 0)); srv.listen(1); port = srv.getsockname()[1]\n    got = []\n    def server():\n        conn, _ = srv.accept(); buf = b\"\"\n        while True:\n            chunk = conn.recv(4096)\n            if not chunk: break\n            buf += chunk\n        conn.close(); srv.close()\n        if not framed: got.append(buf); return\n        while buf:\n            (n,) = struct.unpack(\"!I\", buf[:4]); got.append(buf[4:4 + n]); buf = buf[4 + n:]\n    t = threading.Thread(target=server); t.start()\n    c = socket.create_connection((\"127.0.0.1\", port))\n    for msg in (b\"hello\", b\"world\"):\n        c.sendall(struct.pack(\"!I\", len(msg)) + msg if framed else msg)\n    c.close(); t.join(5); return got\nprint(\"TCP without framing:\", tcp_demo(False)); print(\"TCP with 4-byte length prefix:\", tcp_demo(True))\nassert tcp_demo(True) == [b\"hello\", b\"world\"] and tcp_demo(False) == [b\"helloworld\"]\n\n# ---- UDP keeps datagram boundaries; no connection, no retransmission, no ordering. The app must add what it needs.\nrx = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); rx.bind((\"127.0.0.1\", 0)); rx.settimeout(1.0)\ntx = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nfor seq, msg in enumerate((b\"hello\", b\"world\")): tx.sendto(struct.pack(\"!H\", seq) + msg, rx.getsockname())\nrecv = [rx.recvfrom(2048)[0] for _ in range(2)]\nprint(\"UDP datagrams:\", [(struct.unpack(\"!H\", d[:2])[0], d[2:]) for d in recv])\nassert sorted(d[2:] for d in recv) == [b\"hello\", b\"world\"]\n# Application-level loss handling over UDP: sequence numbers reveal a gap that TCP would have repaired for you.\nseen = [0, 1, 3, 4]; missing = sorted(set(range(max(seen) + 1)) - set(seen)); print(\"gap detected, request resend of:\", missing)\nassert missing == [2]\nrx.close(); tx.close()\n",
+            "enterpriseLabel": "Illustrative scenario",
+            "related": [
+              "sd-realtime",
+              "sd-lb",
+              "sd-edge",
+              "e-voice",
+              "sd-chat",
+              "sd-estimate"
             ]
           }
         }

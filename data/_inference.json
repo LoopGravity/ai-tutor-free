@@ -1729,7 +1729,11 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "from collections import OrderedDict\n# LRU cache of LoRA adapters in GPU memory; base model is shared by all tenants.\nclass AdapterCache:\n    def __init__(self, capacity): self.cap, self.slots, self.loads = capacity, OrderedDict(), 0\n    def get(self, name):\n        if name in self.slots: self.slots.move_to_end(name)\n        else:\n            if len(self.slots) >= self.cap: self.slots.popitem(last=False)\n            self.slots[name] = f\"weights:{name}\"; self.loads += 1     # load from disk/host memory\n        return self.slots[name]\nc = AdapterCache(capacity=3)\nfor req in [\"tone\", \"summarize\", \"tone\", \"sql\", \"proofread\", \"tone\", \"summarize\"]: c.get(req)\nprint(\"adapter loads:\", c.loads, \"resident:\", list(c.slots))"
+            "code": "from collections import OrderedDict\n# LRU cache of LoRA adapters in GPU memory; base model is shared by all tenants.\nclass AdapterCache:\n    def __init__(self, capacity): self.cap, self.slots, self.loads = capacity, OrderedDict(), 0\n    def get(self, name):\n        if name in self.slots: self.slots.move_to_end(name)\n        else:\n            if len(self.slots) >= self.cap: self.slots.popitem(last=False)\n            self.slots[name] = f\"weights:{name}\"; self.loads += 1     # load from disk/host memory\n        return self.slots[name]\nc = AdapterCache(capacity=3)\nfor req in [\"tone\", \"summarize\", \"tone\", \"sql\", \"proofread\", \"tone\", \"summarize\"]: c.get(req)\nprint(\"adapter loads:\", c.loads, \"resident:\", list(c.slots))",
+            "related": [
+              "e-ft",
+              "i-research"
+            ]
           }
         },
         {
@@ -2690,7 +2694,11 @@
             "diagramAlt": "Diagram: memory tiers from fast, small HBM to CPU memory, CXL pools and slow, large NVMe, with an NVLink domain connecting many GPUs' HBM.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Roofline check: is decode memory-bound? arithmetic intensity vs the GPU's ridge point.\ndef ridge(tflops, tb_per_s): return tflops * 1e12 / (tb_per_s * 1e12)   # FLOPs per byte\ndef decode_intensity(batch, bytes_per_param=2): return 2 * batch / bytes_per_param  # ~2 FLOPs/param/token\ngpu = {\"H100 SXM (dense bf16 ~989 TFLOPS, 3.35 TB/s)\": (989, 3.35)}\nfor name, (tf, bw) in gpu.items():\n    r = ridge(tf, bw); print(name, f\"ridge ~{r:.0f} FLOPs/byte\")\n    for b in (1, 32, 256):\n        print(f\"  batch {b:>3}: intensity {decode_intensity(b):5.0f} ->\", \"compute-bound\" if decode_intensity(b) > r else \"memory-bound\")"
+            "code": "# Roofline check: is decode memory-bound? arithmetic intensity vs the GPU's ridge point.\ndef ridge(tflops, tb_per_s): return tflops * 1e12 / (tb_per_s * 1e12)   # FLOPs per byte\ndef decode_intensity(batch, bytes_per_param=2): return 2 * batch / bytes_per_param  # ~2 FLOPs/param/token\ngpu = {\"H100 SXM (dense bf16 ~989 TFLOPS, 3.35 TB/s)\": (989, 3.35)}\nfor name, (tf, bw) in gpu.items():\n    r = ridge(tf, bw); print(name, f\"ridge ~{r:.0f} FLOPs/byte\")\n    for b in (1, 32, 256):\n        print(f\"  batch {b:>3}: intensity {decode_intensity(b):5.0f} ->\", \"compute-bound\" if decode_intensity(b) > r else \"memory-bound\")",
+            "related": [
+              "i-research",
+              "f-edgeinfra"
+            ]
           }
         },
         {
@@ -2833,7 +2841,11 @@
             "diagram": "flowchart LR\n  SRC[Papers + release notes] --> MAP[Map to bottleneck]\n  MAP --> FIT{Matches my workload?}\n  FIT -->|no| WATCH[Watchlist]\n  FIT -->|yes| REPRO[Reproduce on my traffic]\n  REPRO --> FLAG[Ship behind flag]\n  FLAG --> PROD[Production]",
             "diagramAlt": "Diagram: papers and release notes are mapped to bottlenecks; if they match the workload they are reproduced, shipped behind a flag and promoted to production, otherwise kept on a watchlist.",
             "enterpriseLabel": "Illustrative scenario",
-            "conceptual": true
+            "conceptual": true,
+            "related": [
+              "i-hw",
+              "i-lora-serve"
+            ]
           }
         }
       ]

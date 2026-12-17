@@ -695,7 +695,11 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Gang scheduling: place all workers of a job or none (prevents partial-allocation deadlock).\nfree = {\"node1\": 8, \"node2\": 8, \"node3\": 4}\ndef gang_place(job_gpus_per_worker, workers):\n    plan, avail = [], dict(free)\n    for _ in range(workers):\n        node = next((n for n, g in sorted(avail.items(), key=lambda x: -x[1]) if g >= job_gpus_per_worker), None)\n        if node is None: return None                    # do not start anything\n        avail[node] -= job_gpus_per_worker; plan.append(node)\n    free.update(avail); return plan\nprint(\"job A (2x8 GPU):\", gang_place(8, 2))\nprint(\"job B (2x8 GPU):\", gang_place(8, 2), \"-> waits, holding nothing\")"
+            "code": "# Gang scheduling: place all workers of a job or none (prevents partial-allocation deadlock).\nfree = {\"node1\": 8, \"node2\": 8, \"node3\": 4}\ndef gang_place(job_gpus_per_worker, workers):\n    plan, avail = [], dict(free)\n    for _ in range(workers):\n        node = next((n for n, g in sorted(avail.items(), key=lambda x: -x[1]) if g >= job_gpus_per_worker), None)\n        if node is None: return None                    # do not start anything\n        avail[node] -= job_gpus_per_worker; plan.append(node)\n    free.update(avail); return plan\nprint(\"job A (2x8 GPU):\", gang_place(8, 2))\nprint(\"job B (2x8 GPU):\", gang_place(8, 2), \"-> waits, holding nothing\")",
+            "related": [
+              "f-traininfra",
+              "f-store"
+            ]
           }
         },
         {
@@ -849,7 +853,11 @@
             "diagramAlt": "Diagram: a versioned object store feeds peer-to-peer distribution to node NVMe caches that load GPUs; a parallel file system feeds training jobs.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Checkpoint write time and the storage bandwidth needed to keep it under a target.\nparams_b, bytes_per_param_state = 70, 16      # bf16 weights + fp32 master + Adam moments ~ 16 B/param\nckpt_tb = params_b * 1e9 * bytes_per_param_state / 1e12\nfor target_s in (60, 300):\n    print(f\"{ckpt_tb:.2f} TB checkpoint in {target_s}s needs {ckpt_tb*1000/target_s:.1f} GB/s aggregate\")"
+            "code": "# Checkpoint write time and the storage bandwidth needed to keep it under a target.\nparams_b, bytes_per_param_state = 70, 16      # bf16 weights + fp32 master + Adam moments ~ 16 B/param\nckpt_tb = params_b * 1e9 * bytes_per_param_state / 1e12\nfor target_s in (60, 300):\n    print(f\"{ckpt_tb:.2f} TB checkpoint in {target_s}s needs {ckpt_tb*1000/target_s:.1f} GB/s aggregate\")",
+            "related": [
+              "f-sched",
+              "d-lakehouse"
+            ]
           }
         },
         {
@@ -1166,7 +1174,11 @@
             "diagramAlt": "Diagram: a demand forecast splits into steady baseline served by reserved or owned capacity, peaks served on-demand, and interruptible jobs on spot.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Reserved vs on-demand vs spot: blended cost for a forecast with uncertainty.\nhours = 730\nprices = {\"reserved_1y\": 2.0, \"on_demand\": 4.0, \"spot\": 1.6}   # $/GPU-hour placeholders\nbaseline, peak = 64, 128                                        # GPUs\ndef monthly(reserved):\n    burst = peak - reserved\n    return reserved * prices[\"reserved_1y\"] * hours + burst * 0.3 * hours * prices[\"on_demand\"]  # burst used 30%\nfor r in (0, 64, 96, 128):\n    print(f\"reserve {r:>3} GPUs -> ${monthly(r):,.0f}/month\")"
+            "code": "# Reserved vs on-demand vs spot: blended cost for a forecast with uncertainty.\nhours = 730\nprices = {\"reserved_1y\": 2.0, \"on_demand\": 4.0, \"spot\": 1.6}   # $/GPU-hour placeholders\nbaseline, peak = 64, 128                                        # GPUs\ndef monthly(reserved):\n    burst = peak - reserved\n    return reserved * prices[\"reserved_1y\"] * hours + burst * 0.3 * hours * prices[\"on_demand\"]  # burst used 30%\nfor r in (0, 64, 96, 128):\n    print(f\"reserve {r:>3} GPUs -> ${monthly(r):,.0f}/month\")",
+            "related": [
+              "f-finops",
+              "f-energy"
+            ]
           }
         },
         {
@@ -1956,7 +1968,11 @@
             "diagramAlt": "Diagram: the build system signs images into a registry, an admission controller admits only signed pods into tenant namespaces with network policies and egress allowlists, and a vault provides short-lived secrets.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "yaml",
-            "code": "# Lock down an inference pod: non-root, read-only FS, no privilege escalation, egress denied by default\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata: {name: deny-egress, namespace: inference}\nspec:\n  podSelector: {}\n  policyTypes: [Egress]\n  egress: []            # add explicit allow rules (e.g. to the model store) as needed\n---\n# in the pod spec:\n# securityContext: {runAsNonRoot: true, readOnlyRootFilesystem: true, allowPrivilegeEscalation: false}"
+            "code": "# Lock down an inference pod: non-root, read-only FS, no privilege escalation, egress denied by default\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata: {name: deny-egress, namespace: inference}\nspec:\n  podSelector: {}\n  policyTypes: [Egress]\n  egress: []            # add explicit allow rules (e.g. to the model store) as needed\n---\n# in the pod spec:\n# securityContext: {runAsNonRoot: true, readOnlyRootFilesystem: true, allowPrivilegeEscalation: false}",
+            "related": [
+              "f-sched",
+              "sd-tenancy"
+            ]
           }
         },
         {
@@ -2296,7 +2312,11 @@
             "diagramAlt": "Diagram: grid power enters a facility with a PUE, powering GPU racks cooled by air or liquid, producing tokens measured as kWh per million tokens.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Facility power for a GPU cluster: IT load x PUE.\ngpus, gpu_kw, server_overhead = 1024, 0.70, 1.5   # ~700 W per H100 SXM; CPUs, NICs, fans add ~50%\nit_kw = gpus * gpu_kw * server_overhead\nfor pue in (1.1, 1.3, 1.5):\n    mw = it_kw * pue / 1000\n    print(f\"PUE {pue}: {mw:.2f} MW, {mw*8760:,.0f} MWh/year\")"
+            "code": "# Facility power for a GPU cluster: IT load x PUE.\ngpus, gpu_kw, server_overhead = 1024, 0.70, 1.5   # ~700 W per H100 SXM; CPUs, NICs, fans add ~50%\nit_kw = gpus * gpu_kw * server_overhead\nfor pue in (1.1, 1.3, 1.5):\n    mw = it_kw * pue / 1000\n    print(f\"PUE {pue}: {mw:.2f} MW, {mw*8760:,.0f} MWh/year\")",
+            "related": [
+              "f-procure",
+              "f-edgeinfra"
+            ]
           }
         },
         {
@@ -2651,12 +2671,12 @@
             {
               "q": "The 'lethal trifecta' combines…",
               "choices": [
-                "Three models",
-                "Three regions",
+                "GPU, CPU, RAM",
                 "Untrusted input, private data access, and outbound communication",
-                "GPU, CPU, RAM"
+                "Three models",
+                "Three regions"
               ],
-              "answer": 2,
+              "answer": 1,
               "why": "Together they allow data exfiltration via injection."
             },
             {
@@ -2664,30 +2684,30 @@
               "choices": [
                 "Images are slow",
                 "Accessibility",
-                "Image URLs can carry stolen data to an attacker's server",
-                "Licensing"
+                "Licensing",
+                "Image URLs can carry stolen data to an attacker's server"
               ],
-              "answer": 2,
+              "answer": 3,
               "why": "A fetched URL with data in the query string is an exfil channel."
             },
             {
               "q": "Pinning an MCP tool manifest defends against…",
               "choices": [
-                "GPU faults",
-                "Token costs",
+                "Latency",
                 "A server silently changing a tool's description or behavior",
-                "Latency"
+                "GPU faults",
+                "Token costs"
               ],
-              "answer": 2,
+              "answer": 1,
               "why": "Changes are detected before the model sees them."
             },
             {
               "q": "Model weights should be treated like…",
               "choices": [
-                "Public docs",
                 "Temp files",
+                "Logs",
                 "Crown-jewel secrets such as signing keys",
-                "Logs"
+                "Public docs"
               ],
               "answer": 2,
               "why": "They are high-value assets for theft and misuse."
@@ -2901,7 +2921,11 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Training time estimate: FLOPs ~= 6 * params * tokens, divided by achieved cluster throughput.\ndef days(params_b, tokens_t, gpus, peak_tflops=989, mfu=0.40):\n    flops = 6 * params_b * 1e9 * tokens_t * 1e12\n    return flops / (gpus * peak_tflops * 1e12 * mfu) / 86_400\nprint(f\"8B on 15T tokens, 1024 GPUs: {days(8, 15, 1024):.0f} days\")\nprint(f\"70B on 15T tokens, 8192 GPUs: {days(70, 15, 8192):.0f} days\")"
+            "code": "# Training time estimate: FLOPs ~= 6 * params * tokens, divided by achieved cluster throughput.\ndef days(params_b, tokens_t, gpus, peak_tflops=989, mfu=0.40):\n    flops = 6 * params_b * 1e9 * tokens_t * 1e12\n    return flops / (gpus * peak_tflops * 1e12 * mfu) / 86_400\nprint(f\"8B on 15T tokens, 1024 GPUs: {days(8, 15, 1024):.0f} days\")\nprint(f\"70B on 15T tokens, 8192 GPUs: {days(70, 15, 8192):.0f} days\")",
+            "related": [
+              "f-sched",
+              "f-store"
+            ]
           }
         },
         {
@@ -3071,11 +3095,11 @@
           "explainer": "AI infrastructure decisions come down to a few numbers: dollars per million tokens at a given latency SLO, GPUs needed for peak load with headroom, and the power and cooling those GPUs require. This subject teaches the arithmetic and the measurements behind it, so you can compare self-hosting with APIs, size clusters, and explain spend to finance.\n\nCommon mistakes: using peak benchmark throughput instead of throughput at your SLO; ignoring utilization; forgetting redundancy, engineering time and power limits.",
           "resources": [
             {
-              "title": "vLLM benchmarking docs",
-              "url": "https://docs.vllm.ai/en/latest/contributing/benchmarks.html",
+              "title": "vLLM Benchmark CLI documentation",
+              "url": "https://docs.vllm.ai/en/latest/benchmarking/cli/",
               "kind": "docs",
               "level": "reference",
-              "why": "vLLM benchmarking docs (site blocked our fetcher): benchmark_serving and throughput/latency scripts for measuring TTFT, TPOT and throughput."
+              "why": "vLLM's benchmark CLI page: vllm bench serve and the throughput and latency benchmarks, with sample output reporting time to first token (TTFT), time per output token (TPOT) and throughput. Replaces a moved URL."
             },
             {
               "title": "NVIDIA NIM LLM benchmarking guide",
@@ -3431,7 +3455,11 @@
             "diagramAlt": "Diagram: headquarters builds and signs an update bundle, delivered on approved media; the site verifies it, installs to a staging slot, promotes to live after tests, and sends attestation back.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "bash",
-            "code": "# Air-gapped model delivery: package on the connected side, verify on the isolated side\ntar -cf model-bundle.tar model/ && sha256sum model-bundle.tar > model-bundle.sha256\n# ... transfer by approved media ...\nsha256sum -c model-bundle.sha256 && tar -xf model-bundle.tar\ndocker load -i vllm-image.tar        # images are mirrored too: no registry pulls inside the enclave"
+            "code": "# Air-gapped model delivery: package on the connected side, verify on the isolated side\ntar -cf model-bundle.tar model/ && sha256sum model-bundle.tar > model-bundle.sha256\n# ... transfer by approved media ...\nsha256sum -c model-bundle.sha256 && tar -xf model-bundle.tar\ndocker load -i vllm-image.tar        # images are mirrored too: no registry pulls inside the enclave",
+            "related": [
+              "e-edge",
+              "f-energy"
+            ]
           }
         },
         {
@@ -3589,7 +3617,11 @@
             "widget": "budget",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "from collections import defaultdict\n# Showback: allocate shared GPU cluster cost by measured GPU-hours, with idle cost spread proportionally.\ncluster_cost = 100_000.0\nusage = {\"search\": 3_000, \"support-bot\": 1_500, \"research\": 4_500}   # GPU-hours this month\ncapacity = 12_000\nidle = capacity - sum(usage.values())\nbill = defaultdict(float)\nfor team, h in usage.items():\n    bill[team] = cluster_cost * h / capacity + cluster_cost * idle / capacity * h / sum(usage.values())\nfor t, v in bill.items(): print(f\"{t:<12} ${v:,.0f}\")\nprint(\"idle share:\", f\"{idle/capacity:.0%}\")"
+            "code": "from collections import defaultdict\n# Showback: allocate shared GPU cluster cost by measured GPU-hours, with idle cost spread proportionally.\ncluster_cost = 100_000.0\nusage = {\"search\": 3_000, \"support-bot\": 1_500, \"research\": 4_500}   # GPU-hours this month\ncapacity = 12_000\nidle = capacity - sum(usage.values())\nbill = defaultdict(float)\nfor team, h in usage.items():\n    bill[team] = cluster_cost * h / capacity + cluster_cost * idle / capacity * h / sum(usage.values())\nfor t, v in bill.items(): print(f\"{t:<12} ${v:,.0f}\")\nprint(\"idle share:\", f\"{idle/capacity:.0%}\")",
+            "related": [
+              "f-procure",
+              "a-plat"
+            ]
           }
         }
       ]

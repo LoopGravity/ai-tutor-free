@@ -399,7 +399,11 @@
             "diagramAlt": "Diagram: a loop from data to adaptation, offline eval gate, serving with shadow or canary, monitoring and feedback back to data.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "yaml",
-            "code": "# A minimal LLM-feature lifecycle as a pipeline definition (illustrative schema)\nfeature: support-answering\nstages:\n  - name: offline-eval\n    gate: {golden_set: evals/support_v3.jsonl, min_pass_rate: 0.90}\n  - name: shadow\n    traffic_percent: 0          # mirror traffic, don't show users\n    duration: 3d\n  - name: canary\n    traffic_percent: 5\n    rollback_if: {error_rate: \">2%\", p95_latency_ms: \">4000\", judge_score: \"<0.85\"}\n  - name: ga\nmonitoring: [cost_per_resolution, deflection_rate, thumbs_down_rate, drift_alerts]"
+            "code": "# A minimal LLM-feature lifecycle as a pipeline definition (illustrative schema)\nfeature: support-answering\nstages:\n  - name: offline-eval\n    gate: {golden_set: evals/support_v3.jsonl, min_pass_rate: 0.90}\n  - name: shadow\n    traffic_percent: 0          # mirror traffic, don't show users\n    duration: 3d\n  - name: canary\n    traffic_percent: 5\n    rollback_if: {error_rate: \">2%\", p95_latency_ms: \">4000\", judge_score: \"<0.85\"}\n  - name: ga\nmonitoring: [cost_per_resolution, deflection_rate, thumbs_down_rate, drift_alerts]",
+            "related": [
+              "a-plat",
+              "a-privacy"
+            ]
           }
         },
         {
@@ -1543,34 +1547,34 @@
             {
               "q": "A customer says 'we need a chatbot'. Best discovery question?",
               "choices": [
-                "'Walk me through the last 5 tickets your team handled and how long each took'",
-                "'Would you like a chatbot?'",
                 "'Which model do you prefer?'",
-                "'How big should the context window be?'"
+                "'How big should the context window be?'",
+                "'Walk me through the last 5 tickets your team handled and how long each took'",
+                "'Would you like a chatbot?'"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Past behaviour reveals the real job and the baseline."
             },
             {
               "q": "Which belongs in an SOW's acceptance criteria?",
               "choices": [
-                "'Deflect ≥30% of tier-1 tickets with CSAT ≥4.2 over 4 weeks, versus the baseline'",
                 "'The AI should be good'",
                 "'Use the latest model'",
-                "'Make users happy'"
+                "'Make users happy'",
+                "'Deflect ≥30% of tier-1 tickets with CSAT ≥4.2 over 4 weeks, versus the baseline'"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Acceptance must be measurable against a baseline."
             },
             {
               "q": "Mid-pilot, the customer asks to add Spanish support. What should happen?",
               "choices": [
-                "Run it through change control: assess impact, then agree to adjust scope, dates or price",
                 "Quietly add it",
                 "Refuse all changes",
-                "Drop English to make room"
+                "Drop English to make room",
+                "Run it through change control: assess impact, then agree to adjust scope, dates or price"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Change control turns scope creep into an explicit trade-off."
             }
           ],
@@ -2262,7 +2266,11 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import re\n# Redact obvious PII before text leaves your boundary; keep a reversible map server-side.\nPATTERNS = {\"EMAIL\": r\"[\\w.+-]+@[\\w-]+\\.[\\w.]+\", \"PHONE\": r\"\\+?\\d[\\d\\s().-]{8,}\\d\", \"SSN\": r\"\\b\\d{3}-\\d{2}-\\d{4}\\b\"}\ndef redact(text):\n    mapping, n = {}, 0\n    for label, pat in PATTERNS.items():\n        for m in set(re.findall(pat, text)):\n            n += 1; token = f\"<{label}_{n}>\"; mapping[token] = m; text = text.replace(m, token)\n    return text, mapping\ndef restore(text, mapping):\n    for k, v in mapping.items(): text = text.replace(k, v)\n    return text\nred, m = redact(\"Contact jane.doe@example.com or +1 (313) 555-0199, SSN 123-45-6789.\")\nprint(red); assert \"example.com\" not in red\nprint(restore(red, m))\n# Regex catches structured PII only; names and addresses need an NER model (e.g. Presidio)."
+            "code": "import re\n# Redact obvious PII before text leaves your boundary; keep a reversible map server-side.\nPATTERNS = {\"EMAIL\": r\"[\\w.+-]+@[\\w-]+\\.[\\w.]+\", \"PHONE\": r\"\\+?\\d[\\d\\s().-]{8,}\\d\", \"SSN\": r\"\\b\\d{3}-\\d{2}-\\d{4}\\b\"}\ndef redact(text):\n    mapping, n = {}, 0\n    for label, pat in PATTERNS.items():\n        for m in set(re.findall(pat, text)):\n            n += 1; token = f\"<{label}_{n}>\"; mapping[token] = m; text = text.replace(m, token)\n    return text, mapping\ndef restore(text, mapping):\n    for k, v in mapping.items(): text = text.replace(k, v)\n    return text\nred, m = redact(\"Contact jane.doe@example.com or +1 (313) 555-0199, SSN 123-45-6789.\")\nprint(red); assert \"example.com\" not in red\nprint(restore(red, m))\n# Regex catches structured PII only; names and addresses need an NER model (e.g. Presidio).",
+            "related": [
+              "a-mlsys",
+              "t-fleet"
+            ]
           }
         },
         {
@@ -2553,34 +2561,34 @@
             {
               "q": "When should the security review start?",
               "choices": [
+                "After go-live",
                 "In week 1, in parallel with the pilot build",
                 "After the pilot succeeds",
-                "Only if the customer asks",
-                "After go-live"
+                "Only if the customer asks"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Reviews take calendar time; starting late is the main reason pilots stall."
             },
             {
               "q": "An EU customer requires residency. Which design detail most often breaks it?",
               "choices": [
-                "A silent fallback to a US model endpoint or US log storage",
-                "Using TLS",
                 "Using SSO",
-                "Having a runbook"
+                "Having a runbook",
+                "A silent fallback to a US model endpoint or US log storage",
+                "Using TLS"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Fallbacks, logs and backups are where data quietly leaves the region."
             },
             {
               "q": "What evidence do security teams most commonly ask a SaaS vendor for?",
               "choices": [
+                "The team's GitHub stars",
                 "A SOC 2 Type II report (or ISO 27001 certificate)",
                 "The model's parameter count",
-                "A product demo video",
-                "The team's GitHub stars"
+                "A product demo video"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Independent attestation of controls is the standard starting point."
             }
           ],
@@ -2726,34 +2734,34 @@
             {
               "q": "Security forbids opening inbound firewall ports to an on-prem SAP system. Common solution?",
               "choices": [
-                "An outbound-only connector inside the network that dials out to your service",
-                "Expose SAP directly to the internet",
                 "Ask users to email exports",
-                "Disable the firewall during business hours"
+                "Disable the firewall during business hours",
+                "An outbound-only connector inside the network that dials out to your service",
+                "Expose SAP directly to the internet"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Outbound-only connectors avoid inbound exposure."
             },
             {
               "q": "Your Salesforce integration hits API limits during a nightly sync. Better approach?",
               "choices": [
+                "Ignore the errors",
                 "Use the Bulk API or Change Data Capture instead of record-by-record REST calls",
                 "Create more integration users to bypass limits",
-                "Retry instantly in a loop",
-                "Ignore the errors"
+                "Retry instantly in a loop"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Bulk and event APIs are designed for volume within limits."
             },
             {
               "q": "How should an agent write a work note to a ServiceNow incident?",
               "choices": [
-                "Through the official Table API with a least-privilege integration user, logged for audit",
-                "By editing the database directly",
                 "With an admin password stored in the prompt",
-                "By screen-scraping the UI as an admin"
+                "By screen-scraping the UI as an admin",
+                "Through the official Table API with a least-privilege integration user, logged for audit",
+                "By editing the database directly"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Use supported APIs, least privilege and audit logging."
             }
           ],
@@ -3116,7 +3124,11 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "yaml",
-            "code": "# Platform \"golden path\": what a team declares to get a governed LLM endpoint\napiVersion: ai-platform/v1\nkind: LLMApp\nmetadata: {name: claims-assistant, team: claims}\nspec:\n  models: {default: mid-tier, fallback: small}\n  budget: {monthly_usd: 2000, alert_at: 0.8}\n  data_access: [ai.claims_docs_v2]       # governed views only\n  guardrails: [pii_redaction, prompt_injection_scan]\n  evals: {suite: evals/claims.yaml, block_deploy_below: 0.9}\n  logging: {traces: true, retain_days: 30}"
+            "code": "# Platform \"golden path\": what a team declares to get a governed LLM endpoint\napiVersion: ai-platform/v1\nkind: LLMApp\nmetadata: {name: claims-assistant, team: claims}\nspec:\n  models: {default: mid-tier, fallback: small}\n  budget: {monthly_usd: 2000, alert_at: 0.8}\n  data_access: [ai.claims_docs_v2]       # governed views only\n  guardrails: [pii_redaction, prompt_injection_scan]\n  evals: {suite: evals/claims.yaml, block_deploy_below: 0.9}\n  logging: {traces: true, retain_days: 30}",
+            "related": [
+              "a-mlsys",
+              "f-finops"
+            ]
           }
         },
         {
@@ -3269,7 +3281,11 @@
             "diagramAlt": "Diagram: a model's card and license feed your application's system card, which goes through procurement before approval; a change log keeps the system card current.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "yaml",
-            "code": "# Model card / procurement checklist entry (fields from Hugging Face model card practice)\nmodel: example-org/example-8b-instruct\nlicense: llama3.1            # read it: acceptable-use policy + attribution + MAU threshold\nintended_use: [internal assistant]\nout_of_scope: [medical diagnosis, legal advice]\ntraining_data: \"as disclosed by vendor\"\nevaluations_we_ran: {golden_set_v3: 0.87, refusal_rate: 0.03}\nknown_limitations: [weaker on non-English legal text]\nindemnity: none\napproved_by: [legal, security]\nreview_date: 2026-10-01"
+            "code": "# Model card / procurement checklist entry (fields from Hugging Face model card practice)\nmodel: example-org/example-8b-instruct\nlicense: llama3.1            # read it: acceptable-use policy + attribution + MAU threshold\nintended_use: [internal assistant]\nout_of_scope: [medical diagnosis, legal advice]\ntraining_data: \"as disclosed by vendor\"\nevaluations_we_ran: {golden_set_v3: 0.87, refusal_rate: 0.03}\nknown_limitations: [weaker on non-English legal text]\nindemnity: none\napproved_by: [legal, security]\nreview_date: 2026-10-01",
+            "related": [
+              "a-privacy",
+              "a-org"
+            ]
           }
         },
         {
@@ -3559,34 +3575,34 @@
             {
               "q": "Usage is high in two teams and near zero in three others with the same tool. First step?",
               "choices": [
-                "Segment metrics by team and interview users to find the ADKAR bottleneck",
                 "Send a company-wide reminder email",
                 "Remove the tool",
-                "Make usage mandatory immediately"
+                "Make usage mandatory immediately",
+                "Segment metrics by team and interview users to find the ADKAR bottleneck"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Diagnose why each group is stuck before acting."
             },
             {
               "q": "Where should a new AI assistant live for support agents?",
               "choices": [
-                "Inside the ticketing tool they already use",
-                "In a separate new portal",
                 "Only in a weekly email",
-                "In a PDF guide"
+                "In a PDF guide",
+                "Inside the ticketing tool they already use",
+                "In a separate new portal"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "In-workflow placement removes friction."
             },
             {
               "q": "What turns user feedback into trust?",
               "choices": [
-                "Visibly shipping fixes and telling users what changed because of their feedback",
                 "Collecting feedback without responding",
                 "Hiding known issues",
-                "Annual surveys only"
+                "Annual surveys only",
+                "Visibly shipping fixes and telling users what changed because of their feedback"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Closing the loop shows feedback matters."
             }
           ],
@@ -3734,12 +3750,12 @@
             {
               "q": "Which is an outcome metric rather than an input?",
               "choices": [
+                "Tokens consumed",
                 "Average handle time per ticket",
                 "Number of prompts sent",
-                "Daily active users",
-                "Tokens consumed"
+                "Daily active users"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Usage and tokens are inputs; outcomes are what the business pays for."
             },
             {
@@ -4128,7 +4144,11 @@
               "lesson": "Measure AI transformation with controlled comparisons and confidence intervals, not anecdotes. Note the wide interval even for a strong effect."
             },
             "enterpriseLabel": "Illustrative scenario",
-            "conceptual": true
+            "conceptual": true,
+            "related": [
+              "g-org",
+              "a-cards"
+            ]
           }
         }
       ]

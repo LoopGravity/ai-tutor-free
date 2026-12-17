@@ -16,8 +16,12 @@ async def run(b,vp,label):
     r["items_without_lesson_links"]=await pg.evaluate("[...document.querySelectorAll('.lib-item')].filter(li=>!li.querySelector('a[href^=\"#/lesson/\"]')).length")
     r["free_courses_still"]=await pg.evaluate("document.querySelectorAll('.free-topic:not(.library-group)').length")
     r["overflow"]=await pg.evaluate("[...document.querySelectorAll('#content *')].filter(e=>e.getBoundingClientRect().right>window.innerWidth+2&&!e.closest('pre,svg')).length")
-    await pg.click("[data-free-jump='Library']"); await pg.wait_for_timeout(900)
-    r["jump_ok"]=await pg.evaluate("Math.abs(document.getElementById('library').getBoundingClientRect().top)<400")
+    await pg.click("[data-free-jump='Library']")
+    # v21: smooth scroll over ~8,000 px on a phone viewport takes longer than 900 ms; poll up to 4 s instead of a fixed wait
+    r["jump_ok"]=False
+    for _ in range(20):
+        await pg.wait_for_timeout(200)
+        if await pg.evaluate("Math.abs(document.getElementById('library').getBoundingClientRect().top)<400"): r["jump_ok"]=True; break
     await pg.fill("#search","Karpathy"); await pg.wait_for_timeout(500)
     r["search_karpathy_items"]=await pg.evaluate("document.querySelectorAll('.lib-item').length")
     await pg.fill("#search",""); await pg.wait_for_timeout(400)

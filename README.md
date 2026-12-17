@@ -1,4 +1,4 @@
-# Sapient Edge — AI Learning Atlas (v20)
+# Sapient Edge — AI Learning Atlas (v21)
 
 **A free, offline "Khan Academy for AI engineering", centered on agentic AI.** 200 full lessons, each with an intuition, a step-by-step walkthrough, a diagram, a worked example, runnable code (or a note that it is conceptual), common mistakes, a real sourced case study where one exists (otherwise a labelled illustrative scenario), key takeaways, a quiz with explanations, and annotated resources. There are 11 interactive explainers. Mastery levels go Familiar → Proficient → Mastered.
 
@@ -16,32 +16,56 @@ Everything is centered on agentic AI and on the data engineering agents depend o
 
 ## At a glance
 
-| | v3 | v7 | v8 | v9 | v10 | v12 | v13 | v14 | v15 | v16 | v17 | v18 | v19 | v20 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 | **200** | **207** | **215** |
-| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 | **200** | **207** | **215** |
-| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 |
-| Subtopic explanations | – | 0 | **782** | 782 | **918** | **1,054** | **1,306** | 1,306 | **1,308** | **1,368** | **1,370** | **1,424** | **1,487** | **1,562** |
-| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) | **426** unique (685 entries) | **510** unique (801 entries) | **527** unique (819 entries) | 527 unique (819 entries) | **559** unique (859 entries) | **574** unique (877 entries) | **589** unique (916 entries) | **605** unique (956 entries) | **620** unique (1,005 entries) |
-| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** | **217,073** | **269,189** | **272,138** | **281,004** | **311,222** | **316,978** | **332,908** | **351,400** | **374,318** |
-| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) | **62** (47 sources) | **86** (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) | **89** (73 sources) | 89 (73 sources) | 89 (73 sources) |
-| Lessons with code (v13: Python 146, YAML 13, bash 6, SQL 2, Rego 1; v12: Python 119, YAML 13, bash 6, SQL 2, Rego 1; v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** | **141** | **168** | 168 | 168 | **178** | 178 | **184** | **191** | **199** |
-| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** | 15 | **16** | 16 | 16 | 16 | 16 | 16 | 16 | 16 |
-| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
-| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | 10 | **11** | 11 | 11 | 11 | 11 |
-| Subjects | 91 | **129** | 129 | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 | **200** | **207** | **215** |
-| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** | **396** | **480** | 480 | 480 | **500** | 500 | **518** | **539** | **563** |
-| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** | **1,916** | **2,168** | 2,168 | **2,170** | **2,230** | **2,231** | **2,285** | **2,348** | **2,420** |
-| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** | **503** | **615** | 615 | 615 | **655** | 655 | **679** | **707** | **740** |
-| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** | **426** (430 incl. free courses) | **510** (514 incl. free courses) | **527** (541 incl. free courses and Library) | 527 (541 incl. free courses and Library) | **559** (593 incl. free courses, Library and paper links) | **574** (610 incl. free courses, Library and paper links) | **589** (625 incl. free courses, Library and paper links) | **605** (641 incl. free courses, Library and paper links) | **656** link-checked (652 returned 2xx) |
-| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** | **62** | **64** | 64 | 64 | **65** | 65 | 65 | 65 | 65 |
-| Capstone projects | 6 | **8** | 8 | 8 | **9** | **10** | **11** | 11 | 11 | 11 | 11 | 11 | 11 | 11 |
-| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 |
-| Learning paths | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | **11** | **12** | 12 | **13** | **14** | **15** |
-| Glossary terms | 104 | **143** | 143 | 143 | **159** | **199** | **232** | 232 | 232 | 232 | 232 | **240** | **252** | **267** |
-| Library items (Videos / Repos / Guides / Books, free or paid tag) | – | – | – | – | – | – | – | **28** | 28 | 28 | **44** | **45** | **46** | **47** |
-| Interview-prep modules / practice questions | – | – | – | – | – | – | – | – | **17 / 103** | 17 / 103 | 17 / 103 | 17 / 103 | 17 / 103 | 17 / 103 |
-| Research Frontier lessons (papers verified against arXiv; numbers cross-checked) | – | – | – | – | – | – | – | – | – | **10** (90 checked results) | 10 (90 checked results) | 10 (90 checked results) | 10 (90 checked results) | 10 (90 checked results) |
+| | v3 | v7 | v8 | v9 | v10 | v12 | v13 | v14 | v15 | v16 | v17 | v18 | v19 | v20 | v21 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Full lessons (intuition, how, diagram, example, mistakes, enterprise, takeaways, quiz, annotated resources) | – | – | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 | **200** | **207** | **215** | **231** |
+| Per-lesson diagrams (with alt text) | – | 0 | **129** | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 | **200** | **207** | **215** | **231** |
+| Interactive explainers (dependency-free JS/SVG) | – | – | **11** | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 |
+| Subtopic explanations | – | 0 | **782** | 782 | **918** | **1,054** | **1,306** | 1,306 | **1,308** | **1,368** | **1,370** | **1,424** | **1,487** | **1,562** | **1,663** |
+| Annotated resources (why + level) | – | 0 | **275** | 275 (page-specific) | **349** unique (602 entries) | **426** unique (685 entries) | **510** unique (801 entries) | **527** unique (819 entries) | 527 unique (819 entries) | **559** unique (859 entries) | **574** unique (877 entries) | **589** unique (916 entries) | **605** unique (956 entries) | **620** unique (1,005 entries) | **667** unique (1,063 entries) |
+| Words of teaching content (curriculum JSON) | – | 82,537 | **151,084** | **166,637** | **192,676** | **217,073** | **269,189** | **272,138** | **281,004** | **311,222** | **316,978** | **332,908** | **351,400** | **374,318** | **404,672** |
+| Real case studies with verified source URL | – | – | – | **44** (31 sources) | **56** (41 sources) | **62** (47 sources) | **86** (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) | 86 (70 sources) | **89** (73 sources) | 89 (73 sources) | 89 (73 sources) | **93** (77 sources) |
+| Lessons with code (v13: Python 146, YAML 13, bash 6, SQL 2, Rego 1; v12: Python 119, YAML 13, bash 6, SQL 2, Rego 1; v10: Python 109, YAML 13, bash 6, SQL 2, Rego 1) | – | – | 2 | **117** | **131** | **141** | **168** | 168 | 168 | **178** | 178 | **184** | **191** | **199** | **215** |
+| Lessons marked conceptual (no code by design) | – | – | – | **12** | **15** | 15 | **16** | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 |
+| Role cards (mission, day-to-day, skills, tools, interview signals, capstone, mapped curriculum) | – | **13** | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
+| Tracks (+ Shared Core) | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | 10 | **11** | 11 | 11 | 11 | 11 | 11 |
+| Subjects | 91 | **129** | 129 | 129 | **146** | **156** | **184** | 184 | 184 | **194** | 194 | **200** | **207** | **215** | **231** |
+| Topics (each with its own explainer) | 198 | **328** | 328 | 328 | **362** | **396** | **480** | 480 | 480 | **500** | 500 | **518** | **539** | **563** | **611** |
+| Subtopics | 990 | **1,644** | 1,644 | 1,644 | **1,780** | **1,916** | **2,168** | 2,168 | **2,170** | **2,230** | **2,231** | **2,285** | **2,348** | **2,420** | **2,521** |
+| Quiz questions (≥3 per subject, with explanations) | 283 | **412** | 412 | 412 | **463** | **503** | **615** | 615 | 615 | **655** | 655 | **679** | **707** | **740** | **804** |
+| Unique resource URLs (link-checked) | 130 | **275** | 275 | 275 | **349** | **426** (430 incl. free courses) | **510** (514 incl. free courses) | **527** (541 incl. free courses and Library) | 527 (541 incl. free courses and Library) | **559** (593 incl. free courses, Library and paper links) | **574** (610 incl. free courses, Library and paper links) | **589** (625 incl. free courses, Library and paper links) | **605** (641 incl. free courses, Library and paper links) | **656** link-checked (652 returned 2xx) | 715 link-checked (711 returned 2xx) |
+| Concept cards (diagram + worked example) | 41 | **57** | 57 | 57 | **59** | **62** | **64** | 64 | 64 | **65** | 65 | 65 | 65 | 65 | 65 |
+| Capstone projects | 6 | **8** | 8 | 8 | **9** | **10** | **11** | 11 | 11 | 11 | 11 | 11 | 11 | 11 | 11 |
+| Project ladder builds (4 tiers) | – | **28** | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | 28 |
+| Learning paths | 5 | **7** | 7 | 7 | **8** | **9** | **10** | 10 | **11** | **12** | 12 | **13** | **14** | **15** | **16** |
+| Glossary terms | 104 | **143** | 143 | 143 | **159** | **199** | **232** | 232 | 232 | 232 | 232 | **240** | **252** | **267** | **291** |
+| Library items (Videos / Repos / Guides / Books, free or paid tag) | – | – | – | – | – | – | – | **28** | 28 | 28 | **44** | **45** | **46** | **47** | 47 |
+| Interview-prep modules / practice questions | – | – | – | – | – | – | – | – | **17 / 103** | 17 / 103 | 17 / 103 | 17 / 103 | 17 / 103 | 17 / 103 | 17 / 103 |
+| Research Frontier lessons (papers verified against arXiv; numbers cross-checked) | – | – | – | – | – | – | – | – | – | **10** (90 checked results) | 10 (90 checked results) | 10 (90 checked results) | 10 (90 checked results) | 10 (90 checked results) | 10 (90 checked results) |
+
+## What's new in v21: final QA, gap audit and 16 new lessons
+
+Request: "finalise this AI tutor content, and show me the final version (final for up to now) and see what else can you add, update, correct, gaps" (plus the later request to put the full project in a GitHub repo). Checked 16 Dec 2026 (America/Detroit). Gap audit, ranked, with every role covered and agentic AI and data engineering at the centre: `docs/v21_gap_audit.md`.
+
+- **Five new levels, 16 lessons.** Every lesson has on-page teaching, a Mermaid diagram with alt text, a worked example, runnable code, a quiz with explanations, annotated resources and a drill.
+  - Agentic L8 "Planning, Coordination and Agent Frameworks, Hands-On": `g-tot` (Tree-of-Thoughts search and replanning), `g-blackboard` (blackboards, mailboxes, orchestrator-worker; case: Anthropic's multi-agent research system), `g-terminal` (Claude Code hands-on: permission rules, PreToolUse hooks, CLAUDE.md, SWE-bench), `g-genui` (generative UI), `g-pydanticai` (Pydantic AI: typed outputs, TestModel and FunctionModel), `g-maf` (Microsoft Agent Framework: graph workflows and checkpoints).
+  - ML L6 "RL Beyond Tables": `m-rlapprox` (function approximation, Baird's counterexample, the deadly triad, DQN and Double DQN; DeepMind papers labelled study only), `m-bandits` (greedy, epsilon-greedy, UCB1, 100 seeds at two horizons).
+  - Engineer L7 "Advantages, Process Rewards, Distillation and Search": `e-gae`, `e-prm` (case: OpenAI "Let's Verify Step by Step"), `e-distill` (forward vs reverse KL, temperature, UCT tree search).
+  - System Design L7 "Foundations Revisited": `sd-tenancy` (silo, pool, bridge, row-level security, noisy neighbours), `sd-mapreduce` (case: Google MapReduce, study only), `sd-tcpudp` (TCP framing, UDP datagrams, QUIC).
+  - Data L6 "Reliable Tables and Pipelines": `d-lakehouse` (snapshots, atomic commits, time travel; case: Delta Lake), `d-pipeline` (idempotent tasks, incremental models, data contracts).
+- **Corrections.**
+  - Quiz answers all sat in one position in 85 lessons; they were rotated with the same deterministic helper used since v20.
+  - 19 orphan lessons had no related links; each got same-level neighbour links.
+  - `g-browser` code used `page.accessibility.snapshot()`, which current Playwright removed, and a link label that example.com no longer shows. It now uses `page.locator("body").aria_snapshot()` and "Learn more"; it runs with Playwright 1.66.0.
+  - The vLLM benchmarks URL (`contributing/benchmarks.html`) now serves the general contributing page; `f-econ` links the current Benchmark CLI page.
+  - `nlp.stanford.edu/IR-book/` is unreachable from both networks but not confirmed dead; the Cambridge DOI for the same book was added as a fallback on `sd-searchidx` and `sd-websearch`.
+  - One quiz question duplicated between `sd-realtime` and `sd-chat` was reworded.
+  - 12 lessons whose code imports third-party packages now start with a `# Requires pip install ...` comment (m-transformer: verified with CPU torch 2.14.1).
+- **QA fixes.** qa14 mobile `jump_ok` now polls up to 4 s instead of a fixed 900 ms wait. `scripts/v9/test_snippets.py` now reads every imported module name, so the torch snippets are skipped as third-party instead of failing. New: `scripts/qa/validate_content.py` (whole-site integrity: ids, titles, quiz, orphans, paths, glossary) and `scripts/qa/run_thirdparty.py` (runs the Pydantic AI, Agent Framework, torch and PyTorch snippets in their own venvs; `docs/thirdparty_snippets.json`).
+- **Free courses.** 12 courses from the Facebook reel the owner sent (AT-5) were added to the free-course catalogue; left out were the unavailable "Blog Platform" video, the paid skool community and the Google Drive and Docs files. The DeepLearning.AI LLMOps course is labelled study only because it is built on Google Cloud.
+- **Also added.** 24 glossary terms and an untimed path, "Agents on solid data: planning, frameworks, tenancy and pipelines" (11 steps).
+
+Build: `python3 scripts/build_v21.py`, which applies on top of the committed v20 data and is idempotent (two builds from the v20 baseline give identical files). QA: `scripts/qa/qa21.py --shots` (screenshots 60 to 66). Details of QA results are in `docs/qa21_report.json` and `docs/content_validation.json`.
 
 ## What's new in v20: RL Book review (`dipeshgautam2012/rl-book-project`) and the MCP lesson fix
 
@@ -384,6 +408,7 @@ Progress, XP, rank and streaks are saved in your browser (`localStorage`). Use *
 
 | Path | Purpose |
 |------|---------|
+| `scripts/build_v21.py`, `scripts/v21/`, `docs/v21_gap_audit.md` | v21 build: 16 lessons in `g21a/b/c.py`, snippets in `scripts/v21/code/`, extras and corrections in `extras21.py`; `scripts/qa/qa21.py`, `scripts/qa/validate_content.py`, `scripts/qa/run_thirdparty.py` |
 | `index.html` | App shell (curriculum + concepts embedded) |
 | `assets/js/app.js` | UI logic (routes, lessons, mastery, XP/badges) |
 | `assets/js/widgets.js` | 11 interactive explainers (no dependencies) |
@@ -414,6 +439,8 @@ All 625 unique URLs (lesson resources, the free-course catalogue, the Library an
 For v20, 652 of 656 resource URLs passed the curl check on 2026-11-26 (the four exceptions are listed under What's new in v20; none is new in v20); the 30 links of the v20 review are in `docs/rlbook_linkcheck.csv`.
 
 For v19, 636 of 641 resource URLs passed the curl check on 2026-11-26; every URL added in v19 returned 2xx except Meta's Rule of Two blog (400 to curl from this box; it loaded on a second network). The 474 outbound links of the reviewed repository are covered in `docs/aafs_verification.json`.
+
+For v21, 711 of 715 resource URLs passed the curl check on 2026-12-16. The four exceptions are known from earlier versions: Meta's Rule of Two blog (400 to curl; loaded on a second network), nlp.stanford.edu/IR-book (000; unreachable on both networks, DOI fallback added), and 403 bot blocks on the Alignment Forum home page and ISO 42001. The two vLLM docs URLs that returned 429 during the v20 regression returned 200 on a second network; the moved vLLM benchmarks URL was replaced.
 
 ## GitHub Pages
 

@@ -28,7 +28,7 @@ for sid, v in sorted(CODE.items()):
     res["python"] += 1
     try: tree = ast.parse(src); res["parsed"] += 1
     except SyntaxError as e: res["failures"].append((sid, f"syntax: {e}")); continue
-    mods = {n.names[0].name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import)} | \
+    mods = {a.name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names} | \
            {n.module.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
     import importlib.util
     if any(importlib.util.find_spec(m) is None for m in mods - STD): res["skipped_thirdparty"].append(sid); continue

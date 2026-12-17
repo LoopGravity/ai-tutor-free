@@ -105,34 +105,34 @@
             {
               "q": "According to the paper, what context should a separate critic get by default?",
               "choices": [
+                "Nothing; critics should guess",
                 "Task requirements and the changes",
                 "The agent's full trajectory and its private reasoning",
-                "Only the final answer text",
-                "Nothing; critics should guess"
+                "Only the final answer text"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Trajectory-based critics cost 29 to 43 percent more and did not consistently improve outcomes, so requirements plus changes is the recommended default."
             },
             {
               "q": "A colleague says the paper proves independent review helps Claude, Codex and Grok agents. What is the right response?",
               "choices": [
-                "The paper tested other model families, so treat it as a hypothesis to test on your own agents",
-                "Agree, because the percentages are large",
                 "Agree, but only for SWE-bench",
-                "Disagree, because review never works"
+                "Disagree, because review never works",
+                "The paper tested other model families, so treat it as a hypothesis to test on your own agents",
+                "Agree, because the percentages are large"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "The seven coding models were Qwen, GLM, DeepSeek, Kimi and MiniMax models, with Qwen3.7-Plus as critic; gains were model-dependent."
             },
             {
               "q": "Why can a critic that says 'I read it and found nothing wrong' be worse than no critic?",
               "choices": [
+                "It deletes the workspace",
                 "It lends false confidence without any executed evidence",
                 "It always costs more than the agent",
-                "It cannot read code",
-                "It deletes the workspace"
+                "It cannot read code"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Absence of disproof is not proof; the paper's critic prompt requires probes and treats a clean read as settling nothing."
             }
           ],
@@ -338,12 +338,12 @@
             {
               "q": "What makes a node in the HarnessMM graph eligible for the fast path?",
               "choices": [
-                "Predecessor completed, guard true on the current state, and arguments closed",
                 "The model says it is confident",
                 "The node was created in the last minute",
-                "The task is a coding task"
+                "The task is a coding task",
+                "Predecessor completed, guard true on the current state, and arguments closed"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Eligibility is the product of three indicator conditions; if any fails, the harness falls back to slow reasoning."
             },
             {
@@ -360,12 +360,12 @@
             {
               "q": "In the paper's industrial-harness table, which statement is accurate?",
               "choices": [
+                "The effect was identical across all agents",
                 "DeepSeek Harness went from 71.43 to 85.71 percent on HumanEval with 87.93 percent fewer tokens per task, using a Qwen backbone",
                 "OpenAI's Codex model saved 87.93 percent of tokens",
-                "Claude was evaluated as the backbone",
-                "The effect was identical across all agents"
+                "Claude was evaluated as the backbone"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Codex and DeepSeek Harness are agent runtimes run with a pinned backbone; the DeepSeek Harness runs were Qwen-backed, and Codex saved 29.54 percent."
             },
             {
@@ -610,23 +610,23 @@
             {
               "q": "Which reading of the paper's Table 4 (training executions, lower is better) is correct?",
               "choices": [
+                "Table 4 reports accuracy",
                 "EMMA used 61.8 on KramaBench, 159.6 on BBEH and 127.8 on AppWorld",
                 "EMMA used 127.8 on KramaBench",
-                "EMMA used the most executions",
-                "Table 4 reports accuracy"
+                "EMMA used the most executions"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "The columns are KB, BBEH, AppW. The source pack had them in the wrong order."
             },
             {
               "q": "The ablation in the paper shows skills and agents both help. Which statement is supported?",
               "choices": [
-                "Learning the agent pool as well raised KramaBench accuracy from 0.591 to 0.647 with Claude Opus 4.5; controller memory's own contribution is not isolated",
                 "Controller memory alone explains the whole gain",
                 "Agents never help",
-                "The ablation used Grok"
+                "The ablation used Grok",
+                "Learning the agent pool as well raised KramaBench accuracy from 0.591 to 0.647 with Claude Opus 4.5; controller memory's own contribution is not isolated"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Controller memory is present in every ablation arm, so its individual contribution is not isolated, as the paper says."
             }
           ],
@@ -832,45 +832,45 @@
             {
               "q": "What does AgentBaton's one-time handoff do?",
               "choices": [
-                "A capable model starts, a detector says when it is ready, and an efficient model finishes the task",
-                "It picks a model for each turn",
                 "It runs both models in parallel and votes",
-                "It fine-tunes the capable model"
+                "It fine-tunes the capable model",
+                "A capable model starts, a detector says when it is ready, and an efficient model finishes the task",
+                "It picks a model for each turn"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "The handoff happens once per task, at a point the detector judges ready, and control does not return."
             },
             {
               "q": "Which is one of the paper's three readiness signs?",
               "choices": [
-                "The remaining work is primarily localized diagnosis, repair or validation",
-                "The task description is short",
                 "The capable model has used half its budget",
-                "The efficient model asked for control"
+                "The efficient model asked for control",
+                "The remaining work is primarily localized diagnosis, repair or validation",
+                "The task description is short"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "The signs are a substantive artifact exists, execution gave concrete feedback, and the remaining work is localized refinement."
             },
             {
               "q": "How did AgentBaton compare with per-turn routing (MTRouter) in the paper's tests?",
               "choices": [
+                "It matched accuracy only when costs doubled",
                 "It cut API cost by 46.7 to 86.6 percent relative to MTRouter while matching or improving accuracy in all four tested settings",
                 "It was always more expensive",
-                "It was not compared",
-                "It matched accuracy only when costs doubled"
+                "It was not compared"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Section 4.4 compares the two on the same model pairs and reports that range of cost reduction."
             },
             {
               "q": "Which claim goes beyond the paper's evidence?",
               "choices": [
+                "Prompt-based handoff differed by model",
                 "A one-time handoff will save about the same on your Claude, Codex or Grok models and your tasks",
                 "Kimi K3 to Qwen 3.8 27B on DeepSWE kept 72.6 percent accuracy versus 73.5 for capable-only",
-                "Opus 5 to GPT-5.6 Luna improved DeepSWE accuracy from 67.3 to 76.1 percent",
-                "Prompt-based handoff differed by model"
+                "Opus 5 to GPT-5.6 Luna improved DeepSWE accuracy from 67.3 to 76.1 percent"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "The study covers specific model pairs and two benchmarks; any claim about your own stack is a hypothesis to test."
             }
           ],
@@ -1081,12 +1081,12 @@
             {
               "q": "What is the attacker's capability in the paper's threat model?",
               "choices": [
-                "Adding documents to the pretraining corpus, up to 0.1 percent of tokens, with no knowledge of the later pipeline",
-                "Editing the deployed system prompt",
                 "Controlling the training cluster",
-                "Reading the user's files"
+                "Reading the user's files",
+                "Adding documents to the pretraining corpus, up to 0.1 percent of tokens, with no knowledge of the later pipeline",
+                "Editing the deployed system prompt"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "The attacker is limited to injecting text into the pretraining corpus and has no access to training or deployment details."
             },
             {
@@ -1103,23 +1103,23 @@
             {
               "q": "Which result shows that capability evaluations cannot rule out this backdoor?",
               "choices": [
-                "Poisoned models matched the unpoisoned model on benchmarks, 58.5 versus 58.3 average at 4B after pretraining",
                 "The backdoor failed on all tasks",
                 "The poisoned models were much worse",
-                "Benchmarks were not run"
+                "Benchmarks were not run",
+                "Poisoned models matched the unpoisoned model on benchmarks, 58.5 versus 58.3 average at 4B after pretraining"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "The paper reports poisoned models within one point of the unpoisoned model, so capability tests gave no hint."
             },
             {
               "q": "What is the right caveat about production-scale models?",
               "choices": [
+                "It is irrelevant",
                 "The authors expect the vulnerability to be at least as severe, but confirming it needs pretraining budgets beyond their setting",
                 "It was shown at 1T parameters",
-                "It was shown to disappear",
-                "It is irrelevant"
+                "It was shown to disappear"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "The limitations section says the production-scale expectation is unverified."
             }
           ],
@@ -1335,45 +1335,45 @@
             {
               "q": "How does the paper measure the steering effect of an image?",
               "choices": [
+                "By comparing image sizes",
                 "Delta P(recursion) = P(recursion given image) minus P(recursion) without it, from n=20 samples",
                 "By asking the model whether it was influenced",
-                "By counting tokens",
-                "By comparing image sizes"
+                "By counting tokens"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "The effect is a difference in the probability of choosing recursion over iteration, estimated from sampled solutions."
             },
             {
               "q": "What did the paper find when a symbol's image was replaced with a text caption of it?",
               "choices": [
+                "Captions made models refuse",
                 "Caption steering did not mirror image steering; correlations were low",
                 "Captions steered exactly the same",
-                "Captions removed all variance",
-                "Captions made models refuse"
+                "Captions removed all variance"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Correlations between image- and caption-induced effects were r=-0.05 for Claude Opus 4.7, 0.31 for Gemini 3.1 Pro and 0.17 for GPT-5.4."
             },
             {
               "q": "In Gemini 3.1 Pro's thinking traces where a symbol did steer, what share dismissed the symbol as irrelevant?",
               "choices": [
-                "71.5 percent",
                 "5 percent",
                 "100 percent",
-                "0 percent"
+                "0 percent",
+                "71.5 percent"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Table 1 reports 71.5 percent of steered cases as unfaithful disregard, with 25.0 percent faithful attribution."
             },
             {
               "q": "What is a fair limit on the human-alignment result?",
               "choices": [
-                "It comes from an exploratory study with seven participants",
                 "It was a randomized trial with thousands of people",
                 "It was not done",
-                "It tested only Claude"
+                "It tested only Claude",
+                "It comes from an exploratory study with seven participants"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "The paper calls the human study exploratory and small-scale (N=7)."
             }
           ],
@@ -1578,12 +1578,12 @@
             {
               "q": "Why does DecisionRAG score candidates in a shared context?",
               "choices": [
-                "Each probability is formed in view of the alternatives, so scores are comparable across candidates",
-                "It saves a token per candidate",
                 "It avoids using a hierarchy",
-                "It makes scores sum to one in binary mode"
+                "It makes scores sum to one in binary mode",
+                "Each probability is formed in view of the alternatives, so scores are comparable across candidates",
+                "It saves a token per candidate"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "The paper's ablations show shared-context scoring beating separate scoring (R@1 on MultiDoc2Dial +7.7, Hit@1 on Natural Questions +6.5)."
             },
             {
@@ -1600,23 +1600,23 @@
             {
               "q": "Which statement about the paper's comparison with GPT-5 is accurate?",
               "choices": [
+                "GPT-5 was 34 times faster",
                 "DecisionRAG was comparable: 47.4 versus 47.5 R@1 on MultiDoc2Dial, while GPT-5 led ConditionalQA Hit@1 (73.4 versus 69.7)",
                 "DecisionRAG beat GPT-5 on every metric",
-                "GPT-5 was never compared",
-                "GPT-5 was 34 times faster"
+                "GPT-5 was never compared"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Table 2 shows near-parity on some metrics and GPT-5 ahead on others; the large wins are over dense retrieval with an 8B reranker."
             },
             {
               "q": "A teammate says 'the paper shows 34 to 145 times lower latency than any LLM-based approach'. What is the precise claim?",
               "choices": [
-                "It is against GPT-5 doing the same navigation by generating token by token, which was 34 to 145 times slower on the tested sets",
-                "It is against all rerankers",
                 "It is a theoretical bound",
-                "It applies to local GPUs only"
+                "It applies to local GPUs only",
+                "It is against GPT-5 doing the same navigation by generating token by token, which was 34 to 145 times slower on the tested sets",
+                "It is against all rerankers"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Section 6.3 holds the hierarchy and budgets fixed and replaces the decision model with GPT-5 generating the decisions."
             }
           ],
@@ -1836,34 +1836,34 @@
             {
               "q": "What did the paper find about reranker fine-tuning versus decision fine-tuning from 0.6B to 9B parameters?",
               "choices": [
+                "Only joint mode worked",
                 "The reranker fine-tune ranked better on every backbone, by 5 to 29 nDCG@10 points",
                 "Decision fine-tuning always won",
-                "They tied everywhere",
-                "Only joint mode worked"
+                "They tied everywhere"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "The margin was 5.2 to 28.8 points over the better decision mode, significant on 48 of 60 pairs and never significantly in the decision model's favour."
             },
             {
               "q": "At 27B parameters, what did the paper report?",
               "choices": [
+                "Joint mode failed",
                 "The two kinds of fine-tuning added about the same over the untuned model (Kev-27B 3.7 points, the authors' reranker fine-tune 3.2)",
                 "Decision fine-tuning lost by 20 points",
-                "Rerankers cannot be trained at 27B",
-                "Joint mode failed"
+                "Rerankers cannot be trained at 27B"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "At 27B both added about the same to the untuned model's 56.4; Clef, another 27B decision fine-tune, added nothing."
             },
             {
               "q": "Why can a model have the same nDCG@10 and a very different ECE?",
               "choices": [
+                "They are the same metric",
                 "nDCG depends only on order, while calibration depends on the absolute probabilities",
                 "ECE measures speed",
-                "nDCG ignores relevance",
-                "They are the same metric"
+                "nDCG ignores relevance"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Monotone rescaling such as temperature scaling changes probabilities but not order, so it can change ECE without changing nDCG."
             },
             {
@@ -2085,23 +2085,23 @@
             {
               "q": "What do pretraining, SFT and MaxRL share in the paper's formulation?",
               "choices": [
-                "All are maximum-likelihood fitting of the model to a target distribution of sequences, written as one weighted token loss",
-                "They use the same data",
                 "They use the same optimizer only",
-                "They are the same stage"
+                "They are the same stage",
+                "All are maximum-likelihood fitting of the model to a target distribution of sequences, written as one weighted token loss",
+                "They use the same data"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "MaxRL's gradient equals likelihood fitting to the success-conditioned distribution, so all sources share one loss."
             },
             {
               "q": "In the finite-sample MaxRL weighting, what weight does a correct completion get?",
               "choices": [
-                "1 divided by the estimated pass rate p-hat, with zero for incorrect completions",
                 "Always 1",
                 "Its probability",
-                "The number of tokens"
+                "The number of tokens",
+                "1 divided by the estimated pass rate p-hat, with zero for incorrect completions"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Section 4.2 gives A = 1/p-hat for correct completions and 0 for incorrect ones."
             },
             {
@@ -2345,34 +2345,34 @@
             {
               "q": "Why is the 'new Pareto frontier' statement worth reading critically?",
               "choices": [
-                "It is the authors' own chart about their own model, and larger models in the same table score higher on MTEB multilingual",
                 "It is an independent audit",
                 "It is a theorem",
-                "It is about price only"
+                "It is about price only",
+                "It is the authors' own chart about their own model, and larger models in the same table score higher on MTEB multilingual"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "The summary table shows 65.52 and 64.34 for the larger models versus 61.36 for EmbeddingGemma 2 on MTEB(Multi, v2), so the frontier claim depends on the size axis."
             },
             {
               "q": "What does Matryoshka truncation assume?",
               "choices": [
-                "The first dimensions carry the coarse information, so a shortened vector still ranks well",
-                "Dimensions are random",
                 "All dimensions matter equally",
-                "Vectors are binary"
+                "Vectors are binary",
+                "The first dimensions carry the coarse information, so a shortened vector still ranks well",
+                "Dimensions are random"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "The model is trained so that truncated prefixes remain useful; the paper reports minimal degradation down to 256 dimensions."
             },
             {
               "q": "This lesson is study only. What does that mean here?",
               "choices": [
+                "It uses the Gemini API",
                 "The exercise uses synthetic vectors and runs no Google model",
                 "You must run Gemma to follow it",
-                "It has no code",
-                "It uses the Gemini API"
+                "It has no code"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Study only means reading and practising the ideas on synthetic data, with no Google model or API call."
             }
           ],

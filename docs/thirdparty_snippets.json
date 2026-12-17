@@ -1,0 +1,46 @@
+{
+ "g-pydanticai": {
+  "exit": 0,
+  "venv": "/workspace/jobs/atlas-v21/pai-venv",
+  "stdout_tail": [
+   "TestModel found the retry path: ToolRetriesExceeded",
+   "TestModel(call_tools=[]) output type: Refund",
+   "FunctionModel: order_id='O-2' eligible=False reason='past 30-day window'",
+   "tool calls in order: ['lookup_order', 'final_result']"
+  ],
+  "stderr_tail": []
+ },
+ "g-maf": {
+  "exit": 0,
+  "venv": "/workspace/jobs/atlas-v21/maf-venv",
+  "stdout_tail": [
+   "T-1: refunded 19.99 automatically",
+   "T-2: escalated to a human (amount 899.00)",
+   "T-3: escalated to a human (amount 0.00)",
+   "checkpoints saved: 9"
+  ],
+  "stderr_tail": []
+ },
+ "m-transformer": {
+  "exit": 0,
+  "venv": "/workspace/atlas-ml-venv",
+  "stdout_tail": [
+   "step 0 loss 2.931  (uniform guess = 2.565)",
+   "step 100 loss 0.153  (uniform guess = 2.565)",
+   "step 200 loss 0.115  (uniform guess = 2.565)",
+   "step 300 loss 0.100  (uniform guess = 2.565)",
+   "sample: t to be that is the question to be or not"
+  ],
+  "stderr_tail": []
+ },
+ "m-pytorch": {
+  "exit": 0,
+  "venv": "/workspace/atlas-ml-venv",
+  "stdout_tail": [
+   "early stop at epoch 29",
+   "device=cpu best val loss=0.167 val accuracy=0.93",
+   "autograd grad: 36.0"
+  ],
+  "stderr_tail": []
+ }
+}

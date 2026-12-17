@@ -179,23 +179,23 @@
             {
               "q": "Two embedding vectors have cosine similarity 0.98. What does that tell you?",
               "choices": [
+                "The model is overfitting",
                 "They point in almost the same direction, so the items are likely semantically similar",
                 "They have the same length",
-                "They are orthogonal",
-                "The model is overfitting"
+                "They are orthogonal"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Cosine similarity measures direction only."
             },
             {
               "q": "Your training loss jumps to NaN after a few steps. The most likely first fix?",
               "choices": [
+                "Increase the batch size to the full dataset",
                 "Lower the learning rate",
                 "Add more layers",
-                "Remove the validation set",
-                "Increase the batch size to the full dataset"
+                "Remove the validation set"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Divergence is the classic symptom of a learning rate that is too large."
             },
             {
@@ -212,12 +212,12 @@
             {
               "q": "A model scores 80% on 500 test items and 82% after a change. What should you conclude?",
               "choices": [
-                "The difference is within noise (about ±3.6 points per score); test on more data or use a paired test",
                 "The change is clearly better",
                 "The change is clearly worse",
-                "Accuracy cannot be measured on 500 items"
+                "Accuracy cannot be measured on 500 items",
+                "The difference is within noise (about ±3.6 points per score); test on more data or use a paired test"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Standard error at p=0.8, n=500 is about 1.8 points."
             }
           ],
@@ -233,7 +233,7 @@
             ],
             "example": "Fitting y ≈ w·x + b to 200 noisy points where the truth is w=3, b=1: after 50 steps, a learning rate of 0.01 only reaches w≈0.96 (too slow), 0.5 reaches w≈2.99 (good), and 1.2 explodes to w≈−7.7 million because each step overshoots further than the last. Adam with lr 0.1 also lands at w≈2.99, b≈0.99 without hand-tuning the step for each parameter.",
             "lang": "python",
-            "code": "import numpy as np\n\n# 1) Linear algebra: embeddings are vectors, similarity is a (normalised) dot product\ncat, kitten, invoice = np.array([0.9, 0.8, 0.1]), np.array([0.85, 0.75, 0.2]), np.array([0.1, 0.2, 0.95])\ncos = lambda a, b: a @ b / (np.linalg.norm(a) * np.linalg.norm(b))\nprint(f\"cos(cat, kitten)={cos(cat, kitten):.3f}  cos(cat, invoice)={cos(cat, invoice):.3f}\")\n\n# 2) Calculus: chain rule for loss = (w*x + b - y)^2, checked numerically\nx, y, w, b = 2.0, 7.0, 1.5, 0.5\nloss = lambda w, b: (w * x + b - y) ** 2\nerr = w * x + b - y                       # inner function\ndw, db = 2 * err * x, 2 * err * 1         # outer derivative * inner derivative\nh = 1e-6\nprint(\"analytic\", (dw, db), \"numeric\", (round((loss(w + h, b) - loss(w - h, b)) / (2 * h), 4),\n                                         round((loss(w, b + h) - loss(w, b - h)) / (2 * h), 4)))\n\n# 3) Optimisation: gradient descent vs Adam on noisy linear data (true w=3, b=1)\nrng = np.random.default_rng(0)\nX = rng.uniform(-1, 1, 200); Y = 3 * X + 1 + rng.normal(0, 0.1, 200)\ndef grads(p):\n    e = p[0] * X + p[1] - Y\n    return np.array([2 * (e * X).mean(), 2 * e.mean()]), (e ** 2).mean()\n\nfor lr in (0.01, 0.5, 1.2):               # too small, good, too large\n    p = np.zeros(2)\n    for _ in range(50):\n        g, mse = grads(p); p -= lr * g\n    print(f\"GD lr={lr:<4} -> w={p[0]:.3g} b={p[1]:.3g} mse={mse:.3g}\")\n\np, m, v = np.zeros(2), np.zeros(2), np.zeros(2)\nb1, b2, eps, lr = 0.9, 0.999, 1e-8, 0.1   # Adam defaults except lr\nfor t in range(1, 201):\n    g, mse = grads(p)\n    m = b1 * m + (1 - b1) * g; v = b2 * v + (1 - b2) * g ** 2\n    mh, vh = m / (1 - b1 ** t), v / (1 - b2 ** t)\n    p -= lr * mh / (np.sqrt(vh) + eps)\nprint(f\"Adam      -> w={p[0]:.3f} b={p[1]:.3f} mse={mse:.4f}\")\n",
+            "code": "# Requires pip install numpy.\nimport numpy as np\n\n# 1) Linear algebra: embeddings are vectors, similarity is a (normalised) dot product\ncat, kitten, invoice = np.array([0.9, 0.8, 0.1]), np.array([0.85, 0.75, 0.2]), np.array([0.1, 0.2, 0.95])\ncos = lambda a, b: a @ b / (np.linalg.norm(a) * np.linalg.norm(b))\nprint(f\"cos(cat, kitten)={cos(cat, kitten):.3f}  cos(cat, invoice)={cos(cat, invoice):.3f}\")\n\n# 2) Calculus: chain rule for loss = (w*x + b - y)^2, checked numerically\nx, y, w, b = 2.0, 7.0, 1.5, 0.5\nloss = lambda w, b: (w * x + b - y) ** 2\nerr = w * x + b - y                       # inner function\ndw, db = 2 * err * x, 2 * err * 1         # outer derivative * inner derivative\nh = 1e-6\nprint(\"analytic\", (dw, db), \"numeric\", (round((loss(w + h, b) - loss(w - h, b)) / (2 * h), 4),\n                                         round((loss(w, b + h) - loss(w, b - h)) / (2 * h), 4)))\n\n# 3) Optimisation: gradient descent vs Adam on noisy linear data (true w=3, b=1)\nrng = np.random.default_rng(0)\nX = rng.uniform(-1, 1, 200); Y = 3 * X + 1 + rng.normal(0, 0.1, 200)\ndef grads(p):\n    e = p[0] * X + p[1] - Y\n    return np.array([2 * (e * X).mean(), 2 * e.mean()]), (e ** 2).mean()\n\nfor lr in (0.01, 0.5, 1.2):               # too small, good, too large\n    p = np.zeros(2)\n    for _ in range(50):\n        g, mse = grads(p); p -= lr * g\n    print(f\"GD lr={lr:<4} -> w={p[0]:.3g} b={p[1]:.3g} mse={mse:.3g}\")\n\np, m, v = np.zeros(2), np.zeros(2), np.zeros(2)\nb1, b2, eps, lr = 0.9, 0.999, 1e-8, 0.1   # Adam defaults except lr\nfor t in range(1, 201):\n    g, mse = grads(p)\n    m = b1 * m + (1 - b1) * g; v = b2 * v + (1 - b2) * g ** 2\n    mh, vh = m / (1 - b1 ** t), v / (1 - b2 ** t)\n    p -= lr * mh / (np.sqrt(vh) + eps)\nprint(f\"Adam      -> w={p[0]:.3f} b={p[1]:.3f} mse={mse:.4f}\")\n",
             "mistakes": [
               "Comparing embeddings with raw dot products when vectors are not normalised, so longer vectors win.",
               "Tuning everything except the learning rate, which usually matters most.",
@@ -254,8 +254,10 @@
             "related": [
               "m-rlmdp",
               "m-rltd",
-              "m-rlpg"
-            ]
+              "m-rlpg",
+              "m-bandits"
+            ],
+            "codeNote": "Requires pip install numpy."
           }
         },
         {
@@ -440,12 +442,12 @@
             {
               "q": "After a left join of customers to orders, 30% of rows have NaN order counts. Best treatment?",
               "choices": [
-                "Fill with 0 because no matching orders means zero orders",
-                "Drop those customers",
                 "Fill with the mean order count",
-                "Leave NaN and hope the model copes"
+                "Leave NaN and hope the model copes",
+                "Fill with 0 because no matching orders means zero orders",
+                "Drop those customers"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Here missing has a clear meaning: no orders."
             },
             {
@@ -483,7 +485,7 @@
             ],
             "example": "With 100 rows, 2,000 random-noise features and random labels, honest accuracy should be about 50%. Selecting the 20 'best' features on the full dataset first, then cross-validating, gave 78% in our run, which is pure leakage. Putting SelectKBest inside the Pipeline, so it only sees each training fold, dropped the score to 59%, near the chance level you expect from noise on so few rows.",
             "lang": "python",
-            "code": "import numpy as np, pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.feature_selection import SelectKBest, f_classif\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\n\n# Wrangling: join, clean, engineer features\ncustomers = pd.DataFrame({\"id\": [1, 2, 3, 4], \"plan\": [\"pro\", \"free\", None, \"pro\"], \"age\": [34, np.nan, 51, 29]})\norders = pd.DataFrame({\"customer_id\": [1, 1, 2, 4, 4, 4], \"amount\": [120, 80, 15, 60, 70, 65]})\nagg = orders.groupby(\"customer_id\")[\"amount\"].agg(n_orders=\"count\", avg_amount=\"mean\").reset_index()\ndf = customers.merge(agg, left_on=\"id\", right_on=\"customer_id\", how=\"left\").drop(columns=\"customer_id\")\ndf[\"n_orders\"] = df[\"n_orders\"].fillna(0)            # no orders is information, not missing\ndf[\"plan\"] = df[\"plan\"].fillna(\"unknown\")\nprint(df)\n\n# Pipelines: every learned transform is fitted inside the training fold only\npre = ColumnTransformer([\n    (\"num\", Pipeline([(\"impute\", SimpleImputer(strategy=\"median\")), (\"scale\", StandardScaler())]), [\"age\", \"n_orders\", \"avg_amount\"]),\n    (\"cat\", OneHotEncoder(handle_unknown=\"ignore\"), [\"plan\"]),\n])\nprint(\"encoded shape:\", pre.fit_transform(df).shape)\n\n# Leakage demo: 2,000 pure-noise features, random labels. Honest accuracy should be ~0.5.\nrng = np.random.default_rng(0)\nX, y = rng.normal(size=(100, 2000)), rng.integers(0, 2, 100)\nX_leaky = SelectKBest(f_classif, k=20).fit_transform(X, y)          # selection saw ALL labels\nleaky = cross_val_score(LogisticRegression(max_iter=1000), X_leaky, y, cv=5).mean()\nhonest = cross_val_score(Pipeline([(\"select\", SelectKBest(f_classif, k=20)),\n                                   (\"clf\", LogisticRegression(max_iter=1000))]), X, y, cv=5).mean()\nprint(f\"leaky CV accuracy={leaky:.2f}  honest CV accuracy={honest:.2f}\")\n",
+            "code": "# Requires pip install numpy, pip install pandas, pip install scikit-learn.\nimport numpy as np, pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.feature_selection import SelectKBest, f_classif\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\n\n# Wrangling: join, clean, engineer features\ncustomers = pd.DataFrame({\"id\": [1, 2, 3, 4], \"plan\": [\"pro\", \"free\", None, \"pro\"], \"age\": [34, np.nan, 51, 29]})\norders = pd.DataFrame({\"customer_id\": [1, 1, 2, 4, 4, 4], \"amount\": [120, 80, 15, 60, 70, 65]})\nagg = orders.groupby(\"customer_id\")[\"amount\"].agg(n_orders=\"count\", avg_amount=\"mean\").reset_index()\ndf = customers.merge(agg, left_on=\"id\", right_on=\"customer_id\", how=\"left\").drop(columns=\"customer_id\")\ndf[\"n_orders\"] = df[\"n_orders\"].fillna(0)            # no orders is information, not missing\ndf[\"plan\"] = df[\"plan\"].fillna(\"unknown\")\nprint(df)\n\n# Pipelines: every learned transform is fitted inside the training fold only\npre = ColumnTransformer([\n    (\"num\", Pipeline([(\"impute\", SimpleImputer(strategy=\"median\")), (\"scale\", StandardScaler())]), [\"age\", \"n_orders\", \"avg_amount\"]),\n    (\"cat\", OneHotEncoder(handle_unknown=\"ignore\"), [\"plan\"]),\n])\nprint(\"encoded shape:\", pre.fit_transform(df).shape)\n\n# Leakage demo: 2,000 pure-noise features, random labels. Honest accuracy should be ~0.5.\nrng = np.random.default_rng(0)\nX, y = rng.normal(size=(100, 2000)), rng.integers(0, 2, 100)\nX_leaky = SelectKBest(f_classif, k=20).fit_transform(X, y)          # selection saw ALL labels\nleaky = cross_val_score(LogisticRegression(max_iter=1000), X_leaky, y, cv=5).mean()\nhonest = cross_val_score(Pipeline([(\"select\", SelectKBest(f_classif, k=20)),\n                                   (\"clf\", LogisticRegression(max_iter=1000))]), X, y, cv=5).mean()\nprint(f\"leaky CV accuracy={leaky:.2f}  honest CV accuracy={honest:.2f}\")\n",
             "mistakes": [
               "Fitting imputers, scalers or feature selection before the train/test split.",
               "Random splits on time-ordered data, letting the model see the future.",
@@ -507,7 +509,8 @@
               "url": "https://arxiv.org/abs/2207.07048",
               "summary": "Kapoor and Narayanan surveyed published critiques and found data leakage errors across 17 scientific fields, collectively affecting 329 papers. In civil war prediction they re-examined 12 papers with available code and data and found errors in exactly the 4 that claimed complex models beat logistic regression. In one paper the training and test sets had been imputed together; after correction the random forest's reported AUC of 0.94 fell to 0.64, no better than the older baselines.",
               "lesson": "Fit every learned preprocessing step (imputation, scaling, feature selection, resampling) on training data only, ideally inside a pipeline, and check that each feature would really exist at prediction time."
-            }
+            },
+            "codeNote": "Requires pip install numpy, pip install pandas, pip install scikit-learn."
           }
         }
       ]
@@ -708,12 +711,12 @@
             {
               "q": "Which model is the usual first choice for a medium-sized tabular churn dataset?",
               "choices": [
-                "Gradient-boosted trees, compared against a logistic regression baseline",
                 "A large language model prompted with each row",
                 "k-means",
-                "A convolutional neural network"
+                "A convolutional neural network",
+                "Gradient-boosted trees, compared against a logistic regression baseline"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Boosted trees typically lead on tabular data; a linear baseline keeps them honest."
             },
             {
@@ -730,23 +733,23 @@
             {
               "q": "Before running k-means on income (0 to 200,000) and age (18 to 90), you should:",
               "choices": [
-                "Standardise the features so income doesn't dominate distances",
-                "Remove age",
                 "Use the labels",
-                "Set k to the number of rows"
+                "Set k to the number of rows",
+                "Standardise the features so income doesn't dominate distances",
+                "Remove age"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "k-means is distance-based."
             },
             {
               "q": "An agent needs a fraud score for each transaction in under 20 ms. Best design?",
               "choices": [
-                "Call a versioned gradient-boosted fraud model through a typed tool and let the LLM explain the result",
-                "Ask the LLM to estimate fraud probability from the raw JSON",
                 "Cluster transactions with k-means at request time",
-                "Fine-tune an LLM on every transaction"
+                "Fine-tune an LLM on every transaction",
+                "Call a versioned gradient-boosted fraud model through a typed tool and let the LLM explain the result",
+                "Ask the LLM to estimate fraud probability from the raw JSON"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Use the right model for the numeric judgement; the LLM orchestrates and explains."
             }
           ],
@@ -764,7 +767,7 @@
             ],
             "example": "On a synthetic churn table of 3,000 customers with 15% churners, 5-fold ROC-AUC came out at 0.90 for logistic regression, 0.88 for a depth-4 tree, 0.955 for a random forest and 0.959 for gradient boosting. k-means split the same customers into three segments of about 900 to 1,060 each. The boosted model is then wrapped as churn_risk_tool(), which returns JSON with a probability, a risk band and the model version, ready for an agent to call.",
             "lang": "python",
-            "code": "import json\nfrom sklearn.datasets import make_classification\nfrom sklearn.model_selection import cross_val_score, train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier\nfrom sklearn.cluster import KMeans\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\n# Synthetic \"churn\" table: 3,000 customers, 12 features, 15% churners\nX, y = make_classification(n_samples=3000, n_features=12, n_informative=6, weights=[0.85], random_state=0)\nmodels = {\n    \"logistic regression\": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),\n    \"decision tree (depth 4)\": DecisionTreeClassifier(max_depth=4, random_state=0),\n    \"random forest\": RandomForestClassifier(n_estimators=200, random_state=0, n_jobs=-1),\n    \"gradient boosting\": HistGradientBoostingClassifier(random_state=0),\n}\nfor name, m in models.items():\n    auc = cross_val_score(m, X, y, cv=5, scoring=\"roc_auc\").mean()\n    print(f\"{name:24s} ROC-AUC={auc:.3f}\")\n\n# Unsupervised: k-means segments (no labels used)\nseg = KMeans(n_clusters=3, n_init=10, random_state=0).fit(StandardScaler().fit_transform(X))\nprint(\"segment sizes:\", [int((seg.labels_ == k).sum()) for k in range(3)])\n\n# Classic model as a tool an agent can call: typed input, calibrated-ish score, model version\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, stratify=y, random_state=0)\ngbm = HistGradientBoostingClassifier(random_state=0).fit(X_tr, y_tr)\ndef churn_risk_tool(features: list[float]) -> str:\n    p = float(gbm.predict_proba([features])[0, 1])\n    return json.dumps({\"churn_probability\": round(p, 3), \"risk\": \"high\" if p > 0.5 else \"low\", \"model\": \"churn-gbm@v1\"})\nprint(churn_risk_tool(list(X_te[0])))\n",
+            "code": "# Requires pip install scikit-learn.\nimport json\nfrom sklearn.datasets import make_classification\nfrom sklearn.model_selection import cross_val_score, train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier\nfrom sklearn.cluster import KMeans\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\n# Synthetic \"churn\" table: 3,000 customers, 12 features, 15% churners\nX, y = make_classification(n_samples=3000, n_features=12, n_informative=6, weights=[0.85], random_state=0)\nmodels = {\n    \"logistic regression\": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),\n    \"decision tree (depth 4)\": DecisionTreeClassifier(max_depth=4, random_state=0),\n    \"random forest\": RandomForestClassifier(n_estimators=200, random_state=0, n_jobs=-1),\n    \"gradient boosting\": HistGradientBoostingClassifier(random_state=0),\n}\nfor name, m in models.items():\n    auc = cross_val_score(m, X, y, cv=5, scoring=\"roc_auc\").mean()\n    print(f\"{name:24s} ROC-AUC={auc:.3f}\")\n\n# Unsupervised: k-means segments (no labels used)\nseg = KMeans(n_clusters=3, n_init=10, random_state=0).fit(StandardScaler().fit_transform(X))\nprint(\"segment sizes:\", [int((seg.labels_ == k).sum()) for k in range(3)])\n\n# Classic model as a tool an agent can call: typed input, calibrated-ish score, model version\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, stratify=y, random_state=0)\ngbm = HistGradientBoostingClassifier(random_state=0).fit(X_tr, y_tr)\ndef churn_risk_tool(features: list[float]) -> str:\n    p = float(gbm.predict_proba([features])[0, 1])\n    return json.dumps({\"churn_probability\": round(p, 3), \"risk\": \"high\" if p > 0.5 else \"low\", \"model\": \"churn-gbm@v1\"})\nprint(churn_risk_tool(list(X_te[0])))\n",
             "mistakes": [
               "Skipping the simple baseline, so nobody knows whether the complex model helps.",
               "Using an LLM to score tabular rows that a boosted tree handles better, faster and cheaper.",
@@ -791,7 +794,8 @@
             },
             "related": [
               "m-rlmdp"
-            ]
+            ],
+            "codeNote": "Requires pip install scikit-learn."
           }
         },
         {
@@ -972,45 +976,45 @@
             {
               "q": "A fraud dataset has 2% positives. A model reports 98% accuracy. What should you check first?",
               "choices": [
+                "The number of features",
                 "Recall and precision on the fraud class, because predicting 'not fraud' always also scores 98%",
                 "Nothing, 98% is excellent",
-                "Training loss only",
-                "The number of features"
+                "Training loss only"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Accuracy hides failure on rare classes."
             },
             {
               "q": "Training error is 2% and validation error is 25%. Diagnosis?",
               "choices": [
-                "Overfitting (high variance): regularise, simplify or add data",
                 "Underfitting (high bias)",
                 "Perfect fit",
-                "A bug in the test set only"
+                "A bug in the test set only",
+                "Overfitting (high variance): regularise, simplify or add data"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "A large train-validation gap signals variance."
             },
             {
               "q": "Why is PR-AUC often preferred over ROC-AUC for rare positives?",
               "choices": [
-                "Its baseline equals prevalence, so it exposes poor precision that ROC-AUC can hide",
                 "It is always higher",
                 "It ignores false positives",
-                "It needs no labels"
+                "It needs no labels",
+                "Its baseline equals prevalence, so it exposes poor precision that ROC-AUC can hide"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Saito and Rehmsmeier (2015) show PR plots are more informative under imbalance."
             },
             {
               "q": "A model predicts 0.8 for a group of cases, but only 50% are positive. What's wrong?",
               "choices": [
+                "Nothing",
                 "It is poorly calibrated (over-confident); recalibrate on held-out data",
                 "Its ROC-AUC must be 0.5",
-                "It is underfitting",
-                "Nothing"
+                "It is underfitting"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Calibration compares predicted probabilities to observed frequencies."
             }
           ],
@@ -1029,7 +1033,7 @@
             ],
             "example": "On 10,000 synthetic transactions with 1.9% fraud, the 'always legit' baseline scores 98.1% accuracy and catches nothing. A real model ranks well (ROC-AUC 0.96) but PR-AUC is 0.53, a truer picture against a 0.019 baseline. At threshold 0.3 it catches 99% of fraud but only 5% of alerts are real; at 0.7 precision rises to 75% while recall falls to 23%. Its 0.6 to 0.8 scores turn out to be about 49% fraud, so the scores need calibrating before anyone reads them as probabilities.",
             "lang": "python",
-            "code": "import numpy as np\nfrom sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss, mean_absolute_error, mean_squared_error\n\nrng = np.random.default_rng(1)\nn, prevalence = 10_000, 0.02                         # fraud-like: 2% positives\ny = (rng.random(n) < prevalence).astype(int)\nscore = np.clip(rng.normal(0.25 + 0.35 * y, 0.15), 0, 1)   # a decent but imperfect model\n\ndef confusion(y, pred):\n    tp = int(((pred == 1) & (y == 1)).sum()); fp = int(((pred == 1) & (y == 0)).sum())\n    fn = int(((pred == 0) & (y == 1)).sum()); tn = int(((pred == 0) & (y == 0)).sum())\n    return tp, fp, fn, tn\n\nprint(f\"always-'legit' baseline accuracy = {1 - y.mean():.3f}  (useless, catches 0 fraud)\")\nfor t in (0.3, 0.5, 0.7):\n    tp, fp, fn, tn = confusion(y, (score >= t).astype(int))\n    p = tp / (tp + fp) if tp + fp else 0.0; r = tp / (tp + fn); f1 = 2 * p * r / (p + r) if p + r else 0.0\n    print(f\"t={t}: TP={tp:4d} FP={fp:5d} FN={fn:3d}  precision={p:.2f} recall={r:.2f} F1={f1:.2f}\")\n\nprint(f\"ROC-AUC={roc_auc_score(y, score):.3f}  PR-AUC={average_precision_score(y, score):.3f}  (PR-AUC baseline = prevalence {y.mean():.3f})\")\n\n# Calibration: do predicted probabilities match observed frequencies?\nbins = np.linspace(0, 1, 6)\nfor lo, hi in zip(bins[:-1], bins[1:]):\n    m = (score >= lo) & (score < hi)\n    if m.sum(): print(f\"  predicted {lo:.1f}-{hi:.1f}: mean score {score[m].mean():.2f} vs observed rate {y[m].mean():.3f} (n={m.sum()})\")\nprint(f\"Brier score={brier_score_loss(y, score):.3f}  -> these scores rank well but are NOT probabilities\")\n\n# Regression metrics: MAE vs RMSE react differently to one large miss\ntrue = np.array([30, 35, 40, 45, 50.0]); pred = np.array([32, 34, 41, 44, 80.0])\nprint(f\"MAE={mean_absolute_error(true, pred):.1f}  RMSE={mean_squared_error(true, pred) ** 0.5:.1f}\")\n",
+            "code": "# Requires pip install numpy, pip install scikit-learn.\nimport numpy as np\nfrom sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss, mean_absolute_error, mean_squared_error\n\nrng = np.random.default_rng(1)\nn, prevalence = 10_000, 0.02                         # fraud-like: 2% positives\ny = (rng.random(n) < prevalence).astype(int)\nscore = np.clip(rng.normal(0.25 + 0.35 * y, 0.15), 0, 1)   # a decent but imperfect model\n\ndef confusion(y, pred):\n    tp = int(((pred == 1) & (y == 1)).sum()); fp = int(((pred == 1) & (y == 0)).sum())\n    fn = int(((pred == 0) & (y == 1)).sum()); tn = int(((pred == 0) & (y == 0)).sum())\n    return tp, fp, fn, tn\n\nprint(f\"always-'legit' baseline accuracy = {1 - y.mean():.3f}  (useless, catches 0 fraud)\")\nfor t in (0.3, 0.5, 0.7):\n    tp, fp, fn, tn = confusion(y, (score >= t).astype(int))\n    p = tp / (tp + fp) if tp + fp else 0.0; r = tp / (tp + fn); f1 = 2 * p * r / (p + r) if p + r else 0.0\n    print(f\"t={t}: TP={tp:4d} FP={fp:5d} FN={fn:3d}  precision={p:.2f} recall={r:.2f} F1={f1:.2f}\")\n\nprint(f\"ROC-AUC={roc_auc_score(y, score):.3f}  PR-AUC={average_precision_score(y, score):.3f}  (PR-AUC baseline = prevalence {y.mean():.3f})\")\n\n# Calibration: do predicted probabilities match observed frequencies?\nbins = np.linspace(0, 1, 6)\nfor lo, hi in zip(bins[:-1], bins[1:]):\n    m = (score >= lo) & (score < hi)\n    if m.sum(): print(f\"  predicted {lo:.1f}-{hi:.1f}: mean score {score[m].mean():.2f} vs observed rate {y[m].mean():.3f} (n={m.sum()})\")\nprint(f\"Brier score={brier_score_loss(y, score):.3f}  -> these scores rank well but are NOT probabilities\")\n\n# Regression metrics: MAE vs RMSE react differently to one large miss\ntrue = np.array([30, 35, 40, 45, 50.0]); pred = np.array([32, 34, 41, 44, 80.0])\nprint(f\"MAE={mean_absolute_error(true, pred):.1f}  RMSE={mean_squared_error(true, pred) ** 0.5:.1f}\")\n",
             "mistakes": [
               "Reporting accuracy on imbalanced data.",
               "Tuning on the test set until it stops being a test set.",
@@ -1057,8 +1061,10 @@
             "related": [
               "rf-sysone",
               "m-rltd",
-              "g-rleval"
-            ]
+              "g-rleval",
+              "m-bandits"
+            ],
+            "codeNote": "Requires pip install numpy, pip install scikit-learn."
           }
         }
       ]
@@ -1258,12 +1264,12 @@
             {
               "q": "Why call optimizer.zero_grad() in every iteration?",
               "choices": [
-                "Gradients accumulate in .grad across backward() calls",
                 "It resets the learning rate",
                 "It moves the model to the GPU",
-                "It turns off dropout"
+                "It turns off dropout",
+                "Gradients accumulate in .grad across backward() calls"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Without zeroing, each step uses the sum of all past gradients."
             },
             {
@@ -1280,23 +1286,23 @@
             {
               "q": "Validation loss rises while training loss keeps falling. What do you do?",
               "choices": [
+                "Delete the validation set",
                 "Stop early and restore the best checkpoint; add dropout or weight decay",
                 "Train for many more epochs",
-                "Raise the learning rate",
-                "Delete the validation set"
+                "Raise the learning rate"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "That's overfitting; early stopping and regularisation are the standard controls."
             },
             {
               "q": "You get 'Expected all tensors to be on the same device'. The fix?",
               "choices": [
-                "Move both the model and each batch to the same device with .to(device)",
                 "Reinstall PyTorch",
                 "Use a bigger GPU",
-                "Switch to float64"
+                "Switch to float64",
+                "Move both the model and each batch to the same device with .to(device)"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Model parameters and inputs must share a device."
             }
           ],
@@ -1312,7 +1318,7 @@
             ],
             "example": "A 2-layer MLP (32 hidden units, dropout 0.1, AdamW with weight decay 0.01) learns a non-linear boundary between two noisy rings from 480 training points. Validation loss stops improving and early stopping halts at epoch 29, restoring the best checkpoint with 93% validation accuracy. A one-line autograd check confirms d/dw (3w)² at w=2 is 36, as the chain rule predicts.",
             "lang": "python",
-            "code": "import torch, torch.nn as nn\ntorch.manual_seed(0)\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"   # same code runs on GPU when present\n\n# Tiny dataset: two interleaved spirals-ish blobs (non-linear boundary), train/val split\nn = 600\nt = torch.rand(n) * 3.14\ncls = torch.randint(0, 2, (n,))\nX = torch.stack([torch.cos(t) * (1 + cls) , torch.sin(t) * (1 + cls)], 1) + 0.35 * torch.randn(n, 2)\ny = cls.float()\nX_tr, y_tr, X_va, y_va = X[:480].to(device), y[:480].to(device), X[480:].to(device), y[480:].to(device)\n\nclass MLP(nn.Module):\n    def __init__(self, hidden=32, p=0.1):\n        super().__init__()\n        self.net = nn.Sequential(nn.Linear(2, hidden), nn.ReLU(), nn.Dropout(p), nn.Linear(hidden, hidden), nn.ReLU(), nn.Linear(hidden, 1))\n    def forward(self, x):\n        return self.net(x).squeeze(-1)           # logits; the loss applies the sigmoid\n\nmodel = MLP().to(device)\nloss_fn = nn.BCEWithLogitsLoss()\nopt = torch.optim.AdamW(model.parameters(), lr=1e-2, weight_decay=1e-2)\nbest, best_state, patience, bad = float(\"inf\"), None, 20, 0\nfor epoch in range(300):\n    model.train()\n    for i in range(0, len(X_tr), 64):              # mini-batches\n        xb, yb = X_tr[i:i + 64], y_tr[i:i + 64]\n        loss = loss_fn(model(xb), yb)\n        opt.zero_grad(); loss.backward(); opt.step()  # backprop: autograd fills .grad, optimiser updates\n    model.eval()\n    with torch.no_grad():\n        val = loss_fn(model(X_va), y_va).item()\n    if val < best - 1e-4: best, bad, best_state = val, 0, {k: v.clone() for k, v in model.state_dict().items()}\n    else: bad += 1\n    if bad >= patience:\n        print(f\"early stop at epoch {epoch}\"); break\nmodel.load_state_dict(best_state)\nwith torch.no_grad():\n    acc = ((model(X_va) > 0).float() == y_va).float().mean().item()\nprint(f\"device={device} best val loss={best:.3f} val accuracy={acc:.2f}\")\n\n# Autograd in one line: d/dw (w*3)^2 at w=2 is 2*(w*3)*3 = 36\nw = torch.tensor(2.0, requires_grad=True); ((w * 3) ** 2).backward(); print(\"autograd grad:\", w.grad.item())\n",
+            "code": "# Requires pip install torch.\nimport torch, torch.nn as nn\ntorch.manual_seed(0)\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"   # same code runs on GPU when present\n\n# Tiny dataset: two interleaved spirals-ish blobs (non-linear boundary), train/val split\nn = 600\nt = torch.rand(n) * 3.14\ncls = torch.randint(0, 2, (n,))\nX = torch.stack([torch.cos(t) * (1 + cls) , torch.sin(t) * (1 + cls)], 1) + 0.35 * torch.randn(n, 2)\ny = cls.float()\nX_tr, y_tr, X_va, y_va = X[:480].to(device), y[:480].to(device), X[480:].to(device), y[480:].to(device)\n\nclass MLP(nn.Module):\n    def __init__(self, hidden=32, p=0.1):\n        super().__init__()\n        self.net = nn.Sequential(nn.Linear(2, hidden), nn.ReLU(), nn.Dropout(p), nn.Linear(hidden, hidden), nn.ReLU(), nn.Linear(hidden, 1))\n    def forward(self, x):\n        return self.net(x).squeeze(-1)           # logits; the loss applies the sigmoid\n\nmodel = MLP().to(device)\nloss_fn = nn.BCEWithLogitsLoss()\nopt = torch.optim.AdamW(model.parameters(), lr=1e-2, weight_decay=1e-2)\nbest, best_state, patience, bad = float(\"inf\"), None, 20, 0\nfor epoch in range(300):\n    model.train()\n    for i in range(0, len(X_tr), 64):              # mini-batches\n        xb, yb = X_tr[i:i + 64], y_tr[i:i + 64]\n        loss = loss_fn(model(xb), yb)\n        opt.zero_grad(); loss.backward(); opt.step()  # backprop: autograd fills .grad, optimiser updates\n    model.eval()\n    with torch.no_grad():\n        val = loss_fn(model(X_va), y_va).item()\n    if val < best - 1e-4: best, bad, best_state = val, 0, {k: v.clone() for k, v in model.state_dict().items()}\n    else: bad += 1\n    if bad >= patience:\n        print(f\"early stop at epoch {epoch}\"); break\nmodel.load_state_dict(best_state)\nwith torch.no_grad():\n    acc = ((model(X_va) > 0).float() == y_va).float().mean().item()\nprint(f\"device={device} best val loss={best:.3f} val accuracy={acc:.2f}\")\n\n# Autograd in one line: d/dw (w*3)^2 at w=2 is 2*(w*3)*3 = 36\nw = torch.tensor(2.0, requires_grad=True); ((w * 3) ** 2).backward(); print(\"autograd grad:\", w.grad.item())\n",
             "mistakes": [
               "Forgetting optimizer.zero_grad(), so gradients pile up across steps.",
               "Applying softmax or sigmoid before a loss that already expects logits.",
@@ -1331,8 +1337,10 @@
             "diagramAlt": "PyTorch training loop: a DataLoader yields a mini-batch, the nn.Module computes a forward pass, a loss takes the logits, gradients are zeroed, backward() runs autograd, and AdamW steps. At each epoch end validation loss is checked: improvements save a checkpoint, and if patience runs out training stops early and restores the best weights.",
             "enterpriseLabel": "Illustrative scenario",
             "related": [
-              "m-rlpg"
-            ]
+              "m-rlpg",
+              "m-rlapprox"
+            ],
+            "codeNote": "Requires pip install torch."
           }
         },
         {
@@ -1530,12 +1538,12 @@
             {
               "q": "What does the causal mask do in a GPT?",
               "choices": [
-                "Stops each position from attending to future tokens",
-                "Removes padding from the vocabulary",
                 "Encodes position",
-                "Doubles the number of heads"
+                "Doubles the number of heads",
+                "Stops each position from attending to future tokens",
+                "Removes padding from the vocabulary"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "It makes next-token training honest."
             },
             {
@@ -1573,7 +1581,7 @@
             ],
             "example": "A one-block GPT with 4 heads, a 32-wide model and a 16-character context trains on a repeated Hamlet line. Its loss starts at 2.93, above the 2.57 of a uniform guess over 13 characters, and falls to about 0.10 after 300 AdamW steps. Sampling then reproduces fragments like 'to be that is the question to be or not'. Swap in Shakespeare's full text and nanoGPT's settings and you have the README's 3-minute A100 run.",
             "lang": "python",
-            "code": "import math, torch, torch.nn as nn, torch.nn.functional as F\ntorch.manual_seed(0)\ntext = \"to be or not to be that is the question \" * 20\nchars = sorted(set(text)); stoi = {c: i for i, c in enumerate(chars)}\ndata = torch.tensor([stoi[c] for c in text])\nV, T, D, H = len(chars), 16, 32, 4                 # vocab, context, model width, heads\n\nclass CausalSelfAttention(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.qkv, self.proj = nn.Linear(D, 3 * D), nn.Linear(D, D)\n        self.register_buffer(\"mask\", torch.tril(torch.ones(T, T)).bool())\n    def forward(self, x):\n        B, t, _ = x.shape\n        q, k, v = self.qkv(x).split(D, dim=2)\n        q, k, v = [z.view(B, t, H, D // H).transpose(1, 2) for z in (q, k, v)]   # (B, H, t, d_head)\n        att = (q @ k.transpose(-2, -1)) / math.sqrt(D // H)                       # scaled dot product\n        att = att.masked_fill(~self.mask[:t, :t], float(\"-inf\")).softmax(-1)      # no peeking at the future\n        return self.proj((att @ v).transpose(1, 2).reshape(B, t, D))\n\nclass TinyGPT(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.tok, self.pos = nn.Embedding(V, D), nn.Embedding(T, D)               # learned positions\n        self.ln1, self.attn, self.ln2 = nn.LayerNorm(D), CausalSelfAttention(), nn.LayerNorm(D)\n        self.mlp, self.head = nn.Sequential(nn.Linear(D, 4 * D), nn.GELU(), nn.Linear(4 * D, D)), nn.Linear(D, V)\n    def forward(self, idx):\n        x = self.tok(idx) + self.pos(torch.arange(idx.shape[1]))\n        x = x + self.attn(self.ln1(x))                                             # residual + pre-norm\n        x = x + self.mlp(self.ln2(x))\n        return self.head(x)\n\nmodel = TinyGPT(); opt = torch.optim.AdamW(model.parameters(), lr=3e-3)\nfor step in range(301):                            # \"pre-training\": next-character prediction\n    ix = torch.randint(0, len(data) - T - 1, (32,))\n    xb = torch.stack([data[i:i + T] for i in ix]); yb = torch.stack([data[i + 1:i + T + 1] for i in ix])\n    loss = F.cross_entropy(model(xb).view(-1, V), yb.view(-1))\n    opt.zero_grad(); loss.backward(); opt.step()\n    if step % 100 == 0: print(f\"step {step} loss {loss.item():.3f}  (uniform guess = {math.log(V):.3f})\")\n\nidx = torch.tensor([[stoi[\"t\"]]])\nfor _ in range(40):\n    probs = model(idx[:, -T:])[:, -1].softmax(-1)\n    idx = torch.cat([idx, torch.multinomial(probs, 1)], 1)\nprint(\"sample:\", \"\".join(chars[i] for i in idx[0].tolist()))\n",
+            "code": "# Requires pip install torch (verified on 16 Dec 2026 with CPU torch 2.14.1)\nimport math, torch, torch.nn as nn, torch.nn.functional as F\ntorch.manual_seed(0)\ntext = \"to be or not to be that is the question \" * 20\nchars = sorted(set(text)); stoi = {c: i for i, c in enumerate(chars)}\ndata = torch.tensor([stoi[c] for c in text])\nV, T, D, H = len(chars), 16, 32, 4                 # vocab, context, model width, heads\n\nclass CausalSelfAttention(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.qkv, self.proj = nn.Linear(D, 3 * D), nn.Linear(D, D)\n        self.register_buffer(\"mask\", torch.tril(torch.ones(T, T)).bool())\n    def forward(self, x):\n        B, t, _ = x.shape\n        q, k, v = self.qkv(x).split(D, dim=2)\n        q, k, v = [z.view(B, t, H, D // H).transpose(1, 2) for z in (q, k, v)]   # (B, H, t, d_head)\n        att = (q @ k.transpose(-2, -1)) / math.sqrt(D // H)                       # scaled dot product\n        att = att.masked_fill(~self.mask[:t, :t], float(\"-inf\")).softmax(-1)      # no peeking at the future\n        return self.proj((att @ v).transpose(1, 2).reshape(B, t, D))\n\nclass TinyGPT(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.tok, self.pos = nn.Embedding(V, D), nn.Embedding(T, D)               # learned positions\n        self.ln1, self.attn, self.ln2 = nn.LayerNorm(D), CausalSelfAttention(), nn.LayerNorm(D)\n        self.mlp, self.head = nn.Sequential(nn.Linear(D, 4 * D), nn.GELU(), nn.Linear(4 * D, D)), nn.Linear(D, V)\n    def forward(self, idx):\n        x = self.tok(idx) + self.pos(torch.arange(idx.shape[1]))\n        x = x + self.attn(self.ln1(x))                                             # residual + pre-norm\n        x = x + self.mlp(self.ln2(x))\n        return self.head(x)\n\nmodel = TinyGPT(); opt = torch.optim.AdamW(model.parameters(), lr=3e-3)\nfor step in range(301):                            # \"pre-training\": next-character prediction\n    ix = torch.randint(0, len(data) - T - 1, (32,))\n    xb = torch.stack([data[i:i + T] for i in ix]); yb = torch.stack([data[i + 1:i + T + 1] for i in ix])\n    loss = F.cross_entropy(model(xb).view(-1, V), yb.view(-1))\n    opt.zero_grad(); loss.backward(); opt.step()\n    if step % 100 == 0: print(f\"step {step} loss {loss.item():.3f}  (uniform guess = {math.log(V):.3f})\")\n\nidx = torch.tensor([[stoi[\"t\"]]])\nfor _ in range(40):\n    probs = model(idx[:, -T:])[:, -1].softmax(-1)\n    idx = torch.cat([idx, torch.multinomial(probs, 1)], 1)\nprint(\"sample:\", \"\".join(chars[i] for i in idx[0].tolist()))\n",
             "mistakes": [
               "Forgetting the causal mask, so training loss collapses but generation is garbage.",
               "Omitting the √d_k scaling and getting saturated, untrainable attention.",
@@ -1598,7 +1606,8 @@
               "url": "https://github.com/karpathy/nanoGPT",
               "summary": "nanoGPT is a compact open-source GPT whose README describes train.py as a roughly 300-line training loop and model.py as a roughly 300-line model definition. Its quick start trains a character-level model on Shakespeare: a 6-layer, 6-head model with 384 channels and a 256-character context reaches a best validation loss of 1.4697 in about 3 minutes on one A100. The same code reproduces GPT-2 (124M) on OpenWebText in about 4 days on a single 8×A100 40GB node.",
               "lesson": "The transformer you use through an API is the same small set of ideas you can read in a few hundred lines; scale, data and compute make the difference."
-            }
+            },
+            "codeNote": "Requires pip install torch (verified on 16 Dec 2026 with CPU torch 2.14.1)"
           }
         }
       ]
@@ -1799,45 +1808,45 @@
             {
               "q": "A client sends tenure_months = -1. What should a FastAPI + Pydantic service do?",
               "choices": [
-                "Reject it with a 422 validation error from the schema constraint",
                 "Predict anyway",
                 "Crash with a 500",
-                "Silently replace it with 0 and log nothing"
+                "Silently replace it with 0 and log nothing",
+                "Reject it with a 422 validation error from the schema constraint"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Validated schemas fail fast on impossible inputs."
             },
             {
               "q": "Why load the model by registry alias (e.g. @champion) instead of a hard-coded file path?",
               "choices": [
+                "Docker requires it",
                 "Promotion and rollback become alias changes, with lineage, without redeploying code",
                 "Aliases make inference faster",
-                "It removes the need for tests",
-                "Docker requires it"
+                "It removes the need for tests"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "The registry decouples model versions from service code."
             },
             {
               "q": "Labels for churn arrive 60 days late. How do you monitor the model in the meantime?",
               "choices": [
+                "Retrain daily regardless",
                 "Track input drift and the prediction distribution now; compute true metrics when labels arrive",
                 "Wait 60 days",
-                "Assume it's fine",
-                "Retrain daily regardless"
+                "Assume it's fine"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Label-free signals give early warning; Booking.com's response distribution analysis is one example."
             },
             {
               "q": "What belongs in CI for a model service?",
               "choices": [
-                "Lint, unit and API tests, image build and an offline eval gate against the current champion",
-                "Only a manual demo",
                 "Deleting old models",
-                "Training on production traffic"
+                "Training on production traffic",
+                "Lint, unit and API tests, image build and an offline eval gate against the current champion",
+                "Only a manual demo"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Treat model quality as a test that can fail the build."
             }
           ],
@@ -1853,7 +1862,7 @@
             ],
             "example": "The churn service validates requests with Pydantic: tenure_months = −1 returns HTTP 422 before the model runs. A valid request returns {churn_probability: 0.83, model_version: churn-gbm@3}, and /health reports the same version. A nightly job compares live tenure against training data: after a promotion floods sign-ups with newer customers, PSI on tenure far exceeds the 0.25 alert line, so the team is paged to check whether churn predictions for new customers still hold.",
             "lang": "python",
-            "code": "import math, warnings\nwarnings.filterwarnings(\"ignore\", message=\".*httpx.*\")\nfrom fastapi import FastAPI\nfrom fastapi.testclient import TestClient\nfrom pydantic import BaseModel, Field\n\nMODEL_VERSION = \"churn-gbm@3\"                      # in real life: resolved from the model registry\n\nclass Features(BaseModel):\n    tenure_months: int = Field(ge=0, le=600)\n    monthly_spend: float = Field(ge=0)\n    support_tickets_90d: int = Field(ge=0)\n\nclass Prediction(BaseModel):\n    churn_probability: float\n    model_version: str\n\ndef predict(f: Features) -> float:                  # stand-in for model.predict_proba\n    z = -1.5 - 0.04 * f.tenure_months + 0.01 * f.monthly_spend + 0.6 * f.support_tickets_90d\n    return 1 / (1 + math.exp(-z))\n\napp = FastAPI(title=\"churn-service\")\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\", \"model_version\": MODEL_VERSION}\n\n@app.post(\"/predict\", response_model=Prediction)\ndef post_predict(f: Features):\n    return Prediction(churn_probability=round(predict(f), 4), model_version=MODEL_VERSION)\n\nclient = TestClient(app)                            # the same calls a CI test would make\nprint(client.get(\"/health\").json())\nprint(client.post(\"/predict\", json={\"tenure_months\": 3, \"monthly_spend\": 80, \"support_tickets_90d\": 4}).json())\nprint(\"bad input ->\", client.post(\"/predict\", json={\"tenure_months\": -1, \"monthly_spend\": 80, \"support_tickets_90d\": 0}).status_code)\n\n# Drift check: Population Stability Index between training and live feature distributions\ndef psi(expected, actual, edges):\n    def frac(xs, lo, hi): return max(sum(lo <= x < hi for x in xs) / len(xs), 1e-4)\n    return sum((frac(actual, lo, hi) - frac(expected, lo, hi)) * math.log(frac(actual, lo, hi) / frac(expected, lo, hi))\n               for lo, hi in zip(edges[:-1], edges[1:]))\ntrain_tenure = [i % 60 for i in range(1000)]                 # spread over 0-59 months\nlive_tenure = [i % 24 for i in range(1000)]                  # a promo brought in many newer customers\nedges = [0, 6, 12, 24, 36, 48, 61]\nscore = psi(train_tenure, live_tenure, edges)\nprint(f\"PSI={score:.2f} ->\", \"ALERT: investigate / consider retraining\" if score > 0.25 else \"stable\")\n",
+            "code": "# Requires pip install fastapi, pip install pydantic.\nimport math, warnings\nwarnings.filterwarnings(\"ignore\", message=\".*httpx.*\")\nfrom fastapi import FastAPI\nfrom fastapi.testclient import TestClient\nfrom pydantic import BaseModel, Field\n\nMODEL_VERSION = \"churn-gbm@3\"                      # in real life: resolved from the model registry\n\nclass Features(BaseModel):\n    tenure_months: int = Field(ge=0, le=600)\n    monthly_spend: float = Field(ge=0)\n    support_tickets_90d: int = Field(ge=0)\n\nclass Prediction(BaseModel):\n    churn_probability: float\n    model_version: str\n\ndef predict(f: Features) -> float:                  # stand-in for model.predict_proba\n    z = -1.5 - 0.04 * f.tenure_months + 0.01 * f.monthly_spend + 0.6 * f.support_tickets_90d\n    return 1 / (1 + math.exp(-z))\n\napp = FastAPI(title=\"churn-service\")\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\", \"model_version\": MODEL_VERSION}\n\n@app.post(\"/predict\", response_model=Prediction)\ndef post_predict(f: Features):\n    return Prediction(churn_probability=round(predict(f), 4), model_version=MODEL_VERSION)\n\nclient = TestClient(app)                            # the same calls a CI test would make\nprint(client.get(\"/health\").json())\nprint(client.post(\"/predict\", json={\"tenure_months\": 3, \"monthly_spend\": 80, \"support_tickets_90d\": 4}).json())\nprint(\"bad input ->\", client.post(\"/predict\", json={\"tenure_months\": -1, \"monthly_spend\": 80, \"support_tickets_90d\": 0}).status_code)\n\n# Drift check: Population Stability Index between training and live feature distributions\ndef psi(expected, actual, edges):\n    def frac(xs, lo, hi): return max(sum(lo <= x < hi for x in xs) / len(xs), 1e-4)\n    return sum((frac(actual, lo, hi) - frac(expected, lo, hi)) * math.log(frac(actual, lo, hi) / frac(expected, lo, hi))\n               for lo, hi in zip(edges[:-1], edges[1:]))\ntrain_tenure = [i % 60 for i in range(1000)]                 # spread over 0-59 months\nlive_tenure = [i % 24 for i in range(1000)]                  # a promo brought in many newer customers\nedges = [0, 6, 12, 24, 36, 48, 61]\nscore = psi(train_tenure, live_tenure, edges)\nprint(f\"PSI={score:.2f} ->\", \"ALERT: investigate / consider retraining\" if score > 0.25 else \"stable\")\n",
             "mistakes": [
               "Shipping notebook code with no tests, schemas or package structure.",
               "Loading the model on every request.",
@@ -1877,7 +1886,8 @@
               "url": "https://www.kdd.org/kdd2019/accepted-papers/view/150-successful-machine-learning-models-6-lessons-learned-at-booking.com",
               "summary": "Booking.com analysed about 150 customer-facing ML applications. Across 23 RCT comparisons of models (46 models in total), offline metric gains did not correlate with business gains: Pearson correlation −0.1. A multi-arm experiment found that an increase of about 30% in latency cost more than 0.5% in conversion rate. Because true labels are often missing or delayed in production, they monitor models with 'response distribution analysis', a label-free check of the shape of a classifier's score histogram.",
               "lesson": "Shipping is part of the model: measure business impact online, budget latency, and monitor outputs even when labels arrive late or never."
-            }
+            },
+            "codeNote": "Requires pip install fastapi, pip install pydantic."
           }
         }
       ]
@@ -2070,7 +2080,9 @@
               "sc-math",
               "e-rlenv",
               "g-mental",
-              "m-rltd"
+              "m-rltd",
+              "m-rlapprox",
+              "m-bandits"
             ]
           }
         },
@@ -2258,7 +2270,8 @@
               "m-math",
               "e-rlenv",
               "sc-math",
-              "m-rlpg"
+              "m-rlpg",
+              "m-rlapprox"
             ]
           }
         },
@@ -2439,7 +2452,358 @@
               "e-post",
               "e-reasoning",
               "m-math",
-              "e-grpo"
+              "e-grpo",
+              "e-gae"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "m-l6",
+      "name": "L6 RL Beyond Tables: Approximation, DQN and Bandits",
+      "subjects": [
+        {
+          "id": "m-rlapprox",
+          "title": "Function Approximation, the Deadly Triad and DQN",
+          "why": "Tables stop working once states are pixels, text or anything too large to enumerate, so real RL uses function approximation. Combined with bootstrapping and off-policy data, approximation can make value estimates blow up even on a seven-state problem. DQN is the set of engineering fixes that made deep Q-learning work in practice.",
+          "explainer": "With function approximation the value of a state is computed from a weight vector, so an update to one state moves the values of others. Sutton and Barto name the deadly triad: function approximation, bootstrapping and off-policy training. With all three, semi-gradient TD can diverge; with any two, it is usually stable. Baird's counterexample shows divergence with linear features, zero rewards and even exact expected updates. DQN adds experience replay, a periodically synced target network and epsilon-greedy exploration to Q-learning with a neural network.\n\nCommon mistake: blaming the learning rate. In Baird's counterexample the instability occurs for any positive step size.",
+          "resources": [
+            {
+              "title": "Sutton and Barto, Reinforcement Learning: An Introduction, 2nd edition (course PDF hosted by CMU)",
+              "url": "https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf",
+              "kind": "book",
+              "level": "intro",
+              "why": "The reference text. Chapter 2 covers bandits and the UCB rule (equation 2.10); chapter 11 has Baird's counterexample and the deadly triad, which the code in these lessons reproduces exactly."
+            },
+            {
+              "title": "Playing Atari with Deep Reinforcement Learning (Mnih et al., 2013), arXiv 1312.5602 (DeepMind; study only)",
+              "url": "https://arxiv.org/abs/1312.5602",
+              "kind": "paper",
+              "level": "intermediate",
+              "why": "Study only: the original DQN paper. A convolutional network trained with a Q-learning variant from raw pixels on seven Atari games, with experience replay; the six-of-seven and three-human-expert results are from its abstract."
+            },
+            {
+              "title": "Deep Reinforcement Learning with Double Q-learning (van Hasselt, Guez and Silver, 2015), arXiv 1509.06461 (DeepMind; study only)",
+              "url": "https://arxiv.org/abs/1509.06461",
+              "kind": "paper",
+              "level": "advanced",
+              "why": "Study only: shows that DQN substantially overestimates action values in some Atari games and that a small change, selecting with the online network and evaluating with the target, reduces the overestimation and improves scores."
+            }
+          ],
+          "project": "Drill: in the code, change the update distribution for Baird's counterexample from uniform to 6/7 upper states and 1/7 state 7 (the behaviour policy's distribution) and report max |w| after 1000 sweeps. Then explain, in two sentences, which element of the triad you would remove first in a real system and why.",
+          "topics": [
+            {
+              "id": "m-rlapprox-fa",
+              "title": "Why approximation changes everything",
+              "explainer": "In a table, updating V(s) touches only s. With a parameterised value function, for example linear features or a neural network, the update follows the gradient for s and shifts the estimates of every state that shares features. That generalisation is the point, since it lets an agent act sensibly in states it has never seen, but it also means errors can spread. Semi-gradient methods update toward a bootstrapped target without differentiating through that target, which is cheap and usually works, but has no convergence guarantee off-policy.",
+              "subtopics": [
+                {
+                  "id": "m-rlapprox-fa-s1",
+                  "title": "Features",
+                  "text": "Baird's example uses 8 weights for 7 states: states 1 to 6 have value 2 w_i + w_8 and state 7 has w_7 + 2 w_8."
+                },
+                {
+                  "id": "m-rlapprox-fa-s2",
+                  "title": "Semi-gradient",
+                  "text": "The target r + gamma V(s', w) is treated as a constant when taking the gradient."
+                }
+              ]
+            },
+            {
+              "id": "m-rlapprox-triad",
+              "title": "The deadly triad and Baird's counterexample",
+              "explainer": "Sutton and Barto, section 11.3: the danger of instability arises whenever function approximation, bootstrapping and off-policy training are combined, and if any two are present but not all three, instability can be avoided. Baird's counterexample has seven states, zero reward everywhere and gamma 0.99, so the true values are all zero and are exactly representable. Yet with step size 0.01 and initial weights (1, 1, 1, 1, 1, 1, 10, 1), expected semi-gradient updates under the uniform distribution diverge. The code reaches max |w| of 335 after 1000 sweeps, while the same updates under the on-policy distribution stay bounded.",
+              "subtopics": [
+                {
+                  "id": "m-rlapprox-triad-s1",
+                  "title": "Off-policy here means",
+                  "text": "Updating states with a distribution other than the target policy's. The target policy only visits state 7."
+                },
+                {
+                  "id": "m-rlapprox-triad-s2",
+                  "title": "Not a learning-rate bug",
+                  "text": "The book notes divergence for any positive step size."
+                }
+              ]
+            },
+            {
+              "id": "m-rlapprox-dqn",
+              "title": "DQN: replay, target networks and exploration",
+              "explainer": "DQN, introduced in 2013, trained a convolutional network with a variant of Q-learning from raw Atari pixels; on seven games it outperformed previous approaches on six and a human expert on three, per the arXiv abstract. Three pieces made it stable enough: an experience-replay buffer that breaks the correlation between consecutive samples, a target network whose weights are copied from the online network only periodically, and epsilon-greedy exploration. Double DQN later showed that Q-learning's max overestimates action values and fixed it by selecting with the online network and evaluating with the target.",
+              "subtopics": [
+                {
+                  "id": "m-rlapprox-dqn-s1",
+                  "title": "Replay",
+                  "text": "Sample random minibatches from past transitions instead of learning from the latest step only."
+                },
+                {
+                  "id": "m-rlapprox-dqn-s2",
+                  "title": "Target network",
+                  "text": "Bootstrap from frozen weights so the target does not move with every update."
+                },
+                {
+                  "id": "m-rlapprox-dqn-s3",
+                  "title": "Overestimation",
+                  "text": "max over noisy estimates is biased upward; Double DQN decouples selection from evaluation."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Which three elements make up the deadly triad?",
+              "choices": [
+                "Replay, target network, epsilon-greedy",
+                "Policy, value, model",
+                "Function approximation, bootstrapping, off-policy training",
+                "Exploration, exploitation, discounting"
+              ],
+              "answer": 2,
+              "why": "Sutton and Barto, section 11.3."
+            },
+            {
+              "q": "In Baird's counterexample, does a smaller step size prevent divergence?",
+              "choices": [
+                "Only with Monte Carlo targets",
+                "No, it diverges for any positive step size",
+                "Yes, below 0.001",
+                "Yes, with gamma 0.99"
+              ],
+              "answer": 1,
+              "why": "The book states the instability occurs for any positive step size."
+            },
+            {
+              "q": "What is the purpose of DQN's target network?",
+              "choices": [
+                "Compute rewards",
+                "Give a bootstrap target that does not change with every update",
+                "Store the replay buffer",
+                "Choose exploratory actions"
+              ],
+              "answer": 1,
+              "why": "Its weights are synced only periodically, so the target is stable between syncs."
+            },
+            {
+              "q": "What problem does Double DQN address?",
+              "choices": [
+                "Too little exploration",
+                "Slow replay sampling",
+                "Reward sparsity",
+                "Overestimation of action values by the max in Q-learning"
+              ],
+              "answer": 3,
+              "why": "The Double DQN abstract shows DQN overestimates and that decoupling selection from evaluation reduces it."
+            }
+          ],
+          "conceptIds": [],
+          "lesson": {
+            "intuition": "Imagine estimating house prices from features like size and location instead of memorising each house. Learning that big houses are pricey changes your estimate for every big house at once. Now add guessing from your own guesses (bootstrapping) and studying houses that are not the ones you will be asked about (off-policy), and small errors can feed on each other until the estimates run away. That runaway is the deadly triad.",
+            "how": [
+              "Represent values with weights and features, v(s) = w dot x(s), or with a network.",
+              "Update with semi-gradient TD: w += alpha * (r + gamma v(s') - v(s)) * x(s).",
+              "Check which triad elements you have: approximation, bootstrapping, off-policy data.",
+              "For deep Q-learning, add a replay buffer, a target network synced every N steps and epsilon-greedy exploration.",
+              "Watch weight norms and value estimates over time; divergence shows up there before it shows in returns."
+            ],
+            "example": "Part 1 of the code implements Baird's counterexample exactly as specified in section 11.2: step size 0.01, gamma 0.99, initial weights (1, 1, 1, 1, 1, 1, 10, 1). Under the uniform update distribution max |w| reaches 335.0 after 1000 sweeps; under the on-policy distribution it is 9.06 and the value of state 7 shrinks toward 0. Part 2 trains a small DQN on a six-state chain; mean steps to the goal fall from 6.9 to 6.0 (optimal 5, with 20% exploration).",
+            "mistakes": [
+              "Treating divergence as a tuning problem and only lowering the learning rate.",
+              "Bootstrapping from the online network instead of a target network.",
+              "Learning from consecutive, correlated transitions with no replay.",
+              "Reading Atari-style results as evidence for your problem without checking the triad in your setup."
+            ],
+            "enterprise": "Illustrative scenario: a recommendations team trains a Q-function offline from logged user sessions, which is off-policy by construction. Weight norms grow every epoch. They switch to a target network with slow syncs and add a held-out on-policy check before any deployment.",
+            "takeaways": [
+              "Approximation plus bootstrapping plus off-policy data can diverge even on tiny problems.",
+              "Baird's counterexample is the minimal proof, and the code reproduces it.",
+              "DQN's replay, target network and exploration are stability tools, not decorations."
+            ],
+            "diagram": "flowchart TD\n  FA[\"Function approximation\"] --> D{\"All three present?\"}\n  BS[\"Bootstrapping\"] --> D\n  OP[\"Off-policy training\"] --> D\n  D -- yes --> X[\"Risk of divergence: Baird max abs w 335 after 1000 sweeps\"]\n  D -- \"two of three\" --> OK[\"Usually stable\"]\n  X --> F[\"DQN fixes: replay buffer, target network, epsilon-greedy\"]",
+            "diagramAlt": "Flowchart: function approximation, bootstrapping and off-policy training feed a check; with all three there is a risk of divergence, shown by Baird's counterexample reaching max absolute weight 335; with two of three it is usually stable; DQN's replay, target network and epsilon-greedy are the practical fixes.",
+            "lang": "python",
+            "code": "\"\"\"Part 1: Baird's counterexample (Sutton and Barto, 2nd ed., section 11.2) - the deadly triad in 8 weights.\nPart 2: the three pieces DQN adds to make Q-learning with a function approximator usable: replay, a frozen target network, epsilon-greedy.\nPure Python, deterministic.\"\"\"\nimport random\n\n# ---------------- Part 1: Baird's counterexample, exactly as specified in the book\n# 7 states; states 1..6 have value 2*w_i + w_8, state 7 has value w_7 + 2*w_8. Reward 0 everywhere, gamma 0.99.\n# Target policy: always the solid action -> state 7. Behaviour: dashed (6/7) -> uniform over states 1..6, solid (1/7) -> state 7.\nGAMMA, ALPHA = 0.99, 0.01\nX = [[2 if j == i else 0 for j in range(6)] + [0, 1] for i in range(6)] + [[0] * 6 + [1, 2]]\ndef v(w, s): return sum(a * b for a, b in zip(w, X[s]))\n\ndef semi_gradient_dp(states, sweeps=1000):          # expected update (11.9): no sampling noise at all\n    w = [1, 1, 1, 1, 1, 1, 10, 1]\n    for _ in range(sweeps):\n        g = [0.0] * 8\n        for s in states:\n            delta = 0 + GAMMA * v(w, 6) - v(w, s)     # under the target policy every state moves to state 7 (index 6)\n            for j in range(8): g[j] += delta * X[s][j]\n        w = [wj + ALPHA / len(states) * gj for wj, gj in zip(w, g)]\n    return w\nw_uniform = semi_gradient_dp(range(7))               # off-policy: uniform distribution over states (what DP sweeps do)\nw_onpol = semi_gradient_dp([6])                      # on-policy distribution: the target policy only ever visits state 7\nnorm = lambda w: max(abs(x) for x in w)\nprint(f\"Baird, 1000 sweeps: uniform (off-policy) max|w| = {norm(w_uniform):.1f}; on-policy max|w| = {norm(w_onpol):.2f}\")\nassert norm(w_uniform) > 100 and norm(w_onpol) < 15   # book: weights diverge for any positive step size under the uniform distribution\nvalues = [v(w_onpol, s) for s in range(7)]\nprint(\"on-policy run: value of state 7 =\", round(values[6], 4), \"(true value is 0)\")\nassert abs(values[6]) < 12          # started at w7 + 2*w8 = 12; shrinks toward the true value 0\n\n# ---------------- Part 2: a minimal DQN on a 6-state chain (move right to reach the goal)\nrandom.seed(0)\nN, ACTIONS, G2, LR, EPS, BATCH = 6, (0, 1), 0.95, 0.1, 0.2, 16\nclass Q:\n    def __init__(self): self.w = [[0.0] * N for _ in ACTIONS]\n    def __call__(self, s, a): return self.w[a][s]\n    def best(self, s): return max(ACTIONS, key=lambda a: (self(s, a), a))\nonline, target = Q(), Q()\ndef env(s, a):\n    s2 = max(0, min(N - 1, s + (1 if a else -1))); return s2, float(s2 == N - 1), s2 == N - 1\nbuf, lengths = [], []\nfor ep in range(150):\n    s, steps, done = 0, 0, False\n    while not done and steps < 50:\n        a = random.choice(ACTIONS) if random.random() < EPS else online.best(s)\n        s2, r, done = env(s, a); buf = (buf + [(s, a, r, s2, done)])[-500:]; s, steps = s2, steps + 1\n        if len(buf) >= BATCH:\n            for ss, aa, rr, ss2, dd in random.sample(buf, BATCH):              # experience replay: break correlation\n                y = rr if dd else rr + G2 * max(target(ss2, b) for b in ACTIONS)  # bootstrap from the frozen target net\n                online.w[aa][ss] += LR * (y - online(ss, aa))\n    if ep % 10 == 0: target.w = [row[:] for row in online.w]                   # periodic target sync\n    lengths.append(steps)\nfirst, last = sum(lengths[:20]) / 20, sum(lengths[-20:]) / 20\nprint(f\"DQN chain: mean steps to goal, first 20 episodes {first:.1f}, last 20 {last:.1f} (optimal is {N-1})\")\nassert last < first and all(online.best(s) == 1 for s in range(N - 1))\n",
+            "enterpriseLabel": "Illustrative scenario",
+            "related": [
+              "m-rltd",
+              "m-rlmdp",
+              "m-pytorch",
+              "m-bandits",
+              "e-gae",
+              "g-rlenv"
+            ]
+          }
+        },
+        {
+          "id": "m-bandits",
+          "title": "Multi-Armed Bandits: Exploration, Regret and UCB",
+          "why": "Every A/B test, recommendation slot and model-routing decision is a bandit: you must choose among options while still learning which is best. Bandits isolate the exploration problem from the rest of RL, and the trade-off they teach shows up again in RL fine-tuning, agent tool choice and online evaluation.",
+          "explainer": "A K-armed bandit gives a random reward for each pull of arm a, with unknown mean. Regret is how much you lose compared with always pulling the best arm. A greedy strategy can lock onto a lucky early arm forever. Epsilon-greedy explores a fixed fraction of the time. Upper confidence bound methods add a bonus that shrinks as an arm is pulled: Sutton and Barto's equation 2.10 picks argmax Q(a) + c sqrt(ln t / N(a)), and Auer, Cesa-Bianchi and Fischer's UCB1 uses the mean plus sqrt(2 ln n / n_j) after playing each arm once.\n\nCommon mistake: comparing strategies on one run or one horizon. The ranking changes with both.",
+          "resources": [
+            {
+              "title": "Sutton and Barto, Reinforcement Learning: An Introduction, 2nd edition (course PDF hosted by CMU)",
+              "url": "https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf",
+              "kind": "book",
+              "level": "intro",
+              "why": "The reference text. Chapter 2 covers bandits and the UCB rule (equation 2.10); chapter 11 has Baird's counterexample and the deadly triad, which the code in these lessons reproduces exactly."
+            },
+            {
+              "title": "Auer, Cesa-Bianchi and Fischer: Finite-time Analysis of the Multiarmed Bandit Problem (Machine Learning, 2002)",
+              "url": "https://homes.di.unimi.it/~cesabian/Pubblicazioni/ml-02.pdf",
+              "kind": "paper",
+              "level": "advanced",
+              "why": "The UCB1 paper, hosted by a co-author: the index policy in figure 1, the logarithmic regret bound in Theorem 1, and the analysis of an epsilon-greedy variant. The UCB1 rule in the code is copied from figure 1."
+            },
+            {
+              "title": "Lattimore and Szepesvari: Bandit Algorithms (free PDF from the authors)",
+              "url": "https://tor-lattimore.com/downloads/book/book.pdf",
+              "kind": "book",
+              "level": "advanced",
+              "why": "A complete modern treatment of stochastic, adversarial and contextual bandits with proofs. Use it after this lesson for Thompson sampling, lower bounds and contextual methods."
+            },
+            {
+              "title": "A Tutorial on Thompson Sampling (Russo et al.), arXiv 1707.02038",
+              "url": "https://arxiv.org/abs/1707.02038",
+              "kind": "paper",
+              "level": "intermediate",
+              "why": "Explains Thompson sampling with worked examples, the alternative to UCB that the drill asks you to add."
+            }
+          ],
+          "project": "Drill: add Thompson sampling with Beta(1, 1) priors to the code. Report mean regret and the number of runs stuck on a wrong arm at T = 1000 and T = 10000, and say whether it beats UCB1 on this problem at each horizon.",
+          "topics": [
+            {
+              "id": "m-bandits-setup",
+              "title": "Rewards, regret and the greedy trap",
+              "explainer": "In the code, five Bernoulli arms have means 0.1, 0.5, 0.8, 0.4 and 0.75, so the best arm (0.8) has a close rival (0.75). Regret adds up the gap between the best mean and the mean of the arm chosen at each step. Pure greedy pulls each arm once and then always the arm with the best average. Over 100 seeded runs, 42 of them spend most pulls on a wrong arm, at both horizons: once greedy is wrong it never collects the evidence to change its mind. Its median regret looks tiny, while its mean is the worst at 10,000 steps.",
+              "subtopics": [
+                {
+                  "id": "m-bandits-setup-s1",
+                  "title": "Mean versus median",
+                  "text": "Greedy's median regret is 5.0 but its mean is 699.0 at T = 10000, because a minority of runs fail badly."
+                },
+                {
+                  "id": "m-bandits-setup-s2",
+                  "title": "Expected regret",
+                  "text": "Using the true means instead of sampled rewards removes reward noise from the comparison."
+                }
+              ]
+            },
+            {
+              "id": "m-bandits-ucb",
+              "title": "Optimism under uncertainty: UCB",
+              "explainer": "UCB adds an uncertainty bonus to each arm's average. The bonus grows slowly with the total number of pulls and shrinks as that arm is pulled, so rarely tried arms get revisited but with decreasing frequency. Auer, Cesa-Bianchi and Fischer (2002) proved UCB1 has logarithmic regret uniformly over time for rewards in [0, 1]. Logarithmic regret is an asymptotic statement: at short horizons UCB1 still pays for exploration, which is why in the code it has more mean regret than epsilon-greedy at T = 1000 and the least at T = 10000.",
+              "subtopics": [
+                {
+                  "id": "m-bandits-ucb-s1",
+                  "title": "Index",
+                  "text": "UCB1: mean_j + sqrt(2 ln n / n_j), with every arm played once first."
+                },
+                {
+                  "id": "m-bandits-ucb-s2",
+                  "title": "Constant c",
+                  "text": "Sutton and Barto's form uses a tunable c; larger c explores more."
+                }
+              ]
+            },
+            {
+              "id": "m-bandits-practice",
+              "title": "Bandits in AI engineering",
+              "explainer": "Bandit thinking appears wherever you choose under uncertainty with feedback: routing traffic among prompts or models, choosing which retrieved document to show, picking a tool. Contextual bandits condition the choice on features of the request. The practical lessons transfer directly: never stop exploring completely while the world can change, report the distribution of outcomes and not only the mean, and pick the horizon that matches the decision you are making.",
+              "subtopics": [
+                {
+                  "id": "m-bandits-practice-s1",
+                  "title": "Non-stationary",
+                  "text": "If arm values drift, sample averages lag; use a constant step size or a windowed estimate."
+                },
+                {
+                  "id": "m-bandits-practice-s2",
+                  "title": "Safety",
+                  "text": "Exploration has a cost to real users; cap it and exclude options that are known to be unsafe."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Over 100 runs, why does greedy have a small median regret but a large mean regret?",
+              "choices": [
+                "Regret is measured in log space",
+                "Most runs find the best arm, but a minority lock onto a wrong arm and never recover",
+                "Greedy explores too much",
+                "The median ignores the best arm"
+              ],
+              "answer": 1,
+              "why": "42 of 100 greedy runs stay mostly on a wrong arm at both horizons."
+            },
+            {
+              "q": "What is the UCB1 index from Auer, Cesa-Bianchi and Fischer?",
+              "choices": [
+                "Probability of being best under a Beta prior",
+                "Average reward times epsilon",
+                "Average reward plus sqrt(2 ln n / n_j)",
+                "Average reward minus the standard deviation"
+              ],
+              "answer": 2,
+              "why": "Figure 1 of the 2002 paper: play machine j maximising x_j + sqrt(2 ln n / n_j)."
+            },
+            {
+              "q": "In the code, which strategy has the lowest mean regret at T = 1000?",
+              "choices": [
+                "Epsilon-greedy with 0.1",
+                "UCB1",
+                "Greedy",
+                "They are equal"
+              ],
+              "answer": 0,
+              "why": "Epsilon-greedy 43.1, UCB1 67.6 and greedy 73.5 at T = 1000; at T = 10000 UCB1 is lowest."
+            },
+            {
+              "q": "What does the 'c' in Sutton and Barto's UCB rule control?",
+              "choices": [
+                "How much the method explores",
+                "The discount factor",
+                "The number of arms",
+                "The learning rate"
+              ],
+              "answer": 0,
+              "why": "Equation 2.10: c greater than 0 controls the degree of exploration."
+            }
+          ],
+          "conceptIds": [],
+          "lesson": {
+            "intuition": "You move to a new town with five cafes. Going to the first decent one every day is greedy: you may never find the great one round the corner. Trying a random cafe one day in ten is epsilon-greedy. UCB says: give extra credit to cafes you have rarely tried, because they might be better than you think, and stop giving that credit once you know them well.",
+            "how": [
+              "Keep a count n_a and a running average Q_a for every arm.",
+              "Pull each arm once to initialise.",
+              "Choose with a rule: greedy, epsilon-greedy, or UCB1's mean plus sqrt(2 ln t / n_a).",
+              "Update the chosen arm's average incrementally: Q += (r - Q) / n.",
+              "Evaluate over many seeds and at the horizon you care about, reporting mean, median and failure counts."
+            ],
+            "example": "The code runs 100 seeded runs per strategy. At T = 1000: greedy mean regret 73.5 (median 5.0, 42 runs mostly on a wrong arm), epsilon-greedy 43.1 (25 stuck), UCB1 67.6 (14 stuck). At T = 10000: greedy 699.0 (still 42 stuck), epsilon-greedy 323.2 (4 stuck), UCB1 200.4 (0 stuck). Both assertions check the horizon effect and greedy's permanent failures.",
+            "mistakes": [
+              "Reporting one run, or only the mean, for a strategy whose failures are rare but severe.",
+              "Declaring a winner at one horizon and deploying at another.",
+              "Turning exploration off entirely in a system whose options change over time.",
+              "Exploring with options that are unsafe for real users."
+            ],
+            "enterprise": "Illustrative scenario: a support team routes each new ticket to one of three answer templates and records whether the customer marks it solved. A UCB router explores early, settles on the best template, and keeps a small exploration rate because the product changes every release.",
+            "takeaways": [
+              "Exploration is the price of learning which option is best.",
+              "Greedy can fail permanently; UCB's bonus shrinks as evidence grows.",
+              "Rankings depend on the horizon and on looking at the whole distribution of runs."
+            ],
+            "diagram": "flowchart TD\n  S[\"Pull each arm once\"] --> C{\"Choose rule\"}\n  C -- \"greedy\" --> G[\"Best average\"]\n  C -- \"epsilon-greedy\" --> E[\"Random with prob 0.1, else best\"]\n  C -- \"UCB1\" --> U[\"Average plus sqrt of 2 ln t over n_a\"]\n  G --> P[\"Pull arm, observe reward\"]\n  E --> P\n  U --> P\n  P --> Q[\"Update count and average\"]\n  Q --> C",
+            "diagramAlt": "Flowchart: after pulling each arm once, choose by greedy, epsilon-greedy or UCB1, pull the arm, observe the reward, update the count and average, and repeat.",
+            "lang": "python",
+            "code": "\"\"\"Multi-armed bandits: explore or exploit. Greedy, epsilon-greedy and UCB1 at two horizons, 100 seeded runs each. Pure Python.\"\"\"\nimport math, random\nTRUE = [0.1, 0.5, 0.8, 0.4, 0.75]          # Bernoulli arms; arm 2 is best, arm 4 is a close second\nK, RUNS = len(TRUE), 100\n\ndef run(policy, seed, T):\n    rng = random.Random(seed); n = [0] * K; q = [0.0] * K; regret = 0.0\n    for t in range(1, T + 1):\n        a = policy(t, n, q, rng); r = 1.0 if rng.random() < TRUE[a] else 0.0\n        n[a] += 1; q[a] += (r - q[a]) / n[a]                 # incremental sample mean\n        regret += max(TRUE) - TRUE[a]                        # expected regret: what the best arm would have earned\n    return regret, n[2] / T\n\ndef eps_greedy(eps):\n    def p(t, n, q, rng):\n        if t <= K: return t - 1                              # pull each arm once\n        return rng.randrange(K) if rng.random() < eps else max(range(K), key=lambda a: q[a])\n    return p\ndef ucb1(t, n, q, rng):                                      # Auer, Cesa-Bianchi and Fischer (2002): mean + sqrt(2 ln t / n_a)\n    if t <= K: return t - 1\n    return max(range(K), key=lambda a: q[a] + math.sqrt(2 * math.log(t) / n[a]))\n\nres = {}\nfor T in (1000, 10000):\n    for name, pol in ((\"greedy\", eps_greedy(0.0)), (\"eps=0.1\", eps_greedy(0.1)), (\"UCB1\", ucb1)):\n        out = [run(pol, s, T) for s in range(RUNS)]\n        reg = sorted(r for r, _ in out); stuck = sum(f < 0.5 for _, f in out)\n        res[T, name] = (sum(reg) / RUNS, reg[RUNS // 2], stuck)\n        print(f\"T={T:5} {name:8} mean regret {res[T, name][0]:6.1f}  median {res[T, name][1]:6.1f}  runs mostly on a wrong arm: {stuck}/{RUNS}\")\n# Horizon matters: at T=1000 UCB1 is still paying for exploration; at T=10000 its regret is the lowest of the three.\nassert res[10000, \"UCB1\"][0] < res[10000, \"eps=0.1\"][0] < res[10000, \"greedy\"][0]\nassert res[10000, \"greedy\"][2] == res[1000, \"greedy\"][2] > 0   # greedy runs that locked onto the wrong arm never recover\n",
+            "enterpriseLabel": "Illustrative scenario",
+            "related": [
+              "m-rlmdp",
+              "m-eval",
+              "m-rlapprox",
+              "e-distill",
+              "e-eval",
+              "m-math"
             ]
           }
         }

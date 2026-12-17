@@ -1,0 +1,13 @@
+{
+ "lessons": 231,
+ "quiz_questions": 804,
+ "paths": 16,
+ "glossary": 291,
+ "errors": [],
+ "warnings": [
+  "aie-dhanush: path repeats m-transformer",
+  "aie-dhanush: path repeats m-ship",
+  "sysdesign-neo: path mentions weeks (paths are meant to be untimed)"
+ ],
+ "orphans": []
+}

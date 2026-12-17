@@ -1034,12 +1034,12 @@
             {
               "q": "What is the most effective network control against exfiltration by a hijacked agent?",
               "choices": [
+                "Public subnets",
                 "An egress allowlist",
                 "Bigger firewall logs",
-                "More GPUs",
-                "Public subnets"
+                "More GPUs"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "If the agent cannot reach arbitrary hosts, injected exfiltration fails."
             },
             {
@@ -1445,34 +1445,34 @@
             {
               "q": "In 'the model proposes, the policy engine disposes', what decides if a tool call runs?",
               "choices": [
+                "The user's prompt",
                 "An external policy engine evaluating the call",
                 "A random sample",
-                "The model's confidence",
-                "The user's prompt"
+                "The model's confidence"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Authorization is enforced outside the model."
             },
             {
               "q": "What is a safe way to roll out a new deny policy?",
               "choices": [
-                "Run in audit/dry-run mode first and review would-be denials",
                 "Ask the model to comply",
                 "Only document it",
-                "Enforce immediately in production"
+                "Enforce immediately in production",
+                "Run in audit/dry-run mode first and review would-be denials"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Dry-run reveals false positives before blocking real work."
             },
             {
               "q": "Which gate checks that an agent's manifest has a passing eval report before deploy?",
               "choices": [
-                "CI policy check (e.g. Conftest)",
-                "Runtime tool authorizer",
                 "Vector store",
-                "Load balancer"
+                "Load balancer",
+                "CI policy check (e.g. Conftest)",
+                "Runtime tool authorizer"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "CI gates validate artifacts before deployment."
             }
           ],

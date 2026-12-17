@@ -129,23 +129,23 @@
             {
               "q": "Why use asyncio in an agent service?",
               "choices": [
+                "It is required by Pydantic",
                 "Most time is spent waiting on network calls, so concurrency raises throughput",
                 "It makes CPU-bound math faster",
-                "It removes the need for timeouts",
-                "It is required by Pydantic"
+                "It removes the need for timeouts"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Agents are I/O-bound; async lets one process overlap many waits."
             },
             {
               "q": "TypeScript types protect you from bad API data at runtime.",
               "choices": [
-                "False: types are erased; you need runtime validation such as Zod",
-                "True: the compiler checks responses",
                 "True, but only in strict mode",
-                "False, because TypeScript has no types"
+                "False, because TypeScript has no types",
+                "False: types are erased; you need runtime validation such as Zod",
+                "True: the compiler checks responses"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Static types disappear after compilation; validate untrusted data at runtime."
             }
           ],
@@ -290,12 +290,12 @@
             {
               "q": "You dedupe 1M chunk hashes with `if h not in seen_list`. What is the fix?",
               "choices": [
+                "Increase the server's RAM",
                 "Use a set, turning O(n²) total work into about O(n)",
                 "Sort the list after every insert",
-                "Use a deque",
-                "Increase the server's RAM"
+                "Use a deque"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "List membership is O(n); set membership is O(1) on average."
             },
             {
@@ -312,12 +312,12 @@
             {
               "q": "Why can a single regular expression take down a service?",
               "choices": [
+                "Regex is O(1) but uses too much memory",
                 "Backtracking engines can take exponential time on some inputs",
                 "Regex always uses the GPU",
-                "Regex disables caching",
-                "Regex is O(1) but uses too much memory"
+                "Regex disables caching"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Catastrophic backtracking is an algorithmic-complexity bug; Cloudflare's 2019 outage is the classic example."
             }
           ],
@@ -465,12 +465,12 @@
             {
               "q": "A test started failing somewhere in the last 200 commits. Fastest systematic approach?",
               "choices": [
-                "git bisect: about 8 test runs",
-                "Read all 200 diffs",
                 "Revert the last commit and hope",
-                "Re-clone the repo"
+                "Re-clone the repo",
+                "git bisect: about 8 test runs",
+                "Read all 200 diffs"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Binary search over 200 commits needs about log2(200) ≈ 8 steps."
             },
             {
@@ -487,12 +487,12 @@
             {
               "q": "You accidentally pushed an API key. What must you do?",
               "choices": [
-                "Rotate the key, then remove it from history",
                 "Delete the file in a new commit and move on",
                 "Make the repo private and keep the key",
-                "Force-push and keep the key"
+                "Force-push and keep the key",
+                "Rotate the key, then remove it from history"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Assume anything pushed is compromised; rotation is the real fix."
             }
           ],
@@ -641,23 +641,23 @@
             {
               "q": "What does the USE method check for each resource?",
               "choices": [
-                "Utilization, saturation and errors",
                 "Users, sessions and endpoints",
                 "Uptime, speed and encryption",
-                "Updates, security and exports"
+                "Updates, security and exports",
+                "Utilization, saturation and errors"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Brendan Gregg's USE method is a checklist for resource bottlenecks."
             },
             {
               "q": "After fixing a parsing bug, what prevents it from returning?",
               "choices": [
-                "A regression test or eval case built from the failing input",
                 "A comment in the code",
                 "A Slack message",
-                "Restarting the service"
+                "Restarting the service",
+                "A regression test or eval case built from the failing input"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Bugs that aren't tested come back."
             }
           ],
@@ -808,12 +808,12 @@
             {
               "q": "A UI needs a customer, their last 5 orders and each order's items. REST needs 7 calls. Which style reduces round trips by design?",
               "choices": [
+                "gRPC unary calls",
                 "GraphQL",
                 "SOAP",
-                "FTP",
-                "gRPC unary calls"
+                "FTP"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "GraphQL lets one query select nested related data."
             },
             {
@@ -990,12 +990,12 @@
             {
               "q": "A query filters `WHERE tenant_id = $1 ORDER BY created_at DESC LIMIT 20`. Best index?",
               "choices": [
+                "No index; add more RAM",
                 "Composite B-tree on (tenant_id, created_at)",
                 "Separate index on created_at only",
-                "GIN on tenant_id",
-                "No index; add more RAM"
+                "GIN on tenant_id"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Equality column first, then the sort column, lets Postgres read just 20 rows."
             },
             {
@@ -1058,7 +1058,8 @@
               "lesson": "Choose partition keys that keep related data and transactions on one host, and plan migrations around double-writes and verification."
             },
             "related": [
-              "sd-datastores"
+              "sd-datastores",
+              "sd-tenancy"
             ]
           }
         },
@@ -1169,12 +1170,12 @@
             {
               "q": "Which write is atomic in MongoDB without an explicit transaction?",
               "choices": [
-                "Any write to a single document, including nested fields",
-                "Writes across two collections",
                 "A bulk insert of 1,000 documents",
-                "Nothing is ever atomic"
+                "Nothing is ever atomic",
+                "Any write to a single document, including nested fields",
+                "Writes across two collections"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Single-document operations are atomic, so model data that changes together into one document."
             },
             {
@@ -1350,23 +1351,23 @@
             {
               "q": "Where must 'the agent can only see documents this user can see' be enforced?",
               "choices": [
-                "In the retrieval and API layer, using the user's identity",
                 "In the system prompt",
                 "In the UI only",
-                "By asking the model to be careful"
+                "By asking the model to be careful",
+                "In the retrieval and API layer, using the user's identity"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Prompts are not security boundaries; enforce authorization in code and data access."
             },
             {
               "q": "A rule depends on user region, document classification and time of day. Which model fits best?",
               "choices": [
+                "Shared API key",
                 "ABAC",
                 "Plain RBAC with one role per combination",
-                "No authorization",
-                "Shared API key"
+                "No authorization"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Attribute-based policies express context-dependent rules without role explosion."
             }
           ],
@@ -1511,34 +1512,34 @@
             {
               "q": "Users upload 500-page PDFs and the upload request times out. Fix?",
               "choices": [
-                "Enqueue ingestion as a background job and return a job ID",
                 "Raise the HTTP timeout to 30 minutes",
                 "Ask users to upload smaller files",
-                "Embed synchronously but faster"
+                "Embed synchronously but faster",
+                "Enqueue ingestion as a background job and return a job ID"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Slow work belongs in background workers with status polling or notifications."
             },
             {
               "q": "Your queue delivers at least once. What must handlers be?",
               "choices": [
-                "Idempotent",
                 "Single-threaded",
                 "Written in Go",
-                "Stateless and without logs"
+                "Stateless and without logs",
+                "Idempotent"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Duplicates will happen; processing twice must not cause double effects."
             },
             {
               "q": "What should an embedding cache key include?",
               "choices": [
+                "The user's IP address",
                 "Hash of the text and the embedding model and version",
                 "Only the document title",
-                "The current time",
-                "The user's IP address"
+                "The current time"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Same text with a different model gives different vectors."
             }
           ],
@@ -1686,23 +1687,23 @@
             {
               "q": "A webhook handler calls an LLM synchronously and takes 25 s. The provider times out at 10 s. What happens?",
               "choices": [
-                "The provider retries, multiplying load and duplicate work",
                 "Nothing; providers wait forever",
                 "The LLM call speeds up",
-                "The event is guaranteed to process exactly once"
+                "The event is guaranteed to process exactly once",
+                "The provider retries, multiplying load and duplicate work"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Acknowledge fast and process asynchronously."
             },
             {
               "q": "How do you check a webhook really came from the provider?",
               "choices": [
-                "Verify the HMAC signature over the raw body, with a timestamp",
-                "Check the User-Agent header",
                 "Trust the source IP alone",
-                "Look for a 'from' field in the JSON"
+                "Look for a 'from' field in the JSON",
+                "Verify the HMAC signature over the raw body, with a timestamp",
+                "Check the User-Agent header"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "Signatures with timestamps defend against forgery and replay."
             },
             {
@@ -1745,7 +1746,10 @@
             ],
             "diagram": "flowchart LR\n  SRC[\"SaaS (ServiceNow / Stripe / GitHub)\"] -->|\"POST event + HMAC\"| RX[\"Webhook receiver\"]\n  RX -->|\"verify, dedupe, 2xx in < 1 s\"| BUS[[\"Queue / event bus\"]]\n  BUS --> AG[\"Triage agent\"]\n  BUS --> IX[\"Indexer\"]\n  BUS --> AU[\"Audit log\"]\n  AG -->|\"read state + write back (scoped token)\"| SRC\n  REC[\"Nightly reconciliation\"] -->|\"compare via API\"| SRC",
             "diagramAlt": "A SaaS system posts a signed event to a webhook receiver, which verifies, dedupes and acknowledges within a second, then publishes to a queue or event bus. A triage agent, an indexer and an audit log consume events; the agent reads state and writes back with a scoped token, and a nightly reconciliation job compares state with the source API.",
-            "enterpriseLabel": "Illustrative scenario"
+            "enterpriseLabel": "Illustrative scenario",
+            "related": [
+              "d-pipeline"
+            ]
           }
         }
       ]
@@ -1857,12 +1861,12 @@
             {
               "q": "Which change is breaking for existing clients?",
               "choices": [
-                "Renaming the field `status` to `state`",
                 "Adding a new optional response field",
                 "Adding a new endpoint",
-                "Adding an optional query parameter"
+                "Adding an optional query parameter",
+                "Renaming the field `status` to `state`"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "Renames and removals break clients that read the old field."
             },
             {
@@ -1879,12 +1883,12 @@
             {
               "q": "How does Stripe keep old integrations working while the API evolves?",
               "choices": [
+                "It breaks clients and sends emails",
                 "Accounts are pinned to the version current at their first request",
                 "It never changes the API",
-                "It forces everyone to /v2 each year",
-                "It breaks clients and sends emails"
+                "It forces everyone to /v2 each year"
               ],
-              "answer": 0,
+              "answer": 1,
               "why": "Per-account version pinning plus server-side translation."
             }
           ],
@@ -2036,12 +2040,12 @@
             {
               "q": "A refund POST timed out. The client retries. What prevents a double refund?",
               "choices": [
-                "An Idempotency-Key the server remembers with the result",
-                "A longer timeout",
                 "Retrying faster",
-                "Switching to GET"
+                "Switching to GET",
+                "An Idempotency-Key the server remembers with the result",
+                "A longer timeout"
               ],
-              "answer": 0,
+              "answer": 2,
               "why": "The server returns the original result for a repeated key."
             },
             {
@@ -2058,12 +2062,12 @@
             {
               "q": "Which error should NOT be retried automatically?",
               "choices": [
-                "400 Bad Request (validation error)",
                 "503 Service Unavailable",
                 "429 Too Many Requests",
-                "A connection timeout"
+                "A connection timeout",
+                "400 Bad Request (validation error)"
               ],
-              "answer": 0,
+              "answer": 3,
               "why": "The same invalid request will fail again; fix it instead."
             }
           ],

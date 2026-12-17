@@ -196,7 +196,12 @@
             "diagramAlt": "Diagram: sources flow through bronze, silver and gold layers into a lakehouse; silver data also feeds a search index; an OLTP read replica, the lakehouse and the index all serve agent tools.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "import sqlite3\n# Idempotent incremental load (upsert on key + watermark) — the core of reliable pipelines.\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE docs(id TEXT PRIMARY KEY, body TEXT, updated_at TEXT)\")\ndef load(batch):\n    db.executemany(\"INSERT INTO docs VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body, \"\n                   \"updated_at=excluded.updated_at WHERE excluded.updated_at > docs.updated_at\", batch)\nload([(\"a\", \"v1\", \"2026-10-01\"), (\"b\", \"v1\", \"2026-10-01\")])\nload([(\"a\", \"v2\", \"2026-10-02\"), (\"a\", \"v2\", \"2026-10-02\")])     # replays are safe\nload([(\"b\", \"stale\", \"2026-09-01\")])                              # older data does not overwrite\nprint(db.execute(\"SELECT * FROM docs ORDER BY id\").fetchall())"
+            "code": "import sqlite3\n# Idempotent incremental load (upsert on key + watermark) — the core of reliable pipelines.\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE docs(id TEXT PRIMARY KEY, body TEXT, updated_at TEXT)\")\ndef load(batch):\n    db.executemany(\"INSERT INTO docs VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body, \"\n                   \"updated_at=excluded.updated_at WHERE excluded.updated_at > docs.updated_at\", batch)\nload([(\"a\", \"v1\", \"2026-10-01\"), (\"b\", \"v1\", \"2026-10-01\")])\nload([(\"a\", \"v2\", \"2026-10-02\"), (\"a\", \"v2\", \"2026-10-02\")])     # replays are safe\nload([(\"b\", \"stale\", \"2026-09-01\")])                              # older data does not overwrite\nprint(db.execute(\"SELECT * FROM docs ORDER BY id\").fetchall())",
+            "related": [
+              "sd-mapreduce",
+              "d-lakehouse",
+              "d-pipeline"
+            ]
           }
         },
         {
@@ -322,10 +327,10 @@
             {
               "q": "What is the main reason a semantic layer improves agent accuracy on business questions?",
               "choices": [
-                "It makes queries faster",
                 "It stores embeddings",
+                "It removes the need for a database",
                 "It turns open SQL generation into choosing from defined metrics and dimensions",
-                "It removes the need for a database"
+                "It makes queries faster"
               ],
               "answer": 2,
               "why": "A small documented menu of metrics is much easier to get right than free SQL over hundreds of tables."
@@ -335,21 +340,21 @@
               "choices": [
                 "Missing embeddings",
                 "Model temperature too high",
-                "Mixing grains, e.g. summing order totals after joining to order lines",
-                "Too few GPUs"
+                "Too few GPUs",
+                "Mixing grains, e.g. summing order totals after joining to order lines"
               ],
-              "answer": 2,
+              "answer": 3,
               "why": "Join fan-out across grains inflates sums; it is the classic wrong-number bug."
             },
             {
               "q": "Where should row-level security for agent SQL be enforced?",
               "choices": [
-                "In the system prompt",
-                "In the vector store",
+                "In the UI",
                 "In the database under the end user's identity",
-                "In the UI"
+                "In the system prompt",
+                "In the vector store"
               ],
-              "answer": 2,
+              "answer": 1,
               "why": "Prompts are not security controls; the database must enforce access."
             }
           ],
@@ -388,7 +393,10 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "yaml",
-            "code": "# A semantic-layer metric (dbt MetricFlow style): one governed definition agents and BI both use\nsemantic_models:\n  - name: orders\n    model: ref('fct_orders')\n    entities: [{name: order_id, type: primary}, {name: customer_id, type: foreign}]\n    dimensions: [{name: ordered_at, type: time, type_params: {time_granularity: day}}]\n    measures: [{name: revenue, agg: sum, expr: amount_usd}]\nmetrics:\n  - name: revenue\n    label: Revenue (USD)\n    type: simple\n    type_params: {measure: revenue}"
+            "code": "# A semantic-layer metric (dbt MetricFlow style): one governed definition agents and BI both use\nsemantic_models:\n  - name: orders\n    model: ref('fct_orders')\n    entities: [{name: order_id, type: primary}, {name: customer_id, type: foreign}]\n    dimensions: [{name: ordered_at, type: time, type_params: {time_granularity: day}}]\n    measures: [{name: revenue, agg: sum, expr: amount_usd}]\nmetrics:\n  - name: revenue\n    label: Revenue (USD)\n    type: simple\n    type_params: {measure: revenue}",
+            "related": [
+              "d-lakehouse"
+            ]
           }
         }
       ]
@@ -585,7 +593,11 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Apply a CDC change stream (Debezium-style envelopes) to keep a retrieval index fresh.\nindex = {}\nevents = [{\"op\": \"c\", \"after\": {\"id\": 1, \"text\": \"Refunds in 30 days\"}},\n          {\"op\": \"u\", \"before\": {\"id\": 1}, \"after\": {\"id\": 1, \"text\": \"Refunds in 45 days\"}},\n          {\"op\": \"c\", \"after\": {\"id\": 2, \"text\": \"Free shipping over $50\"}},\n          {\"op\": \"d\", \"before\": {\"id\": 2}, \"after\": None}]\nfor e in events:\n    if e[\"op\"] in (\"c\", \"u\", \"r\"): index[e[\"after\"][\"id\"]] = e[\"after\"][\"text\"]   # re-embed here\n    elif e[\"op\"] == \"d\": index.pop(e[\"before\"][\"id\"], None)                      # delete from vector store too\nprint(index)"
+            "code": "# Apply a CDC change stream (Debezium-style envelopes) to keep a retrieval index fresh.\nindex = {}\nevents = [{\"op\": \"c\", \"after\": {\"id\": 1, \"text\": \"Refunds in 30 days\"}},\n          {\"op\": \"u\", \"before\": {\"id\": 1}, \"after\": {\"id\": 1, \"text\": \"Refunds in 45 days\"}},\n          {\"op\": \"c\", \"after\": {\"id\": 2, \"text\": \"Free shipping over $50\"}},\n          {\"op\": \"d\", \"before\": {\"id\": 2}, \"after\": None}]\nfor e in events:\n    if e[\"op\"] in (\"c\", \"u\", \"r\"): index[e[\"after\"][\"id\"]] = e[\"after\"][\"text\"]   # re-embed here\n    elif e[\"op\"] == \"d\": index.pop(e[\"before\"][\"id\"], None)                      # delete from vector store too\nprint(index)",
+            "related": [
+              "d-lakehouse",
+              "d-pipeline"
+            ]
           }
         },
         {
@@ -905,34 +917,34 @@
             {
               "q": "Renaming a column in a contracted table is…",
               "choices": [
-                "Only a documentation change",
-                "A patch change",
                 "Not covered by contracts",
-                "A breaking (major) change requiring consumer sign-off"
+                "A breaking (major) change requiring consumer sign-off",
+                "Only a documentation change",
+                "A patch change"
               ],
-              "answer": 3,
+              "answer": 1,
               "why": "Renames break consumers, so they are major versions under contract semver."
             },
             {
               "q": "A revenue table failed its freshness check. What should the agent's tool do?",
               "choices": [
-                "Answer from the stale data silently",
                 "Retry forever",
                 "Ask the model to extrapolate",
-                "Return 'unavailable' with the last good load time"
+                "Return 'unavailable' with the last good load time",
+                "Answer from the stale data silently"
               ],
-              "answer": 3,
+              "answer": 2,
               "why": "A circuit breaker turns silent wrong answers into explicit, recoverable degradation."
             },
             {
               "q": "Why do column descriptions in contracts matter extra for agents?",
               "choices": [
-                "They compress data",
-                "They replace tests",
                 "They speed up queries",
-                "The model reads them to understand meaning"
+                "The model reads them to understand meaning",
+                "They compress data",
+                "They replace tests"
               ],
-              "answer": 3,
+              "answer": 1,
               "why": "Descriptions are the documentation the LLM uses to pick columns and metrics."
             }
           ],
@@ -964,7 +976,10 @@
             "diagramAlt": "Diagram: a dataset has a contract and checks whose health status is stored in the catalog; agent tools pre-check health and either use the data or report unavailable and block actions, with alerts routed via lineage.",
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# A data contract check that blocks bad batches before they reach agents.\ncontract = {\"required\": {\"ticket_id\": str, \"created_at\": str, \"status\": str},\n            \"allowed_status\": {\"open\", \"closed\", \"pending\"}, \"max_null_rate\": 0.01}\nbatch = [{\"ticket_id\": \"T1\", \"created_at\": \"2026-10-01\", \"status\": \"open\"},\n         {\"ticket_id\": \"T2\", \"created_at\": \"2026-10-01\", \"status\": \"OPEN\"},\n         {\"ticket_id\": None, \"created_at\": \"2026-10-02\", \"status\": \"closed\"}]\nerrors = []\nfor i, r in enumerate(batch):\n    for col, t in contract[\"required\"].items():\n        if not isinstance(r.get(col), t): errors.append((i, col, \"type/null\"))\n    if r.get(\"status\") not in contract[\"allowed_status\"]: errors.append((i, \"status\", r.get(\"status\")))\nprint(\"QUARANTINE\" if errors else \"PUBLISH\", errors)"
+            "code": "# A data contract check that blocks bad batches before they reach agents.\ncontract = {\"required\": {\"ticket_id\": str, \"created_at\": str, \"status\": str},\n            \"allowed_status\": {\"open\", \"closed\", \"pending\"}, \"max_null_rate\": 0.01}\nbatch = [{\"ticket_id\": \"T1\", \"created_at\": \"2026-10-01\", \"status\": \"open\"},\n         {\"ticket_id\": \"T2\", \"created_at\": \"2026-10-01\", \"status\": \"OPEN\"},\n         {\"ticket_id\": None, \"created_at\": \"2026-10-02\", \"status\": \"closed\"}]\nerrors = []\nfor i, r in enumerate(batch):\n    for col, t in contract[\"required\"].items():\n        if not isinstance(r.get(col), t): errors.append((i, col, \"type/null\"))\n    if r.get(\"status\") not in contract[\"allowed_status\"]: errors.append((i, \"status\", r.get(\"status\")))\nprint(\"QUARANTINE\" if errors else \"PUBLISH\", errors)",
+            "related": [
+              "d-pipeline"
+            ]
           }
         }
       ]
@@ -1169,7 +1184,10 @@
             },
             "enterpriseLabel": "Illustrative scenario",
             "lang": "python",
-            "code": "# Column-level lineage as a graph; answer \"what breaks downstream if this column changes?\"\nedges = {\"raw.tickets.body\": [\"stg.tickets.body_clean\"],\n         \"stg.tickets.body_clean\": [\"ai.ticket_chunks.text\", \"mart.ticket_stats.avg_len\"],\n         \"ai.ticket_chunks.text\": [\"vector.support_index\"]}\ndef downstream(node, seen=None):\n    seen = seen or set()\n    for n in edges.get(node, []):\n        if n not in seen: seen.add(n); downstream(n, seen)\n    return seen\nprint(sorted(downstream(\"raw.tickets.body\")))"
+            "code": "# Column-level lineage as a graph; answer \"what breaks downstream if this column changes?\"\nedges = {\"raw.tickets.body\": [\"stg.tickets.body_clean\"],\n         \"stg.tickets.body_clean\": [\"ai.ticket_chunks.text\", \"mart.ticket_stats.avg_len\"],\n         \"ai.ticket_chunks.text\": [\"vector.support_index\"]}\ndef downstream(node, seen=None):\n    seen = seen or set()\n    for n in edges.get(node, []):\n        if n not in seen: seen.add(n); downstream(n, seen)\n    return seen\nprint(sorted(downstream(\"raw.tickets.body\")))",
+            "related": [
+              "d-lakehouse"
+            ]
           }
         },
         {
@@ -1598,7 +1616,8 @@
             "lang": "python",
             "code": "# Permission-aware retrieval: filter by the *requesting user's* ACLs before ranking.\ndocs = [{\"id\": \"hr-1\", \"text\": \"salary bands 2026\", \"acl\": {\"group:hr\"}},\n        {\"id\": \"kb-1\", \"text\": \"vpn setup guide\", \"acl\": {\"group:all\"}},\n        {\"id\": \"fin-1\", \"text\": \"q3 salary budget\", \"acl\": {\"group:finance\"}}]\nusers = {\"ana\": {\"group:all\", \"group:hr\"}, \"bo\": {\"group:all\"}}\ndef retrieve(user, query):\n    allowed = [d for d in docs if d[\"acl\"] & users[user]]           # pre-filter, never post-hoc\n    return [d[\"id\"] for d in allowed if any(w in d[\"text\"] for w in query.split())]\nprint(\"ana:\", retrieve(\"ana\", \"salary\"), \" bo:\", retrieve(\"bo\", \"salary\"))",
             "related": [
-              "rf-decisionrag"
+              "rf-decisionrag",
+              "sd-tenancy"
             ]
           }
         }
@@ -2179,6 +2198,358 @@
             "enterpriseLabel": "Illustrative scenario",
             "lang": "sql",
             "code": "-- Daily fleet health from agent run logs: success, cost and tail latency per agent\nSELECT agent_name,\n       DATE(started_at)                                         AS day,\n       COUNT(*)                                                 AS runs,\n       AVG(CASE WHEN outcome = 'success' THEN 1.0 ELSE 0 END)   AS success_rate,\n       SUM(cost_usd)                                            AS cost_usd,\n       PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY duration_s) AS p95_duration_s\nFROM   agent_runs\nWHERE  started_at >= CURRENT_DATE - INTERVAL '7 days'\nGROUP  BY agent_name, DATE(started_at)\nORDER  BY day DESC, cost_usd DESC;"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d-l6",
+      "name": "L6 Reliable Tables and Pipelines",
+      "subjects": [
+        {
+          "id": "d-lakehouse",
+          "title": "Lakehouse Table Formats: Snapshots, Atomic Commits and Time Travel",
+          "why": "Training data, evaluation sets and analytics tables now live mostly in object storage. Plain files there have no transactions, so concurrent writers corrupt tables and nobody can reproduce last month's dataset. Open table formats such as Apache Iceberg and Delta Lake add snapshots and atomic commits, which give you ACID writes, time travel and reproducible training runs.",
+          "explainer": "A table is a set of immutable data files plus metadata that lists which files make up each snapshot. Iceberg's spec keeps table state in metadata files and replaces the old metadata with an atomic swap; writers work optimistically and, if the table changed since they started, retry against the new state. Delta Lake keeps a transaction log, compacted into Parquet, that gives ACID properties and time travel on object stores. Reading as of an older snapshot gives the exact earlier table.\n\nCommon mistake: overwriting files in place, which breaks readers and removes history.",
+          "resources": [
+            {
+              "title": "Apache Iceberg table specification",
+              "url": "https://iceberg.apache.org/spec/",
+              "kind": "spec",
+              "level": "advanced",
+              "why": "The format's own specification: data files, manifests, snapshots, metadata files swapped atomically, and the optimistic concurrency rules that give serializable isolation. The commit model in the code follows its overview."
+            },
+            {
+              "title": "Armbrust et al.: Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores (VLDB 2020)",
+              "url": "https://www.vldb.org/pvldb/vol13/p3411-armbrust.pdf",
+              "kind": "paper",
+              "level": "advanced",
+              "why": "The Delta Lake paper: why object stores make ACID hard, the transaction log compacted into Parquet, time travel, upserts and the deployment at thousands of customers."
+            },
+            {
+              "title": "Delta Lake documentation: introduction",
+              "url": "https://docs.delta.io/latest/delta-intro.html",
+              "kind": "docs",
+              "level": "intro",
+              "why": "The open-source project's documentation with quickstarts for reading, writing, updating and time-travelling Delta tables, useful once the concepts in this lesson are clear."
+            }
+          ],
+          "project": "Drill: in the code, add an expire_snapshots(keep=2) method that drops old snapshots and the data files only they reference. Show that time travel to an expired snapshot fails clearly and that the current table still reads correctly.",
+          "topics": [
+            {
+              "id": "d-lakehouse-files",
+              "title": "Files, snapshots and metadata",
+              "explainer": "Instead of treating a directory as a table, a table format tracks individual data files. Iceberg's spec says writers create data files in place and add them to the table only in an explicit commit, and all changes create a new metadata file that replaces the old one with an atomic swap. A snapshot is the complete set of data files at one point in time, tracked through manifests. Because data files are never modified, a reader holding an old snapshot keeps seeing a consistent table while writers commit new ones.",
+              "subtopics": [
+                {
+                  "id": "d-lakehouse-files-s1",
+                  "title": "Manifests",
+                  "text": "Lists of data files with statistics, so planners can skip files that cannot match a query."
+                },
+                {
+                  "id": "d-lakehouse-files-s2",
+                  "title": "Delta log",
+                  "text": "Delta Lake records each commit as an entry in a transaction log, periodically compacted into Parquet checkpoints."
+                }
+              ]
+            },
+            {
+              "id": "d-lakehouse-occ",
+              "title": "Optimistic concurrency and retries",
+              "explainer": "Two writers may commit at the same time. Each reads the current metadata, writes new data files, and tries to swap the table pointer from the version it read to its new version. Iceberg's spec describes this atomic swap as the basis for serializable isolation: if another writer committed first, the swap fails and the writer retries against the new state. The code shows writer B's first commit rejected because A committed first, then succeeding on retry with both writers' rows present, which is the lost-update problem avoided.",
+              "subtopics": [
+                {
+                  "id": "d-lakehouse-occ-s1",
+                  "title": "Compare-and-swap",
+                  "text": "Commit only if the pointer still references the version you started from."
+                },
+                {
+                  "id": "d-lakehouse-occ-s2",
+                  "title": "Conflicts",
+                  "text": "Appends rarely conflict; concurrent updates to the same rows may need to fail."
+                }
+              ]
+            },
+            {
+              "id": "d-lakehouse-travel",
+              "title": "Time travel, updates and housekeeping",
+              "explainer": "Because old snapshots remain, you can query a table as of a snapshot id or time, which makes model training reproducible: record the snapshot used for each run. Updates and deletes are usually copy-on-write, rewriting affected files into a new snapshot, or merge-on-read with delete files. Every commit adds snapshots, so tables need housekeeping: expire old snapshots, remove unreferenced files, and compact small files. The Delta Lake paper reports the format is deployed at thousands of Databricks customers.",
+              "subtopics": [
+                {
+                  "id": "d-lakehouse-travel-s1",
+                  "title": "Reproducibility",
+                  "text": "Log the snapshot id with every training or evaluation run."
+                },
+                {
+                  "id": "d-lakehouse-travel-s2",
+                  "title": "Retention",
+                  "text": "Expiring snapshots trades history for storage; set it by policy."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "How does an Iceberg commit become visible, per the spec?",
+              "choices": [
+                "A database lock held for the whole job",
+                "An atomic swap of the table metadata file",
+                "Overwriting data files in place",
+                "Renaming the directory"
+              ],
+              "answer": 1,
+              "why": "All changes create a new metadata file and replace the old one with an atomic swap."
+            },
+            {
+              "q": "Writer B's commit fails because writer A committed first. What should B do?",
+              "choices": [
+                "Delete the table",
+                "Give up permanently",
+                "Retry against the new table state",
+                "Overwrite A's commit"
+              ],
+              "answer": 2,
+              "why": "Optimistic concurrency: re-read and retry."
+            },
+            {
+              "q": "What does Delta Lake use to provide ACID properties on object stores?",
+              "choices": [
+                "A transaction log compacted into Parquet",
+                "A separate relational database",
+                "File locks on S3",
+                "Daily full copies"
+              ],
+              "answer": 0,
+              "why": "From the Delta Lake paper's abstract."
+            },
+            {
+              "q": "How can a team make a model training run reproducible with a table format?",
+              "choices": [
+                "Never update the table",
+                "Use only CSV files",
+                "Record the snapshot id used and read as of that snapshot later",
+                "Copy the table every day"
+              ],
+              "answer": 2,
+              "why": "Time travel to a recorded snapshot gives the same data."
+            }
+          ],
+          "conceptIds": [],
+          "lesson": {
+            "intuition": "A shared spreadsheet that everyone edits at once soon breaks. A better system keeps every saved version, lets each person prepare changes separately, and makes a change official by moving one bookmark to point at the new version. If someone else moved the bookmark first, you redo your change on top of theirs. Table formats work like that bookmark, for files in cloud storage.",
+            "how": [
+              "Write new immutable data files; never modify existing ones.",
+              "Create a new snapshot listing the current files plus your new ones, in new metadata.",
+              "Commit with an atomic compare-and-swap of the table pointer; on conflict, re-read and retry.",
+              "Read as of a snapshot for reproducible jobs; record the id with each run.",
+              "Expire old snapshots, remove orphan files and compact small files on a schedule."
+            ],
+            "example": "The code models a table as snapshots over immutable files with one pointer guarded by compare-and-swap. After three appends the table has o1, o2 and o3; reading as of snapshot 1 returns only o1 and o2. Writers A and B start from the same version; A commits first, B's commit is rejected and succeeds on retry, giving o1 to o5. A copy-on-write update leaves 6 snapshots, which is why expiry is needed.",
+            "mistakes": [
+              "Overwriting files in place on object storage.",
+              "Letting two jobs write a table without optimistic concurrency.",
+              "Never expiring snapshots, so storage grows without bound.",
+              "Training models on 'latest' without recording the snapshot."
+            ],
+            "enterprise": "Illustrative scenario: an ML platform stores its evaluation sets as Iceberg tables. Every evaluation run logs the table snapshot id, so when a score changes the team can tell whether the model or the data changed.",
+            "takeaways": [
+              "A table is immutable files plus snapshots; a commit is one atomic pointer swap.",
+              "Optimistic concurrency retries on conflict instead of locking.",
+              "Time travel makes data, and therefore models, reproducible."
+            ],
+            "diagram": "flowchart TD\n  W[\"Writer\"] --> F[\"Write new immutable data files\"]\n  F --> N[\"New metadata: snapshot lists files\"]\n  N --> C{\"Pointer still at version read?\"}\n  C -- yes --> S[\"Atomic swap: commit visible\"]\n  C -- no --> R[\"Re-read current state and retry\"]\n  R --> N\n  S --> T[\"Readers can time travel to any kept snapshot\"]",
+            "diagramAlt": "Flowchart: a writer writes new immutable files and new metadata for a snapshot, then commits with an atomic pointer swap if the table has not changed, or re-reads and retries if it has; readers can time travel to any kept snapshot.",
+            "lang": "python",
+            "code": "\"\"\"An open table format in miniature (the Iceberg/Delta idea): immutable data files, snapshots that list them,\nand a single metadata pointer swapped atomically with optimistic concurrency. Time travel and a lost-update check. Pure Python.\"\"\"\nimport threading\n\nclass Table:\n    def __init__(self):\n        self.files = {}                          # immutable \"Parquet\" files: name -> rows\n        self.snapshots = {0: []}                 # snapshot id -> list of file names\n        self.current = 0                         # the metadata pointer (in Iceberg: the catalog's pointer to a metadata file)\n        self._lock = threading.Lock()            # stands in for the catalog's atomic compare-and-swap\n    def scan(self, snapshot=None): return [r for f in self.snapshots[self.current if snapshot is None else snapshot] for r in self.files[f]]\n    def commit(self, base, add=(), remove=()):   # optimistic: build the new snapshot from `base`, then CAS the pointer\n        with self._lock:\n            if self.current != base: return False                       # someone committed first: caller must retry on the new base\n            new_id = max(self.snapshots) + 1\n            self.snapshots[new_id] = [f for f in self.snapshots[base] if f not in remove] + list(add)\n            self.current = new_id; return True\n    def write(self, name, rows): self.files[name] = list(rows); return name\n\nt = Table()\nt.commit(0, add=[t.write(\"f1\", [(\"o1\", 10), (\"o2\", 20)])])\nt.commit(1, add=[t.write(\"f2\", [(\"o3\", 30)])])\nprint(\"current rows:\", t.scan(), \"| as of snapshot 1:\", t.scan(1))\nassert t.scan(1) == [(\"o1\", 10), (\"o2\", 20)] and len(t.scan()) == 3          # time travel reads an old snapshot\n\n# Two writers start from the same base. The second must notice and retry, otherwise its commit would drop the first's rows.\nbase = t.current\na_ok = t.commit(base, add=[t.write(\"fa\", [(\"o4\", 40)])])\nb_ok = t.commit(base, add=[t.write(\"fb\", [(\"o5\", 50)])])                   # stale base -> rejected\nif not b_ok: b_ok = t.commit(t.current, add=[\"fb\"])                          # retry on the new current snapshot\nprint(\"writer A ok:\", a_ok, \"| writer B ok after retry:\", b_ok, \"| rows:\", sorted(r[0] for r in t.scan()))\nassert {\"o4\", \"o5\"} <= {r[0] for r in t.scan()}\n\n# Upsert = rewrite affected files and swap them in one commit (copy-on-write). Readers never see a half-written state.\nold = \"f1\"; t.commit(t.current, add=[t.write(\"f1b\", [(\"o1\", 11), (\"o2\", 20)])], remove=[old])\nassert (\"o1\", 11) in t.scan() and (\"o1\", 10) not in t.scan() and (\"o1\", 10) in t.scan(1)\nprint(\"after copy-on-write update, snapshots kept:\", len(t.snapshots), \"(expire old ones to reclaim storage)\")\n",
+            "enterpriseLabel": "Illustrative scenario",
+            "case": {
+              "org": "Databricks",
+              "title": "Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores",
+              "url": "https://www.vldb.org/pvldb/vol13/p3411-armbrust.pdf",
+              "summary": "Databricks built Delta Lake because cloud object stores, implemented as key-value stores, make ACID transactions and fast metadata operations difficult. Delta Lake uses a transaction log compacted into Apache Parquet to provide ACID properties, time travel and faster metadata operations. The VLDB 2020 paper reports deployment at thousands of Databricks customers.",
+              "lesson": "d-lakehouse"
+            },
+            "related": [
+              "d-found",
+              "d-model",
+              "d-catalog",
+              "d-cdc",
+              "d-pipeline",
+              "sd-txn"
+            ]
+          }
+        },
+        {
+          "id": "d-pipeline",
+          "title": "Idempotent Pipelines and Data Contracts: Safe Re-runs and Backfills",
+          "why": "Pipelines fail and get re-run, and backfills replay months of history. If a re-run appends duplicates, every downstream number and every training set built from it is wrong. Idempotent tasks and data contracts are the two habits that keep re-runs safe and bad batches out of production tables.",
+          "explainer": "A task is idempotent if running it twice gives the same result as running it once. Airflow's best-practice guide says tasks should produce the same outcome on every re-run: do not use INSERT during a re-run, use UPSERT, and read and write a specific partition, such as one keyed on data_interval_start, instead of 'the latest data'. dbt's incremental models use is_incremental() to process only new rows and a unique_key so re-processed rows update instead of duplicating. A data contract states the schema and rules a producer promises, and the pipeline checks a batch against it before publishing.\n\nCommon mistake: reading 'now' or 'latest' inside a task, so a re-run processes different data.",
+          "resources": [
+            {
+              "title": "Apache Airflow: Best Practices (Airflow documentation)",
+              "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+              "kind": "docs",
+              "level": "intermediate",
+              "why": "The guide's section on writing a DAG says tasks should give the same outcome on every re-run: no INSERT on re-run, use UPSERT, and read and write a specific partition such as data_interval_start."
+            },
+            {
+              "title": "dbt Developer Hub: Configure incremental models",
+              "url": "https://docs.getdbt.com/docs/build/incremental-models",
+              "kind": "docs",
+              "level": "intermediate",
+              "why": "How incremental models work: the is_incremental() filter, unique_key for updates instead of duplicates, incremental strategies such as merge, and when to run a full refresh."
+            },
+            {
+              "title": "Data contracts: the Open Data Contract Standard and the Data Contract CLI (datacontract.com)",
+              "url": "https://datacontract.com/",
+              "kind": "spec",
+              "level": "intro",
+              "why": "Introduces the Open Data Contract Standard, a YAML format maintained by Bitol, a Linux Foundation project, for schema definitions and quality rules, and the Data Contract CLI for testing datasets against a contract."
+            },
+            {
+              "title": "Designing Data-Intensive Applications (Martin Kleppmann, O'Reilly)",
+              "url": "https://dataintensive.net/",
+              "kind": "book",
+              "level": "advanced",
+              "why": "Its chapters on batch and stream processing explain why deterministic, idempotent processing makes failures and reprocessing safe, the theory behind the practices here."
+            }
+          ],
+          "project": "Drill: add a late-arriving correction for order o2 to the code, re-run that day's partition, and show the upsert updates o2 without duplicating it. Then add a contract rule that amount must be non-negative and show a batch with a negative amount is quarantined.",
+          "topics": [
+            {
+              "id": "d-pipeline-idem",
+              "title": "Idempotent tasks",
+              "explainer": "The code loads one day's orders twice, as a retry would. Appending gives a total of 30.0 for a day whose true total is 15.0; an upsert keyed on order id gives 15.0. The other half of idempotency is fixed inputs: each run reads a partition named by its logical date, not the newest data, so a re-run next week processes exactly the same rows. Airflow's guide applies the same rule to outputs on S3 or HDFS: write to a partition, so a re-run replaces it.",
+              "subtopics": [
+                {
+                  "id": "d-pipeline-idem-s1",
+                  "title": "Partition overwrite",
+                  "text": "Delete and rewrite one partition in a transaction, or upsert by key."
+                },
+                {
+                  "id": "d-pipeline-idem-s2",
+                  "title": "No now()",
+                  "text": "Use the run's logical date, not the wall clock, inside tasks."
+                }
+              ]
+            },
+            {
+              "id": "d-pipeline-incr",
+              "title": "Incremental models and backfills",
+              "explainer": "Full rebuilds are simple but expensive. dbt's incremental materialisation adds a filter inside is_incremental() so later runs only select new or changed rows, and unique_key tells it which rows to update rather than insert, with strategies such as merge. Backfills then become a sequence of idempotent partition runs. The code builds orders_dim incrementally: after a second batch updates o3 to 7.5, the table still has three rows, not four.",
+              "subtopics": [
+                {
+                  "id": "d-pipeline-incr-s1",
+                  "title": "Late data",
+                  "text": "Look back a window, for example three days, and upsert, so late rows are picked up."
+                },
+                {
+                  "id": "d-pipeline-incr-s2",
+                  "title": "Full refresh",
+                  "text": "Keep a way to rebuild from scratch when logic changes."
+                }
+              ]
+            },
+            {
+              "id": "d-pipeline-contract",
+              "title": "Data contracts and quarantine",
+              "explainer": "A data contract is the producer's promise about a dataset: column names and types, required fields, allowed values and freshness. Checking each batch against the contract before publishing turns silent corruption into a visible failure. In the code, one batch has an amount stored as a string and another renamed a column to 'amt'; both are quarantined with their violations listed instead of being merged. Contracts complement tests on the output table, which catch problems only after they land.",
+              "subtopics": [
+                {
+                  "id": "d-pipeline-contract-s1",
+                  "title": "Fail before publish",
+                  "text": "Validate in a staging area; publish only batches that pass."
+                },
+                {
+                  "id": "d-pipeline-contract-s2",
+                  "title": "Version contracts",
+                  "text": "Breaking changes need a new version and a migration window."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "q": "Airflow's best-practice guide says what about INSERT during task re-runs?",
+              "choices": [
+                "Use it only on Mondays",
+                "Do not use it; replace it with UPSERT",
+                "Always use it",
+                "Use it with a lock"
+              ],
+              "answer": 1,
+              "why": "An INSERT on re-run can duplicate rows; the guide recommends UPSERT."
+            },
+            {
+              "q": "In the code, what is the day's total after a retry with append-only loading?",
+              "choices": [
+                "45.0",
+                "30.0 instead of 15.0",
+                "15.0",
+                "0"
+              ],
+              "answer": 1,
+              "why": "The retry appends the same rows again."
+            },
+            {
+              "q": "What does dbt's unique_key do in an incremental model?",
+              "choices": [
+                "Disables incremental runs",
+                "Makes re-processed rows update instead of duplicating",
+                "Encrypts the key",
+                "Sorts the table"
+              ],
+              "answer": 1,
+              "why": "With unique_key, matching rows are updated or replaced."
+            },
+            {
+              "q": "Why read a specific partition such as data_interval_start instead of the latest data?",
+              "choices": [
+                "It is faster",
+                "It avoids authentication",
+                "It compresses better",
+                "So a re-run processes exactly the same input"
+              ],
+              "answer": 3,
+              "why": "Reading latest data makes outputs differ between re-runs."
+            }
+          ],
+          "conceptIds": [],
+          "lesson": {
+            "intuition": "A bank transfer form with a unique reference number can be submitted twice without paying twice, because the bank sees the same reference and ignores the copy. Idempotent pipelines work the same way: every row has a key, every run has a fixed date, and running the job again changes nothing that was already right. A data contract is the checklist at the loading dock that refuses damaged deliveries.",
+            "how": [
+              "Give every run a logical date and read only that partition.",
+              "Write by upsert on a business key, or overwrite exactly that partition.",
+              "Make incremental models look back a window and upsert to absorb late data.",
+              "Check each batch against the contract in staging; quarantine failures with reasons.",
+              "Test by running the same partition twice and comparing outputs."
+            ],
+            "example": "The code loads one day of orders and simulates a retry. Append-only loading doubles the day's total to 30.0; upserting by order id keeps 15.0. An incremental orders_dim ends with three rows after o3 is updated to 7.5. Two bad batches, one with a string amount and one with a renamed column, are quarantined with their violations and not published.",
+            "mistakes": [
+              "Using INSERT in tasks that may be retried.",
+              "Reading the latest data or the current time inside a task.",
+              "Publishing first and testing afterwards, so bad data reaches consumers.",
+              "Changing a producer's schema without versioning the contract."
+            ],
+            "enterprise": "Illustrative scenario: a team building fine-tuning datasets from support tickets reruns a week of extraction after a bug fix. Because each day's partition is upserted by ticket id, the re-run fixes the bad rows without duplicating the good ones, and a contract check stops a batch where the ticket text column was renamed.",
+            "takeaways": [
+              "Idempotent means a re-run gives the same result: upsert or overwrite a partition.",
+              "Fix inputs by logical date, never 'latest'.",
+              "Contracts stop bad batches before they are published."
+            ],
+            "diagram": "flowchart TD\n  S[\"Scheduler run for logical date D\"] --> R[\"Read partition D only\"]\n  R --> V{\"Batch meets contract?\"}\n  V -- no --> Q[\"Quarantine with violations\"]\n  V -- yes --> U[\"Upsert by key into partition D\"]\n  U --> T[\"Tests on output table\"]\n  T --> P[\"Publish\"]\n  U -. \"retry\" .-> U",
+            "diagramAlt": "Flowchart: a scheduled run for logical date D reads only partition D, checks the batch against its contract and quarantines failures, otherwise upserts by key into partition D, tests the output and publishes; retries of the upsert are safe.",
+            "lang": "python",
+            "code": "\"\"\"Idempotent batch pipelines: partition-scoped writes, upserts instead of inserts, and a data contract check before publishing.\nstdlib sqlite3; the rules follow Airflow's best-practice page (no INSERT on re-run, read and write a specific partition) and dbt incremental models (unique_key).\"\"\"\nimport sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE raw_orders (day TEXT, order_id TEXT, amount REAL)\")\ndb.executemany(\"INSERT INTO raw_orders VALUES (?,?,?)\", [(\"2026-12-01\", \"o1\", 10), (\"2026-12-01\", \"o2\", 5), (\"2026-12-02\", \"o3\", 7), (\"2026-12-02\", \"o3\", 7.5)])\ndb.execute(\"CREATE TABLE daily_bad (day TEXT, revenue REAL)\")\ndb.execute(\"CREATE TABLE daily (day TEXT PRIMARY KEY, revenue REAL)\")\ndb.execute(\"CREATE TABLE orders_dim (order_id TEXT PRIMARY KEY, amount REAL)\")\n\ndef task_bad(day):                     # appends: a retry doubles the number\n    db.execute(\"INSERT INTO daily_bad SELECT day, SUM(amount) FROM raw_orders WHERE day = ? GROUP BY day\", (day,))\ndef task_good(day):                    # reads only its partition and upserts by key: re-runs give the same result\n    db.execute(\"INSERT INTO daily SELECT day, SUM(amount) FROM raw_orders WHERE day = ? GROUP BY day \"\n               \"ON CONFLICT(day) DO UPDATE SET revenue = excluded.revenue\", (day,))\nfor _ in range(2):                     # the scheduler retries the same logical date\n    task_bad(\"2026-12-01\"); task_good(\"2026-12-01\")\nbad = db.execute(\"SELECT SUM(revenue) FROM daily_bad\").fetchone()[0]; good = db.execute(\"SELECT revenue FROM daily WHERE day='2026-12-01'\").fetchone()[0]\nprint(f\"after a retry: append-only total {bad}, upsert total {good} (true 15.0)\"); assert bad == 30 and good == 15\n\ndef incremental_dim():                 # dbt-style incremental model with unique_key=order_id: last write per key wins\n    db.execute(\"INSERT INTO orders_dim SELECT order_id, amount FROM raw_orders WHERE true \"\n               \"ON CONFLICT(order_id) DO UPDATE SET amount = excluded.amount\")\nincremental_dim(); incremental_dim()\nprint(\"orders_dim rows:\", db.execute(\"SELECT * FROM orders_dim ORDER BY order_id\").fetchall())\nassert db.execute(\"SELECT COUNT(*) FROM orders_dim\").fetchone()[0] == 3\n\nCONTRACT = {\"order_id\": str, \"amount\": float}                        # what consumers were promised\ndef check_contract(rows):\n    errs = []\n    for i, r in enumerate(rows):\n        if set(r) != set(CONTRACT): errs.append((i, \"columns\", sorted(r)))\n        else: errs += [(i, k, type(r[k]).__name__) for k, ty in CONTRACT.items() if not isinstance(r[k], ty) or (ty is float and r[k] < 0)]\n    return errs\nbatch = [{\"order_id\": \"o9\", \"amount\": 3.0}, {\"order_id\": \"o10\", \"amount\": \"3,50\"}, {\"order_id\": \"o11\", \"amt\": 1.0}]\nerrs = check_contract(batch); print(\"contract violations (batch quarantined, not published):\", errs); assert len(errs) == 2\n",
+            "enterpriseLabel": "Illustrative scenario",
+            "related": [
+              "d-quality",
+              "d-cdc",
+              "d-found",
+              "d-lakehouse",
+              "b-webhooks",
+              "sd-mapreduce"
+            ]
           }
         }
       ]
