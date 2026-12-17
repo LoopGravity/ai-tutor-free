@@ -5,3 +5,18 @@ __pycache__/
 *.pyc
 .idea/
 __pycache__/
+
+# v21 repo organisation: environments, caches, build and deploy output, third-party media (see docs/EXCLUDED.md)
+*-venv/
+.venv*/
+venv/
+.vercel/
+.pytest_cache/
+.mypy_cache/
+*.mp4
+*.wav
+*.bundle
+.env
+.env.*
+*.pem
+*.key

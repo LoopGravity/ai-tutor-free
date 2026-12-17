@@ -1,0 +1,12 @@
+case                                            plain      rewrite  multi-query         hyde    decompose
+chatty question                                     -        found            -        found            -
+vocabulary                                          -        found        found        found        found
+multi-hop                                           -        found            -        found        found
+
+decomposing: Who stands in for the payments escalation contact?
+  step: 'Who is the escalation contact for the payments team?'
+    top chunk: 'The escalation contact for the payments team is Dana Okafor.'
+    answer so far: Dana Okafor
+  step: 'Who is the deputy of Dana Okafor?'
+    top chunk: 'Dana Okafor leads the payments team, and the deputy of Dana Okafor is Luis Ferreira.'
+    answer so far: Luis Ferreira

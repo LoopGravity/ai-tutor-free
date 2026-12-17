@@ -1,0 +1,14 @@
+{
+ "job": "atlas-v21",
+ "owner_bot": "executor",
+ "machine": "box",
+ "pid": null,
+ "step": "(c) Vercel deployed https://ai-learning-atlas-alpha.vercel.app (verified); next (d) GitHub repo",
+ "state": "running",
+ "restarts": 0,
+ "log": "/workspace/jobs/atlas-v21/",
+ "resume_cmd": "see steps in status",
+ "last_update": "2026-12-16T21:20:04-05:00",
+ "v21_commit": "6870adb",
+ "vercel": "https://ai-learning-atlas-alpha.vercel.app"
+}

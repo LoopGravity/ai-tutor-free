@@ -1,0 +1,20 @@
+true success rates (known only because the agents are simulated): A 64.4%, B 67.5%
+
+1. One run per task, repeated five times (same agent, same tasks):
+   A scored 70%, 64%, 70%, 62%, 62%   (spread 62%–70%)
+
+2. More trials shrink the uncertainty:
+    1 trial(s) x 50 tasks: 66.0%  95% interval 52.2%–77.6%  (width 25.4%)
+    3 trial(s) x 50 tasks: 62.7%  95% interval 54.7%–70.0%  (width 15.3%)
+   10 trial(s) x 50 tasks: 62.2%  95% interval 57.9%–66.3%  (width 8.5%)
+
+3. pass@k vs pass^k on one task with a 70% success rate (10 trials, 7 successes):
+   k=1: pass@1 = 0.70   pass^1 = 0.70
+   k=3: pass@3 = 0.99   pass^3 = 0.29
+   k=5: pass@5 = 1.00   pass^5 = 0.08
+
+4. Is B better than A? 50 tasks, 1 trial each, then 5 trials each:
+   1 trial(s): A 66.0%, B 62.0%, difference -4.0% (95% CI -20.0% to +12.0%) -> can't tell
+   5 trial(s): A 60.0%, B 68.8%, difference +8.8% (95% CI +1.2% to +16.4%) -> B is better
+
+5. Grading 3 runs (2 correct, 1 wrong): exact-trajectory match passes 1, final-answer check passes 2

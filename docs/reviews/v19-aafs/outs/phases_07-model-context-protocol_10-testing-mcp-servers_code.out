@@ -1,0 +1,48 @@
+
+good server: 18/18 checks pass
+  PASS  server/discover lists the current version
+  PASS  results carry resultType
+  PASS  response id echoes request id (type too)
+  PASS  unknown method -> -32601
+  PASS  missing _meta -> -32602
+  PASS  unsupported version -> -32022 with supported list
+  PASS  malformed JSON -> -32700, server keeps going
+  PASS  notifications get no reply
+  PASS  tools/list order is stable
+  PASS  tools/list has ttlMs and cacheScope
+  PASS  tool names valid, inputSchema is an object
+  PASS  unknown tool -> -32602
+  PASS  fuzz: 40 schema-guided calls, no crash or hang
+  PASS  fuzz: every reply well-formed
+  PASS  wrong argument type -> isError result
+  PASS  tools/list under 100 ms
+  PASS  stdout carries only JSON-RPC
+  PASS  exits within 2s when stdin closes
+
+buggy server: 6/18 checks pass
+  PASS  server/discover lists the current version
+  FAIL  results carry resultType
+  FAIL  response id echoes request id (type too)  (sent 4242, got '4242')
+  PASS  unknown method -> -32601
+  FAIL  missing _meta -> -32602
+  FAIL  unsupported version -> -32022 with supported list
+  FAIL  malformed JSON -> -32700, server keeps going  (no reply within 1s)
+  PASS  notifications get no reply
+  FAIL  tools/list order is stable
+  FAIL  tools/list has ttlMs and cacheScope
+  PASS  tool names valid, inputSchema is an object
+  FAIL  unknown tool -> -32602
+  FAIL  fuzz: 40 schema-guided calls, no crash or hang  (9 crashed the server, 0 hung)
+  PASS  fuzz: every reply well-formed
+  FAIL  wrong argument type -> isError result  (no reply)
+  PASS  tools/list under 100 ms
+  FAIL  stdout carries only JSON-RPC  (junk: 'buggy-server v0.1 starting')
+  FAIL  exits within 2s when stdin closes
+
+Snapshot diff between releases
+  BREAKING tool removed: tag
+  ok       tool added: farewell
+  ok       add: optional parameter 'c' added
+  BREAKING greet: 'lang' is now required
+  BREAKING greet: 'lang' no longer accepts ['hi']
+  review   greet: description changed (models may behave differently)

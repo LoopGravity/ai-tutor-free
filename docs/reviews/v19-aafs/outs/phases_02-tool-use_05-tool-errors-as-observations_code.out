@@ -1,0 +1,30 @@
+== wrong id format
+-- traceback (506 chars)
+NotFound: no order with id '1001'  [+7 traceback lines]
+-- terse (16 chars)
+error: not found
+-- rule (172 chars)
+{"error": "not_found", "tool": "lookup_order", "message": "no order with id '1001'", "retryable": false, "hint": "Order ids look like 'A-1001' (letter A, dash, 4 digits)."}
+-- exact (212 chars)
+{"error": "not_found", "tool": "lookup_order", "message": "no order with id '1001'", "retryable": false, "hint": "Order ids look like 'A-1001' (letter A, dash, 4 digits).", "did_you_mean": {"order_id": "A-1001"}}
+
+== renamed city
+-- traceback (532 chars)
+NotFound: unknown city 'Bombay'  [+7 traceback lines]
+-- terse (16 chars)
+error: not found
+-- rule (169 chars)
+{"error": "not_found", "tool": "get_weather", "message": "unknown city 'Bombay'", "retryable": false, "hint": "Some cities were renamed; use the current official name."}
+-- exact (205 chars)
+{"error": "not_found", "tool": "get_weather", "message": "unknown city 'Bombay'", "retryable": false, "hint": "Some cities were renamed; use the current official name.", "did_you_mean": {"city": "Mumbai"}}
+
+== rate limited
+-- traceback (521 chars)
+RateLimited: rate limit reached for the market-data API  [+7 traceback lines]
+-- terse (19 chars)
+error: rate limited
+-- rule (179 chars)
+{"error": "rate_limited", "tool": "get_stock", "message": "rate limit reached for the market-data API", "retryable": true, "hint": "Retry the same call once.", "retry_after_s": 1}
+-- exact (179 chars)
+{"error": "rate_limited", "tool": "get_stock", "message": "rate limit reached for the market-data API", "retryable": true, "hint": "Retry the same call once.", "retry_after_s": 1}
+

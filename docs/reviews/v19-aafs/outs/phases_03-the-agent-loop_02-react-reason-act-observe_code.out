@@ -1,0 +1,24 @@
+Question: How many times taller is the Eiffel Tower than the Statue of Liberty?
+
+Thought: I need the height of the Eiffel Tower first.
+Action: lookup
+Action Input: {"topic": "Eiffel Tower height"}
+
+Observation: 330 metres (with antennas, 2022)
+
+Thought: Now the Statue of Liberty.
+Action: lookup
+Action Input: {"topic": "Statue of Liberty height"}
+
+Observation: 93 metres (ground to torch)
+
+Thought: Divide the two heights.
+Action: calculator
+Action Input: {"expression": "330 / 93"}
+
+Observation: 3.548387
+
+Thought: I know the answer
+Final Answer: The Eiffel Tower (330 m) is about 3.5 times as tall as the Statue of Liberty (93 m).
+
+stop: final_answer after 4 step(s); invented observations dropped: 0

@@ -1,0 +1,20 @@
+indexed 8 memories with hashed-1024
+
+query: 'which kettle is safe for a nickel allergy?'  where=None  min_score=0.0
+  0.312  m1  Priya is allergic to nickel; avoid stainless steel cookware.
+  0.271  m8  Store policy: copper kettles have a tin lining and contain no nickel.
+  0.211  m6  Arjun booked the Alfama hotel for five nights.
+query: 'what does she eat?'  where={'user': 'arjun'}  min_score=0.0
+  0.036  m6  Arjun booked the Alfama hotel for five nights.
+  0.000  m4  Arjun is planning a trip to Lisbon in May with a 2,000 euro budget.
+  0.000  m5  Arjun is vegetarian.
+query: 'pan returns'  where={'user': 'priya', 'kind': 'event'}  min_score=0.0
+  0.309  m3  Priya returned a cast-iron pan in March because it was too heavy.
+query: 'quantum chromodynamics lecture notes'  where=None  min_score=0.25
+  (nothing above the threshold)
+
+upsert unchanged text -> embedded again? False
+upsert changed text   -> embedded again? True
+delete m3 -> True; size 7
+saved and reloaded 7 rows from memories.jsonl; same top hit: True
+load with a different model -> ValueError: store was built with 'hashed-1024', not 'some-other-model'; re-embed it

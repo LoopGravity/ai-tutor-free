@@ -1,0 +1,101 @@
+{
+ "desktop_home": 200,
+ "desktop:g-terminal": {
+  "len": 12266,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "desktop:g-maf": {
+  "len": 11565,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "desktop:m-rlapprox": {
+  "len": 13202,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "desktop:e-prm": {
+  "len": 11486,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "desktop:sd-tenancy": {
+  "len": 11720,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "desktop:d-lakehouse": {
+  "len": 11487,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "desktop:g-browser": {
+  "len": 6458,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "desktop:g-mcp": {
+  "len": 14280,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "mobile_home": 200,
+ "mobile:g-terminal": {
+  "len": 12266,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "mobile:g-maf": {
+  "len": 11565,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "mobile:m-rlapprox": {
+  "len": 13202,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "mobile:e-prm": {
+  "len": 11486,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "mobile:sd-tenancy": {
+  "len": 11720,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "mobile:d-lakehouse": {
+  "len": 11487,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "mobile:g-browser": {
+  "len": 6458,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "mobile:g-mcp": {
+  "len": 14280,
+  "diagram_ok": true,
+  "quiz": true,
+  "overflow": 0
+ },
+ "console_errors": []
+}

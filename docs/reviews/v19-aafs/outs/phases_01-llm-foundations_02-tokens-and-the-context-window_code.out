@@ -1,0 +1,15 @@
+trained 118 merges on 837 characters
+first merges: [' t', ' a', 'he', ' the', 'oo', ' m', 'on', 'es', ' i', ' r']
+later merges: [' grow', ' grows', ' of', ' A', 'or', ' arg', ' argu', ' argume', ' argument', ' arguments']
+'the agent calls a tool' -> ['t', 'he', ' agent', ' call', 's', ' a', ' tool']
+'unbelievable' -> ['un', 'b', 'e', 'l', 'i', 'e', 'v', 'a', 'b', 'l', 'e']
+
+kind           chars bytes  our BPE chars/tok
+English prose     68    68       24      2.83
+Python code       48    48       37      1.30
+JSON              68    68       61      1.11
+Numbers           36    36       36      1.00
+Hindi             61   157      157      0.39
+Emoji              5    19       19      0.26
+
+window budget, 8,192 tokens: {'fixed': 2524, 'history_total': 10000, 'kept_messages': 14, 'dropped_messages': 11, 'free': 68}

@@ -1,0 +1,36 @@
+recorded run: 42 messages; window 8000 tokens; needed later: ['db port', 'failing line', 'bad format']
+
+no compaction             42 msgs  ~14591 tokens  OVER WINDOW valid=True  recall=['db port', 'failing line', 'bad format']
+clear old tool results    42 msgs  ~ 3294 tokens  fits        valid=True  recall=[]
+handoff note               9 msgs  ~ 2174 tokens  fits        valid=True  recall=['failing line', 'bad format']
+clear, then note           9 msgs  ~ 2245 tokens  fits        valid=True  recall=['failing line', 'bad format']
+
+automatic at 70% of the window, clear_first=True: cleared old tool results -> ~3294 tokens; recall=[]
+
+automatic at 70% of the window, clear_first=False: compacted with a handoff note -> ~2174 tokens; recall=['failing line', 'bad format']
+
+the handoff note the next step sees:
+
+## Handoff note (earlier steps were compacted)
+Goal: The nightly import job fails. Find the cause and tell me the fix, with the file and line.
+
+Done so far:
+- read_file(config.yaml): db:
+- run(python import_job.py): log:1: ordinary code, nothing to see here, keep reading
+- read_file(import_job.py): import_job.py:1: ordinary code, nothing to see here, keep reading
+- read_file(models.py): models.py:1: ordinary code, nothing to see here, keep reading
+- read_file(db.py): db.py:1: ordinary code, nothing to see here, keep reading
+- read_file(utils.py): utils.py:1: ordinary code, nothing to see here, keep reading
+- read_file(settings.py): settings.py:1: ordinary code, nothing to see here, keep reading
+- read_file(cli.py): cli.py:1: ordinary code, nothing to see here, keep reading
+- read_file(tests/test_dates.py): tests/test_dates.py:1: ordinary code, nothing to see here, keep readin
+- read_file(README.md): README.md:1: ordinary code, nothing to see here, keep reading
+- read_file(requirements.txt): requirements.txt:1: ordinary code, nothing to see here, keep reading
+- read_file(Makefile): Makefile:1: ordinary code, nothing to see here, keep reading
+- read_file(dates.py): dates.py:1: ordinary code, nothing to see here, keep reading
+- grep(strptime, pkg15): pkg15:1: ordinary code, nothing to see here, keep reading
+- grep(strptime, pkg16): pkg16:1: ordinary code, nothing to see here, keep reading
+- grep(strptime, pkg17): pkg17:1: ordinary code, nothing to see here, keep reading
+
+Notes:
+- Crash: dates.py:88 parses with '%d/%m/%Y' but data is ISO (2026-11-03).

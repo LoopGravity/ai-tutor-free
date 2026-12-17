@@ -1,0 +1,46 @@
+Tool choice with 24 tools (word-overlap stand-in)
+  one agent, all tools                     19/24 right, 24 calls, ~335 tokens of options per request
+  router (vague domains) + specialist      15/24 right, 48 calls, ~153 tokens of options per request
+  router (specific domains) + specialist   20/24 right, 48 calls, ~194 tokens of options per request
+  one agent misses:
+    'Open document DOC-88': picked docs.search, wanted docs.get
+    'Fix a typo in the travel policy document': picked docs.search, wanted docs.update
+    'Which incidents are still open?': picked tickets.create, wanted tickets.list_open
+    'Show event EVT-3': picked calendar.search, wanted calendar.get
+    'Set up a meeting with Ana and Ben on Friday': picked crm.log_call, wanted calendar.create
+  vague router misses:
+    'Open document DOC-88': picked docs.search, wanted docs.get
+    'Fix a typo in the travel policy document': picked docs.search, wanted docs.update
+    'Set INC-311 priority to high': picked docs.search, wanted tickets.update
+    'Which incidents are still open?': picked tickets.create, wanted tickets.list_open
+    'Add a comment on INC-311 that the fix is deployed': picked docs.search, wanted tickets.comment
+    "Log my call with Acme's CFO": picked docs.search, wanted crm.log_call
+    'Show event EVT-3': picked calendar.search, wanted calendar.get
+    'Move my 1:1 to Thursday': picked docs.search, wanted calendar.update
+    'When are Ana, Ben and Cy all free next week?': picked docs.search, wanted calendar.free_slots
+  specific router misses:
+    'Open document DOC-88': picked docs.search, wanted docs.get
+    'Fix a typo in the travel policy document': picked docs.search, wanted docs.update
+    'Which incidents are still open?': picked docs.search, wanted tickets.list_open
+    'Show event EVT-3': picked calendar.search, wanted calendar.get
+
+Context: three research threads (16000-token window)
+  one agent holds every result:   peak 31100 tokens (over the window)
+  worker 'pricing':       peak 10100 tokens
+  worker 'security':      peak 9100 tokens
+  worker 'integrations':  peak 11900 tokens
+  lead agent reads 3 summaries:   1200 tokens
+  tokens read over all model calls: one agent 166600, split 71600
+  (each call re-reads its own context; workers never re-read each other's results)
+
+Decisions
+  Answer a question about the expense policy
+    -> one agent: fits one agent: small tool set, one window
+  Triage a support inbox using tickets, docs and CRM (24 tools)
+    -> multi-agent: 24 tools > 12: route to specialists (or select tools per task)
+  Research 3 vendors on pricing, security and integrations
+    -> multi-agent: 3 independent parts and 34000 tokens > 16000 window: orchestrator-worker
+  Read untrusted emails and also send payments
+    -> multi-agent: parts need different trust levels: isolate them (reader without side-effect tools)
+  Refactor one function and run its tests
+    -> one agent: fits one agent: small tool set, one window

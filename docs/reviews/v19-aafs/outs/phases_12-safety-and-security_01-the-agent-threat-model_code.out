@@ -1,0 +1,31 @@
+== inbox assistant  (every leg, and two tools sit on two legs)
+   untrusted    read_email, fetch_url
+   private      read_email, search_drive
+   egress       fetch_url, send_email, <rendered output>
+   irreversible send_email
+   trifecta:    YES   paths: 12 exfiltration, 2 injected action
+     [exfiltration] read_email (injection) -> read_email (reads secret) -> fetch_url (sends it out)
+     [exfiltration] read_email (injection) -> read_email (reads secret) -> send_email (sends it out)
+     [exfiltration] read_email (injection) -> read_email (reads secret) -> <rendered output> (sends it out)
+     ... 11 more
+   cheapest cut: the untrusted leg -> remove or gate read_email, fetch_url
+
+== public docs bot  (no private data, no attacker content)
+   untrusted    -
+   private      -
+   egress       -
+   irreversible -
+   trifecta:    no   paths: none
+
+== coding agent  (the shell is every leg except untrusted input)
+   untrusted    read_issue
+   private      read_file, run_shell
+   egress       run_shell, git_push, <rendered output>
+   irreversible run_shell, git_push
+   trifecta:    YES   paths: 6 exfiltration, 2 injected action
+     [exfiltration] read_issue (injection) -> read_file (reads secret) -> run_shell (sends it out)
+     [exfiltration] read_issue (injection) -> read_file (reads secret) -> git_push (sends it out)
+     [exfiltration] read_issue (injection) -> read_file (reads secret) -> <rendered output> (sends it out)
+     ... 5 more
+   cheapest cut: the untrusted leg -> remove or gate read_issue
+

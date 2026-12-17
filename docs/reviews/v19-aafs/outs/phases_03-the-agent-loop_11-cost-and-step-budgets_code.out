@@ -1,0 +1,16 @@
+
+full observations: final_answer, 3 steps
+  step   input  output   cum input      usd
+     1     170      39         170  0.00009
+     2    1018      43        1188  0.00031
+     3    1082      24        2270  0.00030
+  total input 2270, output 106, $0.00070 at example-small rates
+  answer: 'Q3 revenue was 128,450 k, up 12%, so Q2 was about 114,688 k.'
+
+observations trimmed to 600 chars: final_answer, 3 steps
+  step   input  output   cum input      usd
+     1     170      39         170  0.00009
+     2     392      43         562  0.00015
+     3     457      24        1019  0.00014
+  total input 1019, output 106, $0.00039 at example-small rates
+  answer: 'Q3 revenue was 128,450 k, up 12%, so Q2 was about 114,688 k.'

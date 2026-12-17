@@ -1,0 +1,13 @@
+  agent  assistant Everest is about 800 feet taller than K2.
+  check  user      Your answer uses numbers you did not get from a tool. Look them up or compute them, then a
+  check  verified=False
+  agent  assistant lookup({"topic": "Mount Everest height"})
+  tools  tool      8849 metres
+  agent  assistant lookup({"topic": "K2 height"})
+  tools  tool      8611 metres
+  agent  assistant calculator({"expression": "(8849 - 8611) * 3.28084"})
+  tools  tool      780.8399
+  agent  assistant Everest is 238 m taller than K2: about 780.84 feet.
+  check  verified=True
+
+10 checkpoints (one per super-step); verified=True

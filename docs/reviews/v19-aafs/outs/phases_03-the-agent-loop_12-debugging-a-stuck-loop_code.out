@@ -1,0 +1,48 @@
+without watchdog:
+  -> calculator({"expression": "round(330 / 93, 2)"})
+  <- error: ValueError: only numbers and + - * / are allowed
+  -> calculator({"expression": "round(330/93, 2)"})
+  <- error: ValueError: only numbers and + - * / are allowed
+  -> calculator({"expression": "round(330 / 93, 2)"})
+  <- error: ValueError: only numbers and + - * / are allowed
+  -> calculator({"expression": "round(330 / 93, 2)"})
+  <- error: ValueError: only numbers and + - * / are allowed
+  -> calculator({"expression": "round(330 / 93, 2)"})
+  <- error: ValueError: only numbers and + - * / are allowed
+  -> calculator({"expression": "round(330 / 93, 2)"})
+  <- error: ValueError: only numbers and + - * / are allowed
+  stop: max_steps after 6 steps; interventions: -
+
+diagnosis:
+  step  3  error_streak    3 steps in a row failed; most common: 'error: ValueError: only numbers and + - * / are allowed' x3
+           fix: The model doesn't understand the tool's contract. Make the error say what IS allowed, with an example.
+  step  4  repeated_call   calculator({"expression": "round(330 / 93, 2)"}) called 3 times
+           fix: Tell the model the result won't change, and what to do instead.
+
+with watchdog (same stuck model, then a model that listens):
+  -> calculator({"expression": "round(330 / 93, 2)"})
+  <- error: ValueError: only numbers and + - * / are allowed
+  -> calculator({"expression": "round(330/93, 2)"})
+  <- error: ValueError: only numbers and + - * / are allowed
+  -> calculator({"expression": "round(330 / 93, 2)"})
+  <- error: ValueError: only numbers and + - * / are allowed
+  [watchdog] Your last calls all failed with the same kind of error. Read the error: it says what is al
+  -> calculator({"expression": "round(330 / 93, 2)"})
+  <- error: ValueError: only numbers and + - * / are allowed
+  -> calculator({"expression": "round(330 / 93, 2)"})
+  <- error: ValueError: only numbers and + - * / are allowed
+  [watchdog] Stop using tools. Give your final answer now, using what you know.
+  answer: 330 / 93 is about 3.55.
+  stop: forced_answer after 6 steps; interventions: ['error_streak', 'forced_answer']
+
+  -> calculator({"expression": "round(330 / 93, 2)"})
+  <- error: ValueError: only numbers and + - * / are allowed
+  -> calculator({"expression": "round(330/93, 2)"})
+  <- error: ValueError: only numbers and + - * / are allowed
+  -> calculator({"expression": "round(330 / 93, 2)"})
+  <- error: ValueError: only numbers and + - * / are allowed
+  [watchdog] Your last calls all failed with the same kind of error. Read the error: it says what is al
+  -> calculator({"expression": "330 / 93"})
+  <- 3.5483870967741935
+  answer: 330 / 93 = 3.548..., which rounds to 3.55.
+  stop: final_answer after 5 steps; interventions: ['error_streak']

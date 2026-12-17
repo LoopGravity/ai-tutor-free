@@ -1,0 +1,37 @@
+Routing 12 subtasks to 9 workers
+  design                      right  calls  top context  depth  latency
+  flat: 1 supervisor          12/12     14         9451      3       6s
+  two levels: top + 3 leads   12/12     20         1118      5      10s
+  team leads' contexts: {'research': 3700, 'engineering': 3400, 'operations': 2200}
+  flat misses:
+    none
+  two-level misses:
+    none
+
+Budgets flow down, problems escalate up
+  top: budget 45 calls -> research 10, engineering 17, operations 12, reserve 6
+  research: web_researcher done (3 calls, team spent 3/10)
+  research: paper_reader done (4 calls, team spent 7/10)
+  research: data_analyst done (3 calls, team spent 10/10)
+  engineering: backend_dev done (6 calls, team spent 6/17)
+  engineering: frontend_dev done (5 calls, team spent 11/17)
+  engineering: needs 3 more calls for tester; top grants it from reserve (3 left)
+  engineering: tester done (9 calls, team spent 20/20)
+  operations: deployer failed (attempt 1/2)
+  operations: deployer failed (attempt 2/2)
+  operations: escalates to top: 'deployer keeps failing; staging untested'
+  top: decision: hold the release, page the on-call engineer
+  operations: monitor done (2 calls, team spent 6/12)
+  top: spent 36 of 45 calls; unused reserve 3
+
+The same run without a reserve
+  top: budget 45 calls -> research 10, engineering 17, operations 18, reserve 0
+  engineering: backend_dev done (6 calls, team spent 6/17)
+  engineering: frontend_dev done (5 calls, team spent 11/17)
+  engineering: needs 3 more calls for tester; reserve has 0; top decides: skip tester
+  operations: deployer failed (attempt 1/2)
+  operations: deployer failed (attempt 2/2)
+  operations: escalates to top: 'deployer keeps failing; staging untested'
+  top: decision: hold the release, page the on-call engineer
+  operations: monitor done (2 calls, team spent 6/18)
+  top: spent 27 of 45 calls; unused reserve 0

@@ -1,0 +1,13 @@
+discovered 5 skills in skills/
+  level 1 (names + descriptions, always in context): ~517 tokens
+  all bodies loaded up front instead:                ~4352 tokens
+
+task: My agent keeps calling the same tool forever and never answers. Help?
+loaded skills: ['debug-my-agent'] (+~762 tokens)
+answer: Following the debug-my-agent skill: paste your agent's trace and I'll start with the stop condition, since a loop that never ends usually lacks one.
+
+validating sample skills:
+  loaded: ['pdf-report', 'vague']
+  Bad_Name: name 'Bad_Name' must be lowercase letters, digits and hyphens, at most 64 characters; description doesn't say WHEN to use the skill (add 'Use when …' or trigger phrases)
+  vague: description doesn't say WHEN to use the skill (add 'Use when …' or trigger phrases)
+  level 3: pdf-report bundles ['STYLE.md']; read on demand -> 'Fonts: Inter 11pt. Colours: #1f2937 text, #2563eb accents.'

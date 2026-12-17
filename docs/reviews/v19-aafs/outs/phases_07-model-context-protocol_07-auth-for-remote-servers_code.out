@@ -1,0 +1,36 @@
+First contact: no token
+  tools/call -> 401 scope="notes:read"
+    protected resource metadata: resource=<notes-mcp> authorization_servers=[<auth-server>]
+    authorization server metadata from /.well-known/oauth-authorization-server
+    authorize: scope="notes:read" resource=<notes-mcp> PKCE S256
+    token issued: scope="notes:read" expires_in=600
+  retry with token -> Q3 planning: book the offsite
+
+Step-up: writing needs a scope we weren't given
+  tools/call -> 403 insufficient_scope scope="notes:write"
+    protected resource metadata: resource=<notes-mcp> authorization_servers=[<auth-server>]
+    authorization server metadata from /.well-known/oauth-authorization-server
+    authorize: scope="notes:read notes:write" resource=<notes-mcp> PKCE S256
+    token issued: scope="notes:read notes:write" expires_in=600
+  retry with token -> added note 2
+  granted now: ['notes:read', 'notes:write']
+
+What the MCP server rejects (status, error)
+  valid token                                          200
+  no token                                             401
+  token sent in the query string                       401
+  token minted for the calendar API (wrong audience)   401 invalid_token
+  expired token                                        401 invalid_token
+  scope edited after signing                           401 invalid_token
+  token from another issuer                            401 invalid_token
+
+What the authorization server rejects
+  stolen code, attacker has no PKCE verifier           400 invalid_grant: PKCE verification failed
+  code redeemed for a different resource               400 invalid_target: resource differs from authorization
+  code used a second time                              400 invalid_grant: unknown, used or expired code
+  redirect_uri not in the client metadata document     400 invalid_request
+
+Token passthrough: forward_to_calendar sends the user's notes token to the calendar API
+  calendar API that checks audience:   calendar refused: 401
+  calendar API that skips the check:   calendar said: {"events": ["Mon 10:00 board meeting"]}
+  (the notes server used a token it should never have forwarded; the second API trusted it)

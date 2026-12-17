@@ -1,0 +1,13 @@
+run demo: waiting_approval after 2 model step(s)
+  waiting for approval: refund({"order_id": "A-1001", "amount": 2400})
+
+-- the process exits; later, a different process loads the checkpoint --
+
+run demo: waiting_approval after 3 model step(s)
+  waiting for approval: send_email({"to": "priya@example.com", "subject": "Your refund for A-1001", "body": "Sorry your teapot arrived broken. We've refunded you."})
+run demo: done after 4 model step(s)
+  answer: Refunded order A-1001 and emailed the customer.
+
+refunds issued: [{'order_id': 'A-1001', 'amount': 1200.0}]
+emails sent:    ['Your refund for A-1001']
+checkpoint:     /workspace/aafs/run/phases/03-the-agent-loop/08-interrupts-and-resumption/code/runs/demo.json (9 messages)

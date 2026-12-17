@@ -1,0 +1,30 @@
+simulated log: 4,000 conversations over 10 days; v2 canary at 10% from day 6 (planted: more escalations)
+
+metric (days 6-10)                v1          v2
+conversations                  1,803         197
+feedback_coverage               7.1%        5.6%
+thumbs_down_of_rated           55.5%       54.5%
+escalation_rate                 7.7%       11.2%
+rephrase_rate                   3.3%        4.1%
+tool_error_rate                 2.8%        2.6%
+p50_latency_ms                 1,456       1,655
+p95_latency_ms                 2,979       3,681
+cost_per_conversation        $0.0119     $0.0115
+
+when would the canary alarm have fired? (escalation, needs +3 points and p < 0.01)
+  through day  6:  38 v2 conversations -> no alert
+  through day  7:  77 v2 conversations -> no alert
+  through day  8: 116 v2 conversations -> no alert
+  through day  9: 155 v2 conversations -> no alert
+  through day 10: 197 v2 conversations -> no alert
+
+how big must the canary be? first day the alert fires, by canary share:
+   10% canary ( 197 v2 conversations in 5 days): no alert within 5 days
+   30% canary ( 578 v2 conversations in 5 days): alert on day 7
+   50% canary ( 987 v2 conversations in 5 days): alert on day 7
+
+thumbs-down alone, same period:
+  v1: 55% of 128 rated conversations (only 7.1% of users rated)
+  v2: 55% of 11 rated conversations (only 5.6% of users rated)
+
+human review queue: 20 conversations (15 from the canary, 5 unrated)

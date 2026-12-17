@@ -1,0 +1,2 @@
+Optimal State Values: [0. 1. 0.]
+Optimal Policy Actions: [-1  1 -1]

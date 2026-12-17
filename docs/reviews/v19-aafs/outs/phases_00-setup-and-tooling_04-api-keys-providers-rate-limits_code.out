@@ -1,0 +1,22 @@
+1. resolve a provider from the environment
+   env keys (none)
+     -> ResolvedProvider(ollama, model=llama3.2, key=<none>)
+   env keys ['GROQ_API_KEY']
+     -> ResolvedProvider(groq, model=llama-3.3-70b-versatile, key=gsk…xxxx)
+   env keys ['AGENT_MODEL', 'AGENT_PROVIDER', 'ANTHROPIC_API_KEY']
+     -> ResolvedProvider(anthropic, model=claude-sonnet-5-5, key=sk-…yyyy)
+
+2. redact secrets before anything is logged
+   raw:      POST /v1/chat/completions failed, headers={'Authorization': …
+   redacted: POST /v1/chat/completions failed, headers={'Authorization': 'Bearer sk-…C3d4'}
+
+3. retries: 429 with Retry-After, then 503, then success
+   t= 0.00s  429: rate limited  -> retry 1 in 2.00s
+   t= 2.00s  503: overloaded  -> retry 2 in 0.32s
+   t= 2.32s  200 OK: hello
+
+4. a 401 is not retried
+   raised immediately: 401: invalid api key (after 0s, 0 retries)
+
+5. token bucket: 12 calls against a 5-requests-per-10s limit
+   call start times: 0s, 0s, 0s, 0s, 0s, 2s, 4s, 6s, 8s, 10s, 12s, 14s

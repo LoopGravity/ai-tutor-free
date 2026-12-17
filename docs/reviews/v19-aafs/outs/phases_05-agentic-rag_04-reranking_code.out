@@ -1,0 +1,9 @@
+setting                    precision@1  right chunk in candidates  reranker calls
+stage 1 only                       4/8                          -               0
+rerank top 3                       6/8                        7/8              24
+rerank top 8                       5/8                        8/8              64
+rerank all                         5/8                        8/8             320
+
+'what do I need for a claim on a faulty kettle'  (answer: w3)
+  stage 1 order: d3d, d2d, d1d, d4d, d0d, d5d, w3, r1
+  reranked:      d3d (6.27), d2d (6.27), d1d (6.27), d4d (6.27), d0d (6.27), d5d (6.21), w3 (1.5), r1 (0.0)

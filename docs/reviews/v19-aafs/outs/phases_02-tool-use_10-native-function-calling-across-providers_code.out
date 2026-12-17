@@ -1,0 +1,16 @@
+== openai
+  declare: [{"type": "function", "function": {"name": "get_weather", "description": "Current weather for a city.", "parameters": {"type": "object", "properties":
+  parsed : [('call_7Qx', 'get_weather', {'city': 'Pune'})] | text: ''
+  results: [{"role": "tool", "tool_call_id": "call_7Qx", "content": "{\"city\": \"Pune\", \"temp_c\": 31, \"sky\": \"sunny\"}"}]
+== anthropic
+  declare: [{"name": "get_weather", "description": "Current weather for a city.", "input_schema": {"type": "object", "properties": {"city": {"type": "string", "d
+  parsed : [('toolu_01A', 'get_weather', {'city': 'Pune'})] | text: 'Let me check the weather.'
+  results: [{"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_01A", "content": "{\"city\": \"Pune\", \"temp_c\": 31, \"sky\": \"sunny\"}"}]}]
+== gemini
+  declare: [{"functionDeclarations": [{"name": "get_weather", "description": "Current weather for a city.", "parameters": {"type": "object", "properties": {"city
+  parsed : [('get_weather-0', 'get_weather', {'city': 'Pune'})] | text: ''
+  results: [{"role": "user", "parts": [{"functionResponse": {"name": "get_weather", "response": {"result": "{\"city\": \"Pune\", \"temp_c\": 31, \"sky\": \"sunny\"}"}}}]}]
+== ollama
+  declare: [{"type": "function", "function": {"name": "get_weather", "description": "Current weather for a city.", "parameters": {"type": "object", "properties":
+  parsed : [('call_0', 'get_weather', {'city': 'Pune'})] | text: ''
+  results: [{"role": "tool", "tool_name": "get_weather", "content": "{\"city\": \"Pune\", \"temp_c\": 31, \"sky\": \"sunny\"}"}]

@@ -1,0 +1,41 @@
+capabilities: ['prompts', 'resources', 'tools']
+
+Resources (the application decides what to attach)
+  handbook://it/vpn                text/markdown
+  handbook://policies/expenses     text/markdown
+  handbook://policies/travel       text/markdown
+  handbook://assets/logo.png       image/png
+  template handbook://policies/{name}  Policy by name
+  template file:///{+path}             File in the shared handbook folder
+  read handbook://policies/travel -> Book economy for flights under 6 hours.
+  read logo.png -> blob, 33 bytes, starts b'\x89PNG'
+  template handbook://policies/{name} matches handbook://policies/travel: {'name': 'travel'}
+
+Sandboxed files behind file:///{+path}
+  file:///forms/leave.txt                      -> Leave request form: name, dates, manager.
+  file:///../payroll.csv                       -> -32602 Resource not found
+  file:///forms/%2e%2e/%2e%2e/payroll.csv      -> -32602 Resource not found
+  file:///forms/summary.txt                    -> -32602 Resource not found
+  file:///forms/missing.txt                    -> -32602 Resource not found
+
+Prompts (the user picks one, like a slash command)
+  /summarize_policy(policy, audience?)  Summarize one handbook policy for an audience.
+  /check_expense(amount_eur, category)  Check an expense against the expense policy.
+  /summarize_policy policy=expenses ->
+    user: [embedded handbook://policies/expenses, 96 chars]
+    user: Summarize the policy above for new joiners in three bullet points.
+  /check_expense {'amount_eur': '55'} -> -32602 Missing required arguments {'missing': ['category']}
+  /summarize_policy {'policy': 'parking'} -> -32602 Unknown policy: parking
+
+Tools (the model decides when to call)
+  search_handbook: Search the handbook. Returns links to matching pages; read them for details.
+  search_handbook('receipts hotel') -> ['1 page(s) match.', 'link handbook://policies/expenses']
+  search_handbook('parking') -> ['No pages match.']
+
+Caching by ttlMs (page ttlMs=60000, list ttlMs=300000)
+  t=  0s resources/read  miss (sent to server)
+  t= 30s resources/read  hit
+  t= 61s resources/read  miss (sent to server)
+  t= 61s resources/list  miss (sent to server)
+  t=200s resources/list  hit
+  t=362s resources/list  miss (sent to server)

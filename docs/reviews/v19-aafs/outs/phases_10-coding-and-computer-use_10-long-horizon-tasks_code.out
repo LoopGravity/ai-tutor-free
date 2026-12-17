@@ -1,0 +1,16 @@
+session 1: handoff                                                 items done: 3  peak context:  6,675 chars
+session 2: crash (process killed after editing src/mod_04.py)      items done: 0  peak context:      0 chars
+session 3: handoff                                                 items done: 4  peak context:  6,658 chars
+session 4: finished                                                items done: 1  peak context:  2,368 chars
+
+result: 8/8 done, all verified: True, all files pass the check: True
+
+PROGRESS.md:
+# Progress
+
+Goal: replace print() with logging in every module under src/.
+
+- Session handoff: next up ['mod_04', 'mod_05', 'mod_06']. Pattern per file: add the logging header above the first def, then replace print( with log.info(.
+- Session handoff: next up ['mod_08']. Pattern per file: add the logging header above the first def, then replace print( with log.info(.
+
+same task in one unbounded session: peak context 12,683 chars

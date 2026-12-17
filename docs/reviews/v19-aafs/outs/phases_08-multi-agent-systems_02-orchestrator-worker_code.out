@@ -1,0 +1,16 @@
+task: Should a small team build its first multi-agent app with LangGraph or CrewAI?
+
+plan:
+  1. [researcher] What do LangGraph and CrewAI each provide for multi-agent apps?
+  2. [analyst] Compare them on control, state handling and learning curve.
+  3. [critic] What goes wrong when teams adopt a multi-agent framework too early?
+
+workers:
+  [researcher] ok in 0.00s
+  [analyst   ] ok in 0.00s
+  [critic    ] ok in 0.00s
+
+answer:
+Use CrewAI to prototype role-based teams quickly; choose LangGraph when you need explicit control and durable state. Either way, start with one agent and add more only when a trace shows the need.
+
+cost: 5 model calls, ~598 tokens (1 plan + 3 workers + 1 synthesis)

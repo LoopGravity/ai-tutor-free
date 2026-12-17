@@ -1,0 +1,19 @@
+[small talk] Thanks, that's all!
+  pipeline WRONG  searches=1  context= 184 chars  Full-time employees get 25 days of paid leave per year. [leave.md#0]
+  agent    right  searches=0  context=   0 chars  You're welcome! Anything else about the handbook?
+
+[single hop] How many days of paid leave do I get?
+  pipeline right  searches=1  context= 190 chars  Full-time employees get 25 days of paid leave per year. [leave.md#0]
+  agent    right  searches=1  context=  75 chars  Full-time employees get 25 days of paid leave per year. [leave.md#0]
+           calls: search_docs('How many days of paid leave do I get')
+
+[multi-hop] Who would stand in for the payments escalation contact?
+  pipeline WRONG  searches=1  context= 266 chars  The escalation contact for the payments team is Dana Okafor. [oncall.m
+  agent    right  searches=2  context= 267 chars  Dana Okafor leads the payments team, and the deputy of Dana Okafor is 
+           calls: search_docs('Who would stand in for the payments escalation contact') -> search_docs('deputy of Dana Okafor')
+
+[not documented] Is there a student discount on kettles?
+  pipeline WRONG  searches=1  context= 193 chars  Kettles carry a two-year warranty. [warranty.md#0]
+  agent    right  searches=1  context=  83 chars  That isn't documented in the handbook.
+           calls: search_docs('Is there a student discount on kettles')
+

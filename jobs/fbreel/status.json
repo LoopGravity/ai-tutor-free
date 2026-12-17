@@ -1,0 +1,13 @@
+{
+  "job": "fbreel",
+  "owner_bot": "AI Tutor",
+  "machine": "box",
+  "pid": null,
+  "step": "6/6 resources.json written",
+  "last_update": "2026-12-06T12:52:38.312118-05:00",
+  "next_step": "none \u2014 job complete",
+  "resume_cmd": "cat /workspace/fbreel/resources.json",
+  "log": "/workspace/jobs/fbreel/job.log",
+  "restarts": 0,
+  "state": "done"
+}

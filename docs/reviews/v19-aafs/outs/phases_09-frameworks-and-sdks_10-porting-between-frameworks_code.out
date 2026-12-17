@@ -1,0 +1,22 @@
+1. generate code from one spec
+  pydantic_ai     30 lines, parses OK, functions: lookup_order, issue_refund, run
+  openai_agents   29 lines, parses OK, functions: lookup_order, issue_refund, run
+  langgraph       28 lines, parses OK, functions: lookup_order, issue_refund, build, run
+
+2. replay recorded runs through source and port
+  faithful port: PARITY OK
+     call lookup_order {"order_id": "A-1001"}                         |  call lookup_order {"order_id": "A-1001"}
+     result {"item": "headphones", "total": 79.0}                     |  result {"item": "headphones", "total": 79.0}
+     call issue_refund {"amount": 79.0, "order_id": "A-1001"}         |  call issue_refund {"amount": 79.0, "order_id": "A-1001"}
+     result refunded $79.00 on A-1001                                 |  result refunded $79.00 on A-1001
+     answer {"order_id": "A-1001", "refunded": true, "amount": 79.0}  |  answer {"order_id": "A-1001", "refunded": true, "amount": 79.0}
+  system prompt diff (frameworks add their own instructions; re-check behaviour, not just code):
+    @@ -1,0 +2 @@
+    +When you have the final answer, reply with JSON only.
+
+  port with camelCase tool params: DIVERGED at step 0
+  !! call lookup_order {"order_id": "A-1001"}                         |  call lookup_order {"orderId": "A-1001"}
+  !! result {"item": "headphones", "total": 79.0}                     |  result error: TypeError: lookup_order() got an unexpected keyword argument 'orderId'. Did you mean 'order_id'?
+  !! call issue_refund {"amount": 79.0, "order_id": "A-1001"}         |  call issue_refund {"amount": 79.0, "orderId": "A-1001"}
+  !! result refunded $79.00 on A-1001                                 |  result error: TypeError: issue_refund() got an unexpected keyword argument 'orderId'. Did you mean 'order_id'?
+     answer {"order_id": "A-1001", "refunded": true, "amount": 79.0}  |  answer {"order_id": "A-1001", "refunded": true, "amount": 79.0}

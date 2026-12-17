@@ -1,0 +1,17 @@
+Task: compare 3 vendors. Prices (assumed): $3.0/M in, $15.0/M out, $0.3/M cached in
+
+  pattern                          calls  tokens in    out  overhead     cost   cached  latency
+  single agent (ReAct)                 7     42,000  2,200      10% $ 0.1590 $ 0.0484    51.0s
+  orchestrator + 3 workers            11     25,050  3,700      31% $ 0.1306 $ 0.0703    43.0s
+  top + 3 leads + 3 workers each      17     28,830  4,600      42% $ 0.1555 $ 0.1280    41.0s
+  3 agents x 3 debate rounds          10     37,500  6,650      72% $ 0.2122 $ 0.1961    53.0s
+  overhead = share of input tokens that are system prompts, plans, handoffs or other agents' text
+
+When does it pay? (success rates assumed: single 70%, orchestrator 85%, two-level 86%, debate 74%)
+  orchestrator + 3 workers         vs single agent: pays for tasks worth more than $0.146 each
+  top + 3 leads + 3 workers each   vs single agent: pays for tasks worth more than $0.497 each
+  3 agents x 3 debate rounds       vs single agent: pays for tasks worth more than $3.690 each
+
+Where the orchestrator run spends its input tokens
+  lead     2 calls:  1,500 work tokens,  1,500 coordination tokens
+  worker   9 calls: 15,750 work tokens,  6,300 coordination tokens

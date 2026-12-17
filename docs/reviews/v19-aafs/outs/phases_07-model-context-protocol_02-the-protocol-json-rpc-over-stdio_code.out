@@ -1,0 +1,44 @@
+Message kinds
+  request       -> request
+  notification  -> notification
+  response      -> response
+  error         -> error
+  null id       -> invalid: id must be a string or integer, not null
+  old version   -> invalid: jsonrpc must be '2.0'
+  both          -> invalid: result and error are mutually exclusive
+
+A session on the wire (-> client to server, <- server to client)
+  -> {"jsonrpc":"2.0","id":1,"method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":...
+  <- {"jsonrpc":"2.0","id":1,"result":{"resultType":"complete","supportedVersions":["2026-07-28"],"capabilities":{"to...
+  -> {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"echo","arguments":{"text":"line one\nline two"},...
+  <- {"jsonrpc":"2.0","id":2,"result":{"resultType":"complete","content":[{"type":"text","text":"line one\nline two"}...
+  -> {"jsonrpc":"2.0","id":3,"method":"resources/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"...
+  <- {"jsonrpc":"2.0","id":3,"error":{"code":-32601,"message":"Method not found","data":{"method":"resources/list"}}}
+  -> {"jsonrpc":"2.0","id":4,"method":"tools/list","params":{}}
+  <- {"jsonrpc":"2.0","id":4,"error":{"code":-32602,"message":"Missing required _meta field","data":{"missing":["io.m...
+  -> {"jsonrpc":"2.0","id":5,"method":"tools/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2024...
+  <- {"jsonrpc":"2.0","id":5,"error":{"code":-32022,"message":"Unsupported protocol version","data":{"supported":["20...
+  -> {"jsonrpc": "2.0", "id": 9, "method": 
+  <- {"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"Parse error"}}
+  -> {"jsonrpc":"2.0","id":null,"method":"tools/list"}
+  <- {"jsonrpc":"2.0","id":null,"error":{"code":-32600,"message":"Invalid Request","data":{"reason":"invalid: id must...
+
+Responses can arrive out of order
+  sent ids 6 (slow) then 7 (fast); responses arrived as [7, 6]
+  progress notifications for id 6: [1, 2, 3]; final: counted to 3
+
+Cancellation
+  progress seen before cancelling: [1, 2]; after cancel: no response, as expected
+
+Shutdown: closed stdin, server exited with code 0
+Server's stderr (logs never go on stdout):
+  [server] ready
+  [server] parse error
+  [server] invalid: id must be a string or integer, not null
+  [server] cancel requested for 8
+  [server] stopped request 8 at 2/10; no response is sent
+  [server] stdin closed, exiting
+
+A server that prints debug output to stdout
+  lenient client: got the result, skipped 1 junk line(s)
+  strict client:  connection failed: stdout line is not JSON-RPC: 'debug: got 171 bytes'

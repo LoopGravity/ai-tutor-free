@@ -1,0 +1,8 @@
+7 tests; candidate code runs in a separate interpreter
+
+once      tests passed per attempt: 2/7   solved=False
+retry     tests passed per attempt: 2/7 -> 5/7 -> 4/7 -> 5/7   solved=False
+reflexion tests passed per attempt: 2/7 -> 5/7 -> 6/7 -> 7/7   solved=True
+          reflection: Test 'hours and minutes' failed (returned 3600, expected 5400); next time handle minutes.
+          reflection: Test 'empty string' failed (returned 0, expected 'ValueError'); next time handle validate.
+          reflection: Test 'space between parts' failed (raised ValueError, expected 5400); next time handle spaces.

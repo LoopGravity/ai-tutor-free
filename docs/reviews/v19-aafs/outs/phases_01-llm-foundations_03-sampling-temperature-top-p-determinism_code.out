@@ -1,0 +1,16 @@
+next token after "The capital of Australia is"
+
+temperature 0          entropy 0.00 bits  Canberra:1.00
+temperature 0.5        entropy 0.22 bits  Canberra:0.97  Sydney:0.03
+temperature 1.0        entropy 1.13 bits  Canberra:0.78  Sydney:0.13  Melbourne:0.04  a:0.02  the:0.01  located:0.01
+temperature 1.5        entropy 1.83 bits  Canberra:0.60  Sydney:0.18  Melbourne:0.09  a:0.05  the:0.04  located:0.02  not:0.01
+T=1, top_k 3           entropy 0.83 bits  Canberra:0.82  Sydney:0.14  Melbourne:0.05
+T=1, top_p 0.9         entropy 0.59 bits  Canberra:0.86  Sydney:0.14
+T=1.5, top_p 0.9       entropy 1.43 bits  Canberra:0.65  Sydney:0.20  Melbourne:0.09  a:0.06
+
+1,000 samples each:
+  T=1.0              didn't start with Canberra: 215   {' Canberra': 785, ' Sydney': 120, ' Melbourne': 48, ' a': 27}
+  T=1.0, top_p 0.9   didn't start with Canberra: 146   {' Canberra': 854, ' Sydney': 146}
+  T=1.5              didn't start with Canberra: 369   {' Canberra': 631, ' Sydney': 149, ' Melbourne': 81, ' a': 53}
+
+same seed, same sequence: True

@@ -1,0 +1,18 @@
+no memory                          ~1062 tokens  dropped=-  answers=['nordic']
+memory, early                      ~1094 tokens  dropped=-  answers=['copper, says why']
+memory, last (near the question)   ~1094 tokens  dropped=-  answers=['copper, says why']
+tight budget (catalogue dropped)   ~ 122 tokens  dropped=['Catalogue']  answers=['copper, says why']
+very tight budget                  ~  72 tokens  dropped=['Catalogue', 'Product facts']  answers=['nordic']
+
+what the model receives at budget 200:
+[system]
+## Instructions
+You are the assistant for Acme, a kitchenware store. Answer in one or two sentences.
+
+## Customer memory
+Customer profile: Priya Shah. Prefers plain English. Allergic to nickel: never recommend stainless steel or nickel-plated items.
+
+## Product facts
+Returns: unused items within 30 days. Cast-iron and ceramic cookware contain no nickel. The Nordic kettle is stainless steel (contains nickel). The Copper kettle is copper with a tin lining (no nickel).
+
+[user] Which of your kettles would you recommend for me, the Nordic or the Copper one?

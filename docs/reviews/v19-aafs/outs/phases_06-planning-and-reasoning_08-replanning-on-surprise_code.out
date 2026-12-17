@@ -1,0 +1,20 @@
+initial plan: ['run_tests', 'bump_version', 'write_changelog', 'build', 'publish', 'notify']
+
+surprise                      stop                 restart                  replan
+none          ok  6 steps 0 recov.    ok  6 steps 0 recov.    ok  6 steps 0 recov.
+flaky       FAIL  1 steps 0 recov.    ok  7 steps 1 recov.    ok  7 steps 1 recov.
+expired     FAIL  5 steps 0 recov.  FAIL 13 steps 4 recov.    ok  8 steps 1 recov.
+drift       FAIL  2 steps 0 recov.  FAIL 10 steps 4 recov.    ok  6 steps 1 recov.
+all three   FAIL  1 steps 0 recov.  FAIL  9 steps 4 recov.    ok  9 steps 3 recov.
+
+replan, all three surprises:
+  run_tests -> error: 1 test failed (test_upload timed out)
+  run_tests -> ok: run_tests
+  bump_version -> error: version is already 1.5.0; bumping again would skip a release
+  write_changelog -> ok: write_changelog
+  build -> ok: build
+  publish -> error: publish needs ['token_valid']
+  refresh_token -> ok: refresh_token
+  publish -> ok: publish
+  notify -> ok: notify
+  released version 1.5.0

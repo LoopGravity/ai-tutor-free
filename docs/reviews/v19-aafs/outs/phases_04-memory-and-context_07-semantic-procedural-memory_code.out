@@ -1,0 +1,44 @@
+semantic memory, write log:
+  added      priya.diet = 'vegetarian' (user_stated, t=1)
+  added      priya.city = 'Mumbai' (user_stated, t=2)
+  rejected   priya.city = 'Pune' (inferred, t=3)
+  added      priya.allergy = 'nickel' (user_stated, t=3)
+  superseded priya.diet = 'vegan' (user_stated, t=5)
+  same       priya.diet = 'vegan' (inferred, t=6)
+  added      priya.phone = '+91 98200 00000' (tool_verified, t=6)
+
+current facts about priya:
+  allergy  nickel           user_stated   t=3
+  city     Mumbai           user_stated   t=2
+  diet     vegan            user_stated   t=6; was vegetarian (user_stated, t=1)
+  phone    +91 98200 00000  tool_verified t=6
+
+procedural memory for task: 'Can you suggest a dinner recipe for me?'
+  selected: ['recommend_recipe']
+  all bodies, always:          ~ 267 tokens
+  index + selected body only:  ~ 131 tokens
+
+what the model receives (~196 tokens):
+
+You are a helpful assistant for Acme kitchenware.
+
+## Known facts
+- priya.allergy: nickel (user stated)
+- priya.city: Mumbai (user stated)
+- priya.diet: vegan (user stated)
+- priya.phone: +91 98200 00000 (tool verified)
+
+## Procedures you know
+- export_report: Export a named report to CSV.
+- refund_order: Refund an order within policy.
+- recommend_recipe: Suggest a recipe for a customer.
+- rotate_password: Rotate a service password safely.
+- onboard_user: Create an account for a new employee.
+- incident_triage: Triage a production alert.
+
+### recommend_recipe
+1. Check Known facts for diet and allergies first.
+2. Suggest one recipe that fits them; say which constraint it respects.
+3. Never suggest cookware the customer is allergic to.
+
+[user] Can you suggest a dinner recipe for me?

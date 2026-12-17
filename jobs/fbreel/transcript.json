@@ -1,0 +1,2195 @@
+{
+  "language": "en",
+  "model": "openai-whisper/small/fp32-cpu",
+  "full_text": " If I had to become an AI engineer from zero in 2027, I would skip 90% of the noise out there. I spent the last year helping engineers land over $4 million in combined total comp. And this is the exact five step path I would follow. Step one is software engineering fundamentals, specifically with Python. If you don't already have software engineering fundamentals, trying to become an AI engineer without them is going to be really difficult. Watch these three courses to speedrun what you need to know and then build this project. Step two, LLMs and RAG. The majority of AI engineering jobs require RAG, so if you can master this, you'll be ready to apply to 90% of the jobs out there. To understand LLMs, watch this playlist from Andre Karpathy and do this LM course from Huggingface. And to understand RAG, watch this course from Free Code Camp and do this RAG course from deeplearning.ai. Step three, you want to dive into agents and orchestration. Take this Huggingface agents course and then watch these videos from IBM. Next, step four is where the majority of people go wrong. They think they're ready to start jumping into projects, but they're missing one of the most important pieces of being an AI engineer. Ops and Evaluation. This section alone is what takes you from 100k AI engineer to a 300k AI engineer. Use this LM Ops course from deeplearning.ai and dive into evals using these resources. And finally, step five, you want to build a production level application. I made this video and PDF going over 27 projects you can build to get hired. Full roadmap video going over every single resource you need to become an AI engineer. And on top of those resources, I made a community with AI engineers, machine learning engineers and real life recruiters who will help you figure out how to get a job. Comment roadmap down below and I'll send you a link to all three.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.14,
+      "text": "If I had to become an AI engineer from zero in 2027, I would skip 90% of the noise out there.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.18,
+          "word": " If",
+          "prob": 0.5682217478752136
+        },
+        {
+          "start": 0.18,
+          "end": 0.28,
+          "word": " I",
+          "prob": 0.9812255501747131
+        },
+        {
+          "start": 0.28,
+          "end": 0.36,
+          "word": " had",
+          "prob": 0.9854975938796997
+        },
+        {
+          "start": 0.36,
+          "end": 0.44,
+          "word": " to",
+          "prob": 0.9913353323936462
+        },
+        {
+          "start": 0.44,
+          "end": 0.6,
+          "word": " become",
+          "prob": 0.9922985434532166
+        },
+        {
+          "start": 0.6,
+          "end": 0.72,
+          "word": " an",
+          "prob": 0.9718268513679504
+        },
+        {
+          "start": 0.72,
+          "end": 0.88,
+          "word": " AI",
+          "prob": 0.8931859731674194
+        },
+        {
+          "start": 0.88,
+          "end": 1.18,
+          "word": " engineer",
+          "prob": 0.9719060659408569
+        },
+        {
+          "start": 1.18,
+          "end": 1.4,
+          "word": " from",
+          "prob": 0.988673746585846
+        },
+        {
+          "start": 1.4,
+          "end": 1.84,
+          "word": " zero",
+          "prob": 0.7919939756393433
+        },
+        {
+          "start": 1.84,
+          "end": 2.08,
+          "word": " in",
+          "prob": 0.8784821033477783
+        },
+        {
+          "start": 2.08,
+          "end": 2.72,
+          "word": " 2027,",
+          "prob": 0.8816974759101868
+        },
+        {
+          "start": 2.98,
+          "end": 3.06,
+          "word": " I",
+          "prob": 0.9940850734710693
+        },
+        {
+          "start": 3.06,
+          "end": 3.2,
+          "word": " would",
+          "prob": 0.9977304339408875
+        },
+        {
+          "start": 3.2,
+          "end": 3.46,
+          "word": " skip",
+          "prob": 0.9906593561172485
+        },
+        {
+          "start": 3.46,
+          "end": 4.06,
+          "word": " 90",
+          "prob": 0.9586545825004578
+        },
+        {
+          "start": 4.06,
+          "end": 4.36,
+          "word": "%",
+          "prob": 0.9151005744934082
+        },
+        {
+          "start": 4.36,
+          "end": 4.48,
+          "word": " of",
+          "prob": 0.9923335313796997
+        },
+        {
+          "start": 4.48,
+          "end": 4.54,
+          "word": " the",
+          "prob": 0.9965022802352905
+        },
+        {
+          "start": 4.54,
+          "end": 4.72,
+          "word": " noise",
+          "prob": 0.9948517680168152
+        },
+        {
+          "start": 4.72,
+          "end": 5.0,
+          "word": " out",
+          "prob": 0.9891408681869507
+        },
+        {
+          "start": 5.0,
+          "end": 5.14,
+          "word": " there.",
+          "prob": 0.9271863102912903
+        }
+      ]
+    },
+    {
+      "start": 5.22,
+      "end": 10.22,
+      "text": "I spent the last year helping engineers land over $4 million in combined total comp.",
+      "words": [
+        {
+          "start": 5.22,
+          "end": 5.28,
+          "word": " I",
+          "prob": 0.9872289896011353
+        },
+        {
+          "start": 5.28,
+          "end": 5.52,
+          "word": " spent",
+          "prob": 0.9934194684028625
+        },
+        {
+          "start": 5.52,
+          "end": 5.72,
+          "word": " the",
+          "prob": 0.9978221654891968
+        },
+        {
+          "start": 5.72,
+          "end": 5.92,
+          "word": " last",
+          "prob": 0.9981144666671753
+        },
+        {
+          "start": 5.92,
+          "end": 6.34,
+          "word": " year",
+          "prob": 0.9962344765663147
+        },
+        {
+          "start": 6.34,
+          "end": 6.64,
+          "word": " helping",
+          "prob": 0.9852786064147949
+        },
+        {
+          "start": 6.64,
+          "end": 7.08,
+          "word": " engineers",
+          "prob": 0.9842942357063293
+        },
+        {
+          "start": 7.08,
+          "end": 7.38,
+          "word": " land",
+          "prob": 0.9895449280738831
+        },
+        {
+          "start": 7.38,
+          "end": 7.64,
+          "word": " over",
+          "prob": 0.9957424998283386
+        },
+        {
+          "start": 7.64,
+          "end": 8.16,
+          "word": " $4",
+          "prob": 0.89424067735672
+        },
+        {
+          "start": 8.16,
+          "end": 8.6,
+          "word": " million",
+          "prob": 0.9158040881156921
+        },
+        {
+          "start": 8.6,
+          "end": 9.22,
+          "word": " in",
+          "prob": 0.852374255657196
+        },
+        {
+          "start": 9.22,
+          "end": 9.62,
+          "word": " combined",
+          "prob": 0.8780691623687744
+        },
+        {
+          "start": 9.62,
+          "end": 9.94,
+          "word": " total",
+          "prob": 0.9326742887496948
+        },
+        {
+          "start": 9.94,
+          "end": 10.22,
+          "word": " comp.",
+          "prob": 0.8978620767593384
+        }
+      ]
+    },
+    {
+      "start": 10.34,
+      "end": 12.8,
+      "text": "And this is the exact five step path I would follow.",
+      "words": [
+        {
+          "start": 10.34,
+          "end": 10.4,
+          "word": " And",
+          "prob": 0.9491517543792725
+        },
+        {
+          "start": 10.4,
+          "end": 10.54,
+          "word": " this",
+          "prob": 0.9964731335639954
+        },
+        {
+          "start": 10.54,
+          "end": 10.64,
+          "word": " is",
+          "prob": 0.9964206218719482
+        },
+        {
+          "start": 10.64,
+          "end": 10.76,
+          "word": " the",
+          "prob": 0.9812280535697937
+        },
+        {
+          "start": 10.76,
+          "end": 11.22,
+          "word": " exact",
+          "prob": 0.9991621971130371
+        },
+        {
+          "start": 11.22,
+          "end": 11.5,
+          "word": " five",
+          "prob": 0.9142898917198181
+        },
+        {
+          "start": 11.5,
+          "end": 11.7,
+          "word": " step",
+          "prob": 0.7343878149986267
+        },
+        {
+          "start": 11.7,
+          "end": 12.08,
+          "word": " path",
+          "prob": 0.9955443739891052
+        },
+        {
+          "start": 12.08,
+          "end": 12.34,
+          "word": " I",
+          "prob": 0.8698886036872864
+        },
+        {
+          "start": 12.34,
+          "end": 12.48,
+          "word": " would",
+          "prob": 0.9977982044219971
+        },
+        {
+          "start": 12.48,
+          "end": 12.8,
+          "word": " follow.",
+          "prob": 0.9956256151199341
+        }
+      ]
+    },
+    {
+      "start": 12.98,
+      "end": 16.58,
+      "text": "Step one is software engineering fundamentals, specifically with Python.",
+      "words": [
+        {
+          "start": 12.98,
+          "end": 13.14,
+          "word": " Step",
+          "prob": 0.9487066268920898
+        },
+        {
+          "start": 13.14,
+          "end": 13.5,
+          "word": " one",
+          "prob": 0.9210603833198547
+        },
+        {
+          "start": 13.5,
+          "end": 13.7,
+          "word": " is",
+          "prob": 0.9786631464958191
+        },
+        {
+          "start": 13.7,
+          "end": 14.0,
+          "word": " software",
+          "prob": 0.8702011108398438
+        },
+        {
+          "start": 14.0,
+          "end": 14.3,
+          "word": " engineering",
+          "prob": 0.989888608455658
+        },
+        {
+          "start": 14.3,
+          "end": 15.02,
+          "word": " fundamentals,",
+          "prob": 0.972082257270813
+        },
+        {
+          "start": 15.22,
+          "end": 15.8,
+          "word": " specifically",
+          "prob": 0.998454213142395
+        },
+        {
+          "start": 15.8,
+          "end": 16.24,
+          "word": " with",
+          "prob": 0.9925559163093567
+        },
+        {
+          "start": 16.24,
+          "end": 16.58,
+          "word": " Python.",
+          "prob": 0.9619933366775513
+        }
+      ]
+    },
+    {
+      "start": 16.84,
+      "end": 21.54,
+      "text": "If you don't already have software engineering fundamentals, trying to become an AI engineer without them is going to be really difficult.",
+      "words": [
+        {
+          "start": 16.84,
+          "end": 16.9,
+          "word": " If",
+          "prob": 0.9912270903587341
+        },
+        {
+          "start": 16.9,
+          "end": 16.98,
+          "word": " you",
+          "prob": 0.9992316961288452
+        },
+        {
+          "start": 16.98,
+          "end": 17.14,
+          "word": " don't",
+          "prob": 0.9970666766166687
+        },
+        {
+          "start": 17.14,
+          "end": 17.48,
+          "word": " already",
+          "prob": 0.9979191422462463
+        },
+        {
+          "start": 17.48,
+          "end": 17.66,
+          "word": " have",
+          "prob": 0.9984132051467896
+        },
+        {
+          "start": 17.66,
+          "end": 17.9,
+          "word": " software",
+          "prob": 0.9826257228851318
+        },
+        {
+          "start": 17.9,
+          "end": 18.16,
+          "word": " engineering",
+          "prob": 0.9605971574783325
+        },
+        {
+          "start": 18.16,
+          "end": 18.62,
+          "word": " fundamentals,",
+          "prob": 0.9941364526748657
+        },
+        {
+          "start": 18.84,
+          "end": 18.96,
+          "word": " trying",
+          "prob": 0.9563440084457397
+        },
+        {
+          "start": 18.96,
+          "end": 19.08,
+          "word": " to",
+          "prob": 0.9994714856147766
+        },
+        {
+          "start": 19.08,
+          "end": 19.36,
+          "word": " become",
+          "prob": 0.9979783892631531
+        },
+        {
+          "start": 19.36,
+          "end": 19.52,
+          "word": " an",
+          "prob": 0.9787201881408691
+        },
+        {
+          "start": 19.52,
+          "end": 19.68,
+          "word": " AI",
+          "prob": 0.9686734080314636
+        },
+        {
+          "start": 19.68,
+          "end": 19.96,
+          "word": " engineer",
+          "prob": 0.9958162903785706
+        },
+        {
+          "start": 19.96,
+          "end": 20.24,
+          "word": " without",
+          "prob": 0.9931588768959045
+        },
+        {
+          "start": 20.24,
+          "end": 20.54,
+          "word": " them",
+          "prob": 0.9922277331352234
+        },
+        {
+          "start": 20.54,
+          "end": 20.66,
+          "word": " is",
+          "prob": 0.9402394890785217
+        },
+        {
+          "start": 20.66,
+          "end": 20.74,
+          "word": " going",
+          "prob": 0.8090276122093201
+        },
+        {
+          "start": 20.74,
+          "end": 20.76,
+          "word": " to",
+          "prob": 0.9985051155090332
+        },
+        {
+          "start": 20.76,
+          "end": 20.9,
+          "word": " be",
+          "prob": 0.9991605281829834
+        },
+        {
+          "start": 20.9,
+          "end": 21.14,
+          "word": " really",
+          "prob": 0.9961526989936829
+        },
+        {
+          "start": 21.14,
+          "end": 21.54,
+          "word": " difficult.",
+          "prob": 0.9983831644058228
+        }
+      ]
+    },
+    {
+      "start": 21.68,
+      "end": 25.14,
+      "text": "Watch these three courses to speedrun what you need to know and then build this project.",
+      "words": [
+        {
+          "start": 21.68,
+          "end": 21.9,
+          "word": " Watch",
+          "prob": 0.9913594126701355
+        },
+        {
+          "start": 21.9,
+          "end": 22.16,
+          "word": " these",
+          "prob": 0.9832751154899597
+        },
+        {
+          "start": 22.16,
+          "end": 22.4,
+          "word": " three",
+          "prob": 0.9888116121292114
+        },
+        {
+          "start": 22.4,
+          "end": 22.7,
+          "word": " courses",
+          "prob": 0.998918890953064
+        },
+        {
+          "start": 22.7,
+          "end": 22.92,
+          "word": " to",
+          "prob": 0.9575625658035278
+        },
+        {
+          "start": 22.92,
+          "end": 23.38,
+          "word": " speedrun",
+          "prob": 0.6718791425228119
+        },
+        {
+          "start": 23.38,
+          "end": 23.52,
+          "word": " what",
+          "prob": 0.7914124727249146
+        },
+        {
+          "start": 23.52,
+          "end": 23.64,
+          "word": " you",
+          "prob": 0.9981399774551392
+        },
+        {
+          "start": 23.64,
+          "end": 23.76,
+          "word": " need",
+          "prob": 0.9985761642456055
+        },
+        {
+          "start": 23.76,
+          "end": 23.86,
+          "word": " to",
+          "prob": 0.9991638660430908
+        },
+        {
+          "start": 23.86,
+          "end": 24.06,
+          "word": " know",
+          "prob": 0.9976974129676819
+        },
+        {
+          "start": 24.06,
+          "end": 24.24,
+          "word": " and",
+          "prob": 0.8405910730361938
+        },
+        {
+          "start": 24.24,
+          "end": 24.36,
+          "word": " then",
+          "prob": 0.9933723211288452
+        },
+        {
+          "start": 24.36,
+          "end": 24.58,
+          "word": " build",
+          "prob": 0.9949187636375427
+        },
+        {
+          "start": 24.58,
+          "end": 24.82,
+          "word": " this",
+          "prob": 0.9937477111816406
+        },
+        {
+          "start": 24.82,
+          "end": 25.14,
+          "word": " project.",
+          "prob": 0.9858065843582153
+        }
+      ]
+    },
+    {
+      "start": 25.38,
+      "end": 26.92,
+      "text": "Step two, LLMs and RAG.",
+      "words": [
+        {
+          "start": 25.38,
+          "end": 25.4,
+          "word": " Step",
+          "prob": 0.9693281054496765
+        },
+        {
+          "start": 25.4,
+          "end": 25.74,
+          "word": " two,",
+          "prob": 0.9099308848381042
+        },
+        {
+          "start": 25.9,
+          "end": 26.36,
+          "word": " LLMs",
+          "prob": 0.8573428789774576
+        },
+        {
+          "start": 26.36,
+          "end": 26.56,
+          "word": " and",
+          "prob": 0.9494704008102417
+        },
+        {
+          "start": 26.56,
+          "end": 26.92,
+          "word": " RAG.",
+          "prob": 0.7229678928852081
+        }
+      ]
+    },
+    {
+      "start": 26.92,
+      "end": 33.4,
+      "text": "The majority of AI engineering jobs require RAG, so if you can master this, you'll be ready to apply to 90% of the jobs out there.",
+      "words": [
+        {
+          "start": 26.92,
+          "end": 27.0,
+          "word": " The",
+          "prob": 0.5887356996536255
+        },
+        {
+          "start": 27.0,
+          "end": 27.36,
+          "word": " majority",
+          "prob": 0.9834654331207275
+        },
+        {
+          "start": 27.36,
+          "end": 27.6,
+          "word": " of",
+          "prob": 0.9945055842399597
+        },
+        {
+          "start": 27.6,
+          "end": 27.76,
+          "word": " AI",
+          "prob": 0.9698269963264465
+        },
+        {
+          "start": 27.76,
+          "end": 28.02,
+          "word": " engineering",
+          "prob": 0.9214597344398499
+        },
+        {
+          "start": 28.02,
+          "end": 28.46,
+          "word": " jobs",
+          "prob": 0.985136091709137
+        },
+        {
+          "start": 28.46,
+          "end": 28.96,
+          "word": " require",
+          "prob": 0.9833632707595825
+        },
+        {
+          "start": 28.96,
+          "end": 29.54,
+          "word": " RAG,",
+          "prob": 0.6949355155229568
+        },
+        {
+          "start": 29.6,
+          "end": 29.7,
+          "word": " so",
+          "prob": 0.9854234457015991
+        },
+        {
+          "start": 29.7,
+          "end": 29.8,
+          "word": " if",
+          "prob": 0.9574775099754333
+        },
+        {
+          "start": 29.8,
+          "end": 29.86,
+          "word": " you",
+          "prob": 0.994457483291626
+        },
+        {
+          "start": 29.86,
+          "end": 30.0,
+          "word": " can",
+          "prob": 0.9452320337295532
+        },
+        {
+          "start": 30.0,
+          "end": 30.32,
+          "word": " master",
+          "prob": 0.9869393110275269
+        },
+        {
+          "start": 30.32,
+          "end": 30.64,
+          "word": " this,",
+          "prob": 0.98737633228302
+        },
+        {
+          "start": 30.78,
+          "end": 30.94,
+          "word": " you'll",
+          "prob": 0.9733582735061646
+        },
+        {
+          "start": 30.94,
+          "end": 31.02,
+          "word": " be",
+          "prob": 0.997803270816803
+        },
+        {
+          "start": 31.02,
+          "end": 31.22,
+          "word": " ready",
+          "prob": 0.9926707744598389
+        },
+        {
+          "start": 31.22,
+          "end": 31.4,
+          "word": " to",
+          "prob": 0.9953705668449402
+        },
+        {
+          "start": 31.4,
+          "end": 31.72,
+          "word": " apply",
+          "prob": 0.9965135455131531
+        },
+        {
+          "start": 31.72,
+          "end": 31.92,
+          "word": " to",
+          "prob": 0.7574857473373413
+        },
+        {
+          "start": 31.92,
+          "end": 32.32,
+          "word": " 90",
+          "prob": 0.9605810046195984
+        },
+        {
+          "start": 32.32,
+          "end": 32.58,
+          "word": "%",
+          "prob": 0.9321772456169128
+        },
+        {
+          "start": 32.58,
+          "end": 32.7,
+          "word": " of",
+          "prob": 0.9916061162948608
+        },
+        {
+          "start": 32.7,
+          "end": 32.76,
+          "word": " the",
+          "prob": 0.9906758069992065
+        },
+        {
+          "start": 32.76,
+          "end": 33.0,
+          "word": " jobs",
+          "prob": 0.9748334884643555
+        },
+        {
+          "start": 33.0,
+          "end": 33.22,
+          "word": " out",
+          "prob": 0.9838919639587402
+        },
+        {
+          "start": 33.22,
+          "end": 33.4,
+          "word": " there.",
+          "prob": 0.9925819635391235
+        }
+      ]
+    },
+    {
+      "start": 33.5,
+      "end": 38.18,
+      "text": "To understand LLMs, watch this playlist from Andre Karpathy and do this LM course from Huggingface.",
+      "words": [
+        {
+          "start": 33.5,
+          "end": 33.58,
+          "word": " To",
+          "prob": 0.9701529741287231
+        },
+        {
+          "start": 33.58,
+          "end": 33.88,
+          "word": " understand",
+          "prob": 0.9950760006904602
+        },
+        {
+          "start": 33.88,
+          "end": 34.4,
+          "word": " LLMs,",
+          "prob": 0.9247415463129679
+        },
+        {
+          "start": 34.54,
+          "end": 34.64,
+          "word": " watch",
+          "prob": 0.9865872263908386
+        },
+        {
+          "start": 34.64,
+          "end": 34.92,
+          "word": " this",
+          "prob": 0.9961701035499573
+        },
+        {
+          "start": 34.92,
+          "end": 35.24,
+          "word": " playlist",
+          "prob": 0.9915845394134521
+        },
+        {
+          "start": 35.24,
+          "end": 35.48,
+          "word": " from",
+          "prob": 0.9689491987228394
+        },
+        {
+          "start": 35.48,
+          "end": 35.7,
+          "word": " Andre",
+          "prob": 0.8952375054359436
+        },
+        {
+          "start": 35.7,
+          "end": 36.24,
+          "word": " Karpathy",
+          "prob": 0.631681869427363
+        },
+        {
+          "start": 36.24,
+          "end": 36.54,
+          "word": " and",
+          "prob": 0.46561262011528015
+        },
+        {
+          "start": 36.54,
+          "end": 36.68,
+          "word": " do",
+          "prob": 0.9891858696937561
+        },
+        {
+          "start": 36.68,
+          "end": 36.92,
+          "word": " this",
+          "prob": 0.9948468208312988
+        },
+        {
+          "start": 36.92,
+          "end": 37.22,
+          "word": " LM",
+          "prob": 0.8691959381103516
+        },
+        {
+          "start": 37.22,
+          "end": 37.5,
+          "word": " course",
+          "prob": 0.9794424176216125
+        },
+        {
+          "start": 37.5,
+          "end": 37.72,
+          "word": " from",
+          "prob": 0.9862939715385437
+        },
+        {
+          "start": 37.72,
+          "end": 38.18,
+          "word": " Huggingface.",
+          "prob": 0.6901971300443014
+        }
+      ]
+    },
+    {
+      "start": 38.36,
+      "end": 43.38,
+      "text": "And to understand RAG, watch this course from Free Code Camp and do this RAG course from deeplearning.ai.",
+      "words": [
+        {
+          "start": 38.36,
+          "end": 38.46,
+          "word": " And",
+          "prob": 0.920708954334259
+        },
+        {
+          "start": 38.46,
+          "end": 38.58,
+          "word": " to",
+          "prob": 0.9770013689994812
+        },
+        {
+          "start": 38.58,
+          "end": 38.92,
+          "word": " understand",
+          "prob": 0.9961017370223999
+        },
+        {
+          "start": 38.92,
+          "end": 39.32,
+          "word": " RAG,",
+          "prob": 0.9862337112426758
+        },
+        {
+          "start": 39.42,
+          "end": 39.56,
+          "word": " watch",
+          "prob": 0.9955704808235168
+        },
+        {
+          "start": 39.56,
+          "end": 39.92,
+          "word": " this",
+          "prob": 0.9965412020683289
+        },
+        {
+          "start": 39.92,
+          "end": 40.2,
+          "word": " course",
+          "prob": 0.9943041205406189
+        },
+        {
+          "start": 40.2,
+          "end": 40.48,
+          "word": " from",
+          "prob": 0.9903638958930969
+        },
+        {
+          "start": 40.48,
+          "end": 40.7,
+          "word": " Free",
+          "prob": 0.8492829203605652
+        },
+        {
+          "start": 40.7,
+          "end": 40.9,
+          "word": " Code",
+          "prob": 0.5643516182899475
+        },
+        {
+          "start": 40.9,
+          "end": 41.12,
+          "word": " Camp",
+          "prob": 0.7900602221488953
+        },
+        {
+          "start": 41.12,
+          "end": 41.4,
+          "word": " and",
+          "prob": 0.7544909119606018
+        },
+        {
+          "start": 41.4,
+          "end": 41.58,
+          "word": " do",
+          "prob": 0.9929794669151306
+        },
+        {
+          "start": 41.58,
+          "end": 41.9,
+          "word": " this",
+          "prob": 0.9954344630241394
+        },
+        {
+          "start": 41.9,
+          "end": 42.16,
+          "word": " RAG",
+          "prob": 0.980247437953949
+        },
+        {
+          "start": 42.16,
+          "end": 42.4,
+          "word": " course",
+          "prob": 0.9876602292060852
+        },
+        {
+          "start": 42.4,
+          "end": 42.64,
+          "word": " from",
+          "prob": 0.9938976168632507
+        },
+        {
+          "start": 42.64,
+          "end": 43.0,
+          "word": " deeplearning",
+          "prob": 0.8079383969306946
+        },
+        {
+          "start": 43.0,
+          "end": 43.38,
+          "word": ".ai.",
+          "prob": 0.7967545390129089
+        }
+      ]
+    },
+    {
+      "start": 43.48,
+      "end": 46.16,
+      "text": "Step three, you want to dive into agents and orchestration.",
+      "words": [
+        {
+          "start": 43.48,
+          "end": 43.64,
+          "word": " Step",
+          "prob": 0.9805414080619812
+        },
+        {
+          "start": 43.64,
+          "end": 43.9,
+          "word": " three,",
+          "prob": 0.7172855734825134
+        },
+        {
+          "start": 44.02,
+          "end": 44.04,
+          "word": " you",
+          "prob": 0.9975090026855469
+        },
+        {
+          "start": 44.04,
+          "end": 44.14,
+          "word": " want",
+          "prob": 0.5213046669960022
+        },
+        {
+          "start": 44.14,
+          "end": 44.22,
+          "word": " to",
+          "prob": 0.9981023669242859
+        },
+        {
+          "start": 44.22,
+          "end": 44.42,
+          "word": " dive",
+          "prob": 0.9980105757713318
+        },
+        {
+          "start": 44.42,
+          "end": 44.66,
+          "word": " into",
+          "prob": 0.9875444173812866
+        },
+        {
+          "start": 44.66,
+          "end": 45.1,
+          "word": " agents",
+          "prob": 0.8588943481445312
+        },
+        {
+          "start": 45.1,
+          "end": 45.4,
+          "word": " and",
+          "prob": 0.985470175743103
+        },
+        {
+          "start": 45.4,
+          "end": 46.16,
+          "word": " orchestration.",
+          "prob": 0.9968468546867371
+        }
+      ]
+    },
+    {
+      "start": 46.42,
+      "end": 49.8,
+      "text": "Take this Huggingface agents course and then watch these videos from IBM.",
+      "words": [
+        {
+          "start": 46.42,
+          "end": 46.54,
+          "word": " Take",
+          "prob": 0.9932569265365601
+        },
+        {
+          "start": 46.54,
+          "end": 46.82,
+          "word": " this",
+          "prob": 0.9969198703765869
+        },
+        {
+          "start": 46.82,
+          "end": 47.26,
+          "word": " Huggingface",
+          "prob": 0.9701065818468729
+        },
+        {
+          "start": 47.26,
+          "end": 47.56,
+          "word": " agents",
+          "prob": 0.8498332500457764
+        },
+        {
+          "start": 47.56,
+          "end": 47.92,
+          "word": " course",
+          "prob": 0.9962816834449768
+        },
+        {
+          "start": 47.92,
+          "end": 48.3,
+          "word": " and",
+          "prob": 0.7784892916679382
+        },
+        {
+          "start": 48.3,
+          "end": 48.38,
+          "word": " then",
+          "prob": 0.988689124584198
+        },
+        {
+          "start": 48.38,
+          "end": 48.62,
+          "word": " watch",
+          "prob": 0.9926389455795288
+        },
+        {
+          "start": 48.62,
+          "end": 48.92,
+          "word": " these",
+          "prob": 0.9968632459640503
+        },
+        {
+          "start": 48.92,
+          "end": 49.3,
+          "word": " videos",
+          "prob": 0.9984872341156006
+        },
+        {
+          "start": 49.3,
+          "end": 49.56,
+          "word": " from",
+          "prob": 0.9972885847091675
+        },
+        {
+          "start": 49.56,
+          "end": 49.8,
+          "word": " IBM.",
+          "prob": 0.9288880825042725
+        }
+      ]
+    },
+    {
+      "start": 50.06,
+      "end": 53.14,
+      "text": "Next, step four is where the majority of people go wrong.",
+      "words": [
+        {
+          "start": 50.06,
+          "end": 50.24,
+          "word": " Next,",
+          "prob": 0.9870792627334595
+        },
+        {
+          "start": 50.4,
+          "end": 50.54,
+          "word": " step",
+          "prob": 0.9378880858421326
+        },
+        {
+          "start": 50.54,
+          "end": 50.9,
+          "word": " four",
+          "prob": 0.9814146161079407
+        },
+        {
+          "start": 50.9,
+          "end": 51.14,
+          "word": " is",
+          "prob": 0.868560791015625
+        },
+        {
+          "start": 51.14,
+          "end": 51.28,
+          "word": " where",
+          "prob": 0.991479218006134
+        },
+        {
+          "start": 51.28,
+          "end": 51.38,
+          "word": " the",
+          "prob": 0.9976710677146912
+        },
+        {
+          "start": 51.38,
+          "end": 51.82,
+          "word": " majority",
+          "prob": 0.9989442229270935
+        },
+        {
+          "start": 51.82,
+          "end": 52.18,
+          "word": " of",
+          "prob": 0.9981409311294556
+        },
+        {
+          "start": 52.18,
+          "end": 52.5,
+          "word": " people",
+          "prob": 0.997258186340332
+        },
+        {
+          "start": 52.5,
+          "end": 52.8,
+          "word": " go",
+          "prob": 0.9986056685447693
+        },
+        {
+          "start": 52.8,
+          "end": 53.14,
+          "word": " wrong.",
+          "prob": 0.9991388320922852
+        }
+      ]
+    },
+    {
+      "start": 53.14,
+      "end": 58.16,
+      "text": "They think they're ready to start jumping into projects, but they're missing one of the most important pieces of being an AI engineer.",
+      "words": [
+        {
+          "start": 53.14,
+          "end": 53.36,
+          "word": " They",
+          "prob": 0.6483016014099121
+        },
+        {
+          "start": 53.36,
+          "end": 53.58,
+          "word": " think",
+          "prob": 0.9651358723640442
+        },
+        {
+          "start": 53.58,
+          "end": 53.72,
+          "word": " they're",
+          "prob": 0.9465100765228271
+        },
+        {
+          "start": 53.72,
+          "end": 53.88,
+          "word": " ready",
+          "prob": 0.9936205744743347
+        },
+        {
+          "start": 53.88,
+          "end": 54.0,
+          "word": " to",
+          "prob": 0.9965932965278625
+        },
+        {
+          "start": 54.0,
+          "end": 54.14,
+          "word": " start",
+          "prob": 0.9467343688011169
+        },
+        {
+          "start": 54.14,
+          "end": 54.44,
+          "word": " jumping",
+          "prob": 0.9772348999977112
+        },
+        {
+          "start": 54.44,
+          "end": 54.68,
+          "word": " into",
+          "prob": 0.9822907447814941
+        },
+        {
+          "start": 54.68,
+          "end": 55.1,
+          "word": " projects,",
+          "prob": 0.9836898446083069
+        },
+        {
+          "start": 55.2,
+          "end": 55.3,
+          "word": " but",
+          "prob": 0.9910944104194641
+        },
+        {
+          "start": 55.3,
+          "end": 55.46,
+          "word": " they're",
+          "prob": 0.9875739514827728
+        },
+        {
+          "start": 55.46,
+          "end": 55.7,
+          "word": " missing",
+          "prob": 0.9988641738891602
+        },
+        {
+          "start": 55.7,
+          "end": 55.92,
+          "word": " one",
+          "prob": 0.9848359227180481
+        },
+        {
+          "start": 55.92,
+          "end": 56.0,
+          "word": " of",
+          "prob": 0.997179388999939
+        },
+        {
+          "start": 56.0,
+          "end": 56.08,
+          "word": " the",
+          "prob": 0.9970768690109253
+        },
+        {
+          "start": 56.08,
+          "end": 56.24,
+          "word": " most",
+          "prob": 0.9936178922653198
+        },
+        {
+          "start": 56.24,
+          "end": 56.74,
+          "word": " important",
+          "prob": 0.9899897575378418
+        },
+        {
+          "start": 56.74,
+          "end": 57.1,
+          "word": " pieces",
+          "prob": 0.9943825006484985
+        },
+        {
+          "start": 57.1,
+          "end": 57.34,
+          "word": " of",
+          "prob": 0.9910127520561218
+        },
+        {
+          "start": 57.34,
+          "end": 57.5,
+          "word": " being",
+          "prob": 0.9924351572990417
+        },
+        {
+          "start": 57.5,
+          "end": 57.64,
+          "word": " an",
+          "prob": 0.9799826145172119
+        },
+        {
+          "start": 57.64,
+          "end": 57.82,
+          "word": " AI",
+          "prob": 0.9695398211479187
+        },
+        {
+          "start": 57.82,
+          "end": 58.16,
+          "word": " engineer.",
+          "prob": 0.9383012056350708
+        }
+      ]
+    },
+    {
+      "start": 58.38,
+      "end": 59.06,
+      "text": "Ops and Evaluation.",
+      "words": [
+        {
+          "start": 58.38,
+          "end": 58.48,
+          "word": " Ops",
+          "prob": 0.8234587013721466
+        },
+        {
+          "start": 58.48,
+          "end": 58.64,
+          "word": " and",
+          "prob": 0.6432366967201233
+        },
+        {
+          "start": 58.64,
+          "end": 59.06,
+          "word": " Evaluation.",
+          "prob": 0.8351294994354248
+        }
+      ]
+    },
+    {
+      "start": 59.4,
+      "end": 63.86,
+      "text": "This section alone is what takes you from 100k AI engineer to a 300k AI engineer.",
+      "words": [
+        {
+          "start": 59.4,
+          "end": 59.58,
+          "word": " This",
+          "prob": 0.9805420637130737
+        },
+        {
+          "start": 59.58,
+          "end": 59.92,
+          "word": " section",
+          "prob": 0.9963768124580383
+        },
+        {
+          "start": 59.92,
+          "end": 60.28,
+          "word": " alone",
+          "prob": 0.9808120727539062
+        },
+        {
+          "start": 60.28,
+          "end": 60.52,
+          "word": " is",
+          "prob": 0.984865665435791
+        },
+        {
+          "start": 60.52,
+          "end": 60.64,
+          "word": " what",
+          "prob": 0.9969955682754517
+        },
+        {
+          "start": 60.64,
+          "end": 60.88,
+          "word": " takes",
+          "prob": 0.9953493475914001
+        },
+        {
+          "start": 60.88,
+          "end": 61.02,
+          "word": " you",
+          "prob": 0.991229772567749
+        },
+        {
+          "start": 61.02,
+          "end": 61.16,
+          "word": " from",
+          "prob": 0.9950079917907715
+        },
+        {
+          "start": 61.16,
+          "end": 61.74,
+          "word": " 100k",
+          "prob": 0.522295206785202
+        },
+        {
+          "start": 61.74,
+          "end": 61.96,
+          "word": " AI",
+          "prob": 0.9082092046737671
+        },
+        {
+          "start": 61.96,
+          "end": 62.22,
+          "word": " engineer",
+          "prob": 0.7586660385131836
+        },
+        {
+          "start": 62.22,
+          "end": 62.5,
+          "word": " to",
+          "prob": 0.9570625424385071
+        },
+        {
+          "start": 62.5,
+          "end": 62.62,
+          "word": " a",
+          "prob": 0.8384899497032166
+        },
+        {
+          "start": 62.62,
+          "end": 63.34,
+          "word": " 300k",
+          "prob": 0.9574257433414459
+        },
+        {
+          "start": 63.34,
+          "end": 63.62,
+          "word": " AI",
+          "prob": 0.9530776143074036
+        },
+        {
+          "start": 63.62,
+          "end": 63.86,
+          "word": " engineer.",
+          "prob": 0.9427667856216431
+        }
+      ]
+    },
+    {
+      "start": 63.92,
+      "end": 68.1,
+      "text": "Use this LM Ops course from deeplearning.ai and dive into evals using these resources.",
+      "words": [
+        {
+          "start": 63.92,
+          "end": 64.08,
+          "word": " Use",
+          "prob": 0.9379978775978088
+        },
+        {
+          "start": 64.08,
+          "end": 64.28,
+          "word": " this",
+          "prob": 0.9928048253059387
+        },
+        {
+          "start": 64.28,
+          "end": 64.56,
+          "word": " LM",
+          "prob": 0.6604424118995667
+        },
+        {
+          "start": 64.56,
+          "end": 64.92,
+          "word": " Ops",
+          "prob": 0.8401949107646942
+        },
+        {
+          "start": 64.92,
+          "end": 65.12,
+          "word": " course",
+          "prob": 0.962434709072113
+        },
+        {
+          "start": 65.12,
+          "end": 65.34,
+          "word": " from",
+          "prob": 0.9765902161598206
+        },
+        {
+          "start": 65.34,
+          "end": 65.68,
+          "word": " deeplearning",
+          "prob": 0.6494206488132477
+        },
+        {
+          "start": 65.68,
+          "end": 66.04,
+          "word": ".ai",
+          "prob": 0.9791320264339447
+        },
+        {
+          "start": 66.04,
+          "end": 66.38,
+          "word": " and",
+          "prob": 0.8016725778579712
+        },
+        {
+          "start": 66.38,
+          "end": 66.54,
+          "word": " dive",
+          "prob": 0.9969758987426758
+        },
+        {
+          "start": 66.54,
+          "end": 66.72,
+          "word": " into",
+          "prob": 0.988091230392456
+        },
+        {
+          "start": 66.72,
+          "end": 67.1,
+          "word": " evals",
+          "prob": 0.7326218783855438
+        },
+        {
+          "start": 67.1,
+          "end": 67.38,
+          "word": " using",
+          "prob": 0.9655501246452332
+        },
+        {
+          "start": 67.38,
+          "end": 67.66,
+          "word": " these",
+          "prob": 0.9967679977416992
+        },
+        {
+          "start": 67.66,
+          "end": 68.1,
+          "word": " resources.",
+          "prob": 0.9983503818511963
+        }
+      ]
+    },
+    {
+      "start": 68.42,
+      "end": 71.48,
+      "text": "And finally, step five, you want to build a production level application.",
+      "words": [
+        {
+          "start": 68.42,
+          "end": 68.46,
+          "word": " And",
+          "prob": 0.8258457779884338
+        },
+        {
+          "start": 68.46,
+          "end": 68.72,
+          "word": " finally,",
+          "prob": 0.9905329942703247
+        },
+        {
+          "start": 68.8,
+          "end": 68.98,
+          "word": " step",
+          "prob": 0.7372482419013977
+        },
+        {
+          "start": 68.98,
+          "end": 69.32,
+          "word": " five,",
+          "prob": 0.6475681066513062
+        },
+        {
+          "start": 69.44,
+          "end": 69.48,
+          "word": " you",
+          "prob": 0.9931870698928833
+        },
+        {
+          "start": 69.48,
+          "end": 69.58,
+          "word": " want",
+          "prob": 0.8365274667739868
+        },
+        {
+          "start": 69.58,
+          "end": 69.66,
+          "word": " to",
+          "prob": 0.9989657402038574
+        },
+        {
+          "start": 69.66,
+          "end": 69.78,
+          "word": " build",
+          "prob": 0.9981133937835693
+        },
+        {
+          "start": 69.78,
+          "end": 69.92,
+          "word": " a",
+          "prob": 0.9985200762748718
+        },
+        {
+          "start": 69.92,
+          "end": 70.4,
+          "word": " production",
+          "prob": 0.9868102073669434
+        },
+        {
+          "start": 70.4,
+          "end": 70.86,
+          "word": " level",
+          "prob": 0.8508457541465759
+        },
+        {
+          "start": 70.86,
+          "end": 71.48,
+          "word": " application.",
+          "prob": 0.9888824820518494
+        }
+      ]
+    },
+    {
+      "start": 71.66,
+      "end": 76.2,
+      "text": "I made this video and PDF going over 27 projects you can build to get hired.",
+      "words": [
+        {
+          "start": 71.66,
+          "end": 71.7,
+          "word": " I",
+          "prob": 0.9919608235359192
+        },
+        {
+          "start": 71.7,
+          "end": 71.86,
+          "word": " made",
+          "prob": 0.9945736527442932
+        },
+        {
+          "start": 71.86,
+          "end": 72.08,
+          "word": " this",
+          "prob": 0.9988021850585938
+        },
+        {
+          "start": 72.08,
+          "end": 72.44,
+          "word": " video",
+          "prob": 0.9982276558876038
+        },
+        {
+          "start": 72.44,
+          "end": 72.7,
+          "word": " and",
+          "prob": 0.9280773401260376
+        },
+        {
+          "start": 72.7,
+          "end": 73.0,
+          "word": " PDF",
+          "prob": 0.7396319508552551
+        },
+        {
+          "start": 73.0,
+          "end": 73.32,
+          "word": " going",
+          "prob": 0.8990651965141296
+        },
+        {
+          "start": 73.32,
+          "end": 73.54,
+          "word": " over",
+          "prob": 0.994281530380249
+        },
+        {
+          "start": 73.54,
+          "end": 74.34,
+          "word": " 27",
+          "prob": 0.9712168574333191
+        },
+        {
+          "start": 74.34,
+          "end": 75.14,
+          "word": " projects",
+          "prob": 0.9972987771034241
+        },
+        {
+          "start": 75.14,
+          "end": 75.36,
+          "word": " you",
+          "prob": 0.9798852205276489
+        },
+        {
+          "start": 75.36,
+          "end": 75.48,
+          "word": " can",
+          "prob": 0.9983850717544556
+        },
+        {
+          "start": 75.48,
+          "end": 75.64,
+          "word": " build",
+          "prob": 0.9888926148414612
+        },
+        {
+          "start": 75.64,
+          "end": 75.78,
+          "word": " to",
+          "prob": 0.9957674741744995
+        },
+        {
+          "start": 75.78,
+          "end": 75.9,
+          "word": " get",
+          "prob": 0.9989663362503052
+        },
+        {
+          "start": 75.9,
+          "end": 76.2,
+          "word": " hired.",
+          "prob": 0.9729688763618469
+        }
+      ]
+    },
+    {
+      "start": 76.34,
+      "end": 80.3,
+      "text": "Full roadmap video going over every single resource you need to become an AI engineer.",
+      "words": [
+        {
+          "start": 76.34,
+          "end": 76.64,
+          "word": " Full",
+          "prob": 0.8347952365875244
+        },
+        {
+          "start": 76.64,
+          "end": 76.96,
+          "word": " roadmap",
+          "prob": 0.7159251570701599
+        },
+        {
+          "start": 76.96,
+          "end": 77.3,
+          "word": " video",
+          "prob": 0.9945266842842102
+        },
+        {
+          "start": 77.3,
+          "end": 77.52,
+          "word": " going",
+          "prob": 0.9683302044868469
+        },
+        {
+          "start": 77.52,
+          "end": 77.76,
+          "word": " over",
+          "prob": 0.9980491399765015
+        },
+        {
+          "start": 77.76,
+          "end": 78.14,
+          "word": " every",
+          "prob": 0.9952421188354492
+        },
+        {
+          "start": 78.14,
+          "end": 78.52,
+          "word": " single",
+          "prob": 0.9987530708312988
+        },
+        {
+          "start": 78.52,
+          "end": 78.88,
+          "word": " resource",
+          "prob": 0.9982224106788635
+        },
+        {
+          "start": 78.88,
+          "end": 79.22,
+          "word": " you",
+          "prob": 0.9964807629585266
+        },
+        {
+          "start": 79.22,
+          "end": 79.38,
+          "word": " need",
+          "prob": 0.9988889098167419
+        },
+        {
+          "start": 79.38,
+          "end": 79.52,
+          "word": " to",
+          "prob": 0.9981196522712708
+        },
+        {
+          "start": 79.52,
+          "end": 79.72,
+          "word": " become",
+          "prob": 0.9968653321266174
+        },
+        {
+          "start": 79.72,
+          "end": 79.86,
+          "word": " an",
+          "prob": 0.9919764399528503
+        },
+        {
+          "start": 79.86,
+          "end": 79.98,
+          "word": " AI",
+          "prob": 0.9909836053848267
+        },
+        {
+          "start": 79.98,
+          "end": 80.3,
+          "word": " engineer.",
+          "prob": 0.9662873148918152
+        }
+      ]
+    },
+    {
+      "start": 80.3,
+      "end": 87.28,
+      "text": "And on top of those resources, I made a community with AI engineers, machine learning engineers and real life recruiters who will help you figure out how to get a job.",
+      "words": [
+        {
+          "start": 80.3,
+          "end": 80.46,
+          "word": " And",
+          "prob": 0.8172063231468201
+        },
+        {
+          "start": 80.46,
+          "end": 80.58,
+          "word": " on",
+          "prob": 0.9858350157737732
+        },
+        {
+          "start": 80.58,
+          "end": 80.8,
+          "word": " top",
+          "prob": 0.9986652135848999
+        },
+        {
+          "start": 80.8,
+          "end": 80.92,
+          "word": " of",
+          "prob": 0.9992393255233765
+        },
+        {
+          "start": 80.92,
+          "end": 81.0,
+          "word": " those",
+          "prob": 0.9977821707725525
+        },
+        {
+          "start": 81.0,
+          "end": 81.4,
+          "word": " resources,",
+          "prob": 0.996891438961029
+        },
+        {
+          "start": 81.6,
+          "end": 81.68,
+          "word": " I",
+          "prob": 0.9977732300758362
+        },
+        {
+          "start": 81.68,
+          "end": 81.84,
+          "word": " made",
+          "prob": 0.9653311371803284
+        },
+        {
+          "start": 81.84,
+          "end": 81.92,
+          "word": " a",
+          "prob": 0.9981485605239868
+        },
+        {
+          "start": 81.92,
+          "end": 82.22,
+          "word": " community",
+          "prob": 0.9975820779800415
+        },
+        {
+          "start": 82.22,
+          "end": 82.5,
+          "word": " with",
+          "prob": 0.9978818297386169
+        },
+        {
+          "start": 82.5,
+          "end": 82.76,
+          "word": " AI",
+          "prob": 0.986423671245575
+        },
+        {
+          "start": 82.76,
+          "end": 83.28,
+          "word": " engineers,",
+          "prob": 0.9830620288848877
+        },
+        {
+          "start": 83.42,
+          "end": 83.64,
+          "word": " machine",
+          "prob": 0.9610711932182312
+        },
+        {
+          "start": 83.64,
+          "end": 83.88,
+          "word": " learning",
+          "prob": 0.7645190954208374
+        },
+        {
+          "start": 83.88,
+          "end": 84.18,
+          "word": " engineers",
+          "prob": 0.9901122450828552
+        },
+        {
+          "start": 84.18,
+          "end": 84.5,
+          "word": " and",
+          "prob": 0.4260560870170593
+        },
+        {
+          "start": 84.5,
+          "end": 84.76,
+          "word": " real",
+          "prob": 0.9849125742912292
+        },
+        {
+          "start": 84.76,
+          "end": 85.0,
+          "word": " life",
+          "prob": 0.7036778330802917
+        },
+        {
+          "start": 85.0,
+          "end": 85.6,
+          "word": " recruiters",
+          "prob": 0.9942858815193176
+        },
+        {
+          "start": 85.6,
+          "end": 85.7,
+          "word": " who",
+          "prob": 0.92469322681427
+        },
+        {
+          "start": 85.7,
+          "end": 85.82,
+          "word": " will",
+          "prob": 0.9536086320877075
+        },
+        {
+          "start": 85.82,
+          "end": 86.06,
+          "word": " help",
+          "prob": 0.9993649125099182
+        },
+        {
+          "start": 86.06,
+          "end": 86.28,
+          "word": " you",
+          "prob": 0.9980337023735046
+        },
+        {
+          "start": 86.28,
+          "end": 86.54,
+          "word": " figure",
+          "prob": 0.9970057606697083
+        },
+        {
+          "start": 86.54,
+          "end": 86.7,
+          "word": " out",
+          "prob": 0.9874353408813477
+        },
+        {
+          "start": 86.7,
+          "end": 86.78,
+          "word": " how",
+          "prob": 0.9971590042114258
+        },
+        {
+          "start": 86.78,
+          "end": 86.86,
+          "word": " to",
+          "prob": 0.9982641339302063
+        },
+        {
+          "start": 86.86,
+          "end": 86.94,
+          "word": " get",
+          "prob": 0.998289167881012
+        },
+        {
+          "start": 86.94,
+          "end": 87.02,
+          "word": " a",
+          "prob": 0.9970147609710693
+        },
+        {
+          "start": 87.02,
+          "end": 87.28,
+          "word": " job.",
+          "prob": 0.9995087385177612
+        }
+      ]
+    },
+    {
+      "start": 87.34,
+      "end": 89.44,
+      "text": "Comment roadmap down below and I'll send you a link to all three.",
+      "words": [
+        {
+          "start": 87.34,
+          "end": 87.5,
+          "word": " Comment",
+          "prob": 0.7431435585021973
+        },
+        {
+          "start": 87.5,
+          "end": 87.82,
+          "word": " roadmap",
+          "prob": 0.4704979658126831
+        },
+        {
+          "start": 87.82,
+          "end": 88.14,
+          "word": " down",
+          "prob": 0.9903607368469238
+        },
+        {
+          "start": 88.14,
+          "end": 88.36,
+          "word": " below",
+          "prob": 0.9933446645736694
+        },
+        {
+          "start": 88.36,
+          "end": 88.52,
+          "word": " and",
+          "prob": 0.7094139456748962
+        },
+        {
+          "start": 88.52,
+          "end": 88.58,
+          "word": " I'll",
+          "prob": 0.9628990292549133
+        },
+        {
+          "start": 88.58,
+          "end": 88.66,
+          "word": " send",
+          "prob": 0.6886357665061951
+        },
+        {
+          "start": 88.66,
+          "end": 88.8,
+          "word": " you",
+          "prob": 0.8172494769096375
+        },
+        {
+          "start": 88.8,
+          "end": 88.84,
+          "word": " a",
+          "prob": 0.41905516386032104
+        },
+        {
+          "start": 88.84,
+          "end": 89.0,
+          "word": " link",
+          "prob": 0.997783362865448
+        },
+        {
+          "start": 89.0,
+          "end": 89.14,
+          "word": " to",
+          "prob": 0.9954546689987183
+        },
+        {
+          "start": 89.14,
+          "end": 89.24,
+          "word": " all",
+          "prob": 0.9959678649902344
+        },
+        {
+          "start": 89.24,
+          "end": 89.44,
+          "word": " three.",
+          "prob": 0.978088915348053
+        }
+      ]
+    }
+  ]
+}

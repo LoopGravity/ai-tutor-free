@@ -1,0 +1,11 @@
+openai-compatible (Ollama /v1)
+  text='Hi! How'
+  stop_reason=length truncated=True tokens in/out=27/3 tool_calls=0
+    'Hi'            65.7%   runner-up 'Hello' 33.4%
+    '!'             67.1%   runner-up ' there' 29.3%
+anthropic messages
+  text='Let me check.'
+  stop_reason=tool_calls truncated=False tokens in/out=412/38 tool_calls=1
+ollama native /api/chat
+  text='{ "city": "Paris", "country": "France" }'
+  stop_reason=stop truncated=False tokens in/out=32/15 tool_calls=0 seconds=1.06

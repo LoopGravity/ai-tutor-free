@@ -387,6 +387,54 @@ The audit added 8 subjects: NLP Foundations, Agentic Design Patterns, Agent Fram
 - **Delivery and platform subjects:** forward deployed engineering (discovery to production), AI solutions architecture and sizing, AI product management for agents, and AI platform / LLMOps.
 - **10 new concept cards:** agent–data integration reference architecture · permission-aware RAG · CDC freshness budget · unstructured pipeline · Agent Ops control loop · eval pipeline · policy-as-code gates · AI audit trail · controls crosswalk · FDE engagement lifecycle.
 
+## Repository layout and how to work with it
+
+This repository, `LoopGravity/ai-tutor-free`, is the canonical home of the full Atlas project and keeps the git history of every version (v1 to v21).
+
+| Folder | What is in it |
+|---|---|
+| `index.html`, `assets/` | The site itself: app shell, UI code, widgets, SVG art, bundled Mermaid. Site source, no build step. |
+| `data/` | Lessons, quizzes, paths, glossary, Library and free-course catalogue (`curriculum.json`, `concepts.json`, per-track `_*.json`). |
+| `scripts/` | Build scripts per version (`build_v3.py` to `build_v21.py`) and their lesson generators (`scripts/v*/`, with code snippets in `scripts/v*/code/`). |
+| `scripts/qa/` | QA: headless-Chrome checks `qa9.py` to `qa21.py`, the whole-site validator `validate_content.py`, the third-party snippet runner `run_thirdparty.py`. |
+| `scripts/linkcheck.py`, `scripts/audit/` | Link check of every resource URL; coverage audit against the topic checklist. |
+| `docs/` | Audits, verification JSONs, link-check CSVs, Anki CSV, gap audits (`docs/v21_gap_audit.md`), screenshots (`docs/screenshots/`), `EXCLUDED.md`. |
+| `docs/archive/`, `docs/reviews/` | Earlier precursor build and snapshot; run outputs from the v19 and v20 repository reviews. |
+| `jobs/` | Job records (status files, regression scripts and logs) for v18 to v21, and the Facebook reel resource extraction in `jobs/fbreel/`. |
+
+### Run it locally
+
+```bash
+git clone https://github.com/LoopGravity/ai-tutor-free.git
+cd ai-tutor-free
+python3 -m http.server 8080      # then open http://localhost:8080
+```
+
+Opening `index.html` directly in a browser also works; the site is fully offline.
+
+### Run QA
+
+```bash
+python3 -m venv qa-venv && qa-venv/bin/pip install playwright numpy pyyaml && qa-venv/bin/python -m playwright install chromium
+for q in qa9 qa12 qa13 qa14 qa15 qa16 qa17 qa18 qa19 qa20 qa21; do qa-venv/bin/python scripts/qa/$q.py; done
+qa-venv/bin/python scripts/qa/qa9.py --full          # every lesson, desktop and mobile
+python3 scripts/qa/validate_content.py              # ids, titles, quizzes, orphans, paths, glossary -> docs/content_validation.json
+qa-venv/bin/python scripts/v9/test_snippets.py      # syntax-check and run lesson code
+python3 scripts/linkcheck.py                        # -> docs/resources_linkcheck.csv
+python3 scripts/audit/audit.py                      # -> docs/coverage_audit.csv
+```
+
+Snippets that need third-party packages are listed by `test_snippets.py` as skipped. `scripts/qa/run_thirdparty.py` runs them in their own venvs (Pydantic AI, Microsoft Agent Framework, torch); see `docs/thirdparty_snippets.json`.
+
+### Rebuild
+
+Each version's build applies on top of the previous committed data. For v21: restore the committed data if needed, then `python3 scripts/build_v21.py`. Running it twice gives identical files.
+
+### Deploy
+
+- **Vercel:** deploy the repository root as a static site (no build command, output directory `.`). The v21 site is at https://ai-learning-atlas-alpha.vercel.app
+- **GitHub Pages:** `.github/workflows/pages.yml` publishes the repository root; set Pages source to "GitHub Actions".
+
 ## Use it
 
 Open `index.html` in any modern browser. **It works fully offline:** Mermaid is bundled in `assets/vendor/`, and the page loads nothing from a CDN.
@@ -448,9 +496,11 @@ The workflow `.github/workflows/pages.yml` publishes the repo root. After pushin
 
 ## License
 
-- **Code** (HTML/JS/CSS/scripts): [MIT](./LICENSE)
-- **Content** (curriculum, explainers, diagrams): [CC BY 4.0](./LICENSE-CONTENT). Please credit **Sapient Edge**.
-- Bundled Mermaid is MIT-licensed by its authors.
+- **Content** (lesson text, explainers, quizzes, diagrams, glossary, docs and audits): [Creative Commons Attribution 4.0 International (CC BY 4.0)](./LICENSE-CONTENT). You may share and adapt it with attribution to **Sapient Edge**.
+- **Code** (HTML, JavaScript, CSS, Python and shell scripts): [MIT](./LICENSE).
+- How to tell them apart: files under `data/` and the prose in `docs/` and `README.md` are content; `index.html`, `assets/js/`, `assets/css/` and `scripts/` are code. Code snippets printed inside lessons are part of the lesson content and are also free to reuse.
+- Bundled Mermaid (`assets/vendor/`) is MIT-licensed by its authors. Linked third-party resources keep their own licences.
+- The owner can change this split at any time.
 
 ## Disclaimer
 

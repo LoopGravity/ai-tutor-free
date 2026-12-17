@@ -1,0 +1,29 @@
+  task 1 -> Researcher
+    Researcher used search_notes -> CrewAI: agents have role, goal, backstory; tasks have expect
+  task 2 -> Writer
+
+research output:
+- CrewAI: roles, goals, backstories
+- CrewAI: tasks state their expected output
+- LangGraph: explicit graphs with checkpoints
+
+final answer:
+Prototype role-based teams in CrewAI; move to LangGraph when you need explicit control flow and durable state.
+
+--- the prompt the Writer received ---
+[system]
+You are Writer. You write plainly for busy engineers.
+Your personal goal is: Write a one-line recommendation
+[user]
+Current Task: Write a recommendation from the research.
+
+This is the expected criteria for your final answer: One sentence
+you MUST return the actual complete content as the final answer, not a summary.
+
+This is the context you're working with:
+- CrewAI: roles, goals, backstories
+- CrewAI: tasks state their expected output
+- LangGraph: explicit graphs with checkpoints
+
+Provide your complete response:
+

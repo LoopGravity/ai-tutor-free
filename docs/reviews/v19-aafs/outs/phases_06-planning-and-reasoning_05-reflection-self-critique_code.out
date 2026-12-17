@@ -1,0 +1,11 @@
+critic=none    requirements met per round: 4/9   rounds=0  regressions=0
+  final (38 words): Meet the best kettle ever: the revolutionary Aurora boils 1.7 litres in minutes and has a handy keep-warm mode, so your tea is always ready whenever you want it, morning or night, at home or at the office.
+  still failing: ['missing: two-year warranty', 'missing: 49 euros', 'banned word: best', 'banned word: revolutionary', 'banned word: ever']
+
+critic=self    requirements met per round: 4/9 -> 4/9   rounds=1  regressions=0
+  final (39 words): Brilliant! Meet the best kettle ever: the revolutionary Aurora boils 1.7 litres in minutes and has a handy keep-warm mode, so your tea is always ready whenever you want it, morning or night, at home or at the office.
+  still failing: ['missing: two-year warranty', 'missing: 49 euros', 'banned word: best', 'banned word: revolutionary', 'banned word: ever']
+
+critic=rubric  requirements met per round: 4/9 -> 8/9 -> 9/9   rounds=2  regressions=1
+  final (32 words): Meet the kettle: the Aurora boils 1.7 litres in minutes and has a handy keep-warm mode, morning or night, at home or at the office, with a two-year warranty, for 49 euros.
+

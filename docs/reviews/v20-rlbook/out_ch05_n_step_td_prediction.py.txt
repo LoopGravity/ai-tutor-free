@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/rlbook/run/code/ch05/n_step_td_prediction.py", line 41, in <module>
+    pi = {s: random.choice(ACTIONS) for s in STATES}  # fixed policy
+                                             ^^^^^^
+NameError: name 'STATES' is not defined

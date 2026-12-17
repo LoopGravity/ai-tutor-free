@@ -1,0 +1,1 @@
+greedy action at a random state: 1

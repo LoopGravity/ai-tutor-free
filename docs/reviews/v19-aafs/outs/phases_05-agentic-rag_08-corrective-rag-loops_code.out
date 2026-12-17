@@ -1,0 +1,38 @@
+Q: How many days of paid leave do full-time employees get?
+  handbook: search 'How many days of paid leave do full-time employees get?' -> ['hb-leave', 'hb-refund-2024'] graded correct
+  evidence: ['[hb-leave] Full-time employees get 25 days of paid leave per year.']
+  corrective: answered, right   plain RAG top chunk: right ([hb-leave] Full-time employees get 25 days o...)
+
+Q: How many days do I have to return unused items for a full refund?
+  handbook: search 'How many days do I have to return unused items for a full refund?' -> ['hb-refund-2024', 'hb-refund-2026'] graded correct
+  evidence: ['[hb-refund-2026] Unused items can be returned within 30 days for a full refund.']
+  corrective: answered, right   plain RAG top chunk: wrong ([hb-refund-2024] Unused items can be returne...)
+
+Q: How long does the fast option take to arrive?
+  handbook: search 'How long does the fast option take to arrive?' -> ['hb-leave', 'hb-refund-2024'] graded incorrect
+    rewrite -> 'express delivery business days'
+  handbook: search 'express delivery business days' -> ['hb-shipping', 'hb-leave'] graded correct
+  evidence: ['[hb-shipping] Express delivery takes 1 business day and costs 9 euros.', '[hb-shipping] Standard delivery takes 3 to 5 business days.']
+  corrective: answered, right   plain RAG top chunk: wrong ([hb-leave] Full-time employees get 25 days o...)
+
+Q: Which port is the VPN on?
+  handbook: search 'Which port is the VPN on?' -> ['hb-leave', 'hb-refund-2024'] graded incorrect
+    rewrite -> 'VPN port'
+  handbook: search 'VPN port' -> ['hb-leave', 'hb-refund-2024'] graded incorrect
+    nothing usable in handbook; next source
+  it-wiki: search 'Which port is the VPN on?' -> ['it-vpn', 'it-printer'] graded correct
+  evidence: ['[it-vpn] The office VPN uses WireGuard on port 51820.']
+  corrective: answered, right   plain RAG top chunk: wrong ([hb-leave] Full-time employees get 25 days o...)
+
+Q: What is the parental leave policy?
+  handbook: search 'What is the parental leave policy?' -> ['hb-leave', 'hb-refund-2024'] graded incorrect
+    rewrite -> 'parental leave policy'
+  handbook: search 'parental leave policy' -> ['hb-leave', 'hb-refund-2024'] graded incorrect
+    nothing usable in handbook; next source
+  it-wiki: search 'What is the parental leave policy?' -> ['it-vpn', 'it-printer'] graded incorrect
+    rewrite -> 'parental leave policy'
+  it-wiki: search 'parental leave policy' -> ['it-vpn', 'it-printer'] graded incorrect
+    nothing usable in it-wiki; next source
+  evidence: -
+  corrective: not found, right   plain RAG top chunk: wrong ([hb-leave] Full-time employees get 25 days o...)
+

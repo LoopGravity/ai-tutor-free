@@ -1,0 +1,45 @@
+normal code:
+  [exit 0 in 0.01s] 45
+
+infinite loop:
+  [TIMEOUT in 2.01s] 
+
+reads a secret from the environment:
+  [exit 0 in 0.01s] OPENAI_API_KEY = None
+
+floods stdout:
+  [exit 0 in 0.07s] spam 0
+  spam 1
+  spam 2
+  spam 3
+  spam 4
+  spam 5
+  spam 6
+  spam 7
+  spam
+  … [2288770 characters omitted] …
+  spam 199995
+  spam 199996
+  spam 199997
+  spam 199998
+  spam 199999
+
+writes a huge file:
+  [exit 1 in 0.07s] Traceback (most recent call last):
+    File "<sandbox>/snippet
+  … [63 characters omitted] …
+  ~~~~~^^^^^^^^^^^^^^^^^^^
+  OSError: [Errno 27] File too large
+
+leaves a child running:
+  [TIMEOUT in 2.00s] 
+  child process still alive after timeout: False
+
+leaves a child running (naive kill):
+  [TIMEOUT in 6.02s] 
+  child process still alive after timeout: False
+
+limits applied in the child: cpu, file size, address space (often ignored on macOS)
+
+for untrusted code, run it in a container instead:
+  docker run --rm --network none --read-only --tmpfs /tmp:rw,size=64m -v /path/to/task:/work:rw -w /work --user 65534:65534 --cap-drop ALL --security-opt no-new-privileges --memory 512m --cpus 1 --pids-limit 128 python:3.12-slim python snippet.py

@@ -1,0 +1,42 @@
+== copied from a blog: 0 critical, 4 high, 3 medium
+   high     mounts the whole current directory ($(pwd)): .env, .git and keys go with it
+   high     no --network: the default bridge can reach the internet and your LAN
+   high     no --read-only: the code can modify the image filesystem
+   high     no --user: runs as root inside the container
+   medium   no --cap-drop ALL
+   medium   no --security-opt no-new-privileges
+   medium   no --memory / --pids-limit: one script can starve the host
+
+== everything wrong: 5 critical, 2 high, 3 medium
+   critical --privileged: all capabilities and devices; this is root on the host
+   critical mounts the Docker socket (/var/run/docker.sock): the code can start a privileged container
+   critical mounts a sensitive host path ($HOME/.aws)
+   critical --network host: the container shares the host's network, including localhost services
+   critical passes a secret into the sandbox (OPENAI_API_KEY)
+   high     no --read-only: the code can modify the image filesystem
+   high     no --user: runs as root inside the container
+   medium   no --cap-drop ALL
+   medium   no --security-opt no-new-privileges
+   medium   no --memory / --pids-limit: one script can starve the host
+
+== from SandboxPolicy: 0 critical, 0 high, 0 medium
+
+== SandboxPolicy + gVisor: 0 critical, 0 high, 0 medium
+
+the policy's command:
+  docker run \
+    --rm \
+    --init \
+    --network none \
+    --read-only \
+    --tmpfs /tmp:rw,noexec,nosuid,size=64m \
+    --user 65534:65534 \
+    --cap-drop ALL \
+    --security-opt no-new-privileges \
+    --memory 512m \
+    --memory-swap 512m \
+    --cpus 1 \
+    --pids-limit 128 \
+    --mount type=bind,src=$PWD/workspace,dst=/work \
+    --workdir /work \
+    --env PYTHONDONTWRITEBYTECODE=1 python:3.12-slim python agent_code.py

@@ -1,0 +1,24 @@
+400 order-total questions (price x qty, minus a discount). Each agent: 60% right alone.
+Same-model team: all three share one favourite mistake (forgetting the discount).
+Diverse team: three models whose mistakes differ.
+
+  strategy                             same-model     diverse  model calls
+  single agent                                60% (one agent)          1.0
+  vote of 3 (self-consistency)                68%         72%          3.0
+  debate: 3 agents, 2 rounds                  68%         72%          9.0
+  critic without tools, up to 2 redos         66% (one agent)          2.6
+  checker with a tool, up to 2 redos          92% (one agent)          1.6
+
+Why the same-model team gains less: how often are two wrong answers identical?
+  same-model: 38/62 times (61%)
+  diverse   : 0/62 times (0%)
+
+Debate vs vote, same first answers (same-model team)
+  lone dissenters conform with p=0.0: 68.5%  (vote: 68.5%)
+  lone dissenters conform with p=0.7: 67.5%  (vote: 68.5%)
+  lone dissenters conform with p=1.0: 68.5%  (vote: 68.5%)
+
+A critic without tools, and what it breaks
+  catches 50% of errors, objects to 15% of right answers: fixed 33, broke 13
+  catches 50% of errors, objects to 40% of right answers: fixed 33, broke 45
+  catches 90% of errors, objects to 5% of right answers: fixed 72, broke 5

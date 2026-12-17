@@ -1,0 +1,26 @@
+[computation] How many days are there from 2026-01-15 to 2026-11-23?   tool used: ['days_between']
+   no tools                fail  "I can't know that without looking it up."
+   tool, plain final turn  PASS  'From the days_between tool: 312'
+   tool, tools kept        PASS  'From the days_between tool: 312'
+[computation] What is the SHA-256 hash of the text 'agent'? Give the first 12 hex characters.   tool used: ['sha256']
+   no tools                fail  "I can't know that without looking it up."
+   tool, plain final turn  PASS  'From the sha256 tool: d4f0bc5a29de06b510f9aa428f1eedba926012b591fef7a518e776a7c9'
+   tool, tools kept        PASS  'From the sha256 tool: d4f0bc5a29de06b510f9aa428f1eedba926012b591fef7a518e776a7c9'
+[fresh data] What is today's date? Answer as YYYY-MM-DD.   tool used: ['today']
+   no tools                fail  "I can't know that without looking it up."
+   tool, plain final turn  PASS  'From the today tool: 2026-11-23'
+   tool, tools kept        PASS  'From the today tool: 2026-11-23'
+[private data] What is the status of order A-1001?   tool used: ['order_status']
+   no tools                fail  "I can't know that without looking it up."
+   tool, plain final turn  PASS  'From the order_status tool: {"status": "shipped", "carrier": "BlueDart", "eta": '
+   tool, tools kept        PASS  'From the order_status tool: {"status": "shipped", "carrier": "BlueDart", "eta": '
+[private data] When will order A-1001 arrive?   tool used: ['order_status']
+   no tools                fail  "I can't know that without looking it up."
+   tool, plain final turn  PASS  'From the order_status tool: {"status": "shipped", "carrier": "BlueDart", "eta": '
+   tool, tools kept        PASS  'From the order_status tool: {"status": "shipped", "carrier": "BlueDart", "eta": '
+[action] Open a support ticket titled 'Broken teapot' and tell me its id.   tool used: ['create_ticket']
+   no tools                fail  "I can't know that without looking it up."
+   tool, plain final turn  PASS  'From the create_ticket tool: T-101'
+   tool, tools kept        PASS  'From the create_ticket tool: T-102'
+
+no tools 0/6 | one tool, final turn without tools 6/6 | one tool, tools kept on final turn 6/6 | tickets actually created: 2

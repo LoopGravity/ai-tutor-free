@@ -1,0 +1,23 @@
+task: What do 3 notebooks and 2 pens cost in total?
+
+  call price({"item": "notebook"})
+  call price({"item": "pen"})
+    -> 4.50
+    -> 1.25
+  call multiply_add({"a": 3, "b": 4.5, "c": 2, "d": 1.25})
+    -> 16.00
+  answer: 3 notebooks and 2 pens cost $16.00.
+
+same trace from raw loop, graph, declarative agent: True
+
+framework            owns the loop                        tools                            state                        multi-agent
+LangGraph            your graph (nodes + edges)           @tool / ToolNode                 typed state + checkpointer   subgraphs
+OpenAI Agents SDK    Runner.run                           @function_tool                   sessions                     handoffs, agents as tools
+Claude Agent SDK     the Claude Code harness              built-in tools + MCP             sessions on disk             subagents
+CrewAI               Crew.kickoff (process)               @tool / BaseTool                 task outputs, memory         crews of roles
+AutoGen AgentChat    team / group chat                    FunctionTool or plain functions  message history              group chats
+LlamaIndex           AgentWorkflow / FunctionAgent        FunctionTool, QueryEngineTool    workflow Context             multi-agent workflows
+Pydantic AI          agent.run                            @agent.tool + RunContext         deps + message history       delegation via tools
+Google ADK           Runner + LlmAgent                    Python functions                 session service              sub_agents
+smolagents           CodeAgent / ToolCallingAgent         @tool                            memory steps                 managed agents
+Vercel AI SDK (TS)   generateText with a stop condition   tool() + zod schema              messages array               you compose it

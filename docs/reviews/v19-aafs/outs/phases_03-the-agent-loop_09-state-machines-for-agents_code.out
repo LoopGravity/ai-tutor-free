@@ -1,0 +1,22 @@
+ticket: My teapot arrived broken, I want a refund.
+  path:   classify -> verify_order -> ask_customer
+  status: waiting_user
+  reply:  Could you share your order number? It looks like A-1234.
+  actions: -
+  customer replies with A-1001 -> check_policy -> refund -> done
+  status: done
+  reply:  I've refunded 2400 for your ceramic teapot.
+  actions: ['refunded 2400 on A-1001']
+
+ticket: Refund please: order A-1002, the lamp flickers.
+  path:   classify -> verify_order -> check_policy -> decline -> done
+  status: done
+  reply:  Your order was delivered 45 days ago, outside our 30-day refund window, so I can't refund it.
+  actions: -
+
+ticket: How long does shipping take?
+  path:   classify -> answer_faq -> done
+  status: done
+  reply:  Orders ship within 2 business days; delivery takes 3 to 5 days.
+  actions: -
+

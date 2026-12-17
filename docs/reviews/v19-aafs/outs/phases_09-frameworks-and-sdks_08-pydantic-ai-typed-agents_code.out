@@ -1,0 +1,9 @@
+tools offered: ['get_order', 'final_result']
+model -> get_order({"order_id": "A-1001"})
+      <- {"item": "headphones", "total": 79.0}
+model -> final_result({"order_id": "A-1001", "refund": true, "amount": 120, "reason": "broken"})
+      <- amount 120.0 exceeds order total 79.0
+model -> final_result({"order_id": "A-1001", "refund": true, "amount": 79, "reason": "arrived broken"})
+
+output: RefundDecision(order_id='A-1001', refund=True, amount=79.0, reason='arrived broken')
+requests: 3, tool calls: 1

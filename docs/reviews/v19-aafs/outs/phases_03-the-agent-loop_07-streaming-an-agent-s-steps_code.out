@@ -1,0 +1,20 @@
+
+[  0.00s] step 1
+          Let me look up both heights.
+[  0.40s]   -> lookup({"topic": "Mount Everest height"})
+[  0.40s]   <- 8849 metres  (0.0 ms)
+
+[  0.40s] step 2
+[  0.56s]   -> lookup({"topic": "K2 height"})
+[  0.56s]   <- 8611 metres  (0.0 ms)
+
+[  0.56s] step 3
+[  0.72s]   -> calculator({"expression": "(8849 - 8611) * 3.28084"})
+[  0.72s]   <- 780.8399  (0.1 ms)
+
+[  0.72s] step 4
+          Mount Everest (8,849 m) is 238 m taller than K2 (8,611 m), which is about 781 feet.
+[  1.41s] done in 4 step(s)
+
+timings: {'first_event': 0.0, 'first_tool_call': 0.401, 'first_text': 0.04, 'final': 1.405} 
+events: 39

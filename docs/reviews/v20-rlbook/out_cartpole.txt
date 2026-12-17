@@ -1,0 +1,6 @@
+last-20 train mean: 200.0
+Traceback (most recent call last):
+  File "/workspace/rlbook/run/code/ch14/cartpole_dqn.py", line 156, in <module>
+    ax.spines["top"].set_visible(False)
+    ~~~~~~~~~^^^^^^^
+TypeError: 'function' object is not subscriptable

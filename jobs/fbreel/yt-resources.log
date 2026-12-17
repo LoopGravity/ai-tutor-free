@@ -1,0 +1,9 @@
+[youtube] Extracting URL: https://youtu.be/ZSOecQCdea4
+[youtube] ZSOecQCdea4: Downloading webpage
+[youtube] ZSOecQCdea4: Downloading visionos player API JSON
+[youtube] ZSOecQCdea4: Downloading m3u8 information
+[info] ZSOecQCdea4: Downloading subtitles: en
+[info] ZSOecQCdea4: Downloading 1 format(s): 401+251-14
+[info] Writing video description to: /workspace/fbreel/yt-resources.ZSOecQCdea4.description
+[info] Writing video subtitles to: /workspace/fbreel/yt-resources.ZSOecQCdea4.en.vtt
+ERROR: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests

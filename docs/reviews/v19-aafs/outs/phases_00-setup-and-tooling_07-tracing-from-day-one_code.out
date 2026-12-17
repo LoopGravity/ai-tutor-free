@@ -1,0 +1,14 @@
+session                                571ms |████████████████████████████| 
+  invoke_agent support-bot             571ms |███████████████████████████ | 
+    chat scripted-model                120ms |█████                       | 412→28 tok
+    execute_tool search_docs            50ms |     ███                    | 
+    chat scripted-model                100ms |        █████               | 530→31 tok
+    execute_tool lookup_order           30ms |             █              | ERROR 'order A-1009 not found'
+    chat scripted-model                 90ms |              █████         | 601→30 tok
+    execute_tool lookup_order           30ms |                   █        | 
+    chat scripted-model                150ms |                    ███████ | 688→42 tok
+
+4 model calls (460ms, 2231→131 tokens), 3 tool calls (110ms), errors: ['execute_tool lookup_order']
+
+wrote 9 spans to traces/run.jsonl
+redacted in file: True

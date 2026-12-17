@@ -1,0 +1,10 @@
+Scaffold an agent project with a layout that scales past the first demo.
+
+    python3 main.py new my-agent          # creates ./my-agent
+    cd my-agent && python3 -m agent "what is 6 * 7?"
+    python3 -m unittest discover -s tests
+    python3 evals/run_evals.py
+
+The generated project runs offline (scripted model) and against any OpenAI-compatible
+endpoint via .env. Standard library only, for the scaffolder and the generated code.
+

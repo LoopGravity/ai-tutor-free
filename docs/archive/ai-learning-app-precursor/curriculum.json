@@ -1,0 +1,4031 @@
+{
+  "meta": {
+    "title": "Sapient Edge \u2014 AI Deep Learning Atlas",
+    "subtitle": "0\u2192100 expert paths for Architect \u00b7 Engineer \u00b7 Inference \u00b7 Infrastructure \u00b7 Agentic",
+    "audience": "dfrak8 \u2014 working engineer, Sapient Edge LLC, Detroit; foundations\u2192frontier, no absolute beginner fluff",
+    "as_of": "2026-10",
+    "version": "1.0.0",
+    "instructions": "Start Shared Core L1, then pick a primary track. Check off subtopics as you go. Progress saves in this browser."
+  },
+  "shared_core": {
+    "title": "Shared Core (all tracks)",
+    "blurb": "These foundations show up everywhere. Architects need them to design; engineers to ship; inference and infra people to optimize; agent builders to reason about failure modes. Do Level 1 of Shared Core before specializing hard.",
+    "subjects": [
+      {
+        "id": "sc-math",
+        "title": "Math & Probability You Actually Use",
+        "why": "You cannot debug loss curves, calibration, or sampling without this.",
+        "resources": [
+          "3Blue1Brown Essence of Linear Algebra",
+          "Bishop Pattern Recognition and Machine Learning (selected chapters)",
+          "Goodfellow Deep Learning Book Ch. 2\u20135"
+        ],
+        "project": "Derive cross-entropy and KL divergence by hand; simulate temperature / top-p sampling and plot entropy vs temperature.",
+        "topics": [
+          {
+            "id": "sc-math-la",
+            "title": "Linear Algebra",
+            "subtopics": [
+              {
+                "id": "sc-math-la-s1",
+                "title": "Vectors, matrices, norms"
+              },
+              {
+                "id": "sc-math-la-s2",
+                "title": "Eigenvalues / SVD intuition"
+              },
+              {
+                "id": "sc-math-la-s3",
+                "title": "Dot products as similarity"
+              },
+              {
+                "id": "sc-math-la-s4",
+                "title": "Low-rank approximations"
+              }
+            ]
+          },
+          {
+            "id": "sc-math-prob",
+            "title": "Probability & Information",
+            "subtopics": [
+              {
+                "id": "sc-math-prob-s1",
+                "title": "Bayes rule, conditioning"
+              },
+              {
+                "id": "sc-math-prob-s2",
+                "title": "Expectation / variance"
+              },
+              {
+                "id": "sc-math-prob-s3",
+                "title": "Entropy, cross-entropy, KL"
+              },
+              {
+                "id": "sc-math-prob-s4",
+                "title": "Maximum likelihood"
+              }
+            ]
+          },
+          {
+            "id": "sc-math-opt",
+            "title": "Optimization Basics",
+            "subtopics": [
+              {
+                "id": "sc-math-opt-s1",
+                "title": "Gradients and chain rule"
+              },
+              {
+                "id": "sc-math-opt-s2",
+                "title": "SGD, Adam, AdamW"
+              },
+              {
+                "id": "sc-math-opt-s3",
+                "title": "Learning-rate schedules"
+              },
+              {
+                "id": "sc-math-opt-s4",
+                "title": "Overfitting vs underfitting"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc-nn",
+        "title": "Neural Nets & Representation Learning",
+        "why": "Everything after this is a specialization of these ideas.",
+        "resources": [
+          "karpathy/nn-zero-to-hero",
+          "Goodfellow Deep Learning",
+          "PyTorch official tutorials"
+        ],
+        "project": "Train a small MLP and a CNN from scratch in PyTorch; ablate width, depth, and activation.",
+        "topics": [
+          {
+            "id": "sc-nn-basics",
+            "title": "Core Building Blocks",
+            "subtopics": [
+              {
+                "id": "sc-nn-basics-s1",
+                "title": "Layers, activations, loss"
+              },
+              {
+                "id": "sc-nn-basics-s2",
+                "title": "Backprop intuition"
+              },
+              {
+                "id": "sc-nn-basics-s3",
+                "title": "Regularization (dropout, weight decay)"
+              },
+              {
+                "id": "sc-nn-basics-s4",
+                "title": "Batch / layer / RMSNorm"
+              }
+            ]
+          },
+          {
+            "id": "sc-nn-rep",
+            "title": "Representations",
+            "subtopics": [
+              {
+                "id": "sc-nn-rep-s1",
+                "title": "Embeddings"
+              },
+              {
+                "id": "sc-nn-rep-s2",
+                "title": "Latent spaces"
+              },
+              {
+                "id": "sc-nn-rep-s3",
+                "title": "Transfer learning"
+              },
+              {
+                "id": "sc-nn-rep-s4",
+                "title": "Scaling laws intuition (Chinchilla / Kaplan)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc-llm",
+        "title": "LLM Mechanics (must-know)",
+        "why": "Shared vocabulary for every track: tokens in, logits out, everything in between.",
+        "resources": [
+          "Vaswani et al. Attention Is All You Need",
+          "Hugging Face NLP Course",
+          "karpathy/minbpe and nanoGPT"
+        ],
+        "project": "Implement BPE tokenization and a tiny GPT (nanoGPT-style) that trains on a small corpus.",
+        "topics": [
+          {
+            "id": "sc-llm-tok",
+            "title": "Tokenization",
+            "subtopics": [
+              {
+                "id": "sc-llm-tok-s1",
+                "title": "BPE / WordPiece / Unigram"
+              },
+              {
+                "id": "sc-llm-tok-s2",
+                "title": "Special tokens, chat templates"
+              },
+              {
+                "id": "sc-llm-tok-s3",
+                "title": "Tokenizer fertility and multilingual cost"
+              },
+              {
+                "id": "sc-llm-tok-s4",
+                "title": "Detokenization pitfalls"
+              }
+            ]
+          },
+          {
+            "id": "sc-llm-attn",
+            "title": "Attention & Transformers",
+            "subtopics": [
+              {
+                "id": "sc-llm-attn-s1",
+                "title": "QKV self-attention"
+              },
+              {
+                "id": "sc-llm-attn-s2",
+                "title": "Multi-head, GQA, MQA, MLA"
+              },
+              {
+                "id": "sc-llm-attn-s3",
+                "title": "Positional encodings (RoPE, ALiBi)"
+              },
+              {
+                "id": "sc-llm-attn-s4",
+                "title": "FFN / MoE layers"
+              },
+              {
+                "id": "sc-llm-attn-s5",
+                "title": "Causal masking and KV cache"
+              }
+            ]
+          },
+          {
+            "id": "sc-llm-gen",
+            "title": "Generation & Decoding",
+            "subtopics": [
+              {
+                "id": "sc-llm-gen-s1",
+                "title": "Greedy, temperature, top-k, top-p"
+              },
+              {
+                "id": "sc-llm-gen-s2",
+                "title": "Beam search (when it hurts)"
+              },
+              {
+                "id": "sc-llm-gen-s3",
+                "title": "Stop sequences & structured decode"
+              },
+              {
+                "id": "sc-llm-gen-s4",
+                "title": "Logprobs and entropy"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc-eval",
+        "title": "Evaluation Literacy",
+        "why": "If you cannot measure it, you cannot improve or sell it.",
+        "resources": [
+          "HELM / Hugging Face Open LLM Leaderboard docs",
+          "Anthropic / OpenAI eval cookbooks",
+          "Ragas for RAG eval"
+        ],
+        "project": "Build a 50-item golden set for a domain task; score with exact match + LLM-as-judge; measure inter-rater agreement.",
+        "topics": [
+          {
+            "id": "sc-eval-types",
+            "title": "What to Measure",
+            "subtopics": [
+              {
+                "id": "sc-eval-types-s1",
+                "title": "Capability vs safety vs cost"
+              },
+              {
+                "id": "sc-eval-types-s2",
+                "title": "Process vs outcome metrics"
+              },
+              {
+                "id": "sc-eval-types-s3",
+                "title": "Online vs offline eval"
+              },
+              {
+                "id": "sc-eval-types-s4",
+                "title": "Contamination and leakage"
+              }
+            ]
+          },
+          {
+            "id": "sc-eval-prac",
+            "title": "Practice",
+            "subtopics": [
+              {
+                "id": "sc-eval-prac-s1",
+                "title": "Golden sets and rubrics"
+              },
+              {
+                "id": "sc-eval-prac-s2",
+                "title": "LLM-as-judge pitfalls"
+              },
+              {
+                "id": "sc-eval-prac-s3",
+                "title": "Regression gates in CI"
+              },
+              {
+                "id": "sc-eval-prac-s4",
+                "title": "A/B and shadow traffic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sc-sec",
+        "title": "AI Security & Trust Basics",
+        "why": "Agents with tools are attack surfaces. Every track hits this.",
+        "resources": [
+          "OWASP Top 10 for LLM Applications",
+          "NIST AI Risk Management Framework",
+          "Google Secure AI Framework (SAIF) overview"
+        ],
+        "project": "Red-team a toy RAG chatbot for prompt injection and tool-abuse; document findings and mitigations.",
+        "topics": [
+          {
+            "id": "sc-sec-threats",
+            "title": "Threat Model",
+            "subtopics": [
+              {
+                "id": "sc-sec-threats-s1",
+                "title": "Prompt injection (direct/indirect)"
+              },
+              {
+                "id": "sc-sec-threats-s2",
+                "title": "Data / model poisoning"
+              },
+              {
+                "id": "sc-sec-threats-s3",
+                "title": "Supply chain (models, MCP servers, plugins)"
+              },
+              {
+                "id": "sc-sec-threats-s4",
+                "title": "Secrets in context and logs"
+              }
+            ]
+          },
+          {
+            "id": "sc-sec-controls",
+            "title": "Controls",
+            "subtopics": [
+              {
+                "id": "sc-sec-controls-s1",
+                "title": "Least-privilege tools"
+              },
+              {
+                "id": "sc-sec-controls-s2",
+                "title": "Sandboxing & egress allowlists"
+              },
+              {
+                "id": "sc-sec-controls-s3",
+                "title": "Output validation"
+              },
+              {
+                "id": "sc-sec-controls-s4",
+                "title": "Human approval gates"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "id": "architect",
+      "name": "AI Architect",
+      "role": "Owns the system shape: requirements \u2192 reference architecture \u2192 build/buy \u2192 governance \u2192 cost and risk. Day to day: stakeholder interviews, ADRs, vendor bake-offs, security reviews, capacity/cost models, and unblocking engineers. Differs from AI Engineer (who ships the app) and Infra (who runs the GPUs): you decide what gets built and why it will still work in a year.",
+      "levels": [
+        {
+          "id": "a-l1",
+          "name": "L1 Foundations",
+          "subjects": [
+            {
+              "id": "a-sys",
+              "title": "Systems Thinking for AI Products",
+              "why": "AI is a subsystem with probabilistic behavior; architecture must absorb that.",
+              "resources": [
+                "Designing Data-Intensive Applications (Kleppmann)",
+                "Google SRE Book (selected)",
+                "Microsoft Azure Architecture Center \u2014 AI"
+              ],
+              "project": "Write an ADR for a customer-support AI: workflow vs agent, retrieval vs fine-tune, and rollback plan.",
+              "topics": [
+                {
+                  "id": "a-sys-req",
+                  "title": "Requirements & Constraints",
+                  "subtopics": [
+                    {
+                      "id": "a-sys-req-s1",
+                      "title": "Functional vs non-functional"
+                    },
+                    {
+                      "id": "a-sys-req-s2",
+                      "title": "Latency / accuracy / cost SLOs"
+                    },
+                    {
+                      "id": "a-sys-req-s3",
+                      "title": "Data residency and tenancy"
+                    },
+                    {
+                      "id": "a-sys-req-s4",
+                      "title": "Human-in-the-loop requirements"
+                    }
+                  ]
+                },
+                {
+                  "id": "a-sys-decomp",
+                  "title": "Decomposition",
+                  "subtopics": [
+                    {
+                      "id": "a-sys-decomp-s1",
+                      "title": "Bounded contexts for AI features"
+                    },
+                    {
+                      "id": "a-sys-decomp-s2",
+                      "title": "Sync vs async paths"
+                    },
+                    {
+                      "id": "a-sys-decomp-s3",
+                      "title": "Failure domains"
+                    },
+                    {
+                      "id": "a-sys-decomp-s4",
+                      "title": "Strangler patterns around legacy"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "a-mlsys",
+              "title": "ML System Lifecycle",
+              "why": "Know the full path from data to production so you do not design dead ends.",
+              "resources": [
+                "Hidden Technical Debt in Machine Learning Systems (Sculley et al.)",
+                "Google MLOps whitepaper",
+                "Chip Huyen Designing Machine Learning Systems"
+              ],
+              "project": "Map a current or past project onto the ML lifecycle and list every place drift or debt can hide.",
+              "topics": [
+                {
+                  "id": "a-mlsys-pipe",
+                  "title": "Pipeline Stages",
+                  "subtopics": [
+                    {
+                      "id": "a-mlsys-pipe-s1",
+                      "title": "Data \u2192 train \u2192 eval \u2192 serve \u2192 monitor"
+                    },
+                    {
+                      "id": "a-mlsys-pipe-s2",
+                      "title": "Offline vs online features"
+                    },
+                    {
+                      "id": "a-mlsys-pipe-s3",
+                      "title": "Feedback loops"
+                    },
+                    {
+                      "id": "a-mlsys-pipe-s4",
+                      "title": "Shadow / canary / blue-green for models"
+                    }
+                  ]
+                },
+                {
+                  "id": "a-mlsys-debt",
+                  "title": "Debt & Drift",
+                  "subtopics": [
+                    {
+                      "id": "a-mlsys-debt-s1",
+                      "title": "Data drift / concept drift"
+                    },
+                    {
+                      "id": "a-mlsys-debt-s2",
+                      "title": "Prompt/config drift"
+                    },
+                    {
+                      "id": "a-mlsys-debt-s3",
+                      "title": "Glue-code and pipeline jungles"
+                    },
+                    {
+                      "id": "a-mlsys-debt-s4",
+                      "title": "Ownership of model vs product metrics"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a-l2",
+          "name": "L2 Practitioner",
+          "subjects": [
+            {
+              "id": "a-ref",
+              "title": "Reference Architectures",
+              "why": "Reuse proven shapes; do not invent a snowflake per client.",
+              "resources": [
+                "AWS Well-Architected Machine Learning Lens",
+                "Azure AI Landing Zone",
+                "GCP Vertex AI architecture docs"
+              ],
+              "project": "Produce a one-page reference architecture for a multi-tenant RAG SaaS with auth, quotas, and audit.",
+              "topics": [
+                {
+                  "id": "a-ref-patterns",
+                  "title": "Common Patterns",
+                  "subtopics": [
+                    {
+                      "id": "a-ref-patterns-s1",
+                      "title": "Request/response LLM API"
+                    },
+                    {
+                      "id": "a-ref-patterns-s2",
+                      "title": "RAG + citation"
+                    },
+                    {
+                      "id": "a-ref-patterns-s3",
+                      "title": "Batch scoring / ETL enrichment"
+                    },
+                    {
+                      "id": "a-ref-patterns-s4",
+                      "title": "Event-driven agent workers"
+                    },
+                    {
+                      "id": "a-ref-patterns-s5",
+                      "title": "Human review queues"
+                    }
+                  ]
+                },
+                {
+                  "id": "a-ref-layers",
+                  "title": "Layering",
+                  "subtopics": [
+                    {
+                      "id": "a-ref-layers-s1",
+                      "title": "Edge / API / orchestration / model / data"
+                    },
+                    {
+                      "id": "a-ref-layers-s2",
+                      "title": "Control plane vs data plane"
+                    },
+                    {
+                      "id": "a-ref-layers-s3",
+                      "title": "Multi-region and failover"
+                    },
+                    {
+                      "id": "a-ref-layers-s4",
+                      "title": "Shared services (auth, billing, observability)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "a-bb",
+              "title": "Build vs Buy vs Host",
+              "why": "Wrong call here burns months of runway.",
+              "resources": [
+                "OpenAI / Anthropic / Google enterprise docs",
+                "vLLM / Hugging Face TGI docs (self-host)",
+                "Gartner/Forrester AI platform summaries (public abstracts)"
+              ],
+              "project": "Build a scored decision matrix for a mid-market client: Bedrock vs Azure AI Foundry vs self-hosted vLLM on GPU cloud.",
+              "topics": [
+                {
+                  "id": "a-bb-dims",
+                  "title": "Decision Dimensions",
+                  "subtopics": [
+                    {
+                      "id": "a-bb-dims-s1",
+                      "title": "Capability ceiling"
+                    },
+                    {
+                      "id": "a-bb-dims-s2",
+                      "title": "Latency & region"
+                    },
+                    {
+                      "id": "a-bb-dims-s3",
+                      "title": "Data control / sovereignty"
+                    },
+                    {
+                      "id": "a-bb-dims-s4",
+                      "title": "Unit economics"
+                    },
+                    {
+                      "id": "a-bb-dims-s5",
+                      "title": "Lock-in and exit"
+                    }
+                  ]
+                },
+                {
+                  "id": "a-bb-options",
+                  "title": "Options Landscape",
+                  "subtopics": [
+                    {
+                      "id": "a-bb-options-s1",
+                      "title": "Frontier APIs"
+                    },
+                    {
+                      "id": "a-bb-options-s2",
+                      "title": "Cloud managed (Bedrock, Azure AI Foundry, Vertex)"
+                    },
+                    {
+                      "id": "a-bb-options-s3",
+                      "title": "Open-weight self-host"
+                    },
+                    {
+                      "id": "a-bb-options-s4",
+                      "title": "Hybrid routing (cheap model + escalate)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "a-data",
+              "title": "Enterprise Data for AI",
+              "why": "Most AI projects fail on data access, quality, and rights \u2014 not models.",
+              "resources": [
+                "Databricks Lakehouse AI docs",
+                "Microsoft Fabric / Purview overview",
+                "Data Mesh (Dehghani) concepts"
+              ],
+              "project": "Design a data contract + retrieval slice for one enterprise domain (e.g. policies) including PII handling.",
+              "topics": [
+                {
+                  "id": "a-data-plat",
+                  "title": "Platform Pieces",
+                  "subtopics": [
+                    {
+                      "id": "a-data-plat-s1",
+                      "title": "Lakehouse / warehouse"
+                    },
+                    {
+                      "id": "a-data-plat-s2",
+                      "title": "Vector + keyword indexes"
+                    },
+                    {
+                      "id": "a-data-plat-s3",
+                      "title": "Feature / embedding stores"
+                    },
+                    {
+                      "id": "a-data-plat-s4",
+                      "title": "Catalog, lineage, quality"
+                    }
+                  ]
+                },
+                {
+                  "id": "a-data-gov",
+                  "title": "Rights & Quality",
+                  "subtopics": [
+                    {
+                      "id": "a-data-gov-s1",
+                      "title": "Licensing and training rights"
+                    },
+                    {
+                      "id": "a-data-gov-s2",
+                      "title": "PII / PHI / secrets scanning"
+                    },
+                    {
+                      "id": "a-data-gov-s3",
+                      "title": "Freshness SLAs"
+                    },
+                    {
+                      "id": "a-data-gov-s4",
+                      "title": "Chunking & metadata standards"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a-l3",
+          "name": "L3 Advanced",
+          "subjects": [
+            {
+              "id": "a-secarch",
+              "title": "Security & Threat Modeling for AI",
+              "why": "Architects own the threat model before engineers write the loop.",
+              "resources": [
+                "OWASP Top 10 for LLM Applications",
+                "MITRE ATLAS",
+                "NIST AI RMF"
+              ],
+              "project": "Run a STRIDE-style threat model on an agent with MCP tools that can read email and write tickets.",
+              "topics": [
+                {
+                  "id": "a-secarch-tm",
+                  "title": "Threat Modeling",
+                  "subtopics": [
+                    {
+                      "id": "a-secarch-tm-s1",
+                      "title": "Assets: models, data, tools, keys"
+                    },
+                    {
+                      "id": "a-secarch-tm-s2",
+                      "title": "Indirect prompt injection paths"
+                    },
+                    {
+                      "id": "a-secarch-tm-s3",
+                      "title": "Confused deputy / tool abuse"
+                    },
+                    {
+                      "id": "a-secarch-tm-s4",
+                      "title": "Model extraction & membership inference"
+                    }
+                  ]
+                },
+                {
+                  "id": "a-secarch-ctrl",
+                  "title": "Architectural Controls",
+                  "subtopics": [
+                    {
+                      "id": "a-secarch-ctrl-s1",
+                      "title": "Network isolation & sandboxes"
+                    },
+                    {
+                      "id": "a-secarch-ctrl-s2",
+                      "title": "Tool allowlists / approval gates"
+                    },
+                    {
+                      "id": "a-secarch-ctrl-s3",
+                      "title": "Secrets vaulting"
+                    },
+                    {
+                      "id": "a-secarch-ctrl-s4",
+                      "title": "Immutable audit logs"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "a-gov",
+              "title": "Governance, Risk & Compliance",
+              "why": "Enterprise deals die on GRC, not demos.",
+              "resources": [
+                "EU AI Act official text / summaries",
+                "NIST AI RMF 1.0",
+                "ISO/IEC 42001 overview"
+              ],
+              "project": "Classify a proposed AI system under EU AI Act risk tiers and draft a conformity checklist.",
+              "topics": [
+                {
+                  "id": "a-gov-fw",
+                  "title": "Frameworks",
+                  "subtopics": [
+                    {
+                      "id": "a-gov-fw-s1",
+                      "title": "EU AI Act risk tiers"
+                    },
+                    {
+                      "id": "a-gov-fw-s2",
+                      "title": "NIST AI RMF functions"
+                    },
+                    {
+                      "id": "a-gov-fw-s3",
+                      "title": "ISO 42001 AIMS"
+                    },
+                    {
+                      "id": "a-gov-fw-s4",
+                      "title": "Sector rules (HIPAA, SOC2, FedRAMP)"
+                    }
+                  ]
+                },
+                {
+                  "id": "a-gov-ops",
+                  "title": "Operating Model",
+                  "subtopics": [
+                    {
+                      "id": "a-gov-ops-s1",
+                      "title": "Model cards & system cards"
+                    },
+                    {
+                      "id": "a-gov-ops-s2",
+                      "title": "DPIA / AI impact assessments"
+                    },
+                    {
+                      "id": "a-gov-ops-s3",
+                      "title": "Human oversight roles"
+                    },
+                    {
+                      "id": "a-gov-ops-s4",
+                      "title": "Incident response for AI failures"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "a-cost",
+              "title": "Cost Modeling & FinOps for AI",
+              "why": "Unit economics decide whether the architecture is viable.",
+              "resources": [
+                "Cloud provider pricing calculators",
+                "Anthropic/OpenAI pricing pages",
+                "FinOps Foundation AI cost guidance (public)"
+              ],
+              "project": "Build a spreadsheet: tokens in/out, cache hit rate, tool calls, GPU-hour alternative; find break-even vs API.",
+              "topics": [
+                {
+                  "id": "a-cost-units",
+                  "title": "Unit Economics",
+                  "subtopics": [
+                    {
+                      "id": "a-cost-units-s1",
+                      "title": "$/1M tokens in vs out"
+                    },
+                    {
+                      "id": "a-cost-units-s2",
+                      "title": "Cache / prefix savings"
+                    },
+                    {
+                      "id": "a-cost-units-s3",
+                      "title": "GPU-hour TCO"
+                    },
+                    {
+                      "id": "a-cost-units-s4",
+                      "title": "Egress and storage"
+                    }
+                  ]
+                },
+                {
+                  "id": "a-cost-ctrl",
+                  "title": "Controls",
+                  "subtopics": [
+                    {
+                      "id": "a-cost-ctrl-s1",
+                      "title": "Quotas & budgets per tenant"
+                    },
+                    {
+                      "id": "a-cost-ctrl-s2",
+                      "title": "Model routing tiers"
+                    },
+                    {
+                      "id": "a-cost-ctrl-s3",
+                      "title": "Batch vs realtime"
+                    },
+                    {
+                      "id": "a-cost-ctrl-s4",
+                      "title": "Chargeback / showback"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a-l4",
+          "name": "L4 Expert",
+          "subjects": [
+            {
+              "id": "a-scale",
+              "title": "Multi-Region, Multi-Tenant, High Availability",
+              "why": "Production AI must survive AZ loss and noisy neighbors.",
+              "resources": [
+                "AWS / Azure / GCP HA architecture guides",
+                "Google SRE Book \u2014 Managing Load",
+                "Kubernetes multi-cluster patterns"
+              ],
+              "project": "Design active-active inference for two regions with sticky sessions for KV-prefix affinity and a failover runbook.",
+              "topics": [
+                {
+                  "id": "a-scale-ten",
+                  "title": "Tenancy",
+                  "subtopics": [
+                    {
+                      "id": "a-scale-ten-s1",
+                      "title": "Noisy-neighbor isolation"
+                    },
+                    {
+                      "id": "a-scale-ten-s2",
+                      "title": "Per-tenant keys & quotas"
+                    },
+                    {
+                      "id": "a-scale-ten-s3",
+                      "title": "Data partitioning"
+                    },
+                    {
+                      "id": "a-scale-ten-s4",
+                      "title": "Fairness in queues"
+                    }
+                  ]
+                },
+                {
+                  "id": "a-scale-ha",
+                  "title": "HA & DR",
+                  "subtopics": [
+                    {
+                      "id": "a-scale-ha-s1",
+                      "title": "RPO/RTO for model + index"
+                    },
+                    {
+                      "id": "a-scale-ha-s2",
+                      "title": "Model artifact replication"
+                    },
+                    {
+                      "id": "a-scale-ha-s3",
+                      "title": "Traffic shifting"
+                    },
+                    {
+                      "id": "a-scale-ha-s4",
+                      "title": "Degraded modes (smaller model)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "a-plat",
+              "title": "Internal AI Platforms",
+              "why": "Scale the company by productizing AI plumbing once.",
+              "resources": [
+                "Spotify Backstage + AI portal patterns",
+                "Netflix / Uber ML platform talks (public)",
+                "Internal developer platform literature"
+              ],
+              "project": "Sketch an internal AI platform: prompt registry, eval harness, model gateway, cost dashboard, self-serve RAG.",
+              "topics": [
+                {
+                  "id": "a-plat-cap",
+                  "title": "Platform Capabilities",
+                  "subtopics": [
+                    {
+                      "id": "a-plat-cap-s1",
+                      "title": "Model gateway & routing"
+                    },
+                    {
+                      "id": "a-plat-cap-s2",
+                      "title": "Prompt/version registry"
+                    },
+                    {
+                      "id": "a-plat-cap-s3",
+                      "title": "Shared eval service"
+                    },
+                    {
+                      "id": "a-plat-cap-s4",
+                      "title": "Sandbox tool runtime"
+                    }
+                  ]
+                },
+                {
+                  "id": "a-plat-dx",
+                  "title": "Developer Experience",
+                  "subtopics": [
+                    {
+                      "id": "a-plat-dx-s1",
+                      "title": "Golden paths / templates"
+                    },
+                    {
+                      "id": "a-plat-dx-s2",
+                      "title": "Guardrail defaults"
+                    },
+                    {
+                      "id": "a-plat-dx-s3",
+                      "title": "Observability out of the box"
+                    },
+                    {
+                      "id": "a-plat-dx-s4",
+                      "title": "Chargeback clarity"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a-l5",
+          "name": "L5 Frontier",
+          "subjects": [
+            {
+              "id": "a-sov",
+              "title": "Sovereign & Regulated AI Architectures",
+              "why": "Governments and banks will pay for designs that keep weights and data in-boundary.",
+              "resources": [
+                "EU AI Act + data residency guidance",
+                "Confidential computing (NVIDIA CC / TEEs) docs",
+                "Air-gapped MLOps patterns"
+              ],
+              "project": "Design an air-gapped inference + RAG stack for a regulated client including update/patch channel.",
+              "topics": [
+                {
+                  "id": "a-sov-ctrl",
+                  "title": "Control Requirements",
+                  "subtopics": [
+                    {
+                      "id": "a-sov-ctrl-s1",
+                      "title": "In-boundary weights & logs"
+                    },
+                    {
+                      "id": "a-sov-ctrl-s2",
+                      "title": "Confidential GPUs / TEEs"
+                    },
+                    {
+                      "id": "a-sov-ctrl-s3",
+                      "title": "Offline eval & red-team"
+                    },
+                    {
+                      "id": "a-sov-ctrl-s4",
+                      "title": "Signed model supply chain"
+                    }
+                  ]
+                },
+                {
+                  "id": "a-sov-ops",
+                  "title": "Operations",
+                  "subtopics": [
+                    {
+                      "id": "a-sov-ops-s1",
+                      "title": "Sneakernet / signed updates"
+                    },
+                    {
+                      "id": "a-sov-ops-s2",
+                      "title": "Break-glass access"
+                    },
+                    {
+                      "id": "a-sov-ops-s3",
+                      "title": "Local embedding + search"
+                    },
+                    {
+                      "id": "a-sov-ops-s4",
+                      "title": "Evidence packs for auditors"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "a-org",
+              "title": "Org Design & Transformation",
+              "why": "Architecture without operating model fails at handoff.",
+              "resources": [
+                "Team Topologies (Skelton/Pais)",
+                "Google re:Work / DORA summaries",
+                "Enterprise AI CoE playbooks (public)"
+              ],
+              "project": "Propose a CoE + federated squad model for a 2,000-person company adopting agents.",
+              "topics": [
+                {
+                  "id": "a-org-model",
+                  "title": "Operating Models",
+                  "subtopics": [
+                    {
+                      "id": "a-org-model-s1",
+                      "title": "CoE vs federated vs hub-spoke"
+                    },
+                    {
+                      "id": "a-org-model-s2",
+                      "title": "Platform vs product teams"
+                    },
+                    {
+                      "id": "a-org-model-s3",
+                      "title": "RACI for model incidents"
+                    },
+                    {
+                      "id": "a-org-model-s4",
+                      "title": "Skills matrix for hiring"
+                    }
+                  ]
+                },
+                {
+                  "id": "a-org-change",
+                  "title": "Change Management",
+                  "subtopics": [
+                    {
+                      "id": "a-org-change-s1",
+                      "title": "Pilot \u2192 scale criteria"
+                    },
+                    {
+                      "id": "a-org-change-s2",
+                      "title": "Shadow IT risk"
+                    },
+                    {
+                      "id": "a-org-change-s3",
+                      "title": "Vendor sprawl control"
+                    },
+                    {
+                      "id": "a-org-change-s4",
+                      "title": "Executive metrics that matter"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engineer",
+      "name": "AI Engineer",
+      "role": "Ships AI-powered products on top of models: prompts, tools, RAG, evals, APIs, and production hardening. Day to day: build features, write golden sets, debug traces, cut latency/cost, and own the app loop. Differs from Architect (system shape / GRC) and Inference Engineer (kernels / serving engines): you own the application that calls the model.",
+      "levels": [
+        {
+          "id": "e-l1",
+          "name": "L1 Foundations",
+          "subjects": [
+            {
+              "id": "e-api",
+              "title": "LLM Application Fundamentals",
+              "why": "Every product starts as messages, tokens, and a reliable client.",
+              "resources": [
+                "OpenAI API reference",
+                "Anthropic API docs",
+                "FastAPI documentation"
+              ],
+              "project": "Build a FastAPI service with streaming chat, retries, timeouts, token accounting, and structured JSON mode.",
+              "topics": [
+                {
+                  "id": "e-api-client",
+                  "title": "API Client Craft",
+                  "subtopics": [
+                    {
+                      "id": "e-api-client-s1",
+                      "title": "Chat vs completions vs responses APIs"
+                    },
+                    {
+                      "id": "e-api-client-s2",
+                      "title": "Streaming SSE"
+                    },
+                    {
+                      "id": "e-api-client-s3",
+                      "title": "Idempotency & retries"
+                    },
+                    {
+                      "id": "e-api-client-s4",
+                      "title": "Timeouts and cancellation"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-api-msg",
+                  "title": "Message Design",
+                  "subtopics": [
+                    {
+                      "id": "e-api-msg-s1",
+                      "title": "System / user / assistant / tool roles"
+                    },
+                    {
+                      "id": "e-api-msg-s2",
+                      "title": "Chat templates"
+                    },
+                    {
+                      "id": "e-api-msg-s3",
+                      "title": "Few-shot packing"
+                    },
+                    {
+                      "id": "e-api-msg-s4",
+                      "title": "Context budgets"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "e-prompt",
+              "title": "Prompt & Context Engineering",
+              "why": "Most quality gains before fine-tuning live here.",
+              "resources": [
+                "OpenAI Prompt Engineering Guide",
+                "Anthropic Prompt Engineering Overview",
+                "Lee et al. / popular context-engineering writeups (2025\u201326)"
+              ],
+              "project": "Take a flaky prompt; add schema, examples, and failure modes; measure accuracy on a 30-case set before/after.",
+              "topics": [
+                {
+                  "id": "e-prompt-tech",
+                  "title": "Techniques",
+                  "subtopics": [
+                    {
+                      "id": "e-prompt-tech-s1",
+                      "title": "Instructions + constraints"
+                    },
+                    {
+                      "id": "e-prompt-tech-s2",
+                      "title": "Chain-of-thought vs no-CoT"
+                    },
+                    {
+                      "id": "e-prompt-tech-s3",
+                      "title": "Self-consistency"
+                    },
+                    {
+                      "id": "e-prompt-tech-s4",
+                      "title": "Structured output / JSON schema"
+                    },
+                    {
+                      "id": "e-prompt-tech-s5",
+                      "title": "Delimiter & role hygiene"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-prompt-ctx",
+                  "title": "Context Engineering",
+                  "subtopics": [
+                    {
+                      "id": "e-prompt-ctx-s1",
+                      "title": "What belongs in system vs retrieved"
+                    },
+                    {
+                      "id": "e-prompt-ctx-s2",
+                      "title": "Ordering and recency bias"
+                    },
+                    {
+                      "id": "e-prompt-ctx-s3",
+                      "title": "Compaction / summarization"
+                    },
+                    {
+                      "id": "e-prompt-ctx-s4",
+                      "title": "Lost-in-the-middle"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "e-l2",
+          "name": "L2 Practitioner",
+          "subjects": [
+            {
+              "id": "e-tools",
+              "title": "Tool Calling & Structured I/O",
+              "why": "Tools turn chat into software; schemas keep it sane.",
+              "resources": [
+                "OpenAI function calling docs",
+                "JSON Schema spec",
+                "Instructor / Pydantic validation patterns"
+              ],
+              "project": "Implement 5 tools with strict schemas, server-side validation, and safe error messages back to the model.",
+              "topics": [
+                {
+                  "id": "e-tools-design",
+                  "title": "Tool Design",
+                  "subtopics": [
+                    {
+                      "id": "e-tools-design-s1",
+                      "title": "Task-oriented vs CRUD tools"
+                    },
+                    {
+                      "id": "e-tools-design-s2",
+                      "title": "Descriptions the model can use"
+                    },
+                    {
+                      "id": "e-tools-design-s3",
+                      "title": "Argument schemas"
+                    },
+                    {
+                      "id": "e-tools-design-s4",
+                      "title": "Idempotent side effects"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-tools-loop",
+                  "title": "Tool Loop",
+                  "subtopics": [
+                    {
+                      "id": "e-tools-loop-s1",
+                      "title": "Parallel tool calls"
+                    },
+                    {
+                      "id": "e-tools-loop-s2",
+                      "title": "Error repair turns"
+                    },
+                    {
+                      "id": "e-tools-loop-s3",
+                      "title": "Max iterations"
+                    },
+                    {
+                      "id": "e-tools-loop-s4",
+                      "title": "Human confirmation hooks"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "e-rag",
+              "title": "RAG Systems",
+              "why": "Retrieval is the default enterprise grounding path.",
+              "resources": [
+                "Lewis et al. Retrieval-Augmented Generation",
+                "LlamaIndex / LangChain RAG docs",
+                "Ragas documentation"
+              ],
+              "project": "Ship a hybrid (BM25+vector) RAG with citations, refusal when unsupported, and a Ragas-style eval report.",
+              "topics": [
+                {
+                  "id": "e-rag-index",
+                  "title": "Indexing",
+                  "subtopics": [
+                    {
+                      "id": "e-rag-index-s1",
+                      "title": "Chunking strategies"
+                    },
+                    {
+                      "id": "e-rag-index-s2",
+                      "title": "Embeddings choice"
+                    },
+                    {
+                      "id": "e-rag-index-s3",
+                      "title": "Metadata filters"
+                    },
+                    {
+                      "id": "e-rag-index-s4",
+                      "title": "Hybrid BM25 + dense"
+                    },
+                    {
+                      "id": "e-rag-index-s5",
+                      "title": "Re-ranking"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-rag-query",
+                  "title": "Query Path",
+                  "subtopics": [
+                    {
+                      "id": "e-rag-query-s1",
+                      "title": "Query rewrite / HyDE"
+                    },
+                    {
+                      "id": "e-rag-query-s2",
+                      "title": "Multi-hop retrieval"
+                    },
+                    {
+                      "id": "e-rag-query-s3",
+                      "title": "Citation grounding"
+                    },
+                    {
+                      "id": "e-rag-query-s4",
+                      "title": "Refusal & coverage"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-rag-fail",
+                  "title": "Failure Modes",
+                  "subtopics": [
+                    {
+                      "id": "e-rag-fail-s1",
+                      "title": "Wrong chunk / split fact"
+                    },
+                    {
+                      "id": "e-rag-fail-s2",
+                      "title": "Stale index"
+                    },
+                    {
+                      "id": "e-rag-fail-s3",
+                      "title": "Prompt injection via docs"
+                    },
+                    {
+                      "id": "e-rag-fail-s4",
+                      "title": "Over-retrieval noise"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "e-eval",
+              "title": "Product Evals & Quality Loops",
+              "why": "Ship with a gate, not a vibe check.",
+              "resources": [
+                "Braintrust / Promptfoo docs",
+                "OpenAI Evals",
+                "Anthropic eval guidance"
+              ],
+              "project": "Put evals in CI: 40 golden cases, fail the PR if score drops >3% or cost/latency regresses.",
+              "topics": [
+                {
+                  "id": "e-eval-suite",
+                  "title": "Suite Design",
+                  "subtopics": [
+                    {
+                      "id": "e-eval-suite-s1",
+                      "title": "Capability / safety / style slices"
+                    },
+                    {
+                      "id": "e-eval-suite-s2",
+                      "title": "Golden + adversarial sets"
+                    },
+                    {
+                      "id": "e-eval-suite-s3",
+                      "title": "Process metrics (tool choice)"
+                    },
+                    {
+                      "id": "e-eval-suite-s4",
+                      "title": "Cost & latency budgets"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-eval-ops",
+                  "title": "Ops",
+                  "subtopics": [
+                    {
+                      "id": "e-eval-ops-s1",
+                      "title": "Versioned prompts in evals"
+                    },
+                    {
+                      "id": "e-eval-ops-s2",
+                      "title": "LLM-judge calibration"
+                    },
+                    {
+                      "id": "e-eval-ops-s3",
+                      "title": "Production sampling & labeling"
+                    },
+                    {
+                      "id": "e-eval-ops-s4",
+                      "title": "Regression dashboards"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "e-l3",
+          "name": "L3 Advanced",
+          "subjects": [
+            {
+              "id": "e-agents",
+              "title": "Application-Level Agents",
+              "why": "When the next step depends on the last result \u2014 and only then.",
+              "resources": [
+                "LangGraph documentation",
+                "Anthropic Building Effective Agents",
+                "OpenAI Agents SDK docs"
+              ],
+              "project": "Replace a brittle multi-prompt chain with a single agent that has tools + stop conditions; compare eval scores and cost.",
+              "topics": [
+                {
+                  "id": "e-agents-when",
+                  "title": "When to Agent",
+                  "subtopics": [
+                    {
+                      "id": "e-agents-when-s1",
+                      "title": "Workflow vs agent decision tree"
+                    },
+                    {
+                      "id": "e-agents-when-s2",
+                      "title": "State machines first"
+                    },
+                    {
+                      "id": "e-agents-when-s3",
+                      "title": "Single agent before swarm"
+                    },
+                    {
+                      "id": "e-agents-when-s4",
+                      "title": "Escalation to humans"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-agents-impl",
+                  "title": "Implementation",
+                  "subtopics": [
+                    {
+                      "id": "e-agents-impl-s1",
+                      "title": "Plan\u2013Act\u2013Observe loops"
+                    },
+                    {
+                      "id": "e-agents-impl-s2",
+                      "title": "Memory scratchpads"
+                    },
+                    {
+                      "id": "e-agents-impl-s3",
+                      "title": "Subagents / delegation"
+                    },
+                    {
+                      "id": "e-agents-impl-s4",
+                      "title": "Deterministic wrappers"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "e-prod",
+              "title": "Production Hardening",
+              "why": "Demos are not products.",
+              "resources": [
+                "Twelve-Factor App",
+                "OpenTelemetry docs",
+                "OWASP LLM Top 10"
+              ],
+              "project": "Add tracing (prompt, tools, tokens), rate limits, spend caps, and a kill switch to your FastAPI LLM app.",
+              "topics": [
+                {
+                  "id": "e-prod-rel",
+                  "title": "Reliability",
+                  "subtopics": [
+                    {
+                      "id": "e-prod-rel-s1",
+                      "title": "Timeouts / circuit breakers"
+                    },
+                    {
+                      "id": "e-prod-rel-s2",
+                      "title": "Fallback models"
+                    },
+                    {
+                      "id": "e-prod-rel-s3",
+                      "title": "Queueing & backpressure"
+                    },
+                    {
+                      "id": "e-prod-rel-s4",
+                      "title": "Idempotent writes"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-prod-obs",
+                  "title": "Observability",
+                  "subtopics": [
+                    {
+                      "id": "e-prod-obs-s1",
+                      "title": "Structured traces"
+                    },
+                    {
+                      "id": "e-prod-obs-s2",
+                      "title": "Token & $ metrics"
+                    },
+                    {
+                      "id": "e-prod-obs-s3",
+                      "title": "Quality sampling"
+                    },
+                    {
+                      "id": "e-prod-obs-s4",
+                      "title": "Alerting on eval drift"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-prod-sec",
+                  "title": "App Security",
+                  "subtopics": [
+                    {
+                      "id": "e-prod-sec-s1",
+                      "title": "AuthN/Z on tools"
+                    },
+                    {
+                      "id": "e-prod-sec-s2",
+                      "title": "Output filters"
+                    },
+                    {
+                      "id": "e-prod-sec-s3",
+                      "title": "PII redaction in logs"
+                    },
+                    {
+                      "id": "e-prod-sec-s4",
+                      "title": "Dependency pinning"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "e-ft",
+              "title": "Fine-Tuning & Adaptation (App Side)",
+              "why": "Fine-tune when prompting and retrieval hit a ceiling \u2014 not before.",
+              "resources": [
+                "Hugging Face PEFT / LoRA docs",
+                "OpenAI fine-tuning guide",
+                "Direct Preference Optimization (Rafailov et al.)"
+              ],
+              "project": "Collect 500 curated examples; LoRA-tune a small open model; compare to prompt+RAG on the same eval set.",
+              "topics": [
+                {
+                  "id": "e-ft-when",
+                  "title": "Decision",
+                  "subtopics": [
+                    {
+                      "id": "e-ft-when-s1",
+                      "title": "Prompt/RAG ceiling tests"
+                    },
+                    {
+                      "id": "e-ft-when-s2",
+                      "title": "Style / format / domain gaps"
+                    },
+                    {
+                      "id": "e-ft-when-s3",
+                      "title": "Data volume & quality bar"
+                    },
+                    {
+                      "id": "e-ft-when-s4",
+                      "title": "Catastrophic forgetting risk"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-ft-how",
+                  "title": "Methods",
+                  "subtopics": [
+                    {
+                      "id": "e-ft-how-s1",
+                      "title": "SFT"
+                    },
+                    {
+                      "id": "e-ft-how-s2",
+                      "title": "LoRA / QLoRA"
+                    },
+                    {
+                      "id": "e-ft-how-s3",
+                      "title": "DPO / preference data"
+                    },
+                    {
+                      "id": "e-ft-how-s4",
+                      "title": "Eval before merge"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "e-l4",
+          "name": "L4 Expert",
+          "subjects": [
+            {
+              "id": "e-multi",
+              "title": "Multi-Model Routing & Ensembles",
+              "why": "Route cheap \u2192 expensive; specialize models by task.",
+              "resources": [
+                "RouteLLM paper / docs",
+                "Cloud model router patterns",
+                "Speculative cascades literature"
+              ],
+              "project": "Build a router: classify query difficulty, send easy to small model, hard to frontier; measure $ and quality.",
+              "topics": [
+                {
+                  "id": "e-multi-route",
+                  "title": "Routing",
+                  "subtopics": [
+                    {
+                      "id": "e-multi-route-s1",
+                      "title": "Heuristic vs learned routers"
+                    },
+                    {
+                      "id": "e-multi-route-s2",
+                      "title": "Confidence / entropy signals"
+                    },
+                    {
+                      "id": "e-multi-route-s3",
+                      "title": "Cascade and deferral"
+                    },
+                    {
+                      "id": "e-multi-route-s4",
+                      "title": "A/B assignment"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-multi-ens",
+                  "title": "Ensembles",
+                  "subtopics": [
+                    {
+                      "id": "e-multi-ens-s1",
+                      "title": "Best-of-N"
+                    },
+                    {
+                      "id": "e-multi-ens-s2",
+                      "title": "Verifier models"
+                    },
+                    {
+                      "id": "e-multi-ens-s3",
+                      "title": "Debate / critique patterns"
+                    },
+                    {
+                      "id": "e-multi-ens-s4",
+                      "title": "Cost caps"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "e-datafly",
+              "title": "Data Flywheels",
+              "why": "Production traffic is your best training and eval source \u2014 if you instrument it.",
+              "resources": [
+                "Chip Huyen \u2014 data-centric AI talks",
+                "RLHF data pipeline overviews",
+                "Label studio / Argilla docs"
+              ],
+              "project": "Instrument thumbs-up/down + tool-success; weekly export a curated fine-tune and eval delta set.",
+              "topics": [
+                {
+                  "id": "e-datafly-cap",
+                  "title": "Capture",
+                  "subtopics": [
+                    {
+                      "id": "e-datafly-cap-s1",
+                      "title": "Consent & redaction"
+                    },
+                    {
+                      "id": "e-datafly-cap-s2",
+                      "title": "Session replay traces"
+                    },
+                    {
+                      "id": "e-datafly-cap-s3",
+                      "title": "Failure mining"
+                    },
+                    {
+                      "id": "e-datafly-cap-s4",
+                      "title": "Active learning queues"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-datafly-use",
+                  "title": "Use",
+                  "subtopics": [
+                    {
+                      "id": "e-datafly-use-s1",
+                      "title": "Eval expansion"
+                    },
+                    {
+                      "id": "e-datafly-use-s2",
+                      "title": "SFT / preference pairs"
+                    },
+                    {
+                      "id": "e-datafly-use-s3",
+                      "title": "Reward model signals"
+                    },
+                    {
+                      "id": "e-datafly-use-s4",
+                      "title": "Prompt regression cases"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "e-l5",
+          "name": "L5 Frontier",
+          "subjects": [
+            {
+              "id": "e-post",
+              "title": "Post-Training Awareness for App Engineers",
+              "why": "You will collaborate with research engineers; speak their language.",
+              "resources": [
+                "InstructGPT paper",
+                "DPO paper",
+                "TRL documentation",
+                "OpenEnv / Harbor (if using harness RL)"
+              ],
+              "project": "Read a GRPO/DPO training report; write a one-pager on what product signal would improve the reward.",
+              "topics": [
+                {
+                  "id": "e-post-methods",
+                  "title": "Methods Map",
+                  "subtopics": [
+                    {
+                      "id": "e-post-methods-s1",
+                      "title": "SFT \u2192 preference \u2192 RL"
+                    },
+                    {
+                      "id": "e-post-methods-s2",
+                      "title": "RLHF / RLAIF"
+                    },
+                    {
+                      "id": "e-post-methods-s3",
+                      "title": "DPO / ORPO / KTO"
+                    },
+                    {
+                      "id": "e-post-methods-s4",
+                      "title": "GRPO & env-based RL"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-post-prod",
+                  "title": "Product Implications",
+                  "subtopics": [
+                    {
+                      "id": "e-post-prod-s1",
+                      "title": "Harness overfitting"
+                    },
+                    {
+                      "id": "e-post-prod-s2",
+                      "title": "Reward hacking"
+                    },
+                    {
+                      "id": "e-post-prod-s3",
+                      "title": "Eval contamination"
+                    },
+                    {
+                      "id": "e-post-prod-s4",
+                      "title": "When to ask for a train run"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "e-edge",
+              "title": "On-Device & Edge AI Apps",
+              "why": "Mobile and desktop local models change latency, privacy, and UX.",
+              "resources": [
+                "llama.cpp README",
+                "MLX / ExecuTorch docs",
+                "Apple / Android on-device AI guides"
+              ],
+              "project": "Ship a local RAG demo with llama.cpp or MLX; compare quality/latency to a cloud API on 20 queries.",
+              "topics": [
+                {
+                  "id": "e-edge-stack",
+                  "title": "Stack",
+                  "subtopics": [
+                    {
+                      "id": "e-edge-stack-s1",
+                      "title": "GGUF / quantized runtimes"
+                    },
+                    {
+                      "id": "e-edge-stack-s2",
+                      "title": "NPU / GPU / CPU backends"
+                    },
+                    {
+                      "id": "e-edge-stack-s3",
+                      "title": "Memory budgets"
+                    },
+                    {
+                      "id": "e-edge-stack-s4",
+                      "title": "Hybrid local+cloud"
+                    }
+                  ]
+                },
+                {
+                  "id": "e-edge-ux",
+                  "title": "UX Constraints",
+                  "subtopics": [
+                    {
+                      "id": "e-edge-ux-s1",
+                      "title": "Cold start"
+                    },
+                    {
+                      "id": "e-edge-ux-s2",
+                      "title": "Partial offline"
+                    },
+                    {
+                      "id": "e-edge-ux-s3",
+                      "title": "Model update channels"
+                    },
+                    {
+                      "id": "e-edge-ux-s4",
+                      "title": "Privacy UX copy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inference",
+      "name": "AI Inference Engineer",
+      "role": "Owns tokens-out-per-second, latency SLOs, and $ per million tokens on GPUs. Day to day: benchmark engines, tune KV cache and batching, implement speculative decoding / P-D disagg, profile CUDA, and chase p99. Differs from Infra (clusters, K8s, networking) and AI Engineer (app logic): you live inside the serving engine and the model graph.",
+      "levels": [
+        {
+          "id": "i-l1",
+          "name": "L1 Foundations",
+          "subjects": [
+            {
+              "id": "i-lifecycle",
+              "title": "Inference Request Lifecycle",
+              "why": "You cannot optimize what you cannot name: tokenize \u2192 prefill \u2192 decode \u2192 detokenize.",
+              "resources": [
+                "vLLM documentation \u2014 architecture",
+                "Efficient Memory Management for LLM Serving (PagedAttention paper)",
+                "NVIDIA inference performance guides"
+              ],
+              "project": "Instrument a local vLLM server: log TTFT, ITL, tokens/s, and KV cache utilization for 3 prompt lengths.",
+              "topics": [
+                {
+                  "id": "i-life-stages",
+                  "title": "Stages",
+                  "subtopics": [
+                    {
+                      "id": "i-life-stages-s1",
+                      "title": "Tokenize / chat template"
+                    },
+                    {
+                      "id": "i-life-stages-s2",
+                      "title": "Prefill (compute-bound)"
+                    },
+                    {
+                      "id": "i-life-stages-s3",
+                      "title": "Decode (memory-bound)"
+                    },
+                    {
+                      "id": "i-life-stages-s4",
+                      "title": "Detokenize & tool parse"
+                    },
+                    {
+                      "id": "i-life-stages-s5",
+                      "title": "Streaming vs buffered"
+                    }
+                  ]
+                },
+                {
+                  "id": "i-life-metrics",
+                  "title": "Metrics",
+                  "subtopics": [
+                    {
+                      "id": "i-life-metrics-s1",
+                      "title": "TTFT / TBT / ITL"
+                    },
+                    {
+                      "id": "i-life-metrics-s2",
+                      "title": "Tokens/s per GPU"
+                    },
+                    {
+                      "id": "i-life-metrics-s3",
+                      "title": "Goodput vs throughput"
+                    },
+                    {
+                      "id": "i-life-metrics-s4",
+                      "title": "KV cache hit rate"
+                    },
+                    {
+                      "id": "i-life-metrics-s5",
+                      "title": "Queue time"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i-engines",
+              "title": "Serving Engines Landscape",
+              "why": "Pick the engine for the workload, not the blog benchmark.",
+              "resources": [
+                "vLLM docs",
+                "SGLang docs",
+                "NVIDIA TensorRT-LLM docs",
+                "Hugging Face TGI / llama.cpp"
+              ],
+              "project": "Run the same 7B model on vLLM and llama.cpp; compare setup time, throughput, and features you need.",
+              "topics": [
+                {
+                  "id": "i-eng-open",
+                  "title": "Open Engines",
+                  "subtopics": [
+                    {
+                      "id": "i-eng-open-s1",
+                      "title": "vLLM (PagedAttention, broad HW)"
+                    },
+                    {
+                      "id": "i-eng-open-s2",
+                      "title": "SGLang (RadixAttention, structured out)"
+                    },
+                    {
+                      "id": "i-eng-open-s3",
+                      "title": "TGI"
+                    },
+                    {
+                      "id": "i-eng-open-s4",
+                      "title": "llama.cpp / Ollama (edge/CPU)"
+                    }
+                  ]
+                },
+                {
+                  "id": "i-eng-nv",
+                  "title": "NVIDIA Stack",
+                  "subtopics": [
+                    {
+                      "id": "i-eng-nv-s1",
+                      "title": "TensorRT-LLM"
+                    },
+                    {
+                      "id": "i-eng-nv-s2",
+                      "title": "Triton Inference Server"
+                    },
+                    {
+                      "id": "i-eng-nv-s3",
+                      "title": "Dynamo / disagg components"
+                    },
+                    {
+                      "id": "i-eng-nv-s4",
+                      "title": "NIM microservices"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i-l2",
+          "name": "L2 Practitioner",
+          "subjects": [
+            {
+              "id": "i-batch",
+              "title": "Batching, Scheduling & KV Cache",
+              "why": "Continuous batching + paged KV is the difference between toy and production.",
+              "resources": [
+                "PagedAttention paper (Kwon et al.)",
+                "vLLM scheduler docs",
+                "Orca continuous batching paper"
+              ],
+              "project": "Saturate a GPU with continuous batching; ablate max_num_seqs and max_model_len; plot throughput vs latency.",
+              "topics": [
+                {
+                  "id": "i-batch-types",
+                  "title": "Batching",
+                  "subtopics": [
+                    {
+                      "id": "i-batch-types-s1",
+                      "title": "Static vs continuous / in-flight"
+                    },
+                    {
+                      "id": "i-batch-types-s2",
+                      "title": "Chunked prefill"
+                    },
+                    {
+                      "id": "i-batch-types-s3",
+                      "title": "Preemption & priorities"
+                    },
+                    {
+                      "id": "i-batch-types-s4",
+                      "title": "Fairness policies"
+                    }
+                  ]
+                },
+                {
+                  "id": "i-kv",
+                  "title": "KV Cache",
+                  "subtopics": [
+                    {
+                      "id": "i-kv-s1",
+                      "title": "PagedAttention blocks"
+                    },
+                    {
+                      "id": "i-kv-s2",
+                      "title": "Prefix / automatic prefix caching"
+                    },
+                    {
+                      "id": "i-kv-s3",
+                      "title": "RadixAttention trees"
+                    },
+                    {
+                      "id": "i-kv-s4",
+                      "title": "Cache eviction & fragmentation"
+                    },
+                    {
+                      "id": "i-kv-s5",
+                      "title": "Quantized KV (FP8/INT8)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i-quant",
+              "title": "Quantization for Serving",
+              "why": "Bits are memory; memory is batch size; batch size is $.",
+              "resources": [
+                "GPTQ paper",
+                "AWQ paper",
+                "bitsandbytes / AutoGPTQ / compressed-tensors docs",
+                "FP8 / NVFP4 guides"
+              ],
+              "project": "Serve a 70B-class model in AWQ or FP8; measure quality on a 50-prompt eval vs BF16 (or API baseline).",
+              "topics": [
+                {
+                  "id": "i-quant-w",
+                  "title": "Weight Quant",
+                  "subtopics": [
+                    {
+                      "id": "i-quant-w-s1",
+                      "title": "INT8 / INT4 / GPTQ / AWQ / GGUF"
+                    },
+                    {
+                      "id": "i-quant-w-s2",
+                      "title": "FP8 training vs inference"
+                    },
+                    {
+                      "id": "i-quant-w-s3",
+                      "title": "Calibration sets"
+                    },
+                    {
+                      "id": "i-quant-w-s4",
+                      "title": "Accuracy recovery"
+                    }
+                  ]
+                },
+                {
+                  "id": "i-quant-act",
+                  "title": "Activation & KV",
+                  "subtopics": [
+                    {
+                      "id": "i-quant-act-s1",
+                      "title": "SmoothQuant ideas"
+                    },
+                    {
+                      "id": "i-quant-act-s2",
+                      "title": "KV FP8"
+                    },
+                    {
+                      "id": "i-quant-act-s3",
+                      "title": "Outlier channels"
+                    },
+                    {
+                      "id": "i-quant-act-s4",
+                      "title": "When quality collapses"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i-spec",
+              "title": "Speculative Decoding & Fast Decode",
+              "why": "Decode is memory-bound; speculation buys wall-clock when batch is small.",
+              "resources": [
+                "Leviathan et al. Speculative Decoding",
+                "EAGLE / Medusa papers",
+                "vLLM / SGLang speculative docs"
+              ],
+              "project": "Enable EAGLE or draft-model speculation on vLLM; measure speedup at batch 1, 8, 32.",
+              "topics": [
+                {
+                  "id": "i-spec-methods",
+                  "title": "Methods",
+                  "subtopics": [
+                    {
+                      "id": "i-spec-methods-s1",
+                      "title": "Draft model"
+                    },
+                    {
+                      "id": "i-spec-methods-s2",
+                      "title": "EAGLE / Medusa heads"
+                    },
+                    {
+                      "id": "i-spec-methods-s3",
+                      "title": "N-gram / prompt lookup"
+                    },
+                    {
+                      "id": "i-spec-methods-s4",
+                      "title": "MTP (multi-token prediction)"
+                    },
+                    {
+                      "id": "i-spec-methods-s5",
+                      "title": "Tree verification"
+                    }
+                  ]
+                },
+                {
+                  "id": "i-spec-limits",
+                  "title": "Limits",
+                  "subtopics": [
+                    {
+                      "id": "i-spec-limits-s1",
+                      "title": "Acceptance rate drivers"
+                    },
+                    {
+                      "id": "i-spec-limits-s2",
+                      "title": "Batch-size collapse of gains"
+                    },
+                    {
+                      "id": "i-spec-limits-s3",
+                      "title": "Verifier cost"
+                    },
+                    {
+                      "id": "i-spec-limits-s4",
+                      "title": "Quality parity checks"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i-l3",
+          "name": "L3 Advanced",
+          "subjects": [
+            {
+              "id": "i-pd",
+              "title": "Prefill/Decode Disaggregation",
+              "why": "Long prompts stall decodes; split the stages when traffic justifies it.",
+              "resources": [
+                "DistServe / Splitwise papers",
+                "vLLM disaggregated serving guide (2026)",
+                "NVIDIA Dynamo Planner materials"
+              ],
+              "project": "Deploy a minimal P/D split (or simulate with two vLLM instances + KV transfer); compare TTFT and TBT under long-ISL load.",
+              "topics": [
+                {
+                  "id": "i-pd-why",
+                  "title": "Motivation",
+                  "subtopics": [
+                    {
+                      "id": "i-pd-why-s1",
+                      "title": "ISL vs OSL asymmetry"
+                    },
+                    {
+                      "id": "i-pd-why-s2",
+                      "title": "Piggyback interference"
+                    },
+                    {
+                      "id": "i-pd-why-s3",
+                      "title": "SLA-aware rate matching"
+                    },
+                    {
+                      "id": "i-pd-why-s4",
+                      "title": "When co-location wins"
+                    }
+                  ]
+                },
+                {
+                  "id": "i-pd-impl",
+                  "title": "Implementation",
+                  "subtopics": [
+                    {
+                      "id": "i-pd-impl-s1",
+                      "title": "KV transfer (NIXL etc.)"
+                    },
+                    {
+                      "id": "i-pd-impl-s2",
+                      "title": "Proxy orchestration"
+                    },
+                    {
+                      "id": "i-pd-impl-s3",
+                      "title": "Bidirectional KV for multi-turn"
+                    },
+                    {
+                      "id": "i-pd-impl-s4",
+                      "title": "Capacity planning prefill vs decode GPUs"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i-dist",
+              "title": "Distributed Inference Parallelism",
+              "why": "Models larger than one GPU need a parallelism plan.",
+              "resources": [
+                "Megatron-LM parallelism docs",
+                "vLLM distributed docs",
+                "Expert parallelism / DeepSeek MoE serving notes"
+              ],
+              "project": "Serve a model with TP=2 and TP=4; explain bandwidth bottlenecks and when PP or EP helps.",
+              "topics": [
+                {
+                  "id": "i-dist-types",
+                  "title": "Parallelism Types",
+                  "subtopics": [
+                    {
+                      "id": "i-dist-types-s1",
+                      "title": "Tensor parallel"
+                    },
+                    {
+                      "id": "i-dist-types-s2",
+                      "title": "Pipeline parallel"
+                    },
+                    {
+                      "id": "i-dist-types-s3",
+                      "title": "Expert parallel (MoE)"
+                    },
+                    {
+                      "id": "i-dist-types-s4",
+                      "title": "Sequence / context parallel"
+                    },
+                    {
+                      "id": "i-dist-types-s5",
+                      "title": "Combined strategies"
+                    }
+                  ]
+                },
+                {
+                  "id": "i-dist-comm",
+                  "title": "Communication",
+                  "subtopics": [
+                    {
+                      "id": "i-dist-comm-s1",
+                      "title": "NCCL collectives"
+                    },
+                    {
+                      "id": "i-dist-comm-s2",
+                      "title": "NVLink / NVSwitch"
+                    },
+                    {
+                      "id": "i-dist-comm-s3",
+                      "title": "InfiniBand / RoCE"
+                    },
+                    {
+                      "id": "i-dist-comm-s4",
+                      "title": "Overlap compute/comm"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i-struct",
+              "title": "Structured Output & Constrained Decode",
+              "why": "JSON mode is a serving feature with real perf tradeoffs.",
+              "resources": [
+                "Outlines documentation",
+                "SGLang compressed FSM",
+                "Guidance / XGrammar materials"
+              ],
+              "project": "Benchmark unconstrained vs grammar-constrained JSON generation on the same schema; measure tokens/s and validity.",
+              "topics": [
+                {
+                  "id": "i-struct-tech",
+                  "title": "Techniques",
+                  "subtopics": [
+                    {
+                      "id": "i-struct-tech-s1",
+                      "title": "FSM / grammar masking"
+                    },
+                    {
+                      "id": "i-struct-tech-s2",
+                      "title": "Token healing"
+                    },
+                    {
+                      "id": "i-struct-tech-s3",
+                      "title": "Partial JSON repair"
+                    },
+                    {
+                      "id": "i-struct-tech-s4",
+                      "title": "Tool-call parsers"
+                    }
+                  ]
+                },
+                {
+                  "id": "i-struct-ops",
+                  "title": "Ops",
+                  "subtopics": [
+                    {
+                      "id": "i-struct-ops-s1",
+                      "title": "Grammar compile cost"
+                    },
+                    {
+                      "id": "i-struct-ops-s2",
+                      "title": "Cache interactions"
+                    },
+                    {
+                      "id": "i-struct-ops-s3",
+                      "title": "Failure modes"
+                    },
+                    {
+                      "id": "i-struct-ops-s4",
+                      "title": "Client schema versioning"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i-l4",
+          "name": "L4 Expert",
+          "subjects": [
+            {
+              "id": "i-kernel",
+              "title": "GPU Kernels & Attention Impls",
+              "why": "At the frontier you read profiles and sometimes write Triton.",
+              "resources": [
+                "FlashAttention / FlashAttention-2/3 papers",
+                "Triton tutorials",
+                "CUDA C++ Programming Guide (selected)"
+              ],
+              "project": "Profile attention with Nsight; write a simple Triton fused kernel (e.g. elementwise or softmax) and compare to PyTorch.",
+              "topics": [
+                {
+                  "id": "i-kernel-attn",
+                  "title": "Attention Kernels",
+                  "subtopics": [
+                    {
+                      "id": "i-kernel-attn-s1",
+                      "title": "FlashAttention IO awareness"
+                    },
+                    {
+                      "id": "i-kernel-attn-s2",
+                      "title": "GQA/MQA kernel paths"
+                    },
+                    {
+                      "id": "i-kernel-attn-s3",
+                      "title": "Paged attention kernels"
+                    },
+                    {
+                      "id": "i-kernel-attn-s4",
+                      "title": "MLA / DeepSeek attention variants"
+                    }
+                  ]
+                },
+                {
+                  "id": "i-kernel-tool",
+                  "title": "Tooling",
+                  "subtopics": [
+                    {
+                      "id": "i-kernel-tool-s1",
+                      "title": "Nsight Systems / Compute"
+                    },
+                    {
+                      "id": "i-kernel-tool-s2",
+                      "title": "Triton language"
+                    },
+                    {
+                      "id": "i-kernel-tool-s3",
+                      "title": "CUDA graphs"
+                    },
+                    {
+                      "id": "i-kernel-tool-s4",
+                      "title": "torch.compile / Inductor"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i-slo",
+              "title": "Capacity Planning & SLO Engineering",
+              "why": "Inference is an SRE problem with GPUs.",
+              "resources": [
+                "Google SRE Book \u2014 Utilization",
+                "NVIDIA Dynamo / capacity blogs",
+                "Queueing theory primers (Littles law)"
+              ],
+              "project": "Given a latency SLO and traffic trace, size GPU count for vLLM with headroom; write a runbook for overload.",
+              "topics": [
+                {
+                  "id": "i-slo-plan",
+                  "title": "Planning",
+                  "subtopics": [
+                    {
+                      "id": "i-slo-plan-s1",
+                      "title": "Load shapes (ISL/OSL)"
+                    },
+                    {
+                      "id": "i-slo-plan-s2",
+                      "title": "Concurrency vs batch"
+                    },
+                    {
+                      "id": "i-slo-plan-s3",
+                      "title": "Autoscale signals"
+                    },
+                    {
+                      "id": "i-slo-plan-s4",
+                      "title": "Warm pools & cold start"
+                    }
+                  ]
+                },
+                {
+                  "id": "i-slo-deg",
+                  "title": "Degradation",
+                  "subtopics": [
+                    {
+                      "id": "i-slo-deg-s1",
+                      "title": "Admission control"
+                    },
+                    {
+                      "id": "i-slo-deg-s2",
+                      "title": "Shed non-critical"
+                    },
+                    {
+                      "id": "i-slo-deg-s3",
+                      "title": "Fallback model"
+                    },
+                    {
+                      "id": "i-slo-deg-s4",
+                      "title": "Priority lanes"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i-l5",
+          "name": "L5 Frontier",
+          "subjects": [
+            {
+              "id": "i-hw",
+              "title": "Next-Gen Hardware & Disagg Systems",
+              "why": "GB200/NVL72-class systems and CPU offload change the design space.",
+              "resources": [
+                "NVIDIA Blackwell / GB200 architecture whitepapers",
+                "InferenceX / Dynamo ecosystem docs",
+                "CXL / memory expansion primers"
+              ],
+              "project": "Write a design brief: when to use NVLink-heavy boxes vs many smaller GPUs for your traffic mix.",
+              "topics": [
+                {
+                  "id": "i-hw-plat",
+                  "title": "Platforms",
+                  "subtopics": [
+                    {
+                      "id": "i-hw-plat-s1",
+                      "title": "Blackwell / GB200 NVL72"
+                    },
+                    {
+                      "id": "i-hw-plat-s2",
+                      "title": "AMD MI300 / ROCm stack"
+                    },
+                    {
+                      "id": "i-hw-plat-s3",
+                      "title": "CPU+GPU hybrid"
+                    },
+                    {
+                      "id": "i-hw-plat-s4",
+                      "title": "Inferentia / Trainium / TPU serve paths"
+                    }
+                  ]
+                },
+                {
+                  "id": "i-hw-mem",
+                  "title": "Memory Systems",
+                  "subtopics": [
+                    {
+                      "id": "i-hw-mem-s1",
+                      "title": "HBM capacity/bandwidth"
+                    },
+                    {
+                      "id": "i-hw-mem-s2",
+                      "title": "KV offload to CPU/NVMe"
+                    },
+                    {
+                      "id": "i-hw-mem-s3",
+                      "title": "CXL pools"
+                    },
+                    {
+                      "id": "i-hw-mem-s4",
+                      "title": "Multi-host KV stores"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i-research",
+              "title": "Inference Research Watchlist",
+              "why": "Stay literate on papers that will be in engines next year.",
+              "resources": [
+                "MLSys / NeurIPS systems tracks",
+                "vLLM / SGLang roadmaps",
+                "SpecDecode-Bench style studies"
+              ],
+              "project": "Pick one 2026 MLSys inference paper; reproduce a figure or re-implement the core idea in a toy server.",
+              "topics": [
+                {
+                  "id": "i-res-topics",
+                  "title": "Active Topics",
+                  "subtopics": [
+                    {
+                      "id": "i-res-topics-s1",
+                      "title": "Better speculation"
+                    },
+                    {
+                      "id": "i-res-topics-s2",
+                      "title": "Learned schedulers"
+                    },
+                    {
+                      "id": "i-res-topics-s3",
+                      "title": "Cross-request KV memory"
+                    },
+                    {
+                      "id": "i-res-topics-s4",
+                      "title": "Energy-aware serving"
+                    },
+                    {
+                      "id": "i-res-topics-s5",
+                      "title": "MoE expert placement"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infra",
+      "name": "AI Infrastructure",
+      "role": "Owns the GPU platform: clusters, scheduling, storage, networking, observability, and cloud accounts that make training and inference possible. Day to day: Kubernetes device plugins, multi-instance GPUs, NCCL debugging, storage throughput, cost dashboards, and on-call. Differs from Inference Engineer (engine internals) and Architect (solution design): you keep the metal and control plane healthy.",
+      "levels": [
+        {
+          "id": "f-l1",
+          "name": "L1 Foundations",
+          "subjects": [
+            {
+              "id": "f-gpu",
+              "title": "GPU Architecture Literacy",
+              "why": "You schedule and debug devices you must understand.",
+              "resources": [
+                "NVIDIA CUDA C++ Programming Guide (architecture chapters)",
+                "NVIDIA GPU data center architecture briefs",
+                "AMD ROCm overview"
+              ],
+              "project": "On a cloud GPU: collect nvidia-smi metrics under idle, prefill-heavy, and decode-heavy loads; explain the differences.",
+              "topics": [
+                {
+                  "id": "f-gpu-hw",
+                  "title": "Hardware",
+                  "subtopics": [
+                    {
+                      "id": "f-gpu-hw-s1",
+                      "title": "SMs, HBM, L2"
+                    },
+                    {
+                      "id": "f-gpu-hw-s2",
+                      "title": "FP16/BF16/FP8/Tensor Cores"
+                    },
+                    {
+                      "id": "f-gpu-hw-s3",
+                      "title": "MIG / MPS"
+                    },
+                    {
+                      "id": "f-gpu-hw-s4",
+                      "title": "Power & thermal limits"
+                    }
+                  ]
+                },
+                {
+                  "id": "f-gpu-sw",
+                  "title": "Software Stack",
+                  "subtopics": [
+                    {
+                      "id": "f-gpu-sw-s1",
+                      "title": "CUDA / ROCm drivers"
+                    },
+                    {
+                      "id": "f-gpu-sw-s2",
+                      "title": "cuDNN / NCCL"
+                    },
+                    {
+                      "id": "f-gpu-sw-s3",
+                      "title": "Container toolkits (nvidia-container-toolkit)"
+                    },
+                    {
+                      "id": "f-gpu-sw-s4",
+                      "title": "Multi-GPU visibility"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "f-k8s",
+              "title": "Kubernetes for Accelerators",
+              "why": "Most modern AI platforms are K8s with device plugins.",
+              "resources": [
+                "Kubernetes docs \u2014 Device Plugins",
+                "NVIDIA GPU Operator docs",
+                "Kubeflow / Flyte overviews"
+              ],
+              "project": "Stand up a kind/minikube or cloud K8s node with GPU operator; schedule a simple CUDA job with resource requests.",
+              "topics": [
+                {
+                  "id": "f-k8s-dev",
+                  "title": "Device Integration",
+                  "subtopics": [
+                    {
+                      "id": "f-k8s-dev-s1",
+                      "title": "Device plugins"
+                    },
+                    {
+                      "id": "f-k8s-dev-s2",
+                      "title": "GPU Operator"
+                    },
+                    {
+                      "id": "f-k8s-dev-s3",
+                      "title": "Resource quotas"
+                    },
+                    {
+                      "id": "f-k8s-dev-s4",
+                      "title": "Node affinity / taints"
+                    }
+                  ]
+                },
+                {
+                  "id": "f-k8s-work",
+                  "title": "Workloads",
+                  "subtopics": [
+                    {
+                      "id": "f-k8s-work-s1",
+                      "title": "Deployments vs Jobs vs Ray"
+                    },
+                    {
+                      "id": "f-k8s-work-s2",
+                      "title": "Init containers for model pull"
+                    },
+                    {
+                      "id": "f-k8s-work-s3",
+                      "title": "EmptyDir vs PVC for weights"
+                    },
+                    {
+                      "id": "f-k8s-work-s4",
+                      "title": "Pod security for devices"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "f-l2",
+          "name": "L2 Practitioner",
+          "subjects": [
+            {
+              "id": "f-sched",
+              "title": "Schedulers & Orchestrators",
+              "why": "GPUs are scarce; scheduling policy is product policy.",
+              "resources": [
+                "Slurm documentation",
+                "Kueue docs",
+                "Ray documentation",
+                "Volcano / Yunikorn overviews"
+              ],
+              "project": "Compare Kueue vs Ray Jobs for a burst of inference replicas; document queueing and fairness behavior.",
+              "topics": [
+                {
+                  "id": "f-sched-batch",
+                  "title": "Batch / Train",
+                  "subtopics": [
+                    {
+                      "id": "f-sched-batch-s1",
+                      "title": "Slurm partitions & GRES"
+                    },
+                    {
+                      "id": "f-sched-batch-s2",
+                      "title": "Gang scheduling"
+                    },
+                    {
+                      "id": "f-sched-batch-s3",
+                      "title": "Preemption"
+                    },
+                    {
+                      "id": "f-sched-batch-s4",
+                      "title": "Reservation & backfill"
+                    }
+                  ]
+                },
+                {
+                  "id": "f-sched-svc",
+                  "title": "Serving",
+                  "subtopics": [
+                    {
+                      "id": "f-sched-svc-s1",
+                      "title": "HPA on custom metrics (tokens/s, queue)"
+                    },
+                    {
+                      "id": "f-sched-svc-s2",
+                      "title": "Kueue for AI jobs"
+                    },
+                    {
+                      "id": "f-sched-svc-s3",
+                      "title": "Ray Serve / KubeRay"
+                    },
+                    {
+                      "id": "f-sched-svc-s4",
+                      "title": "Binpacking GPUs"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "f-store",
+              "title": "Storage for Models & Data",
+              "why": "Checkpoint and weight distribution dominate start time.",
+              "resources": [
+                "AWS / GCP / Azure high-perf storage guides",
+                "JuiceFS / Alluxio / LakeFS docs",
+                "OCI / Harbor registries"
+              ],
+              "project": "Benchmark model cold-start: pull 70B weights from object storage vs warm node cache; optimize with a cache layer.",
+              "topics": [
+                {
+                  "id": "f-store-types",
+                  "title": "Systems",
+                  "subtopics": [
+                    {
+                      "id": "f-store-types-s1",
+                      "title": "Object stores"
+                    },
+                    {
+                      "id": "f-store-types-s2",
+                      "title": "Parallel file systems (Lustre/GPFS)"
+                    },
+                    {
+                      "id": "f-store-types-s3",
+                      "title": "Local NVMe scratch"
+                    },
+                    {
+                      "id": "f-store-types-s4",
+                      "title": "Model registries"
+                    }
+                  ]
+                },
+                {
+                  "id": "f-store-pat",
+                  "title": "Patterns",
+                  "subtopics": [
+                    {
+                      "id": "f-store-pat-s1",
+                      "title": "Immutable versioned artifacts"
+                    },
+                    {
+                      "id": "f-store-pat-s2",
+                      "title": "P2P / lazy pull (Dragonball etc.)"
+                    },
+                    {
+                      "id": "f-store-pat-s3",
+                      "title": "Dataset streaming"
+                    },
+                    {
+                      "id": "f-store-pat-s4",
+                      "title": "Backup/DR of indexes"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "f-net",
+              "title": "High-Performance Networking",
+              "why": "Distributed train/infer dies on bad fabric.",
+              "resources": [
+                "NCCL documentation",
+                "InfiniBand / RoCE primers",
+                "NVIDIA networking for AI briefs"
+              ],
+              "project": "Run NCCL tests (all-reduce bandwidth) on a multi-GPU node or cluster; interpret busbw vs algorithm bw.",
+              "topics": [
+                {
+                  "id": "f-net-fab",
+                  "title": "Fabrics",
+                  "subtopics": [
+                    {
+                      "id": "f-net-fab-s1",
+                      "title": "NVLink / NVSwitch"
+                    },
+                    {
+                      "id": "f-net-fab-s2",
+                      "title": "PCIe topology"
+                    },
+                    {
+                      "id": "f-net-fab-s3",
+                      "title": "InfiniBand"
+                    },
+                    {
+                      "id": "f-net-fab-s4",
+                      "title": "RoCE & congestion"
+                    },
+                    {
+                      "id": "f-net-fab-s5",
+                      "title": "Ethernet AI NICs"
+                    }
+                  ]
+                },
+                {
+                  "id": "f-net-lib",
+                  "title": "Libraries & Ops",
+                  "subtopics": [
+                    {
+                      "id": "f-net-lib-s1",
+                      "title": "NCCL env knobs"
+                    },
+                    {
+                      "id": "f-net-lib-s2",
+                      "title": "GPUDirect RDMA"
+                    },
+                    {
+                      "id": "f-net-lib-s3",
+                      "title": "Topology aware placement"
+                    },
+                    {
+                      "id": "f-net-lib-s4",
+                      "title": "Packet loss symptoms"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "f-l3",
+          "name": "L3 Advanced",
+          "subjects": [
+            {
+              "id": "f-obs",
+              "title": "Observability & SRE for AI",
+              "why": "GPUs need different dashboards than web CPUs.",
+              "resources": [
+                "OpenTelemetry docs",
+                "Prometheus / Grafana",
+                "NVIDIA DCGM exporter",
+                "Google SRE Workbook"
+              ],
+              "project": "Build a Grafana board: GPU util, HBM, SM clocks, TTFT, queue depth, $ per 1M tokens.",
+              "topics": [
+                {
+                  "id": "f-obs-met",
+                  "title": "Metrics",
+                  "subtopics": [
+                    {
+                      "id": "f-obs-met-s1",
+                      "title": "DCGM fields"
+                    },
+                    {
+                      "id": "f-obs-met-s2",
+                      "title": "Engine-level (vLLM) metrics"
+                    },
+                    {
+                      "id": "f-obs-met-s3",
+                      "title": "SLIs for AI APIs"
+                    },
+                    {
+                      "id": "f-obs-met-s4",
+                      "title": "Carbon / power if available"
+                    }
+                  ]
+                },
+                {
+                  "id": "f-obs-ops",
+                  "title": "Operations",
+                  "subtopics": [
+                    {
+                      "id": "f-obs-ops-s1",
+                      "title": "On-call runbooks"
+                    },
+                    {
+                      "id": "f-obs-ops-s2",
+                      "title": "Error budgets for AI SLOs"
+                    },
+                    {
+                      "id": "f-obs-ops-s3",
+                      "title": "Incident archetypes (NCCL hang, OOM, thrash)"
+                    },
+                    {
+                      "id": "f-obs-ops-s4",
+                      "title": "Postmortems"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "f-secinfra",
+              "title": "Infra Security & Isolation",
+              "why": "Multi-tenant GPUs are a hard isolation problem.",
+              "resources": [
+                "CIS Kubernetes Benchmark",
+                "NVIDIA Confidential Computing docs",
+                "Cloud IAM best practices"
+              ],
+              "project": "Design tenant isolation for a shared GPU cluster: network policies, secrets, MIG vs separate nodes.",
+              "topics": [
+                {
+                  "id": "f-secinfra-iso",
+                  "title": "Isolation",
+                  "subtopics": [
+                    {
+                      "id": "f-secinfra-iso-s1",
+                      "title": "Namespace / project isolation"
+                    },
+                    {
+                      "id": "f-secinfra-iso-s2",
+                      "title": "MIG partitions"
+                    },
+                    {
+                      "id": "f-secinfra-iso-s3",
+                      "title": "Sandbox runtimes for agents"
+                    },
+                    {
+                      "id": "f-secinfra-iso-s4",
+                      "title": "Egress controls"
+                    }
+                  ]
+                },
+                {
+                  "id": "f-secinfra-sup",
+                  "title": "Supply Chain",
+                  "subtopics": [
+                    {
+                      "id": "f-secinfra-sup-s1",
+                      "title": "Signed images & SBOMs"
+                    },
+                    {
+                      "id": "f-secinfra-sup-s2",
+                      "title": "Model artifact provenance"
+                    },
+                    {
+                      "id": "f-secinfra-sup-s3",
+                      "title": "Admission controllers"
+                    },
+                    {
+                      "id": "f-secinfra-sup-s4",
+                      "title": "Secret management"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "f-cloud",
+              "title": "Cloud AI Platforms & Accounts",
+              "why": "Most clients live on hyperscalers; know the primitives.",
+              "resources": [
+                "AWS Bedrock + SageMaker docs",
+                "Azure AI Foundry / ML docs",
+                "GCP Vertex AI docs"
+              ],
+              "project": "Provision a minimal private inference endpoint on one cloud with VPC, logging, and quota alerts.",
+              "topics": [
+                {
+                  "id": "f-cloud-svc",
+                  "title": "Managed Services",
+                  "subtopics": [
+                    {
+                      "id": "f-cloud-svc-s1",
+                      "title": "Bedrock / Azure OpenAI / Vertex"
+                    },
+                    {
+                      "id": "f-cloud-svc-s2",
+                      "title": "Managed K8s GPU node pools"
+                    },
+                    {
+                      "id": "f-cloud-svc-s3",
+                      "title": "Spot / preemptible GPUs"
+                    },
+                    {
+                      "id": "f-cloud-svc-s4",
+                      "title": "Marketplace model catalogs"
+                    }
+                  ]
+                },
+                {
+                  "id": "f-cloud-ops",
+                  "title": "Cloud Ops",
+                  "subtopics": [
+                    {
+                      "id": "f-cloud-ops-s1",
+                      "title": "Quotas & capacity reservations"
+                    },
+                    {
+                      "id": "f-cloud-ops-s2",
+                      "title": "Private Link / PSC"
+                    },
+                    {
+                      "id": "f-cloud-ops-s3",
+                      "title": "Cross-account roles"
+                    },
+                    {
+                      "id": "f-cloud-ops-s4",
+                      "title": "Cost anomaly detection"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "f-l4",
+          "name": "L4 Expert",
+          "subjects": [
+            {
+              "id": "f-traininfra",
+              "title": "Training Infrastructure at Scale",
+              "why": "Even if you serve more than train, clients will ask.",
+              "resources": [
+                "Megatron-LM / DeepSpeed docs",
+                "PyTorch FSDP docs",
+                "Slurm-at-scale war stories (public)"
+              ],
+              "project": "Write a runbook for a 8\u201364 GPU SFT job: data staging, checkpointing, failure restart, and NCCL debug.",
+              "topics": [
+                {
+                  "id": "f-train-soft",
+                  "title": "Software",
+                  "subtopics": [
+                    {
+                      "id": "f-train-soft-s1",
+                      "title": "FSDP / ZeRO"
+                    },
+                    {
+                      "id": "f-train-soft-s2",
+                      "title": "Megatron TP/PP"
+                    },
+                    {
+                      "id": "f-train-soft-s3",
+                      "title": "Checkpoint formats"
+                    },
+                    {
+                      "id": "f-train-soft-s4",
+                      "title": "Mixed precision & loss spikes"
+                    }
+                  ]
+                },
+                {
+                  "id": "f-train-ops",
+                  "title": "Ops",
+                  "subtopics": [
+                    {
+                      "id": "f-train-ops-s1",
+                      "title": "Elastic jobs"
+                    },
+                    {
+                      "id": "f-train-ops-s2",
+                      "title": "Preemption handling"
+                    },
+                    {
+                      "id": "f-train-ops-s3",
+                      "title": "Cluster topology mapping"
+                    },
+                    {
+                      "id": "f-train-ops-s4",
+                      "title": "Multi-tenant fairshare"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "f-mlops",
+              "title": "MLOps / LLMOps Platforms",
+              "why": "Glue that makes experiments reproducible.",
+              "resources": [
+                "MLflow docs",
+                "Weights & Biases docs",
+                "Kubeflow Pipelines / Metaflow"
+              ],
+              "project": "Stand up experiment tracking + model registry for LoRA runs; promote a model to a staging endpoint via CI.",
+              "topics": [
+                {
+                  "id": "f-mlops-exp",
+                  "title": "Experimentation",
+                  "subtopics": [
+                    {
+                      "id": "f-mlops-exp-s1",
+                      "title": "Run tracking"
+                    },
+                    {
+                      "id": "f-mlops-exp-s2",
+                      "title": "Dataset versioning"
+                    },
+                    {
+                      "id": "f-mlops-exp-s3",
+                      "title": "Prompt/version lineage"
+                    },
+                    {
+                      "id": "f-mlops-exp-s4",
+                      "title": "Reproducible environments"
+                    }
+                  ]
+                },
+                {
+                  "id": "f-mlops-cd",
+                  "title": "Delivery",
+                  "subtopics": [
+                    {
+                      "id": "f-mlops-cd-s1",
+                      "title": "Model CI/CD"
+                    },
+                    {
+                      "id": "f-mlops-cd-s2",
+                      "title": "Canary & shadow"
+                    },
+                    {
+                      "id": "f-mlops-cd-s3",
+                      "title": "Feature flags for prompts"
+                    },
+                    {
+                      "id": "f-mlops-cd-s4",
+                      "title": "Rollback"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "f-l5",
+          "name": "L5 Frontier",
+          "subjects": [
+            {
+              "id": "f-edgeinfra",
+              "title": "Edge, Sovereign & Air-Gapped Infra",
+              "why": "Not everything can call a public API.",
+              "resources": [
+                "Air-gapped Kubernetes patterns",
+                "Confidential computing guides",
+                "OEM appliance architectures"
+              ],
+              "project": "Design BOM + update pipeline for an on-prem 4\u20138 GPU inference appliance with signed updates.",
+              "topics": [
+                {
+                  "id": "f-edge-des",
+                  "title": "Design",
+                  "subtopics": [
+                    {
+                      "id": "f-edge-des-s1",
+                      "title": "Appliance vs cluster"
+                    },
+                    {
+                      "id": "f-edge-des-s2",
+                      "title": "Offline registries"
+                    },
+                    {
+                      "id": "f-edge-des-s3",
+                      "title": "Local DNS / PKI"
+                    },
+                    {
+                      "id": "f-edge-des-s4",
+                      "title": "Hardware root of trust"
+                    }
+                  ]
+                },
+                {
+                  "id": "f-edge-ops",
+                  "title": "Ops",
+                  "subtopics": [
+                    {
+                      "id": "f-edge-ops-s1",
+                      "title": "Remote attestation"
+                    },
+                    {
+                      "id": "f-edge-ops-s2",
+                      "title": "Break-glass"
+                    },
+                    {
+                      "id": "f-edge-ops-s3",
+                      "title": "Telemetry without data exfil"
+                    },
+                    {
+                      "id": "f-edge-ops-s4",
+                      "title": "Field replaceable units"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "f-finops",
+              "title": "Platform FinOps & Capacity Markets",
+              "why": "GPU scarcity is a market; treat it like one.",
+              "resources": [
+                "FinOps Foundation materials",
+                "Cloud reserved / Savings Plan docs",
+                "GPU marketplace primers (CoreWeave etc.)"
+              ],
+              "project": "Build a quarterly capacity plan: reserved vs on-demand vs spot mix for steady + burst inference.",
+              "topics": [
+                {
+                  "id": "f-finops-buy",
+                  "title": "Buying",
+                  "subtopics": [
+                    {
+                      "id": "f-finops-buy-s1",
+                      "title": "Reservations / committed use"
+                    },
+                    {
+                      "id": "f-finops-buy-s2",
+                      "title": "Spot interruptibility"
+                    },
+                    {
+                      "id": "f-finops-buy-s3",
+                      "title": "Secondary GPU clouds"
+                    },
+                    {
+                      "id": "f-finops-buy-s4",
+                      "title": "Depreciation of owned hardware"
+                    }
+                  ]
+                },
+                {
+                  "id": "f-finops-alloc",
+                  "title": "Allocation",
+                  "subtopics": [
+                    {
+                      "id": "f-finops-alloc-s1",
+                      "title": "Showback by team/model"
+                    },
+                    {
+                      "id": "f-finops-alloc-s2",
+                      "title": "Idle GPU killers"
+                    },
+                    {
+                      "id": "f-finops-alloc-s3",
+                      "title": "Binpack vs spread"
+                    },
+                    {
+                      "id": "f-finops-alloc-s4",
+                      "title": "Carbon-aware shifting"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agentic",
+      "name": "Agentic AI",
+      "role": "Owns the harness: the loop, tools, memory, permissions, and stop conditions that turn a model into a worker. Day to day: design tool APIs, harden sandboxes, write process+outcome evals, debug runaway loops, and integrate MCP. Differs from AI Engineer (broader product) by specializing in long-horizon tool-using systems; differs from Architect by implementing the control plane, not only specifying it.",
+      "levels": [
+        {
+          "id": "g-l1",
+          "name": "L1 Foundations",
+          "subjects": [
+            {
+              "id": "g-mental",
+              "title": "Agent Mental Model",
+              "why": "An agent is a bounded loop around a model \u2014 not magic autonomy.",
+              "resources": [
+                "Anthropic Building Effective Agents",
+                "Letta / MemGPT papers (memory)",
+                "Cognitive architectures primers"
+              ],
+              "project": "Implement a 40-line agent loop (model \u2192 tool \u2192 observe) with max_steps and a hard timeout; log every turn.",
+              "topics": [
+                {
+                  "id": "g-mental-loop",
+                  "title": "The Loop",
+                  "subtopics": [
+                    {
+                      "id": "g-mental-loop-s1",
+                      "title": "Perceive \u2192 reason \u2192 act \u2192 observe"
+                    },
+                    {
+                      "id": "g-mental-loop-s2",
+                      "title": "State vs transcript"
+                    },
+                    {
+                      "id": "g-mental-loop-s3",
+                      "title": "Stop conditions"
+                    },
+                    {
+                      "id": "g-mental-loop-s4",
+                      "title": "Budgets: steps, tokens, $"
+                    }
+                  ]
+                },
+                {
+                  "id": "g-mental-when",
+                  "title": "Scope Discipline",
+                  "subtopics": [
+                    {
+                      "id": "g-mental-when-s1",
+                      "title": "Workflow first"
+                    },
+                    {
+                      "id": "g-mental-when-s2",
+                      "title": "Single tool-user next"
+                    },
+                    {
+                      "id": "g-mental-when-s3",
+                      "title": "Multi-agent last"
+                    },
+                    {
+                      "id": "g-mental-when-s4",
+                      "title": "Human checkpoints"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "g-tools",
+              "title": "Tools as the API Surface",
+              "why": "Tool design quality dominates agent IQ.",
+              "resources": [
+                "MCP specification",
+                "OpenAI tools docs",
+                "Twelve-factor agents ideas (public essays)"
+              ],
+              "project": "Rewrite a messy 15-endpoint toolset into 5 task-oriented tools; A/B tool-selection accuracy.",
+              "topics": [
+                {
+                  "id": "g-tools-des",
+                  "title": "Design",
+                  "subtopics": [
+                    {
+                      "id": "g-tools-des-s1",
+                      "title": "Task-oriented tools"
+                    },
+                    {
+                      "id": "g-tools-des-s2",
+                      "title": "Strict schemas"
+                    },
+                    {
+                      "id": "g-tools-des-s3",
+                      "title": "Side-effect classification (read/write/irreversible)"
+                    },
+                    {
+                      "id": "g-tools-des-s4",
+                      "title": "Error contracts"
+                    }
+                  ]
+                },
+                {
+                  "id": "g-tools-disc",
+                  "title": "Discovery",
+                  "subtopics": [
+                    {
+                      "id": "g-tools-disc-s1",
+                      "title": "Tool descriptions"
+                    },
+                    {
+                      "id": "g-tools-disc-s2",
+                      "title": "Dynamic toolsets"
+                    },
+                    {
+                      "id": "g-tools-disc-s3",
+                      "title": "Capability tokens"
+                    },
+                    {
+                      "id": "g-tools-disc-s4",
+                      "title": "Versioning & deprecation"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g-l2",
+          "name": "L2 Practitioner",
+          "subjects": [
+            {
+              "id": "g-harness",
+              "title": "Harness Engineering",
+              "why": "Same weights, different harness \u2192 different competence.",
+              "resources": [
+                "Claude Code / Codex / OpenCode architecture notes (public)",
+                "LangGraph docs",
+                "Agent harness control-plane essays (2026)"
+              ],
+              "project": "Build a harness with: schema validation, retries, context compaction, loop limit, and full trace export.",
+              "topics": [
+                {
+                  "id": "g-harness-ctrl",
+                  "title": "Control Plane",
+                  "subtopics": [
+                    {
+                      "id": "g-harness-ctrl-s1",
+                      "title": "Loop driver"
+                    },
+                    {
+                      "id": "g-harness-ctrl-s2",
+                      "title": "Middleware (validate, redact, approve)"
+                    },
+                    {
+                      "id": "g-harness-ctrl-s3",
+                      "title": "Compaction strategies"
+                    },
+                    {
+                      "id": "g-harness-ctrl-s4",
+                      "title": "Checkpoint / resume"
+                    }
+                  ]
+                },
+                {
+                  "id": "g-harness-rel",
+                  "title": "Reliability",
+                  "subtopics": [
+                    {
+                      "id": "g-harness-rel-s1",
+                      "title": "Timeouts per tool"
+                    },
+                    {
+                      "id": "g-harness-rel-s2",
+                      "title": "Idempotency keys"
+                    },
+                    {
+                      "id": "g-harness-rel-s3",
+                      "title": "Crash recovery"
+                    },
+                    {
+                      "id": "g-harness-rel-s4",
+                      "title": "Deterministic replays"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "g-mem",
+              "title": "Memory Systems",
+              "why": "Long tasks need more than the context window.",
+              "resources": [
+                "MemGPT / Letta docs",
+                "Vector + summary memory patterns",
+                "Zep / similar memory service docs"
+              ],
+              "project": "Add working memory + episodic store to your agent; measure task success on a 20-step workflow.",
+              "topics": [
+                {
+                  "id": "g-mem-types",
+                  "title": "Types",
+                  "subtopics": [
+                    {
+                      "id": "g-mem-types-s1",
+                      "title": "Working (in-context)"
+                    },
+                    {
+                      "id": "g-mem-types-s2",
+                      "title": "Episodic / trajectory"
+                    },
+                    {
+                      "id": "g-mem-types-s3",
+                      "title": "Semantic (vector)"
+                    },
+                    {
+                      "id": "g-mem-types-s4",
+                      "title": "Procedural (skills/tools)"
+                    }
+                  ]
+                },
+                {
+                  "id": "g-mem-ops",
+                  "title": "Operations",
+                  "subtopics": [
+                    {
+                      "id": "g-mem-ops-s1",
+                      "title": "Write policies"
+                    },
+                    {
+                      "id": "g-mem-ops-s2",
+                      "title": "Summarization loss"
+                    },
+                    {
+                      "id": "g-mem-ops-s3",
+                      "title": "Retrieval noise"
+                    },
+                    {
+                      "id": "g-mem-ops-s4",
+                      "title": "Privacy of memories"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "g-mcp",
+              "title": "MCP & Tool Protocols",
+              "why": "Standardize how agents reach enterprise systems.",
+              "resources": [
+                "Model Context Protocol spec (2026 revision)",
+                "MCP security gateway patterns (InfoQ etc.)",
+                "A2A protocol overviews"
+              ],
+              "project": "Expose one internal API as an MCP server with OAuth; connect two different hosts to it.",
+              "topics": [
+                {
+                  "id": "g-mcp-arch",
+                  "title": "Architecture",
+                  "subtopics": [
+                    {
+                      "id": "g-mcp-arch-s1",
+                      "title": "Host / client / server"
+                    },
+                    {
+                      "id": "g-mcp-arch-s2",
+                      "title": "Resources, tools, prompts"
+                    },
+                    {
+                      "id": "g-mcp-arch-s3",
+                      "title": "Transports"
+                    },
+                    {
+                      "id": "g-mcp-arch-s4",
+                      "title": "Stateless remote servers"
+                    }
+                  ]
+                },
+                {
+                  "id": "g-mcp-sec",
+                  "title": "Security",
+                  "subtopics": [
+                    {
+                      "id": "g-mcp-sec-s1",
+                      "title": "OAuth & scoped tokens"
+                    },
+                    {
+                      "id": "g-mcp-sec-s2",
+                      "title": "Manifest pinning"
+                    },
+                    {
+                      "id": "g-mcp-sec-s3",
+                      "title": "Egress allowlists"
+                    },
+                    {
+                      "id": "g-mcp-sec-s4",
+                      "title": "Gateway policy enforcement"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g-l3",
+          "name": "L3 Advanced",
+          "subjects": [
+            {
+              "id": "g-multi",
+              "title": "Multi-Agent Patterns",
+              "why": "Add agents only for isolation, parallelism, or adversarial review.",
+              "resources": [
+                "AutoGen / Semantic Kernel docs",
+                "CrewAI / LangGraph multi-agent guides",
+                "Google A2A materials"
+              ],
+              "project": "Implement supervisor\u2013worker on a research task; compare to a single agent on cost, latency, and error rate.",
+              "topics": [
+                {
+                  "id": "g-multi-topo",
+                  "title": "Topologies",
+                  "subtopics": [
+                    {
+                      "id": "g-multi-topo-s1",
+                      "title": "Supervisor\u2013worker"
+                    },
+                    {
+                      "id": "g-multi-topo-s2",
+                      "title": "Pipeline specialists"
+                    },
+                    {
+                      "id": "g-multi-topo-s3",
+                      "title": "Debate / critic"
+                    },
+                    {
+                      "id": "g-multi-topo-s4",
+                      "title": "Market / auction (rare)"
+                    }
+                  ]
+                },
+                {
+                  "id": "g-multi-coord",
+                  "title": "Coordination",
+                  "subtopics": [
+                    {
+                      "id": "g-multi-coord-s1",
+                      "title": "Shared state via tools/MCP"
+                    },
+                    {
+                      "id": "g-multi-coord-s2",
+                      "title": "A2A delegation"
+                    },
+                    {
+                      "id": "g-multi-coord-s3",
+                      "title": "Handoff protocols"
+                    },
+                    {
+                      "id": "g-multi-coord-s4",
+                      "title": "Failure containment"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "g-secure",
+              "title": "Agent Security & Sandboxing",
+              "why": "A tool-calling agent is a remote code execution product.",
+              "resources": [
+                "OWASP LLM Top 10",
+                "MCP defense-in-depth articles",
+                "gVisor / Firecracker / E2B docs"
+              ],
+              "project": "Run the agent\u2019s code tools inside a disposable sandbox with network allowlist; prove a blocked exfil attempt.",
+              "topics": [
+                {
+                  "id": "g-secure-iso",
+                  "title": "Isolation",
+                  "subtopics": [
+                    {
+                      "id": "g-secure-iso-s1",
+                      "title": "OS sandboxes"
+                    },
+                    {
+                      "id": "g-secure-iso-s2",
+                      "title": "MicroVMs"
+                    },
+                    {
+                      "id": "g-secure-iso-s3",
+                      "title": "Browser isolation"
+                    },
+                    {
+                      "id": "g-secure-iso-s4",
+                      "title": "Filesystem ephemeral roots"
+                    }
+                  ]
+                },
+                {
+                  "id": "g-secure-pol",
+                  "title": "Policy",
+                  "subtopics": [
+                    {
+                      "id": "g-secure-pol-s1",
+                      "title": "Human approval for writes"
+                    },
+                    {
+                      "id": "g-secure-pol-s2",
+                      "title": "Rate & spend limits"
+                    },
+                    {
+                      "id": "g-secure-pol-s3",
+                      "title": "Sensitive-action classifiers"
+                    },
+                    {
+                      "id": "g-secure-pol-s4",
+                      "title": "Indirect injection defenses"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "g-eval",
+              "title": "Evaluating Agents",
+              "why": "Unit-test the loop, not only the final string.",
+              "resources": [
+                "AgentBench / SWE-bench style harnesses",
+                "Trajectory eval practices",
+                "Ragas + process metrics"
+              ],
+              "project": "Build an eval with outcome grade + tool-trace checks (correct tool, args, no forbidden calls).",
+              "topics": [
+                {
+                  "id": "g-eval-what",
+                  "title": "What to Score",
+                  "subtopics": [
+                    {
+                      "id": "g-eval-what-s1",
+                      "title": "Task success"
+                    },
+                    {
+                      "id": "g-eval-what-s2",
+                      "title": "Trajectory efficiency"
+                    },
+                    {
+                      "id": "g-eval-what-s3",
+                      "title": "Policy violations"
+                    },
+                    {
+                      "id": "g-eval-what-s4",
+                      "title": "Calibration / abstention"
+                    }
+                  ]
+                },
+                {
+                  "id": "g-eval-how",
+                  "title": "How",
+                  "subtopics": [
+                    {
+                      "id": "g-eval-how-s1",
+                      "title": "Deterministic graders"
+                    },
+                    {
+                      "id": "g-eval-how-s2",
+                      "title": "LLM judges on rubrics"
+                    },
+                    {
+                      "id": "g-eval-how-s3",
+                      "title": "Held-out environments"
+                    },
+                    {
+                      "id": "g-eval-how-s4",
+                      "title": "Continuous eval in prod"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g-l4",
+          "name": "L4 Expert",
+          "subjects": [
+            {
+              "id": "g-long",
+              "title": "Long-Horizon & Computer-Use Agents",
+              "why": "Hours-long work needs persistence, UI grounding, and recovery.",
+              "resources": [
+                "SWE-agent / OpenHands papers",
+                "Computer-use / browser agent reports",
+                "Anthropic computer use docs"
+              ],
+              "project": "Build a coding agent on a repo task with tests as grader; add resume-from-checkpoint after kill -9.",
+              "topics": [
+                {
+                  "id": "g-long-state",
+                  "title": "State",
+                  "subtopics": [
+                    {
+                      "id": "g-long-state-s1",
+                      "title": "Workspace snapshots"
+                    },
+                    {
+                      "id": "g-long-state-s2",
+                      "title": "Diff-based memory"
+                    },
+                    {
+                      "id": "g-long-state-s3",
+                      "title": "Subtask graphs"
+                    },
+                    {
+                      "id": "g-long-state-s4",
+                      "title": "Time travel / replay"
+                    }
+                  ]
+                },
+                {
+                  "id": "g-long-ui",
+                  "title": "Computer Use",
+                  "subtopics": [
+                    {
+                      "id": "g-long-ui-s1",
+                      "title": "DOM vs screenshot grounding"
+                    },
+                    {
+                      "id": "g-long-ui-s2",
+                      "title": "Action spaces"
+                    },
+                    {
+                      "id": "g-long-ui-s3",
+                      "title": "Verification via tests"
+                    },
+                    {
+                      "id": "g-long-ui-s4",
+                      "title": "Safe browse policies"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "g-train",
+              "title": "Training Agents in Real Harnesses",
+              "why": "When prompting fails, train inside the tools you ship.",
+              "resources": [
+                "TRL GRPO docs",
+                "OpenEnv / Harbor materials",
+                "Multi-harness RL writeups (HF 2026)"
+              ],
+              "project": "Run a toy GRPO loop on a tiny env (or read+reproduce metrics from a public harness-RL report).",
+              "topics": [
+                {
+                  "id": "g-train-trace",
+                  "title": "Traces",
+                  "subtopics": [
+                    {
+                      "id": "g-train-trace-s1",
+                      "title": "Token ids + logprobs"
+                    },
+                    {
+                      "id": "g-train-trace-s2",
+                      "title": "Loss masks"
+                    },
+                    {
+                      "id": "g-train-trace-s3",
+                      "title": "Harness rewrite pitfalls"
+                    },
+                    {
+                      "id": "g-train-trace-s4",
+                      "title": "Reward design & hacking"
+                    }
+                  ]
+                },
+                {
+                  "id": "g-train-gen",
+                  "title": "Generalization",
+                  "subtopics": [
+                    {
+                      "id": "g-train-gen-s1",
+                      "title": "Single vs multi-harness"
+                    },
+                    {
+                      "id": "g-train-gen-s2",
+                      "title": "Env diversity"
+                    },
+                    {
+                      "id": "g-train-gen-s3",
+                      "title": "Entropy collapse"
+                    },
+                    {
+                      "id": "g-train-gen-s4",
+                      "title": "Distillation vs RL"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g-l5",
+          "name": "L5 Frontier",
+          "subjects": [
+            {
+              "id": "g-org",
+              "title": "Agentic Organizations & Autonomy Levels",
+              "why": "Enterprise adoption is an autonomy dial, not a binary.",
+              "resources": [
+                "SAE-style autonomy level adaptations for AI",
+                "Human-on-the-loop literature",
+                "Enterprise agent CoE playbooks"
+              ],
+              "project": "Define L0\u2013L5 autonomy for a finance back-office process; map controls required at each level.",
+              "topics": [
+                {
+                  "id": "g-org-levels",
+                  "title": "Autonomy Levels",
+                  "subtopics": [
+                    {
+                      "id": "g-org-levels-s1",
+                      "title": "Suggest only"
+                    },
+                    {
+                      "id": "g-org-levels-s2",
+                      "title": "Draft + human send"
+                    },
+                    {
+                      "id": "g-org-levels-s3",
+                      "title": "Scoped auto"
+                    },
+                    {
+                      "id": "g-org-levels-s4",
+                      "title": "Supervised multi-agent"
+                    },
+                    {
+                      "id": "g-org-levels-s5",
+                      "title": "Lights-out with audit"
+                    }
+                  ]
+                },
+                {
+                  "id": "g-org-risk",
+                  "title": "Risk Ops",
+                  "subtopics": [
+                    {
+                      "id": "g-org-risk-s1",
+                      "title": "Kill switches"
+                    },
+                    {
+                      "id": "g-org-risk-s2",
+                      "title": "Blast-radius limits"
+                    },
+                    {
+                      "id": "g-org-risk-s3",
+                      "title": "Simulation before prod"
+                    },
+                    {
+                      "id": "g-org-risk-s4",
+                      "title": "Insurance & liability notes"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "g-ecosystem",
+              "title": "Protocol & Ecosystem Watch",
+              "why": "MCP, A2A, and skill marketplaces are moving targets \u2014 track them.",
+              "resources": [
+                "MCP roadmap / spec changelog",
+                "A2A / ACP / ANP primers",
+                "Agent skill marketplace patterns"
+              ],
+              "project": "Write a quarterly brief for Sapient Edge: protocol changes, security incidents, and buy/build advice.",
+              "topics": [
+                {
+                  "id": "g-eco-std",
+                  "title": "Standards",
+                  "subtopics": [
+                    {
+                      "id": "g-eco-std-s1",
+                      "title": "MCP evolution"
+                    },
+                    {
+                      "id": "g-eco-std-s2",
+                      "title": "A2A interop"
+                    },
+                    {
+                      "id": "g-eco-std-s3",
+                      "title": "Skill / plugin packaging"
+                    },
+                    {
+                      "id": "g-eco-std-s4",
+                      "title": "Evaluation standards"
+                    }
+                  ]
+                },
+                {
+                  "id": "g-eco-mkt",
+                  "title": "Market",
+                  "subtopics": [
+                    {
+                      "id": "g-eco-mkt-s1",
+                      "title": "Host apps (IDEs, OS agents)"
+                    },
+                    {
+                      "id": "g-eco-mkt-s2",
+                      "title": "Managed agent platforms"
+                    },
+                    {
+                      "id": "g-eco-mkt-s3",
+                      "title": "Vertical agents"
+                    },
+                    {
+                      "id": "g-eco-mkt-s4",
+                      "title": "Compliance overhang"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

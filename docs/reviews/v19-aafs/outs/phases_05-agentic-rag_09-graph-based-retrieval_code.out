@@ -1,0 +1,26 @@
+14 sentences -> 13 triples (not extracted: ['The payments team meets on Tuesdays.'])
+
+Q (1 hop): Who leads the payments team?
+  linked entities: ['payments team']
+  vector top-3  facts on path 1/1   context  3 lines
+  vector top-6  facts on path 1/1   context  6 lines
+  graph 1 hop   facts on path 1/1   context  2 lines
+  graph 2 hops  facts on path 1/1   context  6 lines
+  graph 3 hops  facts on path 1/1   context  9 lines
+
+Q (2 hops): Who is the deputy of the payments team lead?
+  linked entities: ['payments team']
+  vector top-3  facts on path 1/2   context  3 lines
+  vector top-6  facts on path 2/2   context  6 lines
+  graph 1 hop   facts on path 1/2   context  2 lines
+  graph 2 hops  facts on path 2/2   context  6 lines
+  graph 3 hops  facts on path 2/2   context  9 lines
+
+Q (3 hops): Who should I page if a checkout dependency breaks?
+  linked entities: ['checkout service']
+  vector top-3  facts on path 2/6   context  3 lines
+  vector top-6  facts on path 2/6   context  6 lines
+  graph 1 hop   facts on path 2/6   context  4 lines
+  graph 2 hops  facts on path 4/6   context  8 lines
+  graph 3 hops  facts on path 6/6   context 12 lines
+

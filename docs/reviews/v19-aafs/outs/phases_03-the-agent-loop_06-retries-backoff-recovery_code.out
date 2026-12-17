@@ -1,0 +1,25 @@
+1) model layer: primary returns 503 twice, then a permanent 400; the fallback answers
+   answered by: backup
+2) tool layer: a read-only API that fails twice, then works
+   -> Pune: 21C, clear
+3) a payment tool is not idempotent: no blind retries
+   -> error: pay failed after 1 attempt(s): 503 service unavailable. It may or may not have taken effect; check before retrying.
+   with an idempotency key it may retry, and a replay is deduplicated:
+   -> charged 500
+   -> charged 500 (charges made: [500])
+4) circuit breaker on a dead search API
+   call 1: error: search failed after 1 attempt(s): 503 service unavailable.  [closed]
+   call 2: error: search failed after 1 attempt(s): 503 service unavailable.  [closed]
+   call 3: error: search failed after 1 attempt(s): 503 service unavailable.  [open]
+   call 4: error: search is temporarily unavailable (circuit open after 3 failure  [open]
+   call 5: error: search is temporarily unavailable (circuit open after 3 failure  [open]
+   after 31s cooldown: [half-open] -> one trial call: error: search failed after 1 attempt(s): [open]
+
+log (7 lines, 0.98s of backoff, none of it real):
+   primary: transient (503 service unavailable); retry 1 in 0.16s
+   primary: transient (503 service unavailable); retry 2 in 0.15s
+   primary: giving up (Permanent: 400 bad request); falling back
+   weather: transient (503 service unavailable); retry 1 in 0.33s
+   weather: transient (503 service unavailable); retry 2 in 0.07s
+   pay: transient (503 service unavailable); retry 1 in 0.27s
+   pay: idempotency key order-42 seen; returning the saved result

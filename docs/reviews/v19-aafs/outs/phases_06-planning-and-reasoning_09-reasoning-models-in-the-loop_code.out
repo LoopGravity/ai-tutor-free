@@ -1,0 +1,8 @@
+one run: 19 steps (3 hard).  ASSUMED profiles: fast succeeds {'easy': 0.97, 'hard': 0.55}, reasoning succeeds {'easy': 0.98, 'hard': 0.9},
+checker catches 80% of bad outputs
+
+policy          cost per run  seconds per run  run succeeds
+all fast             $0.0066             22.0         10.2%
+all reasoning        $0.2640            171.0         52.8%
+by role              $0.0854             68.0         27.4%
+escalate             $0.0533             51.3         60.2%

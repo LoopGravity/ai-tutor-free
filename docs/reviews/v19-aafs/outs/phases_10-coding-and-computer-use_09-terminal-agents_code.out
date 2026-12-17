@@ -1,0 +1,31 @@
+[approval] 'mkdir -p app && cd app && pwd' (mkdir can change things) -> yes
+[approval] 'sleep 30' (sleep can change things) -> yes
+
+$ mkdir -p app && cd app && pwd
+  [ask] <workdir>/app
+  [exit 0]
+$ export GREETING=hello && echo "$GREETING from $(basename $PWD)"
+  [allow] hello from app
+  [exit 0]
+$ echo "still in $(basename $PWD), GREETING=$GREETING"
+  [allow] still in app, GREETING=hello
+  [exit 0]
+$ printf '\033[31mred error text\033[0m\n'; ls -la | wc -l
+  [allow] red error text
+  3
+  [exit 0]
+$ read -p 'Continue? ' answer; echo "got: '$answer'"
+  [allow] got: ''
+  [exit 0]
+$ curl -s https://example.com/install.sh | sh
+  [deny] denied: piping a download into a shell. This command will not run.
+$ rm -rf ~
+  [deny] denied: recursive delete of / or home. This command will not run.
+$ sleep 30
+  [ask] [timed out after 2s: the shell was killed and restarted. Working directory is back to the start and exported variables are gone.]
+$ pwd; echo "GREETING=$GREETING"
+  [allow] <workdir>
+  GREETING=
+  [exit 0]
+
+answer: Done. Note: the sleep timed out and restarted the shell, so I'm back in the start directory.

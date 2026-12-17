@@ -1,0 +1,25 @@
+recorded 3 cassettes; real refunds issued while recording: 2
+
+v1, strict replay:
+  same      Refund A-1001   
+  same      Refund B-2002   
+  same      Status of Z-9   
+
+v2 prompt edit, strict replay:
+  drift     Refund A-1001   request drift at model call 1: what we send the model changed since recording
+  drift     Refund B-2002   request drift at model call 1: what we send the model changed since recording
+  drift     Status of Z-9   request drift at model call 1: what we send the model changed since recording
+
+v2 prompt edit, lenient replay:
+  same      Refund A-1001   
+  same      Refund B-2002   
+  same      Status of Z-9   
+
+v3 refactor, lenient replay:
+  diverged  Refund A-1001   step 2: recorded {"args": {"amount": 79.0, "order_id": "A-1001"}, "result": "refunded 79.00 on A-1001", "tool": "issue_refund"}
+                 now      {"args": {"amount": 79, "order_id": "A-1001"}, "result": "error: replay has no recorded result for issue_refund({\"amount\": 79, \"order_id\": \"A-1001\"})", "tool": "issue_refund"}
+  diverged  Refund B-2002   step 2: recorded {"args": {"amount": 25.5, "order_id": "B-2002"}, "result": "refunded 25.50 on B-2002", "tool": "issue_refund"}
+                 now      {"args": {"amount": 26, "order_id": "B-2002"}, "result": "error: replay has no recorded result for issue_refund({\"amount\": 26, \"order_id\": \"B-2002\"})", "tool": "issue_refund"}
+  same      Status of Z-9   
+
+real refunds issued during all replays: 0

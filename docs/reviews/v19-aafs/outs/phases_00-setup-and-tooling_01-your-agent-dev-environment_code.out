@@ -1,0 +1,13 @@
+agent-doctor
+
+[ok]   Python       3.13.5
+[warn] Virtual env  not active
+                   fix: python3 -m venv .venv && source .venv/bin/activate
+[ok]   git          git version 2.47.3
+[ok]   node         v24.22.1
+[warn] Ollama       not reachable at http://localhost:11434
+                   fix: Install from ollama.com, then `ollama serve` (optional if you use a hosted API)
+[warn] API keys     none set
+                   fix: Optional. Export e.g. OPENAI_API_KEY or ANTHROPIC_API_KEY, or use Ollama locally
+
+No model available. Start Ollama with a model, or set a hosted API key.

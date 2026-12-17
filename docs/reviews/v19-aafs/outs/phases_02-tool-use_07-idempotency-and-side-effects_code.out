@@ -1,0 +1,10 @@
+100 carts, each call delivered twice 30% of the time:
+  add_item       wrong carts  27/100   extra side effects 27
+  set_quantity   wrong carts   0/100   extra side effects 0
+  add_item_once  wrong carts   0/100   extra side effects 0
+
+compare-and-set: {"error": "conflict", "message": "cart changed (version 5, you read 4); read it again", "retryable": true}
+                 cart now has 2 mug
+
+preview: {'would_remove': {'mug': 2, 'pan': 1}, 'confirm_token': '765dfb80', 'note': 'nothing changed yet; call commit(confirm_token) to apply'}
+commit: cart cleared | again: {"error": "invalid_token", "message": "unknown or already used token"}

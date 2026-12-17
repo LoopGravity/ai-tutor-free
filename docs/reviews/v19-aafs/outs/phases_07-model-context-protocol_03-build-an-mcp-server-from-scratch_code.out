@@ -1,0 +1,53 @@
+Schema generated from the type hints of add_note:
+  {"type": "object", "properties": {"title": {"type": "string", "minLength": 1, "maxLength": 80}, "body": {"type": "string"}, "tags": {"type": "array", "items": {"type": "string"}, "default": []}}, "additionalProperties": false, "required": ["title", "body"]}
+
+server/discover -> versions ['2026-07-28'], capabilities {'tools': {}}, serverInfo {'name': 'notes', 'version': '1.0.0'}
+  instructions: Personal notes. Search before adding to avoid duplicates.
+
+tools/list -> 5 tools (sorted by name)
+  add_note      required=['title', 'body'] annotations={}
+  delete_note   required=['note_id'] annotations={'destructiveHint': True, 'idempotentHint': True}
+  export        required=['fmt'] annotations={'readOnlyHint': True}
+  search_notes  required=['query'] annotations={'readOnlyHint': True}
+  stats         required=[] annotations={'readOnlyHint': True}
+
+Calls
+  add_note("title": "Expense policy", "body": "Meals up to 40 EUR a day", "tags": ["finance"])
+    -> added n1
+  add_note("title": "VPN setup", "body": "Use the WireGuard profile", "tags": ["it", "setup"])
+    -> added n2
+  add_note("title": "Laptop refresh", "body": "Every 3 years", "tags": ["it"])
+    -> added n3
+  search_notes("query": "vpn")
+    -> n2: VPN setup
+  stats()
+    -> {"notes": 3, "tags": {"finance": 1, "it": 2, "setup": 1}} [+structuredContent]
+  add_note("title": "", "body": "x")
+    -> isError: Invalid arguments: arguments.title: length must be >= 1
+  search_notes("query": "it", "limit": 50, "sort": "newest")
+    -> isError: Invalid arguments: arguments.limit: must be <= 20; arguments: unexpected 'sort'
+  add_note("title": "Wifi", "body": "Guest network", "tags": "it")
+    -> isError: Invalid arguments: arguments.tags: expected array, got str
+  delete_note("note_id": "n9")
+    -> isError: no note with id 'n9'; search_notes lists ids
+  export("fmt": "pdf")
+    -> isError: Invalid arguments: arguments.fmt: must be one of ['markdown', 'csv']
+  export("fmt": "csv")
+    -> isError: export failed with an internal error
+  drop_all_notes()
+    -> protocol error -32602: Unknown tool: drop_all_notes
+
+Protocol-level requests
+  tools/list    -> ok
+  initialize    -> -32601 Method not found
+  prompts/list  -> -32601 Method not found
+  no _meta      -> -32602 Missing required _meta field {'missing': ['io.modelcontextprotocol/protocolVersion', 'io.modelcontextprotocol/clientCapabilities']}
+
+Server stderr (tracebacks stay here, not in results):
+  [notes] ready
+  [notes] export crashed:
+    ...
+  RuntimeError: csv writer not configured
+
+Pagination with page_size=2 (in-process)
+  pages: [['add_note', 'delete_note'], ['export', 'search_notes'], ['stats']]

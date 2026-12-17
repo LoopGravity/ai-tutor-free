@@ -1,0 +1,18 @@
+default requirements and weights
+  big-hosted       0.963
+  small-hosted     0.871
+  local-3b         0.644
+  local-vision-1b  OUT: lacks tools; context 2,048 < 8,192
+
+budget cap $0.01/run
+  small-hosted     0.871
+  local-3b         0.644
+  big-hosted       OUT: $0.042 > $0.01 per run
+  local-vision-1b  OUT: lacks tools; context 2,048 < 8,192
+
+single-call tasks only (no multi_step weight)
+  big-hosted       0.97
+  small-hosted     0.892
+  local-3b         0.854
+  local-vision-1b  OUT: lacks tools; context 2,048 < 8,192
+

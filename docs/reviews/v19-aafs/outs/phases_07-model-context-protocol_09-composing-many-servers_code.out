@@ -1,0 +1,36 @@
+Connected servers
+  files     up   instructions: Company documents. search first, then read_file.
+  calendar  up   instructions: The user's calendar.
+  tickets   up   instructions: Support tickets.
+  weather   up   instructions: Weather forecasts.
+  hr        up   instructions: People and leave.
+  crm       up   instructions: Customers and deals.
+
+Collisions: files and tickets both have a tool called 'search'
+  raw names:        ['create_event', 'create_ticket', 'find_customer', 'forecast', 'leave_balance', 'list_deals', 'list_employees', 'list_events', 'log_call', 'org_chart', 'read_file', 'request_leave', 'search', 'search', 'update_deal']
+  duplicates:       ['search']
+  namespaced names: ['calendar__create_event', 'calendar__list_events', 'crm__find_customer', 'crm__list_deals', 'crm__log_call', 'crm__update_deal', 'files__read_file', 'files__search', 'hr__leave_balance', 'hr__list_employees', 'hr__org_chart', 'hr__request_leave', 'tickets__create_ticket', 'tickets__search', 'weather__forecast']
+
+Which tools does the model see?
+  all servers:         15 tools, ~854 tokens of definitions
+  matched to the task: 6 tools, ~335 tokens: ['calendar__create_event', 'calendar__list_events', 'files__read_file', 'files__search', 'tickets__create_ticket', 'tickets__search']
+
+Parallel calls for: Prepare Thursday's incident review for the checkout outage
+  files__search({"query": "outage"}) -> postmortems/2026-11-outage.md, runbooks/db-failover.md
+  tickets__search({"query": "outage"}) -> INC-311 outage: checkout 502s (open)
+  calendar__list_events({"day": "thursday"}) -> 10:00 incident review; 15:00 1:1
+  (3 calls, under 0.5s in total: in parallel across servers)
+
+A slow server times out without holding up the others (timeout 1.0s)
+  calendar__list_events -> ERROR calendar did not answer tools/call within 1.0s
+  files__read_file -> # postmortems/2026-11-outage.md
+
+A server crashes mid-call
+  weather__forecast -> ERROR weather exited (code 1); its tools were removed
+  status: weather down: weather exited (code 1); tools now 14
+  tickets still work: opened INC-312 'Forecast server crashed'
+  restarted weather (attempt 1): up
+  weather__forecast -> ERROR weather exited (code 1); its tools were removed
+  no restarts left for weather; it stays down until someone looks
+  final status: {'files': 'up', 'calendar': 'up', 'tickets': 'up', 'weather': 'down: weather exited (code 1)', 'hr': 'up', 'crm': 'up'}
+  unknown or removed tool -> ERROR unknown tool weather__forecast

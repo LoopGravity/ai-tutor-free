@@ -1,0 +1,48 @@
+loading whisper small...
+  0%|                                               | 0.00/461M [00:00<?, ?iB/s]  4%|█▌                                     | 19.0M/461M [00:00<00:02, 199MiB/s]  8%|███▏                                   | 38.0M/461M [00:00<00:02, 183MiB/s] 12%|████▊                                  | 56.9M/461M [00:00<00:02, 190MiB/s] 17%|██████▌                                | 77.9M/461M [00:00<00:01, 201MiB/s] 21%|████████▎                              | 97.6M/461M [00:00<00:01, 203MiB/s] 25%|██████████▏                             | 117M/461M [00:00<00:01, 195MiB/s] 29%|███████████▊                            | 136M/461M [00:00<00:01, 189MiB/s] 33%|█████████████▎                          | 154M/461M [00:00<00:01, 190MiB/s] 38%|███████████████▎                        | 176M/461M [00:00<00:01, 202MiB/s] 43%|█████████████████                       | 196M/461M [00:01<00:01, 205MiB/s] 47%|██████████████████▉                     | 218M/461M [00:01<00:01, 213MiB/s] 52%|████████████████████▋                   | 239M/461M [00:01<00:01, 198MiB/s] 56%|██████████████████████▍                 | 259M/461M [00:01<00:01, 201MiB/s] 60%|████████████████████████                | 278M/461M [00:01<00:00, 201MiB/s] 64%|█████████████████████████▊              | 297M/461M [00:01<00:00, 201MiB/s] 69%|███████████████████████████▋            | 319M/461M [00:01<00:00, 208MiB/s] 74%|█████████████████████████████▌          | 341M/461M [00:01<00:00, 214MiB/s] 78%|███████████████████████████████▎        | 361M/461M [00:01<00:00, 204MiB/s] 83%|█████████████████████████████████       | 381M/461M [00:01<00:00, 197MiB/s] 87%|██████████████████████████████████▋     | 401M/461M [00:02<00:00, 201MiB/s] 91%|████████████████████████████████████▌   | 421M/461M [00:02<00:00, 204MiB/s] 96%|██████████████████████████████████████▎ | 441M/461M [00:02<00:00, 207MiB/s]100%|███████████████████████████████████████▉| 461M/461M [00:02<00:00, 197MiB/s]100%|████████████████████████████████████████| 461M/461M [00:02<00:00, 200MiB/s]
+transcribing...
+[00:00.000 --> 00:05.140]  If I had to become an AI engineer from zero in 2027, I would skip 90% of the noise out there.
+[00:05.220 --> 00:10.220]  I spent the last year helping engineers land over $4 million in combined total comp.
+[00:10.340 --> 00:12.800]  And this is the exact five step path I would follow.
+[00:12.980 --> 00:16.580]  Step one is software engineering fundamentals, specifically with Python.
+[00:16.840 --> 00:21.540]  If you don't already have software engineering fundamentals, trying to become an AI engineer without them is going to be really difficult.
+[00:21.680 --> 00:25.140]  Watch these three courses to speedrun what you need to know and then build this project.
+[00:25.380 --> 00:26.920]  Step two, LLMs and RAG.
+[00:26.920 --> 00:33.400]  The majority of AI engineering jobs require RAG, so if you can master this, you'll be ready to apply to 90% of the jobs out there.
+[00:33.500 --> 00:38.180]  To understand LLMs, watch this playlist from Andre Karpathy and do this LM course from Huggingface.
+[00:38.360 --> 00:43.380]  And to understand RAG, watch this course from Free Code Camp and do this RAG course from deeplearning.ai.
+[00:43.480 --> 00:46.160]  Step three, you want to dive into agents and orchestration.
+[00:46.420 --> 00:49.800]  Take this Huggingface agents course and then watch these videos from IBM.
+[00:50.060 --> 00:53.140]  Next, step four is where the majority of people go wrong.
+[00:53.140 --> 00:58.160]  They think they're ready to start jumping into projects, but they're missing one of the most important pieces of being an AI engineer.
+[00:58.380 --> 00:59.060]  Ops and Evaluation.
+[00:59.400 --> 01:03.860]  This section alone is what takes you from 100k AI engineer to a 300k AI engineer.
+[01:03.920 --> 01:08.100]  Use this LM Ops course from deeplearning.ai and dive into evals using these resources.
+[01:08.420 --> 01:11.480]  And finally, step five, you want to build a production level application.
+[01:11.660 --> 01:16.200]  I made this video and PDF going over 27 projects you can build to get hired.
+[01:16.340 --> 01:20.300]  Full roadmap video going over every single resource you need to become an AI engineer.
+[01:20.300 --> 01:27.280]  And on top of those resources, I made a community with AI engineers, machine learning engineers and real life recruiters who will help you figure out how to get a job.
+[01:27.340 --> 01:29.440]  Comment roadmap down below and I'll send you a link to all three.
+[000.00 -> 005.14] If I had to become an AI engineer from zero in 2027, I would skip 90% of the noise out there.
+[005.22 -> 010.22] I spent the last year helping engineers land over $4 million in combined total comp.
+[010.34 -> 012.80] And this is the exact five step path I would follow.
+[012.98 -> 016.58] Step one is software engineering fundamentals, specifically with Python.
+[016.84 -> 021.54] If you don't already have software engineering fundamentals, trying to become an AI engineer without them is going to be really difficult.
+[021.68 -> 025.14] Watch these three courses to speedrun what you need to know and then build this project.
+[025.38 -> 026.92] Step two, LLMs and RAG.
+[026.92 -> 033.40] The majority of AI engineering jobs require RAG, so if you can master this, you'll be ready to apply to 90% of the jobs out there.
+[033.50 -> 038.18] To understand LLMs, watch this playlist from Andre Karpathy and do this LM course from Huggingface.
+[038.36 -> 043.38] And to understand RAG, watch this course from Free Code Camp and do this RAG course from deeplearning.ai.
+[043.48 -> 046.16] Step three, you want to dive into agents and orchestration.
+[046.42 -> 049.80] Take this Huggingface agents course and then watch these videos from IBM.
+[050.06 -> 053.14] Next, step four is where the majority of people go wrong.
+[053.14 -> 058.16] They think they're ready to start jumping into projects, but they're missing one of the most important pieces of being an AI engineer.
+[058.38 -> 059.06] Ops and Evaluation.
+[059.40 -> 063.86] This section alone is what takes you from 100k AI engineer to a 300k AI engineer.
+[063.92 -> 068.10] Use this LM Ops course from deeplearning.ai and dive into evals using these resources.
+[068.42 -> 071.48] And finally, step five, you want to build a production level application.
+[071.66 -> 076.20] I made this video and PDF going over 27 projects you can build to get hired.
+[076.34 -> 080.30] Full roadmap video going over every single resource you need to become an AI engineer.
+[080.30 -> 087.28] And on top of those resources, I made a community with AI engineers, machine learning engineers and real life recruiters who will help you figure out how to get a job.
+[087.34 -> 089.44] Comment roadmap down below and I'll send you a link to all three.
+wrote /workspace/fbreel/transcript.txt segments=22

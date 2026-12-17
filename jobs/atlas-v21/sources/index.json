@@ -1,0 +1,322 @@
+{
+ "https://arxiv.org/abs/2305.10601": {
+  "file": "aff5e8a0a6.txt",
+  "chars": 5229
+ },
+ "https://arxiv.org/abs/2210.03629": {
+  "file": "fb94233ba9.txt",
+  "chars": 5549
+ },
+ "https://arxiv.org/abs/2303.11366": {
+  "file": "c24672ebcb.txt",
+  "chars": 5283
+ },
+ "https://arxiv.org/abs/2305.16291": {
+  "file": "7faa5c7e07.txt",
+  "chars": 5177
+ },
+ "https://arxiv.org/abs/2308.08155": {
+  "file": "e1bca2df75.txt",
+  "chars": 4804
+ },
+ "https://www.anthropic.com/engineering/multi-agent-research-system": {
+  "file": "097d6cd340.txt",
+  "chars": 26715
+ },
+ "https://www.anthropic.com/engineering/claude-code-best-practices": {
+  "file": "4570f31867.txt",
+  "chars": 229028
+ },
+ "https://www.anthropic.com/engineering/building-effective-agents": {
+  "file": "560cdb7361.txt",
+  "chars": 18998
+ },
+ "https://docs.claude.com/en/docs/claude-code/overview": {
+  "file": "cb0c5611db.txt",
+  "chars": 121025
+ },
+ "https://docs.claude.com/en/docs/claude-code/hooks": {
+  "file": "13fd729c53.txt",
+  "chars": 1374459
+ },
+ "https://docs.claude.com/en/docs/claude-code/iam": {
+  "file": "8c319d00cd.txt",
+  "chars": 173024
+ },
+ "https://docs.claude.com/en/docs/claude-code/settings": {
+  "file": "6cb0f35bda.txt",
+  "chars": 203685
+ },
+ "https://code.claude.com/docs/en/overview": {
+  "file": "0e6ee67e51.txt",
+  "chars": 121025
+ },
+ "https://code.claude.com/docs/en/hooks": {
+  "file": "e49887dd7b.txt",
+  "chars": 1374459
+ },
+ "https://code.claude.com/docs/en/permissions": {
+  "file": "76ecfd50ce.txt",
+  "chars": 342109
+ },
+ "https://code.claude.com/docs/en/settings": {
+  "file": "8d5f8df576.txt",
+  "chars": 203685
+ },
+ "https://code.claude.com/docs/en/memory": {
+  "file": "ff8c6fbc63.txt",
+  "chars": 244366
+ },
+ "https://arxiv.org/abs/2310.06770": {
+  "file": "95cba86086.txt",
+  "chars": 5279
+ },
+ "https://www.tbench.ai/": {
+  "file": "a6b44f4b58.txt",
+  "chars": 703
+ },
+ "https://github.com/laude-institute/terminal-bench": {
+  "file": "c17f8c9687.txt",
+  "chars": 9338
+ },
+ "https://arxiv.org/abs/2405.15793": {
+  "file": "faa2d1dbd6.txt",
+  "chars": 5207
+ },
+ "https://ai-sdk.dev/docs/ai-sdk-ui/generative-user-interfaces": {
+  "file": "0f661e1484.txt",
+  "chars": 14450
+ },
+ "https://ai-sdk.dev/docs/ai-sdk-rsc/overview": {
+  "file": "d6a402948c.txt",
+  "chars": 5259
+ },
+ "https://ai.pydantic.dev/": {
+  "file": "9c15a5f475.txt",
+  "chars": 31854
+ },
+ "https://ai.pydantic.dev/testing/": {
+  "file": "0f79a9eebc.txt",
+  "chars": 19983
+ },
+ "https://ai.pydantic.dev/output/": {
+  "file": "fc036b977b.txt",
+  "chars": 92121
+ },
+ "https://ai.pydantic.dev/tools/": {
+  "file": "643d1bcc2b.txt",
+  "chars": 32291
+ },
+ "https://ai.pydantic.dev/agents/": {
+  "file": "dcd2e492b2.txt",
+  "chars": 151623
+ },
+ "https://github.com/pydantic/pydantic-ai": {
+  "file": "904e4e874a.txt",
+  "chars": 21489
+ },
+ "https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview": {
+  "file": "f944cadc7d.txt",
+  "chars": 9285
+ },
+ "https://learn.microsoft.com/en-us/agent-framework/": {
+  "file": "2778b54e9a.txt",
+  "chars": 1693
+ },
+ "https://github.com/microsoft/agent-framework": {
+  "file": "459bb0a1f9.txt",
+  "chars": 14616
+ },
+ "https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/overview": {
+  "file": "ef45e97311.txt",
+  "chars": 2483
+ },
+ "https://arxiv.org/abs/1312.5602": {
+  "file": "0c63e8d72b.txt",
+  "chars": 4400
+ },
+ "https://www.nature.com/articles/nature14236": {
+  "file": "141b9e3222.txt",
+  "chars": 22778
+ },
+ "https://arxiv.org/abs/1509.06461": {
+  "file": "a9f4f40601.txt",
+  "chars": 4755
+ },
+ "https://arxiv.org/abs/1506.02438": {
+  "file": "54a36041e6.txt",
+  "chars": 5691
+ },
+ "https://arxiv.org/abs/1707.06347": {
+  "file": "9de11e6474.txt",
+  "chars": 4731
+ },
+ "https://arxiv.org/abs/2305.20050": {
+  "file": "1158065a5f.txt",
+  "chars": 4813
+ },
+ "https://arxiv.org/abs/2312.08935": {
+  "file": "07f9826366.txt",
+  "chars": 5291
+ },
+ "https://arxiv.org/abs/2211.14275": {
+  "file": "b7a8b10a4d.txt",
+  "chars": 4946
+ },
+ "https://arxiv.org/abs/1503.02531": {
+  "file": "825e2f35f8.txt",
+  "chars": 4709
+ },
+ "https://arxiv.org/abs/2306.13649": {
+  "file": "7c20027d69.txt",
+  "chars": 5188
+ },
+ "https://arxiv.org/abs/1712.01815": {
+  "file": "1860e51bc9.txt",
+  "chars": 4900
+ },
+ "https://arxiv.org/abs/1003.0146": {
+  "file": "2e7c04e1b3.txt",
+  "chars": 5739
+ },
+ "https://homes.di.unimi.it/~cesabian/Pubblicazioni/ml-02.pdf": {
+  "file": "6cd349ec10.txt",
+  "chars": 53895
+ },
+ "https://tor-lattimore.com/downloads/book/book.pdf": {
+  "file": "b9a3760a5f.txt",
+  "chars": 1692498
+ },
+ "https://www.cambridge.org/core/books/bandit-algorithms/8E39FD004E6CE036680F90DD0C6F09FC": {
+  "file": "15daed3a4b.txt",
+  "chars": 17599
+ },
+ "https://arxiv.org/abs/1707.02038": {
+  "file": "0a03fea03b.txt",
+  "chars": 4843
+ },
+ "https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html": {
+  "file": "d21e6512e5.txt",
+  "chars": 1783
+ },
+ "https://docs.aws.amazon.com/whitepapers/latest/saas-tenant-isolation-strategies/saas-tenant-isolation-strategies.html": {
+  "file": "1095be95e8.txt",
+  "chars": 2590
+ },
+ "https://www.postgresql.org/docs/current/ddl-rowsecurity.html": {
+  "file": "8e9d921fed.txt",
+  "chars": 16326
+ },
+ "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview": {
+  "file": "ea1380c1e0.txt",
+  "chars": 7029
+ },
+ "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor": {
+  "file": "b5190e46ec.txt",
+  "chars": 10526
+ },
+ "https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/": {
+  "file": "626fbbf964.txt",
+  "chars": 5908
+ },
+ "https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf": {
+  "file": "59798d08f4.txt",
+  "chars": 80776
+ },
+ "https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html": {
+  "file": "0c5c4a504c.txt",
+  "chars": 61132
+ },
+ "https://spark.apache.org/docs/latest/rdd-programming-guide.html": {
+  "file": "e6ba2b2e77.txt",
+  "chars": 71819
+ },
+ "https://www.rfc-editor.org/rfc/rfc9293": {
+  "file": "59470648a4.txt",
+  "chars": 207702
+ },
+ "https://www.rfc-editor.org/rfc/rfc768": {
+  "file": "8cdef784b0.txt",
+  "chars": 5137
+ },
+ "https://www.rfc-editor.org/rfc/rfc9000": {
+  "file": "497ed203b7.txt",
+  "chars": 375422
+ },
+ "https://www.rfc-editor.org/rfc/rfc9114": {
+  "file": "fd08411978.txt",
+  "chars": 142872
+ },
+ "https://hpbn.co/building-blocks-of-tcp/": {
+  "file": "d6809cdb66.txt",
+  "chars": 41375
+ },
+ "https://hpbn.co/building-blocks-of-udp/": {
+  "file": "782b5753e4.txt",
+  "chars": 20678
+ },
+ "https://docs.python.org/3/library/socket.html": {
+  "file": "0e879edd8e.txt",
+  "chars": 82363
+ },
+ "https://www.deeplearning.ai/courses/ai-python-for-beginners": {
+  "file": "4bf31ade3f.txt",
+  "chars": 11646
+ },
+ "https://scrimba.com/t/t0python": {
+  "file": "fa37ed220c.txt",
+  "chars": 1111
+ },
+ "https://www.deeplearning.ai/courses/langchain-chat-with-your-data": {
+  "file": "662d239a41.txt",
+  "chars": 4040
+ },
+ "https://www.deeplearning.ai/courses/llmops": {
+  "file": "c25b9b5d93.txt",
+  "chars": 3694
+ },
+ "https://www.deeplearning.ai/courses/building-evaluating-advanced-rag": {
+  "file": "8dfd0ab452.txt",
+  "chars": 3794
+ },
+ "https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai": {
+  "file": "589f48da6e.txt",
+  "chars": 3866
+ },
+ "https://www.deeplearning.ai/courses/evaluating-ai-agents": {
+  "file": "31c0bb181c.txt",
+  "chars": 5821
+ },
+ "https://www.deeplearning.ai/specializations/generative-ai-for-software-development": {
+  "file": "6b7d527b6c.txt",
+  "chars": 15305
+ },
+ "https://doi.org/10.1017/CBO9780511809071": {
+  "file": "ac989861a1.txt",
+  "chars": 4396
+ },
+ "https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf": {
+  "file": "77afcee8d6.txt",
+  "chars": 1941547
+ },
+ "https://code.claude.com/docs/en/best-practices": {
+  "file": "81e06f2e2b.txt",
+  "chars": 229028
+ },
+ "https://www.anthropic.com/research/multi-agent-research-system": {
+  "file": "d7e3b469b8.txt",
+  "chars": 26715
+ },
+ "https://pydantic.dev/docs/ai/guides/testing/": {
+  "file": "904f5428a3.txt",
+  "chars": 19983
+ },
+ "https://learn.microsoft.com/en-us/agent-framework/overview/": {
+  "file": "91e98e3db1.txt",
+  "chars": 9285
+ },
+ "https://learn.microsoft.com/en-us/agent-framework/workflows/": {
+  "file": "2caa2107d4.txt",
+  "chars": 2483
+ }
+}

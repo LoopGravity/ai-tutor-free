@@ -1,0 +1,31 @@
+tree: 13 nodes, 8 leaves, depth 3, 13 decomposer calls
+
+Organise the team offsite  [AND]
+  Secure a venue  [OR]
+    Book the Lakeside Hotel  [AND]
+      Check Lakeside Hotel  [check_venue(Lakeside Hotel)]
+      Reserve Lakeside Hotel  [book_venue(Lakeside Hotel)]
+    Book the Old Mill  [AND]
+      Check Old Mill  [check_venue(Old Mill)]
+      Reserve Old Mill  [book_venue(Old Mill)]
+  Get everyone there  [AND]
+    Train for Ana  [book_train(Ana)]
+    Train for Ben  [book_train(Ben)]
+    Train for Chen  [book_train(Chen)]
+  Send the agenda  [send_agenda(team@acme.example)]
+
+execution (succeeded):
+AND Organise the team offsite
+  OR  Secure a venue
+    AND Book the Lakeside Hotel
+      FAIL check_venue(Lakeside Hotel) -> Lakeside Hotel is full
+    AND Book the Old Mill
+      ok   check_venue(Old Mill) -> Old Mill has space
+      ok   book_venue(Old Mill) -> ok: booked Old Mill
+  AND Get everyone there
+    ok   book_train(Ana) -> ok: train booked for Ana
+    ok   book_train(Ben) -> ok: train booked for Ben
+    ok   book_train(Chen) -> ok: train booked for Chen
+  ok   send_agenda(team@acme.example) -> ok: agenda sent to team@acme.example
+
+booked: ['venue:Old Mill', 'train:Ana', 'train:Ben', 'train:Chen', 'agenda:team@acme.example']

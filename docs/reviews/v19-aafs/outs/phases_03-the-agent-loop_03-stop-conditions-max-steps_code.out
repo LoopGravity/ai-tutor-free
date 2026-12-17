@@ -1,0 +1,5 @@
+final_answer (no tool calls)   -> stop_reason=final_answer  steps=3 partial=False answer='Mount Everest is 8,849 m, about 29,032 ft.'
+finish tool                    -> stop_reason=finish        steps=3 partial=False answer='About 29,032 ft.'
+repeated_call                  -> stop_reason=repeated_call steps=3 partial=True  answer="I couldn't find Everest's height; my lookups returned nothin"
+error_streak                   -> stop_reason=error_streak  steps=3 partial=True  answer='I could not compute it: the calculator rejected every expres'
+max_steps                      -> stop_reason=max_steps     steps=2 partial=True  answer='Everest is about 29,032 ft (8,849 m x 3.28084).'

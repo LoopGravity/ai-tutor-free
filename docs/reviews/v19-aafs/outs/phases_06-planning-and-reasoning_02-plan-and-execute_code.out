@@ -1,0 +1,9 @@
+dry run of the first plan:
+  x step 4: publish needs ['changelog'], which no earlier step provides
+
+plan-and-execute: ok=True  model calls=2  version=1.5.0
+  plan: ['run_tests', 'bump_version', 'write_changelog', 'build', 'publish', 'notify']
+  ran:  ['run_tests', 'bump_version', 'write_changelog', 'build', 'publish', 'notify']
+
+react (offline policy): ok=True  model calls=7  version=1.5.0
+  ran:  ['run_tests', 'bump_version', 'write_changelog', 'build', 'publish', 'notify']

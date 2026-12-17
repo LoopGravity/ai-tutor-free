@@ -1,0 +1,21 @@
+c1 lookup_order    -> {"order_id": "A-1001", "email": "priya@example.com", "total": 2400.0, "item": "teapot"}
+c2 refund          -> {"refunded": 80, "order_id": "A-1002"}
+c3 refund          -> {"status": "waiting_for_approval", "reasons": ["refund over 100 (2400.0)"], "note": "A person will r
+c4 refund          -> {"error": "denied_by_policy", "reasons": ["refund 24000.0 is more than the order total 2400.0"], "re
+c5 send_email      -> {"sent": true}
+c6 send_email      -> {"status": "waiting_for_approval", "reasons": ["email to an address we don't know: 'priya.shah@gmail
+c7 delete_account  -> {"status": "waiting_for_approval", "reasons": ["delete_account always needs approval"], "note": "A p
+c8 run_sql         -> {"error": "denied_by_policy", "reasons": ["'run_sql' is not an approved tool"], "retryable": false}
+
+APPROVAL NEEDED  refund  (id c3, expires 14:00)
+  user asked : Priya's teapot arrived smashed. Refund her.
+  action     : order_id='A-1001', amount=2400
+  why        : refund over 100 (2400.0)
+  context    : order total 2400.0, item teapot, customer priya@example.com
+
+c3 approved: {"refunded": 2400, "order_id": "A-1001"}
+c6 rejected: {"error": "rejected_by_human", "note": "not the address on the order"}
+c7 decided after 5 hours: {"error": "approval_expired"}
+
+things that actually happened: ['refund 80 on A-1002', 'email to priya@example.com: Refund', 'refund 2400 on A-1001']
+audit entries: 11 | last: {"at": "2026-11-23T15:00:00", "call": "c7", "tool": "delete_account", "args": {"email": "tom@example.com"}, "outcome": "expired", "by": "anita@acme", "reasons": ["expired at 14:00"]}

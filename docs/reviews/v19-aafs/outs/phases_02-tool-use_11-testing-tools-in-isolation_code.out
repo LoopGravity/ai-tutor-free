@@ -1,0 +1,13 @@
+parse_duration_naive contract problems: ["parameter 'text' is not described in the docstring"]
+                     fuzz (500 inputs): ValueError x261 e.g. 'm300', bad result int x42 e.g. '-5 '
+parse_duration       contract problems: none
+                     fuzz (500 inputs): no crashes
+
+fake rates service:
+  EUR   -> 0.92
+  XYZ   -> invalid_input: unknown currency 'XYZ'
+  ERR   -> upstream_error: rates service returned HTTP 500
+  BAD   -> upstream_error: rates service returned invalid JSON
+  NEG   -> upstream_error: rates service returned an unusable rate: -1
+  SLW   -> upstream_error: rates service unreachable: timed out
+  euro  -> invalid_input: currency code must be 3 letters, got 'euro'

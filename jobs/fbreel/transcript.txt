@@ -1,0 +1,25 @@
+# Transcript of Facebook reel 1686410483095167
+# language=en duration_model=openai-whisper/small/fp32-cpu vad_filter=n/a
+
+[000.00 -> 005.14] If I had to become an AI engineer from zero in 2027, I would skip 90% of the noise out there.
+[005.22 -> 010.22] I spent the last year helping engineers land over $4 million in combined total comp.
+[010.34 -> 012.80] And this is the exact five step path I would follow.
+[012.98 -> 016.58] Step one is software engineering fundamentals, specifically with Python.
+[016.84 -> 021.54] If you don't already have software engineering fundamentals, trying to become an AI engineer without them is going to be really difficult.
+[021.68 -> 025.14] Watch these three courses to speedrun what you need to know and then build this project.
+[025.38 -> 026.92] Step two, LLMs and RAG.
+[026.92 -> 033.40] The majority of AI engineering jobs require RAG, so if you can master this, you'll be ready to apply to 90% of the jobs out there.
+[033.50 -> 038.18] To understand LLMs, watch this playlist from Andre Karpathy and do this LM course from Huggingface.
+[038.36 -> 043.38] And to understand RAG, watch this course from Free Code Camp and do this RAG course from deeplearning.ai.
+[043.48 -> 046.16] Step three, you want to dive into agents and orchestration.
+[046.42 -> 049.80] Take this Huggingface agents course and then watch these videos from IBM.
+[050.06 -> 053.14] Next, step four is where the majority of people go wrong.
+[053.14 -> 058.16] They think they're ready to start jumping into projects, but they're missing one of the most important pieces of being an AI engineer.
+[058.38 -> 059.06] Ops and Evaluation.
+[059.40 -> 063.86] This section alone is what takes you from 100k AI engineer to a 300k AI engineer.
+[063.92 -> 068.10] Use this LM Ops course from deeplearning.ai and dive into evals using these resources.
+[068.42 -> 071.48] And finally, step five, you want to build a production level application.
+[071.66 -> 076.20] I made this video and PDF going over 27 projects you can build to get hired.
+[076.34 -> 080.30] Full roadmap video going over every single resource you need to become an AI engineer.
+[080.30 -> 087.28] And on top of those resources, I made a community with AI engineers, machine learning engineers and real life recruiters who will help you figure out how to get a job.
+[087.34 -> 089.44] Comment roadmap down below and I'll send you a link to all three.

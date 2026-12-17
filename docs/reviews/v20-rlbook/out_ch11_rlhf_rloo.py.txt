@@ -1,0 +1,2 @@
+human score under pi_ref: 0.575
+human score under pi_theta:   1.015

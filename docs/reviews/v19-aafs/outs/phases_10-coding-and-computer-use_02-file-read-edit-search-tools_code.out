@@ -1,0 +1,72 @@
+> search(pattern='calc_total\\(')
+  shop/cart.py:5: total = calc_total(cart)
+  shop/pricing.py:1: def calc_total(items):
+  shop/report.py:5: return [calc_total(o) for o in orders]
+
+> edit_file(path='shop/cart.py', old='calc_total(cart)', new='order_total(cart)')
+  error: read shop/cart.py before editing it.
+
+> read_file(path='shop/cart.py')
+      1	from shop.pricing import calc_total
+      2	
+      3	
+      4	def checkout(cart):
+      5	    total = calc_total(cart)
+      6	    return {'total': total}
+
+> edit_file(path='shop/cart.py', old='calc_total', new='order_total')
+  error: `old` appears 2 times in shop/cart.py (lines 1, 5). Include more surrounding lines to make it unique, or pass replace_all=true.
+
+> edit_file(path='shop/cart.py', old='calc_total', new='order_total', replace_all=True)
+  edited shop/cart.py (2 replacement(s))
+  --- a/shop/cart.py
+  +++ b/shop/cart.py
+  @@ -1,2 +1,2 @@
+  -from shop.pricing import calc_total
+  +from shop.pricing import order_total
+   
+  @@ -4,3 +4,3 @@
+   def checkout(cart):
+  -    total = calc_total(cart)
+  +    total = order_total(cart)
+       return {'total': total}
+
+> read_file(path='shop/pricing.py')
+      1	def calc_total(items):
+      2	    return sum(i['price'] * i['qty'] for i in items)
+
+> edit_file(path='shop/pricing.py', old='def calc_total(items):\n  return', new='def order_total(items):\n    return')
+  error: `old` was not found in shop/pricing.py. Line 1 matches if you ignore indentation: 'def calc_total(items):'. Copy whitespace exactly.
+
+> edit_file(path='shop/pricing.py', old='def calc_total(items):', new='def order_total(items):')
+  edited shop/pricing.py (1 replacement(s))
+  --- a/shop/pricing.py
+  +++ b/shop/pricing.py
+  @@ -1,2 +1,2 @@
+  -def calc_total(items):
+  +def order_total(items):
+       return sum(i['price'] * i['qty'] for i in items)
+
+> read_file(path='shop/report.py')
+      1	from shop.pricing import calc_total
+      2	
+      3	
+      4	def summary(orders):
+      5	    return [calc_total(o) for o in orders]
+
+> edit_file(path='shop/report.py', old='calc_total', new='order_total', replace_all=True)
+  edited shop/report.py (2 replacement(s))
+  --- a/shop/report.py
+  +++ b/shop/report.py
+  @@ -1,2 +1,2 @@
+  -from shop.pricing import calc_total
+  +from shop.pricing import order_total
+   
+  @@ -4,2 +4,2 @@
+   def summary(orders):
+  -    return [calc_total(o) for o in orders]
+  +    return [order_total(o) for o in orders]
+
+> search(pattern='calc_total')
+  no matches for 'calc_total' in *
+

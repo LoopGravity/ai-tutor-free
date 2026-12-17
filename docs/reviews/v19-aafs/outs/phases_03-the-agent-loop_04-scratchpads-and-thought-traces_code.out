@@ -1,0 +1,9 @@
+thought trace (for developers):
+  step 1  think   I need both heights in metres, the difference, then convert to feet.
+  step 2  inline  Looking up Everest first.
+  step 7  think   238 m difference; 780.84 ft. Plausible: about a quarter km.
+  step 8  tag     Round to the nearest foot.
+
+pinned notes: {'everest_m': '8849', 'k2_m': '8611'}
+
+answer (for the user): Everest is about **781 ft** taller than K2 (8,849 m vs 8,611 m).

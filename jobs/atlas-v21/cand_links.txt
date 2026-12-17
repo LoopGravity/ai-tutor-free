@@ -1,0 +1,81 @@
+200 https://arxiv.org/abs/2305.10601 
+200 https://arxiv.org/abs/2210.03629 
+200 https://arxiv.org/abs/2303.11366 
+200 https://arxiv.org/abs/2305.16291 
+200 https://arxiv.org/abs/2308.08155 
+200 https://www.anthropic.com/engineering/multi-agent-research-system https://www.anthropic.com/research/multi-agent-research-system
+200 https://www.anthropic.com/engineering/claude-code-best-practices https://code.claude.com/docs/en/best-practices
+200 https://www.anthropic.com/engineering/building-effective-agents https://www.anthropic.com/research/building-effective-agents
+200 https://docs.claude.com/en/docs/claude-code/overview https://code.claude.com/docs/en/overview
+200 https://docs.claude.com/en/docs/claude-code/hooks https://code.claude.com/docs/en/hooks
+200 https://docs.claude.com/en/docs/claude-code/iam https://code.claude.com/docs/en/authentication
+200 https://docs.claude.com/en/docs/claude-code/settings https://code.claude.com/docs/en/settings
+200 https://code.claude.com/docs/en/overview 
+200 https://code.claude.com/docs/en/hooks 
+200 https://code.claude.com/docs/en/permissions 
+200 https://code.claude.com/docs/en/settings 
+200 https://code.claude.com/docs/en/memory 
+200 https://arxiv.org/abs/2310.06770 
+200 https://www.tbench.ai/ 
+200 https://github.com/laude-institute/terminal-bench https://github.com/harbor-framework/terminal-bench-1
+200 https://arxiv.org/abs/2405.15793 
+200 https://ai-sdk.dev/docs/ai-sdk-ui/generative-user-interfaces 
+200 https://ai-sdk.dev/docs/ai-sdk-rsc/overview 
+200 https://ai.pydantic.dev/ https://pydantic.dev/docs/ai/overview/
+200 https://ai.pydantic.dev/testing/ https://pydantic.dev/docs/ai/guides/testing/
+200 https://ai.pydantic.dev/output/ https://pydantic.dev/docs/ai/core-concepts/output/
+200 https://ai.pydantic.dev/tools/ https://pydantic.dev/docs/ai/tools-toolsets/tools/
+200 https://ai.pydantic.dev/agents/ https://pydantic.dev/docs/ai/core-concepts/agent/
+200 https://github.com/pydantic/pydantic-ai 
+200 https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview https://learn.microsoft.com/en-us/agent-framework/overview/
+200 https://learn.microsoft.com/en-us/agent-framework/ 
+200 https://github.com/microsoft/agent-framework 
+200 https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/overview https://learn.microsoft.com/en-us/agent-framework/workflows/
+200 https://arxiv.org/abs/1312.5602 
+200 https://www.nature.com/articles/nature14236 https://www.nature.com/articles/nature14236?error=cookies_not_supported&code=2fa46dd1-6119-4a97-a59d-d1b15352077d
+200 https://arxiv.org/abs/1509.06461 
+200 https://arxiv.org/abs/1506.02438 
+200 https://arxiv.org/abs/1707.06347 
+200 https://arxiv.org/abs/2305.20050 
+200 https://arxiv.org/abs/2312.08935 
+200 https://arxiv.org/abs/2211.14275 
+200 https://arxiv.org/abs/1503.02531 
+200 https://arxiv.org/abs/2306.13649 
+200 https://arxiv.org/abs/1712.01815 
+200 https://arxiv.org/abs/1003.0146 
+200 https://homes.di.unimi.it/~cesabian/Pubblicazioni/ml-02.pdf 
+200 https://tor-lattimore.com/downloads/book/book.pdf 
+200 https://www.cambridge.org/core/books/bandit-algorithms/8E39FD004E6CE036680F90DD0C6F09FC 
+200 https://arxiv.org/abs/1707.02038 
+200 https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html 
+200 https://docs.aws.amazon.com/whitepapers/latest/saas-tenant-isolation-strategies/saas-tenant-isolation-strategies.html https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/saas-lens.html
+200 https://www.postgresql.org/docs/current/ddl-rowsecurity.html 
+200 https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview 
+200 https://learn.microsoft.com/en-us/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor 
+200 https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/ 
+200 https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf 
+200 https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html 
+200 https://spark.apache.org/docs/latest/rdd-programming-guide.html 
+200 https://www.rfc-editor.org/rfc/rfc9293 https://www.rfc-editor.org/info/rfc9293/
+200 https://www.rfc-editor.org/rfc/rfc768 https://www.rfc-editor.org/info/rfc768/
+200 https://www.rfc-editor.org/rfc/rfc9000 https://www.rfc-editor.org/info/rfc9000/
+200 https://www.rfc-editor.org/rfc/rfc9114 https://www.rfc-editor.org/info/rfc9114/
+200 https://hpbn.co/building-blocks-of-tcp/ 
+200 https://hpbn.co/building-blocks-of-udp/ 
+200 https://docs.python.org/3/library/socket.html 
+200 https://www.deeplearning.ai/courses/ai-python-for-beginners 
+200 https://scrimba.com/t/t0python 
+429 https://www.youtube.com/watch?v=sVcwVQRHIc8 https://www.google.com/sorry/index?continue=https://www.youtube.com/watch%3Fv%3DsVcwVQRHIc8&q=EhAqBE5BAIADWwAAAABhjmtbGPTpjNkGIjBdilakLDSnSS4gUhWAI5bvaZ1pvyxEjwaaLR_l6ffBXbfoyyzf16zW0pyeJYLUTe4yAnJSWgFDYK-zyuy8tKHDNA
+200 https://www.deeplearning.ai/courses/langchain-chat-with-your-data 
+429 https://www.youtube.com/watch?v=F8NKVhkZZWI https://www.google.com/sorry/index?continue=https://www.youtube.com/watch%3Fv%3DF8NKVhkZZWI&q=EhAqBE5BAIAD3gAAAABJydbeGPbpjNkGIjCZH9U2XyZZHufXhWvIJrlF0hgANl_mWwmWRxRqDnRRv2pP-M66xXjEQhX__Ge9vzgyAnJSWgFDYIWry870_JTcJQ
+429 https://www.youtube.com/watch?v=kYkZI3oj2W4 https://www.google.com/sorry/index?continue=https://www.youtube.com/watch%3Fv%3DkYkZI3oj2W4&q=EhAqBE5BAIAD1AAAAACyDiDUGPfpjNkGIjBL9XjXv23A6Zsnqjxh1q-zqTRZeOLpPXpaw5PX6DURndunZQhVj0QOJx7dMidmV6YyAnJSWgFDYMvFu8uWs8TxigE
+200 https://www.deeplearning.ai/courses/llmops 
+200 https://www.deeplearning.ai/courses/building-evaluating-advanced-rag 
+200 https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai 
+200 https://www.deeplearning.ai/courses/evaluating-ai-agents 
+200 https://www.deeplearning.ai/specializations/generative-ai-for-software-development 
+429 https://www.youtube.com/watch?v=6RADVVSDZK8 https://www.google.com/sorry/index?continue=https://www.youtube.com/watch%3Fv%3D6RADVVSDZK8&q=EhAqBE5BAIAD1gAAAABn47HWGPnpjNkGIjDyC2U6GW7qqOm88r8Yy2hsjpoTd2wM_YA0h4bj3EVnxPc-XFILlnn3feQ9Ub1kYFwyAnJSWgFDYIaE2dfy2MiAIg
+429 https://www.youtube.com/watch?v=ZSOecQCdea4 https://www.google.com/sorry/index?continue=https://www.youtube.com/watch%3Fv%3DZSOecQCdea4&q=EhAqBE5BAIAD5AAAAAB6uEPkGPrpjNkGIjCaYLg5-J1ByhkbQ0dTj1DT2ZA7-089r9VDdovKAL-HEsCyuPdsfe2XejE00yi2DKYyAnJSWgFDYKyGne7YraOldQ
+200 https://doi.org/10.1017/CBO9780511809071 https://www.cambridge.org/highereducation/books/introduction-to-information-retrieval/669D108D20F556C5C30957D63B5AB65C
+000 https://incompleteideas.net/book/RLbook2020.pdf 
+200 https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf 

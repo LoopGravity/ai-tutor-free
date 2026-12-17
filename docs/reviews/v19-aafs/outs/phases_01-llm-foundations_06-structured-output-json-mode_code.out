@@ -1,0 +1,5 @@
+clean       strict=True  parsed=True  valid=True  fields=4/4  []
+chatty      strict=False parsed=True  valid=True  fields=4/4  []
+wrong enum  strict=True  parsed=True  valid=False fields=2/4  ["'issue' must be one of ['damaged', 'late', 'wrong_item', 'other'], got 'delayed'", "'wants_refund' should be boolean, got str"]
+bad id      strict=True  parsed=True  valid=False fields=3/4  ["'order_id' must match ^A-[0-9]{4}$, got '2044'", "unexpected 'mood'"]
+truncated   strict=False parsed=False valid=False fields=0/4  ['no JSON object found']

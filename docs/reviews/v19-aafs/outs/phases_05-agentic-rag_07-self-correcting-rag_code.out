@@ -1,0 +1,19 @@
+Q: How long do refunds take, and where does the money go?
+  attempt 1: Refunds take 3 business days [refunds#2]. The money goes to the original payment method [refunds#2].
+    x numbers ['3'] are not in ['refunds#2']: 'Refunds take 3 business days [refunds#2].'
+  attempt 2: Refunds are paid within 5 business days [refunds#2]. The money goes to the original payment method [refunds#2].
+  -> verified: Refunds are paid within 5 business days [refunds#2]. The money goes to the original payment method [refunds#2].
+
+Q: How much is express delivery?
+  attempt 1: Express delivery costs 9 euros [shipping#1]. It is free for loyalty members [shipping#3].
+    x cites ['shipping#3'] which was not retrieved: 'It is free for loyalty members [shipping#3].'
+  attempt 2: Express delivery costs 9 euros [shipping#1]. Loyalty members get it at a discount [shipping#2].
+    x only 0% of its words are in ['shipping#2']: 'Loyalty members get it at a discount [shipping#2].'
+  attempt 3: Express delivery costs 9 euros [shipping#1]. Loyalty members get it at a discount [shipping#2].
+    x only 0% of its words are in ['shipping#2']: 'Loyalty members get it at a discount [shipping#2].'
+  -> partly verified: Express delivery costs 9 euros [shipping#1]. (I couldn't verify the rest of my answer against the handbook, so I left it out.)
+
+Q: Is a dropped kettle covered?
+  attempt 1: No. Damage from dropping the appliance is not covered by the two-year warranty [warranty#1].
+  -> verified: No. Damage from dropping the appliance is not covered by the two-year warranty [warranty#1].
+

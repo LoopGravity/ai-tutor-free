@@ -1,0 +1,40 @@
+[facebook:reel] Extracting URL: https://www.facebook.com/reel/1686410483095167/
+[facebook] Extracting URL: https://m.facebook.com/watch/?v=1686410483095167&_rdr
+[facebook] 1686410483095167: Downloading webpage
+[info] 1686410483095167: Downloading 1 format(s): 1789929542300445v+1789928618967204a
+[info] Writing video description to: /workspace/fbreel/ytdlp.description
+[info] Downloading video thumbnail 0 ...
+[info] Writing video thumbnail 0 to: /workspace/fbreel/ytdlp.jpg
+[info] Writing video metadata as JSON to: /workspace/fbreel/ytdlp.info.json
+[download] Destination: /workspace/fbreel/ytdlp.f1789929542300445v.mp4
+[download]   0.0% of   12.36MiB at  Unknown B/s ETA Unknown
+[download]   0.0% of   12.36MiB at  173.43KiB/s ETA 01:13
+[download]   0.1% of   12.36MiB at  397.82KiB/s ETA 00:31
+[download]   0.1% of   12.36MiB at  843.17KiB/s ETA 00:14
+[download]   0.2% of   12.36MiB at    1.23MiB/s ETA 00:10
+[download]   0.5% of   12.36MiB at    1.56MiB/s ETA 00:07
+[download]   1.0% of   12.36MiB at    2.14MiB/s ETA 00:05
+[download]   2.0% of   12.36MiB at    3.24MiB/s ETA 00:03
+[download]   4.0% of   12.36MiB at    5.19MiB/s ETA 00:02
+[download]   8.1% of   12.36MiB at    8.64MiB/s ETA 00:01
+[download]  16.2% of   12.36MiB at   14.74MiB/s ETA 00:00
+[download]  32.4% of   12.36MiB at   25.74MiB/s ETA 00:00
+[download]  64.7% of   12.36MiB at   45.54MiB/s ETA 00:00
+[download]  97.1% of   12.36MiB at   62.48MiB/s ETA 00:00
+[download] 100.0% of   12.36MiB at   64.00MiB/s ETA 00:00
+[download] 100% of   12.36MiB in 00:00:00 at 36.99MiB/s
+[download] Destination: /workspace/fbreel/ytdlp.f1789928618967204a.m4a
+[download]   0.2% of  642.93KiB at  Unknown B/s ETA Unknown
+[download]   0.5% of  642.93KiB at  145.09KiB/s ETA 00:04
+[download]   1.1% of  642.93KiB at  333.35KiB/s ETA 00:01
+[download]   2.3% of  642.93KiB at  708.17KiB/s ETA 00:00
+[download]   4.8% of  642.93KiB at    1.08MiB/s ETA 00:00
+[download]   9.8% of  642.93KiB at    1.32MiB/s ETA 00:00
+[download]  19.8% of  642.93KiB at    1.83MiB/s ETA 00:00
+[download]  39.7% of  642.93KiB at    2.76MiB/s ETA 00:00
+[download]  79.5% of  642.93KiB at    4.48MiB/s ETA 00:00
+[download] 100.0% of  642.93KiB at    5.32MiB/s ETA 00:00
+[download] 100% of  642.93KiB in 00:00:00 at 3.05MiB/s
+[Merger] Merging formats into "/workspace/fbreel/ytdlp.mp4"
+Deleting original file /workspace/fbreel/ytdlp.f1789929542300445v.mp4 (pass -k to keep)
+Deleting original file /workspace/fbreel/ytdlp.f1789928618967204a.m4a (pass -k to keep)

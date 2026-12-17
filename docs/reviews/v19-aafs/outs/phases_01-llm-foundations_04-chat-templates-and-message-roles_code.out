@@ -1,0 +1,43 @@
+---- llama 3 ----
+<|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+
+You are terse. Answer in at most five words.<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+What is the capital of Australia?<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+Canberra.<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+And of New Zealand?<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+
+---- ChatML ----
+<|im_start|>system
+You are terse. Answer in at most five words.<|im_end|>
+<|im_start|>user
+What is the capital of Australia?<|im_end|>
+<|im_start|>assistant
+Canberra.<|im_end|>
+<|im_start|>user
+And of New Zealand?<|im_end|>
+<|im_start|>assistant
+
+
+---- llama 3, after a tool result (note: no tool list anywhere) ----
+<|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+
+When you receive a tool call response, use the output to format an answer to the orginal user question.
+
+You are a helpful assistant with tool calling capabilities.<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+How tall is K2?<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+{"name": "lookup", "parameters": {"topic":"K2 height"}}<|eot_id|><|start_header_id|>ipython<|end_header_id|>
+
+8611 metres<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+

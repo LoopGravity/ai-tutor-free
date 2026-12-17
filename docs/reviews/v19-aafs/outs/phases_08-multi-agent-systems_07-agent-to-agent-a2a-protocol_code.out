@@ -1,0 +1,28 @@
+1. Discovery: GET /.well-known/agent-card.json
+   Hotel Booking Agent v2.1.0 by Example Travel
+   interface: JSONRPC 1.0 at <base>/a2a; streaming=True
+   skills: [('book-hotel', ['travel', 'hotel', 'booking'])]
+
+2. SendMessage, then the agent needs more input
+   task c23ccf6e: TASK_STATE_INPUT_REQUIRED - What's your maximum price per night, in EUR?
+   (same taskId, data part {'max_per_night': 150})
+   task c23ccf6e: TASK_STATE_COMPLETED
+   artifact 'booking': Booked Casa Azul, 128 EUR/night, 2 nights.
+   artifact 'booking': {"hotel": "Casa Azul", "city": "Lisbon", "nightly_eur": 128, "nights": 2, "confirmation": "HB-C23CCF"}
+
+3. returnImmediately, then poll GetTask
+   states seen: TASK_STATE_WORKING -> TASK_STATE_COMPLETED; result: Booked Alfama Rooms, 96 EUR/night, 2 nights.
+
+4. SendStreamingMessage: events as they happen
+   statusUpdate: TASK_STATE_WORKING - Searching Lisbon hotels under 200 EUR
+   artifactUpdate: Booked Hotel Tejo, 172 EUR/night, 2 nights.
+   statusUpdate: TASK_STATE_COMPLETED
+
+5. CancelTask while it's working
+   TASK_STATE_CANCELED - Cancelled before booking; nothing was reserved.
+
+6. Errors
+   GetTask with an unknown id         -> -32001 Task not found (TASK_NOT_FOUND)
+   CancelTask on a completed task     -> -32002 Task cannot be canceled (TASK_NOT_CANCELABLE)
+   a method this agent doesn't have   -> -32601 Method not found (METHOD_NOT_FOUND)
+   a request outside its skills       -> TASK_STATE_REJECTED - I can only book hotels in cities I know: Lisbon

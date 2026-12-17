@@ -1,0 +1,67 @@
+The "--name" option is deprecated (https://vercel.link/name-flag)
+
+  Directory       /workspace/jobs/atlas-v21/vercel
+
+
+  Detected static site
+
+✓ Created         dss9/ai-learning-atlas
+Uploading…
+  Inspect         https://vercel.com/dss9/ai-learning-atlas/G4Xf2ruzxN1XEqtdp8EyiZcsfUAs
+  Production      https://ai-learning-atlas-kncafe8ih-dss9.vercel.app
+Queued… (uploading 4.2s)
+Building… (queued 1.4s)
+Aliasing… (building 1.9s)
+▲ Aliased         https://ai-learning-atlas-alpha.vercel.app
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_G4Xf2ruzxN1XEqtdp8EyiZcsfUAs",
+    "url": "https://ai-learning-atlas-kncafe8ih-dss9.vercel.app",
+    "productionUrl": "https://ai-learning-atlas-alpha.vercel.app",
+    "inspectorUrl": "https://vercel.com/dss9/ai-learning-atlas/G4Xf2ruzxN1XEqtdp8EyiZcsfUAs",
+    "readyState": "READY",
+    "target": "production",
+    "environment": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_G4Xf2ruzxN1XEqtdp8EyiZcsfUAs",
+    "buildMachine": {
+      "cores": 4,
+      "memory": 8192,
+      "machine": "standard",
+      "selectionType": "elastic",
+      "selectionSource": "elastic-algorithm"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "stages": [
+    {
+      "name": "uploading",
+      "durationMs": 4241
+    },
+    {
+      "name": "queued",
+      "durationMs": 1395
+    },
+    {
+      "name": "building",
+      "durationMs": 1869
+    },
+    {
+      "name": "aliasing",
+      "durationMs": 1
+    }
+  ],
+  "message": "Deployment ai-learning-atlas-kncafe8ih-dss9.vercel.app ready. Production URL: https://ai-learning-atlas-alpha.vercel.app",
+  "next": [
+    {
+      "command": "vercel curl https://ai-learning-atlas-alpha.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect ai-learning-atlas-kncafe8ih-dss9.vercel.app",
+      "when": "Inspect deployment"
+    }
+  ]
+}

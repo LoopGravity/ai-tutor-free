@@ -1,0 +1,12 @@
+paused before 'tools': lookup_order({"order_id": "A-1001"})
+  human: approve
+paused before 'tools': issue_refund({"order_id": "A-1001", "amount": 79.0})
+  human: approve
+answer: Done: I refunded $79.00 for your headphones (order A-1001).
+
+checkpoints saved for thread 'customer-42': 5
+  step 1: 2 messages, next -> tools
+  step 2: 3 messages, next -> model
+  step 3: 4 messages, next -> tools
+  step 4: 5 messages, next -> model
+  step 5: 6 messages, next -> __end__

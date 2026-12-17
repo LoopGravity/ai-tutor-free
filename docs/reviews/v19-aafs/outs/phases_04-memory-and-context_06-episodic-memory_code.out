@@ -1,0 +1,18 @@
+run 1 (Monday, hour 100): candidates scored as relevance + recency + importance
+  2.01 = 0.31 + 0.90 + 0.80  'Rotate the database password' at hour 90  
+  1.29 = 0.62 + 0.37 + 0.30  'Export the Q2 sales report' at hour 0  recalled
+  1.01 = 0.31 + 0.40 + 0.30  'Restart the billing worker' at hour 10  
+  -> 2 tool call(s), success
+     export_report(v1) -> error: 410 Gone. The v1 export API was retired on 2026-01-31.
+     export_report(v2) -> ok
+     stored lesson (importance 6): Avoid export_report(v1): it failed with error: 410 Gone. The v1 export API was retired on 2026-01-31. What worked: export_report(v2).
+
+run 2 (Tuesday, hour 124): candidates scored as relevance + recency + importance
+  2.17 = 0.78 + 0.79 + 0.60  'Export the Q3 sales report to CSV.' at hour 100  recalled
+  1.82 = 0.31 + 0.71 + 0.80  'Rotate the database password' at hour 90  
+  1.21 = 0.62 + 0.29 + 0.30  'Export the Q2 sales report' at hour 0  recalled
+  0.93 = 0.31 + 0.32 + 0.30  'Restart the billing worker' at hour 10  
+  -> 1 tool call(s), success
+     export_report(v2) -> ok
+     stored lesson (importance 3): The straightforward approach worked; no special handling needed.
+

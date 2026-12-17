@@ -1,0 +1,34 @@
+Integration glue: hosts x services vs hosts + services
+ hosts  services  without  with MCP
+     3         3        9         6
+     3        10       30        13
+    10        50      500        60
+    30       400    12000       430
+
+Three hosts, one set of servers
+
+[chat-app] discovered 4 tools: get_forecast, list_events, search_tickets, close_ticket
+  first tool in this host's format: {"type": "function", "function": {"name": "get_forecast", "description": "Today's foreca...
+  scripted model asks for get_forecast({"city": "Lisbon"})
+  result: Lisbon: 21°C, sunny
+  wire: -> weather: tools/call {"name": "get_forecast", "arguments": {"city": "Lisbon"}}
+
+[ide] discovered 4 tools: get_forecast, list_events, search_tickets, close_ticket
+  first tool in this host's format: {"name": "get_forecast", "description": "Today's forecast for a city.", "input_schema": ...
+  scripted model asks for search_tickets({"text": "vpn"})
+  result: T-2: VPN drops
+  wire: -> tickets: tools/call {"name": "search_tickets", "arguments": {"text": "vpn"}}
+
+[cli-agent] discovered 4 tools: get_forecast, list_events, search_tickets, close_ticket
+  first tool in this host's format: {"name": "get_forecast", "description": "Today's forecast for a city.", "parameters": {"...
+  scripted model asks for list_events({})
+  result: 09:30 Standup; 14:00 1:1
+  wire: -> calendar: tools/call {"name": "list_events", "arguments": {}}
+
+A service adds a tool (tickets gets 'reopen_ticket')
+  tools each host sees after re-listing: [5, 5, 5]
+  host code edits without a protocol: 3  with MCP: 0
+
+Errors come back in one shape, whichever host asked
+  tool-level failure: ERROR: no open ticket T-9
+  protocol error:     Unknown tool: delete_everything

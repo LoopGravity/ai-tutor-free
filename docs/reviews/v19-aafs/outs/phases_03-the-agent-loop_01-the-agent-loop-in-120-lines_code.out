@@ -1,0 +1,10 @@
+user      How tall is Mount Everest in feet?
+  think    I need the height first.
+  act      -> lookup({"topic": "Mount Everest height"})
+  observe  <- 8849 metres
+  think    Now convert metres to feet.
+  act      -> calculator({"expression": "8849 * 3.28084"})
+  observe  <- 29032.153159999998
+  think    Mount Everest is 8,849 m, about 29,032 ft tall.
+
+stop: final_answer after 3 step(s)

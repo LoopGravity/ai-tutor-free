@@ -1,0 +1,67 @@
+OpenAI format:
+{
+  "type": "function",
+  "function": {
+    "name": "search_flights",
+    "description": "Search one-way flights between two airports.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string",
+          "description": "IATA code of the departure airport, e.g. BLR."
+        },
+        "destination": {
+          "type": "string",
+          "description": "IATA code of the arrival airport, e.g. SFO."
+        },
+        "date": {
+          "type": "string",
+          "description": "Departure date as YYYY-MM-DD."
+        },
+        "cabin": {
+          "type": "string",
+          "enum": [
+            "economy",
+            "business"
+          ],
+          "description": "Cabin class.",
+          "default": "economy"
+        },
+        "max_stops": {
+          "type": "integer",
+          "description": "Maximum number of stops. Omit for any.",
+          "default": null
+        },
+        "airlines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Only include these airline codes.",
+          "default": null
+        }
+      },
+      "required": [
+        "origin",
+        "destination",
+        "date"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
+
+Anthropic format keys: ['name', 'description', 'input_schema']
+
+model sent: {"origin": "BLR", "destination": "SFO", "date": "2026-12-01"}
+observation: {"results": 3, "route": "BLR->SFO", "date": "2026-12-01", "cabin": "economy"}
+
+model sent: {"origin": "BLR", "date": "2026-12-01", "cabin": "first"}
+observation: error: invalid arguments: args.destination: required; args.cabin: must be one of ['economy', 'business'], got 'first'
+
+model sent: {"origin": "BLR", "destination": "SFO", "date": "2026-12-01", "max_stops": "1", "seat": "aisle"}
+observation: error: invalid arguments: args.max_stops: expected integer, got str; args.seat: unknown argument
+
+model sent: {origin: BLR}
+observation: error: arguments are not valid JSON (Expecting property name enclosed in double quotes)

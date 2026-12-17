@@ -1,0 +1,15 @@
+round-robin: writer <-> critic
+      user: Write is_even(n).
+    writer: def is_even(n): return n % 2 == 1
+    critic: Bug: returns True for odd numbers. Use == 0.
+    writer: def is_even(n): return n % 2 == 0
+    critic: Correct now. APPROVE
+  stop: Text 'APPROVE' mentioned
+
+selector: planner, fares, fx
+      user: How much is a flight from Bengaluru to Paris in EUR?
+   planner: 1. look up the fare 2. convert to EUR
+     fares: Bengaluru to Paris: 640 USD
+        fx: 640 USD is about 590 EUR. DONE
+  stop: Text 'DONE' mentioned
+  note: selector attempt 1: 'maybe planner or fx' is not exactly one of ['planner', 'fx']

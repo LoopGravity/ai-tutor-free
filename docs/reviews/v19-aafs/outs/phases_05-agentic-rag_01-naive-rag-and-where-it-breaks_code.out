@@ -1,0 +1,33 @@
+8 documents -> 16 chunks of 120 characters
+
+[control] How many days of paid leave do full-time employees get?
+  retrieved: leave.md#0 0.595, refunds-2026.md#0 0.193   right doc in top-2: True
+  answer:    Full-time employees get 25 days of paid leave per year. [leave.md#0]
+  correct:   True
+
+[outdated doc] How many days do I have to return an unused item for a full refund?
+  retrieved: refunds-2024.md#0 0.546, refunds-2026.md#0 0.512   right doc in top-2: True
+  answer:    Customers may return unused items within 14 days for a full refund. [refunds-2024.md#0]
+  correct:   False
+
+[split across chunks] Who is the deputy of the payments team lead?
+  retrieved: teams.md#0 0.64, oncall.md#1 0.545   right doc in top-2: True
+  answer:    Dana Okafor leads the payments team; her deputy is Luis Fe [teams.md#0]
+  correct:   False
+
+[multi-hop] Who is the deputy of the on-call escalation contact for payments?
+  retrieved: oncall.md#0 0.547, oncall.md#1 0.524   right doc in top-2: False
+  answer:    The escalation contact [oncall.md#0]
+  correct:   False
+
+[vocabulary mismatch] How long does the fast option take to arrive?
+  retrieved: warranty.md#1 0.358, leave.md#1 0.305   right doc in top-2: False
+  answer:    a photo of the fault. [warranty.md#1]
+  correct:   False
+
+[not in the corpus] Do you offer a student discount?
+  retrieved: oncall.md#0 0.172, warranty.md#0 0.109   right doc in top-2: n/a
+  answer:    On-call. [oncall.md#0]
+  correct:   False
+
+1/6 correct

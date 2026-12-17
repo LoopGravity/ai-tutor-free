@@ -1,0 +1,40 @@
+
+Handoff carries: full
+  [triage] -> transfer_to_billing('customer reports billing, tech issue(s)')
+  [billing] refund({'customer_id': 'C-1042', 'amount': 49.0}) -> refunded 49.00 to C-1042
+  [billing] -> transfer_to_tech('billing resolved; app crash remains')
+  [tech] says: Known crash in 4.2.0 on login; fixed in 4.2.1. Please update to 4.2.1. Your refund for the duplicate charge is already done.
+  refunds: [('C-1042', 49.0)]; questions back to the user: 0
+
+Handoff carries: summary
+  [triage] -> transfer_to_billing('customer reports billing, tech issue(s)')
+  [billing] asks the user again: Could you give me your customer ID? It starts with C-.  -> C-1042
+  [billing] refund({'customer_id': 'C-1042', 'amount': 49.0}) -> refunded 49.00 to C-1042
+  [billing] -> transfer_to_tech('billing resolved; app crash remains')
+  [tech] asks the user again: Which customer ID is this for?  -> C-1042
+  [tech] asks the user again: Which app version are you on? (Settings > About)  -> 4.2.0
+  [tech] says: Known crash in 4.2.0 on login; fixed in 4.2.1. Please update to 4.2.1.
+  refunds: [('C-1042', 49.0)]; questions back to the user: 3
+
+Handoff carries: structured
+  [triage] -> transfer_to_billing('customer reports billing, tech issue(s)')
+  [billing] refund({'customer_id': 'C-1042', 'amount': 49.0}) -> refunded 49.00 to C-1042
+  [billing] -> transfer_to_tech('billing resolved; app crash remains')
+  [tech] says: Known crash in 4.2.0 on login; fixed in 4.2.1. Please update to 4.2.1. Your refund for the duplicate charge is already done.
+  refunds: [('C-1042', 49.0)]; questions back to the user: 0
+
+Summary (tokens the specialists read: this conversation / with 15 earlier small-talk turns)
+  policy      handoffs  re-asked  specialist tokens
+  full               2         0       162 /    909
+  summary            2         3       202 /    202
+  structured         2         0        99 /     99
+
+A ping-pong between two specialists
+  [triage] -> transfer_to_billing('customer reports billing, tech issue(s)')
+  [billing] -> transfer_to_tech('sounds technical')
+  [tech] -> transfer_to_billing('sounds like billing')
+  [billing] handoff to tech blocked: ping-pong between billing and tech; escalating to a human
+  handoffs before the guard stopped it: [('triage', 'billing'), ('billing', 'tech'), ('tech', 'billing')]
+
+A handoff without the required payload
+  [triage] handoff to billing blocked: payload missing ['customer_id', 'done']; escalating to a human

@@ -1,0 +1,16 @@
+[openai] same agent code, different wire format
+  stop=tool_calls tools=[('get_weather', {'city': 'Bengaluru'})]  tokens in/out=61/17
+  stop=stop       text="It's 27°C."
+  last request body keys: ['max_tokens', 'messages', 'model', 'tools']
+  last message sent: {"role": "tool", "tool_call_id": "call_1", "content": "{\"temp_c\": 27}"}
+
+[anthropic] same agent code, different wire format
+  stop=tool_calls tools=[('get_weather', {'city': 'Bengaluru'})]  tokens in/out=58/21
+  stop=stop       text="It's 27°C."
+  last request body keys: ['max_tokens', 'messages', 'model', 'system', 'tools']
+  last message sent: {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_1", "content": "{\"temp_c\": 27}"}]
+
+[errors] mapped to one exception type
+  status=401 retry_after=None  invalid api key
+  status=429 retry_after=7.0  rate limit exceeded
+  status=0   retry_after=None  connection failed: [Errno 111] Connection refused

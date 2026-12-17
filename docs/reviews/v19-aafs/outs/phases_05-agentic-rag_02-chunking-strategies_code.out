@@ -1,0 +1,13 @@
+chunker         chunks avg chars  facts intact  top-1 has fact
+fixed                8       111           5/7             3/7
+fixed+overlap       11       117           7/7             4/7
+sentences            9        97           7/7             6/7
+sections             7        98           7/7             6/7
+sections+path        7       124           7/7             7/7
+
+the Paris chunk, as each chunker cuts it:
+  fixed           '.\n#### Capital cities\nIn London, Paris and Zurich the nightly limit is 220 euros. Book through the travel portal so the '
+  fixed+overlap   '\n### Hotels\n#### Most cities\nThe nightly limit is 150 euros, including breakfast.\n#### Capital cities\nIn London, Paris a'
+  sentences       'In London, Paris and Zurich the nightly limit is 220 euros. Book through the travel portal so the rate is applied.'
+  sections        'In London, Paris and Zurich the nightly limit is 220 euros. Book through the travel portal so the rate is applied.'
+  sections+path   'Travel > Hotels > Capital cities: In London, Paris and Zurich the nightly limit is 220 euros. Book through the travel portal so the rate is applied.'

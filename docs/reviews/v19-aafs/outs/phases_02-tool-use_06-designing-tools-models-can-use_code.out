@@ -1,0 +1,4 @@
+generic : db_query('orders', "cid = 'C8'") -> [{"id": "A-1003", "cid": "C8", "st": 1, "item": "wok", "upd": "2026-11-22"}, {"id": "A-1004", "cid": "C8", "st": 3, "item": "mugs", "upd": "2026-11-02"}]
+designed: find_orders('tom@example.com')   -> {"customer_email": "tom@example.com", "status_filter": "any", "count": 2, "orders": [{"order_id": "A-1003", "item": "wok", "status": "processing", "last_update": "2026-11-22", "customer_email": "tom@example.com"}, {"order_id": "A-1004", "item": "mugs", "status": "delivered", "last_update": "2026-11-02", "customer_email": "tom@example.com"}]}
+
+generic schema chars: 521   designed schema chars: 1221

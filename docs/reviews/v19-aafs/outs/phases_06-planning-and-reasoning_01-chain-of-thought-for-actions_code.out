@@ -1,0 +1,10 @@
+style: act
+  task 1: booked T3 (best T2)  correct=False  meets constraints=False  thought matches action=None  thought chars=0  thoughts leaked to user=False
+  task 2: booked T5 (best T5)  correct=True  meets constraints=True  thought matches action=None  thought chars=0  thoughts leaked to user=False
+  task 3: booked T8 (best T7)  correct=False  meets constraints=False  thought matches action=None  thought chars=0  thoughts leaked to user=False
+
+style: think
+  task 1: booked T2 (best T2)  correct=True  meets constraints=True  thought matches action=True  thought chars=116  thoughts leaked to user=False
+  task 2: booked T5 (best T5)  correct=True  meets constraints=True  thought matches action=True  thought chars=78  thoughts leaked to user=False
+  task 3: booked T6 (best T7)  correct=False  meets constraints=True  thought matches action=False  thought chars=113  thoughts leaked to user=False
+

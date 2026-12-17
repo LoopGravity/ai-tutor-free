@@ -1,0 +1,18 @@
+token window (no summary)   ~ 303 tokens  folds=0   kept=[]  lost=['name', 'budget', 'diet', 'hotel', 'avoid']  stale_budget=False
+notes summary, 200 chars    ~ 160 tokens  folds=8   kept=['budget', 'diet', 'hotel', 'avoid']  lost=['name']  stale_budget=False
+notes summary, 600 chars    ~ 219 tokens  folds=8   kept=['name', 'budget', 'diet', 'hotel', 'avoid']  lost=[]  stale_budget=True
+structured summary          ~ 260 tokens  folds=7   kept=['name', 'budget', 'diet', 'hotel', 'avoid']  lost=[]  stale_budget=False
+
+--- notes summary, 200 chars: the summary the model sees ---
+- I'm vegetarian, by the way.
+- Let's book it: we decided on the Alfama hotel.
+- Actually, raise my budget to 2,000 euros.
+- One more thing: I'm afraid of heights, so no viewpoint climbs.
+
+--- structured summary: the summary the model sees ---
+name: Arjun
+trip: Lisbon in May
+budget: 2,000 euros
+diet: vegetarian
+hotel: the Alfama hotel
+avoid: heights

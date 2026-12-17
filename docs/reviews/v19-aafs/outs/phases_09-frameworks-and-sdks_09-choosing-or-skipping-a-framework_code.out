@@ -1,0 +1,32 @@
+support bot: refunds need approval, must survive restarts
+  needs: durable_state, human_approval
+       4  LangGraph          strong at durable_state; strong at human_approval
+       3  Claude Agent SDK   strong at human_approval
+       2  OpenAI Agents SDK  
+  -> use LangGraph: +3 over a hand-rolled loop
+
+one agent that extracts typed invoices, few dependencies
+  needs: typed_output + avoid dependencies
+       1  no framework       
+       1  OpenAI Agents SDK  strong at typed_output; dependency weight -1
+       1  Pydantic AI        strong at typed_output; dependency weight -1
+  -> skip the framework: the best option (OpenAI Agents SDK) beats a hand-rolled loop by only 0 point(s)
+
+automation that edits a repo and runs tests
+  needs: file_and_shell, human_approval
+       4  Claude Agent SDK   strong at file_and_shell; strong at human_approval
+       2  OpenAI Agents SDK  
+       2  LangGraph          you build file_and_shell; strong at human_approval
+  -> use Claude Agent SDK: +3 over a hand-rolled loop
+
+lock-in audit of sample_app/: 3 Python files
+  agent.py       imports LangGraph
+  api.py         imports LangGraph
+  portable (no framework imports): tools.py
+  framework surface: 6 symbols, 6 uses
+      1  LangGraph.StateGraph
+      1  LangGraph.START
+      1  LangGraph.tools_condition
+      1  LangGraph.ToolNode
+      1  LangGraph.InMemorySaver
+      1  LangGraph.END

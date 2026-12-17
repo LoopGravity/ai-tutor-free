@@ -1,0 +1,18 @@
+[init] session 50421689… tools: Read, Write, Edit, Glob, Grep, Bash, mcp__docs__word_count
+[assistant] Let me find the README.
+[tool_use] Glob {"pattern": "*.md"}
+[result] (allowed_tools) README.md
+[tool_use] Read {"file_path": "README.md"}
+[result] (allowed_tools)    1	# Shop
+[tool_use] Edit {"file_path": "README.md", "old_string": "version 1.0", "new_string": "version 1.1"}
+[result] (can_use_tool) edited README.md
+[tool_use] mcp__docs__word_count {"file_path": "README.md"}
+[tool_use] Bash {"command": "rm -rf build"}
+[result] (allowed_tools) 10
+[result] (PreToolUse hook) ERROR Permission denied (PreToolUse hook): destructive command blocked: rm -rf build
+[assistant] Bumped README to version 1.1 (10 words). I didn't delete build/: that was blocked.
+[result] success after 5 turns
+
+asked the human about: ['Edit']
+README now: 'This is version 1.1 of the shop service.'
+build/ still exists: True

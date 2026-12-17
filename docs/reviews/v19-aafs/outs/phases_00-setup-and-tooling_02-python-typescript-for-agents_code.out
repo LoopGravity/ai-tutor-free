@@ -1,0 +1,17 @@
+1-2. typed messages -> JSON -> messages
+    [{"role": "system", "content": "You are terse."}, {"role": "user", "content": "hi"}, {"role": "tool", "content": "{\"temp\": 21}", "tool_call_id": "call_1"}]
+    rejected bad input: role must be one of ('system', 'user', 'assistant', 'tool'), got 'robot'
+
+3. four model calls, ~1s of waiting in total
+    sequential: 1.05s   concurrent: 0.30s
+
+   now all five, at most 3 in flight, 1s timeout each (one call hangs)
+    finished in 1.30s, peak in flight: 3
+    ok  summarize the doc    answer to 'summarize the doc'
+    ok  extract the dates    answer to 'extract the dates'
+    ok  draft a reply        answer to 'draft a reply'
+    ok  classify the intent  answer to 'classify the intent'
+    ERR hang forever         timed out after 1.0s
+
+4. streaming with a generator
+    Tokens arrive one at a time, so print them as they come. 

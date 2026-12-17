@@ -1,0 +1,13 @@
+1. Request/reply with correlation ids over a lossy bus (15% dropped, 10% duplicated)
+  billing without dedupe       : 40 jobs, 40 answered, 53 charges for 40 jobs (sends 107, dropped 15, duplicated 8)
+  billing dedupes by message id: 40 jobs, 40 answered, 40 charges for 40 jobs (sends 107, dropped 15, duplicated 8)
+
+2. Backpressure: a burst of 30 messages while the consumer is busy
+  unbounded-ish mailbox       : accepted 30, rejected  0, processed 30, peak mailbox depth 30
+  bounded (5), drop when full : accepted  5, rejected 25, processed  5, peak mailbox depth  5
+  bounded (5), producer waits : accepted 30, rejected  0, processed 30, peak mailbox depth  5, producer had to wait
+
+3. Poison message and unknown recipient
+  summariser processed 1 message(s)
+  dead letter: summarise to summariser: ValueError: cannot decode input after 3 attempts
+  dead letter: summarise to translator: no such recipient

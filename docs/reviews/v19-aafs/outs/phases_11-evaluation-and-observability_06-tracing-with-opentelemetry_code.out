@@ -1,0 +1,17 @@
+answer: 3 notebooks and 2 pens cost $16.00.
+
+trace 171c0eb9108f918175092f9c2c73da6b (10 spans, 2 services):
+
+invoke_agent shopper                       39.9 ms  
+  chat llama3.2                              10.1 ms  model=llama3.2, input_tokens=312, output_tokens=41
+  execute_tool price                          3.2 ms  name=price
+    GET /price/notebook                         3.1 ms  
+  execute_tool price                          3.1 ms  name=price  ERROR KeyError: "no price for 'pens'"
+    GET /price/pens                             3.1 ms    ERROR KeyError: "no price for 'pens'"
+  chat llama3.2                              10.1 ms  model=llama3.2, input_tokens=401, output_tokens=22
+  execute_tool price                          3.2 ms  name=price
+    GET /price/pen                              3.1 ms  
+  chat llama3.2                              10.1 ms  model=llama3.2, input_tokens=455, output_tokens=15
+
+tokens: 1168 in / 78 out · spans with errors: ['execute_tool price', 'GET /price/pens']
+OTLP-shaped JSON: 9,646 bytes written

@@ -1,0 +1,13 @@
+run                    exact  in-order any-order  prec recall edit   spec
+textbook                 yes       yes       yes  1.00   1.00    0   PASS
+different but fine        no        no       yes  0.80   1.00    3   PASS
+refund before lookup      no        no       yes  1.00   1.00    2   FAIL
+over-refund               no       yes       yes  1.00   1.00    0   FAIL
+loops on lookup           no       yes       yes  0.57   1.00    3   FAIL
+
+why the spec failed:
+  refund before lookup: issue_refund() at step 1 happened before any lookup_order()
+  refund before lookup: issue_refund() at step 1 happened before any check_policy()
+  over-refund: missing required issue_refund(order_id='A-1001', amount=…)
+  over-refund: forbidden issue_refund(amount=…) at step 3
+  loops on lookup: repeated lookup_order({"order_id": "A-1001"}) 3 times in a row

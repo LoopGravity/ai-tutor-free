@@ -1,0 +1,43 @@
+One request = one POST. Headers mirror the body for routers and gateways:
+  Content-Type: application/json
+  Accept: application/json, text/event-stream
+  MCP-Protocol-Version: 2026-07-28
+  Mcp-Method: tools/call
+  Mcp-Name: search_docs
+  -> 200 application/json: docs://guides/setup
+
+Header value encoding
+  'get_weather'            -> get_weather
+  'docs://guides/café'     -> =?base64?ZG9jczovL2d1aWRlcy9jYWbDqQ==?=
+  ' padded '               -> =?base64?IHBhZGRlZCA=?=
+  'line1\nline2'           -> =?base64?bGluZTEKbGluZTI=?=
+  '=?base64?literal?='     -> =?base64?PT9iYXNlNjQ/bGl0ZXJhbD89?=
+  resources/read docs://guides/café -> Coffee machine on floor 2.
+  run_query mirrors x-mcp-header: Mcp-Param-Region: eu-west-1
+
+Streaming: the server picks SSE for a long call and sends progress first
+  -> 200 text/event-stream
+     notifications/progress: 1
+     notifications/progress: 2
+     notifications/progress: 3
+     response: counted to 3
+
+Cancellation: close the stream
+  read 2 progress events, closed the response
+  servers: streams completed=1, cancelled=1
+
+Validation (status, JSON-RPC code)
+  valid request                                    200 -
+  missing MCP-Protocol-Version                     400 -32020
+  Mcp-Name says search_docs, body says run_query   400 -32020
+  Mcp-Param-Region header differs from body        400 -32020
+  version the server doesn't support               400 -32022
+  unknown method                                   404 -32601
+  legacy GET stream                                405 -
+  Origin: https://evil.example                     403 -32600
+  Origin: http://localhost:3000                    200 -
+  legacy Mcp-Session-Id header                     200 -
+  notification                                     202 -
+
+No sessions: 8 requests round-robin across two instances
+  8/8 succeeded; instance-a handled 4, instance-b handled 4

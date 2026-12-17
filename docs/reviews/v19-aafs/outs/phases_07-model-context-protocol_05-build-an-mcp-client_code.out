@@ -1,0 +1,32 @@
+Client supports ['2026-07-28', '2025-11-25']
+
+[modern] connected: era=modern version=2026-07-28 server=units-modern
+    server/discover answered: modern server
+    tools/list: 3 tools in 2 page(s): ['convert', 'list_units', 'slow_lookup']
+[legacy] connected: era=legacy version=2025-11-25 server=units-legacy
+    server/discover -> -32600: treating as a legacy server
+    initialize -> 2025-11-25, sent notifications/initialized
+    tools/list: 2 tools in 1 page(s): ['convert', 'list_units']
+[future] refused: no common protocol version: client ['2026-07-28', '2025-11-25'], server ['2099-01-01']
+    server/discover answered: modern server
+[silent] refused: server answered neither server/discover nor initialize
+    server/discover timed out after 0.5s: trying legacy initialize
+
+Timeouts and cancellation
+  slow_lookup with a 0.3s timeout -> is_error=True: Tool call failed: tools/call timed out after 0.3s (0.3s)
+  the connection still works: 5 km = 3.11 mi
+  unknown tool -> is_error=True: Tool call failed: -32602 Unknown tool: teleport
+
+Agent loop over the modern server (scripted model)
+  task: How far is a marathon (26.2 miles) in km, and what is 70 kg in stone?
+  tool: convert({'value': 26.2, 'from_unit': 'mi', 'to_unit': 'km'}) -> 26.2 mi = 42.16 km
+  tool: convert({'value': 70, 'from_unit': 'kg', 'to_unit': 'stone'}) -> ERROR unsupported: kg -> stone
+  tool: convert({'value': 70, 'from_unit': 'kg', 'to_unit': 'lb'}) -> 70 kg = 154.32 lb
+  answer: A marathon is 42.16 km; stone isn't supported, but 70 kg is 154.32 lb.
+
+Agent loop over the legacy server (scripted model)
+  task: How far is a marathon (26.2 miles) in km, and what is 70 kg in stone?
+  tool: convert({'value': 26.2, 'from_unit': 'mi', 'to_unit': 'km'}) -> 26.2 mi = 42.16 km
+  tool: convert({'value': 70, 'from_unit': 'kg', 'to_unit': 'stone'}) -> ERROR unsupported: kg -> stone
+  tool: convert({'value': 70, 'from_unit': 'kg', 'to_unit': 'lb'}) -> 70 kg = 154.32 lb
+  answer: A marathon is 42.16 km; stone isn't supported, but 70 kg is 154.32 lb.

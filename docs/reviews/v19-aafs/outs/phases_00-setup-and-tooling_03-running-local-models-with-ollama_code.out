@@ -1,0 +1,14 @@
+source: offline fake (pass --live for your Ollama)
+
+model                      params    quant    size  trained ctx  capabilities
+llama3.2:latest              3.2B   Q4_K_M   2.0GB      131,072  completion, tools
+nomic-embed-text:latest      137M      F16   0.3GB        2,048  embedding
+
+using llama3.2:latest (tools: yes)
+
+cold start: load 4.37s   warm: load 0.10s   speed 37 tok/s
+deterministic (temperature 0, seed 42): 'Paris.' == 'Paris.' -> True
+
+same prompt (21,230 chars, chars/4 guesses ~5,307 tokens):
+  num_ctx=2048 -> model read 2,048 tokens   num_ctx=8192 -> 4,033 tokens
+the small window silently dropped part of the prompt. No error, no warning.

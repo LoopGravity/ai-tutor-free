@@ -1,0 +1,23 @@
+initial report the model sees:
+  2 of 3 tests failing:
+  - test_slug.T.test_punctuation at test_slug.py:10: AssertionError: 'hi,-there!' != 'hi-there'
+  - hi,-there!
+  ?   -      -
+  + hi-there
+  
+  - test_slug.T.test_repeated_spaces at test_slug.py:13: AssertionError: 'a---b' != 'a-b'
+  - a---b
+  ?  --
+  + a-b
+  
+
+  round 0: 2 failing
+  round 1: 1 failing
+  round 2: blocked: error: test_slug.py is a test file and is read-only. Fix the code, not the tests.
+  round 2: 1 failing (no progress)
+  round 3: 0 failing
+status: green after 3 rounds
+
+red-first check for a new test:
+  weak test:   warning: the new test already passes, so it doesn't capture the bug
+  strong test: ok: the new test fails on the current code

@@ -1,0 +1,9 @@
+[Triage agent] handoff -> Billing agent
+[Billing agent] list_charges({"order_id": "A-7"}) -> [19.99, 19.99]
+[Billing agent] final output
+
+last agent: Billing agent · turns: 3
+final_output: Resolution(action='refund_duplicate', amount=19.99, message="You were charged twice. I've refunded $19.99.")
+
+guardrail check:
+  blocked before any model call: input guardrail 'homework_guardrail' tripped: {'matched': ['essay']}

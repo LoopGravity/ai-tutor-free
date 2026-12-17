@@ -1,0 +1,10 @@
+one call, 2,000 in / 500 out, 'large' example rates: $0.0135  (output is 56% of it)
+
+an 8-step agent run: input per step [2850, 3450, 4050, 4650, 5250, 5850, 6450, 7050]
+  total input 39,600 tokens, output 960
+  small: $0.0111 per run, $0.0028 with prefix caching (74% less); 1,000 runs/day for 30 days: $333 vs $85
+  large: $0.1332 per run, $0.0340 with prefix caching (74% less); 1,000 runs/day for 30 days: $3,996 vs $1,019
+   4 steps: $0.052 per run (large, no caching)
+   8 steps: $0.133 per run (large, no caching)
+  16 steps: $0.382 per run (large, no caching)
+  32 steps: $1.224 per run (large, no caching)

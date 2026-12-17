@@ -1,0 +1,33 @@
+direct answer                What's the difference between a list and a tuple in Python?
+                             - no tools needed: one model call
+single tool call             What's the weather in Lisbon right now?
+                             - one tool call: no loop, no plan
+plan-and-execute             Convert this CSV of 200 rows to JSON and validate it against the schema.
+                             - the steps are known in advance: plan once, execute without a call per step
+                             - results are checkable: verify instead of adding reasoning (Lesson 7)
+react loop                   Why is the checkout service slow since this morning?
+                             - each result decides the next step: a fixed plan would be wrong
+plan-and-execute + approval  Release version 1.5 and announce it.
+                             - the steps are known in advance: plan once, execute without a call per step
+                             - irreversible steps: validate the plan and get approval before running it
+                             - results are checkable: verify instead of adding reasoning (Lesson 7)
+plan-and-execute + approval  Find a meeting slot for five people across three time zones and send the invite.
+                             - the steps are known in advance: plan once, execute without a call per step
+                             - irreversible steps: validate the plan and get approval before running it
+                             - results are checkable: verify instead of adding reasoning (Lesson 7)
+direct answer                Summarise this pasted email in two sentences.
+                             - no tools needed: one model call
+react loop                   Research three vector databases and compare them on filtering and pricing.
+                             - each result decides the next step: a fixed plan would be wrong
+
+model calls per task                                        routed  always react  always plan
+What's the difference between a list and a tuple in Pyth         1             1            2
+What's the weather in Lisbon right now?                          2             2            2
+Convert this CSV of 200 rows to JSON and validate it aga         2             3            2
+Why is the checkout service slow since this morning?             7             7        wrong
+Release version 1.5 and announce it.                             2             7            2
+Find a meeting slot for five people across three time zo         2             4            2
+Summarise this pasted email in two sentences.                    1             1            2
+Research three vector databases and compare them on filt        10            10        wrong
+total, all 8 tasks                                              27            35            -
+total, the 6 tasks a fixed plan can do                          10            18           12

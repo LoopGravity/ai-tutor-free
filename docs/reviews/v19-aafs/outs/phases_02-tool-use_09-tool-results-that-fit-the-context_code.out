@@ -1,0 +1,22 @@
+'Which in-stock kettle is the cheapest? Give its id.'  (40 kettles in the catalogue)
+
+raw        33,206 chars  ~ 8,301 tokens (estimate)
+fields      3,349 chars  ~   837 tokens (estimate)
+page          869 chars  ~   217 tokens (estimate)
+table         500 chars  ~   125 tokens (estimate)
+filtered      505 chars  ~   126 tokens (estimate)
+top           167 chars  ~    41 tokens (estimate)
+
+filtered result:
+total 31 (showing 10; next_cursor 10)
+id | name | price | in_stock
+P-1165 | Classic kettle 165 | 271.97 | True
+P-1125 | Everyday kettle 125 | 361.72 | True
+P-1110 | Studio kettle 110 | 520.0 | True
+P-1025 | Everyday kettle 25 | 584.73 | True
+P-1185 | Copper kettle 185 | 749.76 | True
+P-1100 | Everyday kettle 100 | 779.54 | True
+P-1120 | Everyday kettle 120 | 811.04 | True
+P-1155 | Copper kettle 155 | 982.41 | True
+P-1095 | Everyday kettle 95 | 1007.19 | True
+P-1030 | Studio kettle 30 | 1145.65 | True

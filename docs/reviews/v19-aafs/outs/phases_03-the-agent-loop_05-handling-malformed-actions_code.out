@@ -1,0 +1,16 @@
+valid call            [-                           ] run lookup({"topic": "K2 height"})
+code fence            [code_fence                  ] run lookup({"topic": "K2 height"})
+trailing text         [trailing_text               ] run lookup({"topic": "K2 height"})
+trailing comma        [trailing_comma              ] run lookup({"topic": "K2 height"})
+single quotes         [python_literal              ] run lookup({"topic": "K2 height"})
+number as string      [coerced                     ] run convert({"value": 8611.0, "unit_from": "m", "unit_to": "ft"})
+not JSON at all       [bad_json                    ] error: arguments are not valid JSON. Send arguments as a JSON object, e.g. {"topic": "K2 h
+array, not object     [schema                      ] error: invalid arguments for lookup: arguments must be a JSON object, got list. Example: {
+missing argument      [schema                      ] error: invalid arguments for convert: missing required argument 'unit_from'. Example: {"va
+extra argument        [schema                      ] error: invalid arguments for lookup: unexpected argument 'lang'; allowed: ['topic']. Examp
+bad enum value        [schema                      ] error: invalid arguments for convert: 'unit_from' must be one of ['m', 'ft', 'km', 'mi'], 
+near-miss tool name   [unknown_tool                ] error: unknown tool 'look_up'. Did you mean 'lookup'? Available: ['calculator', 'convert',
+invented tool         [unknown_tool                ] error: unknown tool 'Evaluate'. Available: ['calculator', 'convert', 'lookup']
+
+events: ['rescued:text_tool_call', 'repaired:coerced', 'rejected:schema']
+answer: K2 is 8,611 m, about 28,251 ft.

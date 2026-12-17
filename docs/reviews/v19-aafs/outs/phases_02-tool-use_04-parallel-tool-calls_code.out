@@ -1,0 +1,13 @@
+5 read-only calls at 0.3s each: sequential 1.50s, threads 0.30s, asyncio 0.30s
+
+mixed batch (results in the order the model asked):
+  c1 get_weather  -> Pune: 22C
+  c2 get_weather  -> Oslo: 22C
+  c3 get_weather  -> error: LookupError: unknown city 'Atlantis'
+  c4 get_fx       -> 1 USD = 0.92 EUR
+  c5 append_note  -> note 1 saved
+  c6 get_weather  -> Lima: 22C
+  c7 append_note  -> note 2 saved
+ledger order: ['first', 'second']
+
+one call with a list crammed into 'city' -> fan-out to 3 parallel calls in 0.30s: 'Pune: 22C\nOslo: 22C\nLima: 22C'

@@ -1,0 +1,21 @@
+hr_policies({"input": "annual vacation days"}) -> Employees get 24 vacation days per year.
+subtract({"a": 24, "b": 9}) -> 15
+answer: You have 15 vacation days left (24 per year, 9 used). Source: hr/leave.md
+
+model calls: 4 (3 agent steps + 1 inside the hr_policies query engine)
+sources retrieved by hr_policies: ['hr/leave.md', 'hr/leave.md']
+
+--- the query engine's prompt ---
+Context information is below.
+---------------------
+source: hr/leave.md
+
+Employees get 24 vacation days per year.
+
+source: hr/leave.md
+
+Unused days expire in March.
+---------------------
+Given the context information and not prior knowledge, answer the query.
+Query: annual vacation days
+Answer: 

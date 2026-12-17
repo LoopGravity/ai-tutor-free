@@ -1,0 +1,12 @@
+get_weather      ok               20.6 ms  {"city": "Pune", "temp_c": 24, "sky": "cloudy"}
+convert_currency ok                0.3 ms  {"amount": 8410.0, "currency": "INR"}
+search_docs      ok                0.1 ms  ["Refunds are issued within 5 days of approval."]
+get_wether       unknown_tool      0.0 ms  error: unknown tool 'get_wether'. Available: ['convert_currency', 'get_weather', 'sea
+convert_currency bad_arguments     0.0 ms  error: invalid arguments for convert_currency: 'amount' must be number, got str
+convert_currency tool_error        0.0 ms  error: KeyError: 'JPY'
+slow_report      timeout         200.1 ms  error: slow_report timed out after 0.2s
+send_email       denied            0.0 ms  error: send_email may only send to @acme.example addresses, not 'someone@gmail.com'
+send_email       ok                0.7 ms  ok
+search_docs      bad_arguments     0.0 ms  error: arguments are not valid JSON (Illegal trailing comma before end of object)
+
+stats: {"convert_currency": {"calls": 3, "ok": 1, "errors": {"bad_arguments": 1, "tool_error": 1}, "p50_ms": 0.0}, "get_weather": {"calls": 1, "ok": 1, "errors": {}, "p50_ms": 20.6}, "get_wether": {"calls": 1, "ok": 0, "errors": {"unknown_tool": 1}, "p50_ms": 0.0}, "search_docs": {"calls": 2, "ok": 1, "errors": {"bad_arguments": 1}, "p50_ms": 0.05}, "send_email": {"calls": 2, "ok": 1, "errors": {"denied": 1}, "p50_ms": 0.35}, "slow_report": {"calls": 1, "ok": 0, "errors": {"timeout": 1}, "p50_ms": 200.1}}

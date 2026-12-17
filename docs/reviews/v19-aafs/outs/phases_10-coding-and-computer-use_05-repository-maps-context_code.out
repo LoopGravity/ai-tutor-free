@@ -1,0 +1,32 @@
+task: The discount code is applied after tax in checkout totals. Fix it.
+
+ranking:
+  0.227  shop/pricing.py
+  0.204  shop/models.py
+  0.179  shop/checkout.py
+  0.176  shop/tax.py
+  0.126  shop/api.py
+  0.065  shop/auth.py   (left out: budget)
+  0.011  shop/admin/reports.py   (left out: budget)
+  0.011  shop/emails.py   (left out: budget)
+
+repo map (103 tokens of 120 budget; whole repo is ~314 tokens):
+
+shop/pricing.py:
+  def subtotal(cart: Cart) -> float
+  def apply_discount(amount: float, code: str) -> float
+shop/models.py:
+  class Item
+  class Cart
+      def add(self, item: Item) -> None
+      def items(self) -> list[Item]
+shop/checkout.py:
+  def checkout_total(cart, code: str='') -> float
+shop/tax.py:
+  def add_tax(amount: float, rate: float=0.08) -> float
+shop/api.py:
+  def post_checkout(request) -> dict
+
+same repo, different task: 'Users get logged out when they log in with a long password.'
+  top 3: shop/models.py, shop/pricing.py, shop/auth.py
+files skipped because they don't parse: ['shop/legacy/broken.py']

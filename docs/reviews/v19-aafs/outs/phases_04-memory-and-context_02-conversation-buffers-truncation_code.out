@@ -1,0 +1,10 @@
+conversation: 36 messages, ~1072 tokens
+
+keep all            36 msgs  ~ 1072 tokens  valid
+                   answer: You're Arjun, and your budget is 1,500 euros.
+last 13 (naive)     14 msgs  ~  408 tokens  INVALID: message 1: tool result call_7 has no matching tool call
+                   answer: Sorry, I don't have your name or budget in this conversation. Could you remind me?
+last 13 (safe)      13 msgs  ~  382 tokens  valid
+                   answer: Sorry, I don't have your name or budget in this conversation. Could you remind me?
+token window 600    20 msgs  ~  582 tokens  valid
+                   answer: You're Arjun, and your budget is 1,500 euros.

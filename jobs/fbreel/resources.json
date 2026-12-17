@@ -1,0 +1,762 @@
+{
+  "job": "AT-5 Facebook reel learning-resource extraction",
+  "extracted_at_america_detroit": "2026-12-06T12:52:11.161437-05:00",
+  "reel": {
+    "share_url": "https://www.facebook.com/share/r/19zsJeiEVX/",
+    "resolved_reel_url": "https://www.facebook.com/reel/1686410483095167/?rdid=vVYoYJaX6ME9GPas&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fr%2F19zsJeiEVX%2F",
+    "canonical_url": "https://www.facebook.com/basweai/videos/how-id-become-an-ai-engineer-from-scratch-in-2027-i-spent-the-past-12-months-hel/1686410483095167/",
+    "video_id": "1686410483095167",
+    "uploader": "Bashiri Smith",
+    "uploader_id": "61561225436068",
+    "page": "basweai",
+    "page_url": "https://www.facebook.com/basweai/",
+    "title": "How I’d become an AI engineer from scratch in 2027",
+    "publish_time_unix": 1793809221,
+    "published_at_america_detroit": "2026-11-04T11:20:21-05:00",
+    "duration_seconds": 89.468,
+    "views_og_at_fetch": "177K views · 1.3K reactions (Facebook og:title, fetched 2026-12-06)",
+    "views_ytdlp": 52345,
+    "reel_mp4": "/workspace/fbreel/reel.mp4",
+    "reel_mp4_sha256": "c43e86a52c56084cb9704d1d7705e0477c3dc72e033038cb036be5ffe6f3df9d",
+    "reel_mp4_bytes": 44702055,
+    "reel_mp4_format": "H.264 1080x1920 30fps + AAC, 89.47s (re-encoded from yt-dlp VP9 1080p source)"
+  },
+  "method_notes": {
+    "video": "Share link resolved with curl -L (no login). Downloaded with yt-dlp 2026.12.06 (--write-info-json --write-description). VP9 1080p+AAC merged to ytdlp.mp4, then re-encoded with ffmpeg libx264 to reel.mp4 as required.",
+    "transcript": "faster-whisper/small with VAD dropped ~28s (30–58s). A no-VAD faster-whisper run returned 0 segments (PyAV 19.0.2 incompatible with faster-whisper 1.2.1 on the first attempt; second attempt empty). Final transcript is openai-whisper/small, fp32 CPU, word timestamps, 22 segments covering 0.00–89.44s.",
+    "ocr": "ffmpeg fps=1 produced 89 JPEGs (frame_0001 = t=0s). tesseract 5.5.0 psm 6 on 1.5x upscaled grayscale frames, deduped into ocr.txt. Full-frame OCR is noisy on handwriting; course names and URLs were confirmed by visually reading the list/URL frames and by targeted OCR of those overlays.",
+    "url_policy": "No URL was invented. Official pages were confirmed with curl -L (HTTP status + final URL) and/or yt-dlp / YouTube oembed. If an official page could not be found, that is stated.",
+    "atlas": "Compared against /workspace/ai-learning-atlas/data/curriculum.json (including freeCourses and library). No new Atlas version was built.",
+    "scope": "Primary list = resources named in this Facebook reel’s audio, on-screen text, or caption. A clearly labeled appendix lists extra links that appear only in the descriptions of the two YouTube videos named in the caption."
+  },
+  "resources_from_this_reel": [
+    {
+      "id": "scrimba-learn-python",
+      "name": "Learn Python (Scrimba)",
+      "official_url": "https://scrimba.com/t/t0python",
+      "url_http_status": 200,
+      "url_final": "https://scrimba.com/t/t0python",
+      "publisher": "Scrimba",
+      "people_named_in_reel": [],
+      "free_or_paid": "Free course (Scrimba Pro is optional and not required to finish it)",
+      "flags": [],
+      "source": {
+        "audio": "21.68–25.14s: “Watch these three courses to speedrun what you need to know”",
+        "frames": [
+          "frame_0023.jpg t=22s",
+          "frame_0024.jpg t=23s"
+        ],
+        "on_screen": "Top card titled “Learn Python”, 4.1 hrs, Beginner, Free, Hot, New, 42,538 students, 10 languages. Blurb: expense-splitting app, word-scramble game, karaoke queue manager. Buttons START COURSE / WATCH PREVIEW. Burned-in caption at 22s: “Watch these three courses”.",
+        "caption": null
+      },
+      "identification_notes": "Identified from the unique project list and 4.1-hour duration, which match Scrimba’s official Learn Python course page. The reel card does not show the Scrimba wordmark clearly.",
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas curriculum/library/freeCourses.",
+      "step": "1 Software engineering"
+    },
+    {
+      "id": "dlai-ai-python-for-beginners",
+      "name": "AI Python for Beginners",
+      "official_url": "https://www.deeplearning.ai/courses/ai-python-for-beginners",
+      "url_http_status": 200,
+      "url_final": "https://www.deeplearning.ai/courses/ai-python-for-beginners",
+      "publisher": "DeepLearning.AI",
+      "people_named_in_reel": [
+        "Andrew Ng"
+      ],
+      "free_or_paid": "Free to enroll / course access is free; certificate and some graded work require DeepLearning.AI Pro",
+      "flags": [
+        "on_screen_duration_differs_from_official"
+      ],
+      "source": {
+        "audio": "21.68–25.14s: “Watch these three courses…”",
+        "frames": [
+          "frame_0023.jpg t=22s",
+          "frame_0024.jpg t=23s"
+        ],
+        "on_screen": "Middle DeepLearning.AI card. Instructor: Andrew Ng. “Learn Python with AI”. Enroll for Free. Updated Oct 31, 2026. On-screen duration appeared as 1h06m, Beginner.",
+        "caption": null
+      },
+      "identification_notes": "Official page title, instructor, “Updated Oct 31, 2026”, and “Enroll for Free” match the card. Official duration is 11h30m (35 video lessons), not the 1h06m that appeared on the reel card. Treat the official 11h30m figure as authoritative.",
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas. Atlas does list the DeepLearning.AI Short Courses catalog generally.",
+      "step": "1 Software engineering"
+    },
+    {
+      "id": "dlai-genai-for-software-development",
+      "name": "Generative AI for Software Development",
+      "official_url": "https://www.deeplearning.ai/specializations/generative-ai-for-software-development",
+      "url_http_status": 200,
+      "url_final": "https://www.deeplearning.ai/specializations/generative-ai-for-software-development",
+      "publisher": "DeepLearning.AI",
+      "people_named_in_reel": [
+        "Laurence Moroney"
+      ],
+      "free_or_paid": "“Enroll Now” on the reel card; official page also offers it on Coursera. Certificate requires DeepLearning.AI Pro. Do not treat the full Skill Certificate as a short free course.",
+      "flags": [
+        "on_screen_duration_differs_from_official",
+        "also_on_coursera"
+      ],
+      "source": {
+        "audio": "21.68–25.14s: “Watch these three courses…”",
+        "frames": [
+          "frame_0023.jpg t=22s",
+          "frame_0024.jpg t=23s"
+        ],
+        "on_screen": "Bottom DeepLearning.AI card. Professional Certificate / Generative AI for Software Development. Instructor: Laurence Moroney. “GenAI for Software Development”. Earn a certificate with PRO. Updated Sep 2, 2026. Enroll Now. On-screen duration appeared as 3h32m, Beginner.",
+        "caption": null
+      },
+      "identification_notes": "Official page title, instructor, and “Updated Sep 2, 2026” match. Official duration is 31h32m (80 video lessons). The reel card very likely cropped or misread “31h32m” as “3h32m”. Also listed at https://www.coursera.org/professional-certificates/generative-ai-for-software-development.",
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas.",
+      "step": "1 Software engineering"
+    },
+    {
+      "id": "blog-platform-tutorial-1NrHkjIWVhM",
+      "name": "Blog Platform project — Video Tutorial (YouTube ID 1NrHkjIWVhM)",
+      "official_url": null,
+      "url_as_shown_on_screen": "https://youtu.be/1NrHkjIWVhM?si=mt7TwAmDdbffCKH3",
+      "url_http_status": "unavailable",
+      "url_checks": {
+        "yt_dlp": "ERROR: This video is unavailable",
+        "oembed": "HTTP 404 Not Found",
+        "youtube_watch_page": "HTTP 200 HTML but video is unavailable"
+      },
+      "publisher": "Unknown — official title and channel could not be verified because the video is unavailable",
+      "people_named_in_reel": [],
+      "free_or_paid": "Was presented as a YouTube tutorial (typically free); current status: unavailable",
+      "flags": [
+        "dead_or_unavailable",
+        "url_shown_on_screen_but_official_page_not_found"
+      ],
+      "source": {
+        "audio": "21.68–25.14s: “…and then build this project.”",
+        "frames": [
+          "frame_0025.jpg t=24s"
+        ],
+        "on_screen": "Card titled “Blog Platform”. Description: develop a basic blog with create/edit/delete/view posts plus registration and login. Key Learning Points: MVC, auth, database interactions, data persistence. Video Tutorial URL printed in full: https://youtu.be/1NrHkjIWVhM?si=mt7TwAmDdbffCKH3. Caption: “and then build this project.”",
+        "caption": null
+      },
+      "identification_notes": "The exact URL is on screen. As of 2026-12-06, yt-dlp and YouTube oembed both report the video unavailable. No replacement official URL was invented.",
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas.",
+      "step": "1 Software engineering"
+    },
+    {
+      "id": "karpathy-intro-to-llms",
+      "name": "[1hr Talk] Intro to Large Language Models — Andrej Karpathy",
+      "official_url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+      "url_http_status": 200,
+      "url_final": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+      "publisher": "Andrej Karpathy (YouTube)",
+      "people_named_in_reel": [
+        "Andrej Karpathy"
+      ],
+      "free_or_paid": "Free",
+      "flags": [
+        "audio_said_playlist_but_on_screen_is_a_single_video"
+      ],
+      "source": {
+        "audio": "33.50–38.18s: “To understand LLMs, watch this playlist from Andre Karpathy…” (Whisper spelling: Andre)",
+        "frames": [
+          "frame_0035.jpg t=34s",
+          "frame_0036.jpg t=35s"
+        ],
+        "on_screen": "YouTube-style thumbnail “INTRO TO LARGE LANGUAGE MODELS”, Karpathy inset, duration 59:48. Burned-in captions: “watch this playlist” then “from Andrej Karpathy”.",
+        "caption": null
+      },
+      "identification_notes": "Duration 59:48 and thumbnail match the official 2023-11-23 YouTube upload (yt-dlp: 59:48, channel Andrej Karpathy). Audio called it a playlist; the on-screen asset is this single video. A related index page is https://karpathy.ai/intro-to-llms (HTTP 200). I did not add a separate playlist URL because none was shown.",
+      "in_atlas": true,
+      "atlas_notes": "Already in Atlas curriculum (shared_core) as “[1hr Talk] Intro to Large Language Models — Andrej Karpathy” with this exact URL.",
+      "step": "2 LLMs + RAG"
+    },
+    {
+      "id": "hf-llm-course",
+      "name": "Hugging Face LLM Course (formerly the NLP Course)",
+      "official_url": "https://huggingface.co/learn/llm-course",
+      "url_http_status": 200,
+      "url_final": "https://huggingface.co/learn/llm-course/chapter1/1",
+      "publisher": "Hugging Face",
+      "people_named_in_reel": [],
+      "free_or_paid": "Free (on-screen text: “It’s completely free and without ads.”)",
+      "flags": [
+        "renamed"
+      ],
+      "source": {
+        "audio": "33.50–38.18s: “…and do this LM course from Huggingface.”",
+        "frames": [
+          "frame_0037.jpg t=36s",
+          "frame_0038.jpg t=37s"
+        ],
+        "on_screen": "Sidebar title “LLM Course”. Hero: “Welcome to the Hugging Face Course”, Watch on YouTube. Chapter list includes Transformer Models, Fine-tuning a Pretrained Model, Sharing Models and Tokenizers, Datasets library, Tokenizers library. Intro mentions Transformers, Datasets, Tokenizers, Accelerate, and the Hub. Caption: “from Hugging Face.”",
+        "caption": null
+      },
+      "identification_notes": "The old NLP Course URL https://huggingface.co/learn/nlp-course now redirects (HTTP 200, 2 hops) to the LLM Course. Hugging Face announced the rename at https://huggingface.co/blog/llm-course (HTTP 200). Canonical start page: https://huggingface.co/learn/llm-course/en/chapter1/1 (HTTP 200).",
+      "in_atlas": true,
+      "atlas_notes": "Already in Atlas freeCourses as “LLM Course (formerly the NLP Course)” at https://huggingface.co/learn/llm-course/chapter1/1, and linked from several lessons.",
+      "step": "2 LLMs + RAG"
+    },
+    {
+      "id": "freecodecamp-rag-from-scratch",
+      "name": "Learn RAG From Scratch – Python AI Tutorial from a LangChain Engineer",
+      "official_url": "https://www.youtube.com/watch?v=sVcwVQRHIc8",
+      "url_http_status": 200,
+      "url_final": "https://www.youtube.com/watch?v=sVcwVQRHIc8",
+      "publisher": "freeCodeCamp.org (course by Lance Martin; Lance is not named in the reel)",
+      "people_named_in_reel": [],
+      "free_or_paid": "Free",
+      "flags": [],
+      "related_official_urls": [
+        {
+          "url": "https://github.com/langchain-ai/rag-from-scratch",
+          "http_status": 200,
+          "role": "companion notebooks, identified from the official video/repo, not shown as a URL on the reel"
+        },
+        {
+          "url": "https://www.freecodecamp.org/news/mastering-rag-from-scratch/",
+          "http_status": 200,
+          "role": "freeCodeCamp announcement post"
+        },
+        {
+          "url": "https://www.youtube.com/playlist?list=PLfaIDFEXuae2LXbO1_PKyVJiQ23ZztA0x",
+          "http_status": 200,
+          "role": "LangChain “RAG From Scratch” playlist (segmented version of the same material)"
+        }
+      ],
+      "source": {
+        "audio": "38.36–43.38s: “And to understand RAG, watch this course from Free Code Camp…”",
+        "frames": [
+          "frame_0040.jpg t=39s",
+          "frame_0041.jpg t=40s"
+        ],
+        "on_screen": "Colorful RAG architecture diagram with a flame icon and title “RAG from Scratch”, duration 2:33:11. Caption: “watch this course”.",
+        "caption": null
+      },
+      "identification_notes": "Duration 2:33:11 matches the official freeCodeCamp upload (yt-dlp: 2:33:11, published 2024-04-17). Audio names freeCodeCamp; the on-screen title is “RAG from Scratch”.",
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas (no sVcwVQRHIc8 or rag-from-scratch URL).",
+      "step": "2 LLMs + RAG"
+    },
+    {
+      "id": "dlai-langchain-chat-with-your-data",
+      "name": "LangChain Chat with Your Data",
+      "official_url": "https://www.deeplearning.ai/courses/langchain-chat-with-your-data",
+      "url_http_status": 200,
+      "url_final": "https://www.deeplearning.ai/courses/langchain-chat-with-your-data",
+      "publisher": "DeepLearning.AI (instructor Harrison Chase / LangChain)",
+      "people_named_in_reel": [
+        "Harrison Chase"
+      ],
+      "free_or_paid": "Enroll for free; accomplishment/certificate with Pro",
+      "flags": [
+        "url_path_renamed"
+      ],
+      "source": {
+        "audio": "38.36–43.38s: “…and do this RAG course from deeplearning.ai.”",
+        "frames": [
+          "frame_0042.jpg t=41s",
+          "frame_0043.jpg t=42s"
+        ],
+        "on_screen": "DeepLearning.AI short-course page. Title: LangChain Chat with Your Data. Instructor: Harrison Chase, LangChain. Enroll for free. Updated Oct 7, 2025. Hero: “Chat with Your Data”. Caption: “And do this RAG course”.",
+        "caption": null
+      },
+      "identification_notes": "Official page matches title, instructor, and “Updated Oct 7, 2025”. Official duration is 1h18m (Beginner, 8 video lessons). Older path https://www.deeplearning.ai/short-courses/langchain-chat-with-your-data/ redirects (HTTP 200, 2 hops) to /courses/langchain-chat-with-your-data.",
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas as a named course. Atlas does list the DeepLearning.AI Short Courses catalog.",
+      "step": "2 LLMs + RAG"
+    },
+    {
+      "id": "hf-agents-course",
+      "name": "Hugging Face AI Agents Course",
+      "official_url": "https://huggingface.co/learn/agents-course",
+      "url_http_status": 200,
+      "url_final": "https://huggingface.co/learn/agents-course/unit0/introduction",
+      "publisher": "Hugging Face",
+      "people_named_in_reel": [],
+      "free_or_paid": "Free",
+      "flags": [],
+      "source": {
+        "audio": "46.42–49.80s: “Take this Huggingface agents course and then watch these videos from IBM.”",
+        "frames": [
+          "frame_0047.jpg t=46s",
+          "frame_0048.jpg t=47s"
+        ],
+        "on_screen": "“Welcome to the AI Agents Course”. Right panel: Hugging Face Agents Course, Unit 0, Welcome to the Course. Caption: “Take this Hugging Face agents course”.",
+        "caption": null
+      },
+      "identification_notes": "Official course hub redirects to unit 0 introduction (HTTP 200).",
+      "in_atlas": true,
+      "atlas_notes": "Already in Atlas freeCourses as “AI Agents Course” at https://huggingface.co/learn/agents-course/unit0/introduction, and linked from an agentic-track lesson.",
+      "step": "3 Agents + orchestration"
+    },
+    {
+      "id": "ibm-what-are-ai-agents",
+      "name": "What are AI Agents?",
+      "official_url": "https://www.youtube.com/watch?v=F8NKVhkZZWI",
+      "url_http_status": 200,
+      "url_final": "https://www.youtube.com/watch?v=F8NKVhkZZWI",
+      "publisher": "IBM Technology",
+      "people_named_in_reel": [],
+      "free_or_paid": "Free",
+      "flags": [
+        "on_screen_duration_off_by_one_second"
+      ],
+      "source": {
+        "audio": "46.42–49.80s: “…watch these videos from IBM.”",
+        "frames": [
+          "frame_0050.jpg t=49s",
+          "frame_0051.jpg t=50s"
+        ],
+        "on_screen": "Top of two IBM video thumbnails. Title “What are AI Agents?”. Duration on screen 12:29. Caption: “from IBM.”",
+        "caption": null
+      },
+      "identification_notes": "Official YouTube upload by IBM Technology is titled “What are AI Agents?” and is 12:28 (yt-dlp and oembed). On-screen duration was 12:29.",
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas.",
+      "step": "3 Agents + orchestration"
+    },
+    {
+      "id": "ibm-when-one-ai-brain-isnt-enough",
+      "name": "Multi AI Agent Systems: When One AI Brain Isn’t Enough",
+      "official_url": "https://www.youtube.com/watch?v=kYkZI3oj2W4",
+      "url_http_status": 200,
+      "url_final": "https://www.youtube.com/watch?v=kYkZI3oj2W4",
+      "publisher": "IBM Technology (Think series)",
+      "people_named_in_reel": [],
+      "free_or_paid": "Free",
+      "flags": [
+        "on_screen_title_shortened"
+      ],
+      "source": {
+        "audio": "46.42–49.80s: “…watch these videos from IBM.”",
+        "frames": [
+          "frame_0050.jpg t=49s",
+          "frame_0051.jpg t=50s"
+        ],
+        "on_screen": "Bottom thumbnail. Badge “think series”. On-screen title: “Why One AI Isn't Enough”. Duration 10:55.",
+        "caption": null
+      },
+      "identification_notes": "Matched to the official IBM Technology video “Multi AI Agent Systems: When One AI Brain Isn’t Enough” (yt-dlp duration 10:55 exactly; upload_date 20260528). The on-screen title is a shortened form of the official title.",
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas.",
+      "step": "3 Agents + orchestration"
+    },
+    {
+      "id": "dlai-llmops",
+      "name": "LLMOps",
+      "official_url": "https://www.deeplearning.ai/courses/llmops",
+      "url_http_status": 200,
+      "url_final": "https://www.deeplearning.ai/courses/llmops",
+      "publisher": "DeepLearning.AI (instructor Erwin Huizenga; partner badge Google Cloud)",
+      "people_named_in_reel": [
+        "Erwin Huizenga"
+      ],
+      "free_or_paid": "Enroll for Free; accomplishment with Pro",
+      "flags": [
+        "url_path_renamed"
+      ],
+      "source": {
+        "audio": "63.92–68.10s: “Use this LM Ops course from deeplearning.ai and dive into evals using these resources.”",
+        "frames": [
+          "frame_0065.jpg t=64s",
+          "frame_0066.jpg t=65s"
+        ],
+        "on_screen": "DeepLearning.AI short-course page. Title LLMOps. Instructor Erwin Huizenga. Beginner, 1h31m, Google Cloud badge, 6 Video Lessons. Updated Oct 8, 2025. Enroll for Free. Caption: “from DeepLearning.AI”.",
+        "caption": null
+      },
+      "identification_notes": "Official page matches title, instructor, 1h31m, 6 video lessons, Google Cloud partnership, and Updated Oct 8, 2025. Older path https://www.deeplearning.ai/short-courses/llmops/ redirects to /courses/llmops (HTTP 200). This is a DeepLearning.AI course with a Google Cloud partner badge, not a Google Gemini/Google AI course.",
+      "in_atlas": false,
+      "atlas_notes": "Atlas has an LLMOps topic/lesson (e-llmops) and the Short Courses catalog, but does not list this specific Erwin Huizenga / DeepLearning.AI LLMOps course URL.",
+      "step": "4 Ops + evaluation"
+    },
+    {
+      "id": "dlai-building-evaluating-advanced-rag",
+      "name": "Building and Evaluating Advanced RAG",
+      "official_url": "https://www.deeplearning.ai/courses/building-evaluating-advanced-rag",
+      "url_http_status": 200,
+      "url_final": "https://www.deeplearning.ai/courses/building-evaluating-advanced-rag",
+      "publisher": "DeepLearning.AI (instructors Jerry Liu, Anupam Datta; partners TruEra, LlamaIndex)",
+      "people_named_in_reel": [],
+      "partners_on_screen": [
+        "TruEra",
+        "LlamaIndex"
+      ],
+      "free_or_paid": "Enroll for Free; accomplishment with Pro",
+      "flags": [],
+      "source": {
+        "audio": "63.92–68.10s: “…dive into evals using these resources.”",
+        "frames": [
+          "frame_0068.jpg t=67s"
+        ],
+        "on_screen": "Short Course card “Advanced RAG Techniques” / “Building and Evaluating Advanced RAG”. Partners TruEra, LlamaIndex. Beginner, about 2h5m. Caption: “using these resources.”",
+        "caption": null
+      },
+      "identification_notes": "Official page description matches the card word for word (sentence-window and auto-merging, evaluate and iterate). Official: Beginner, 2h5m, 6 video lessons, instructors Jerry Liu (LlamaIndex) and Anupam Datta (TruEra), updated Oct 7, 2025.",
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas as this course. LlamaIndex appears elsewhere in Atlas as a tool, not this course.",
+      "step": "4 Ops + evaluation"
+    },
+    {
+      "id": "dlai-evaluating-debugging-generative-ai",
+      "name": "Evaluating and Debugging Generative AI",
+      "official_url": "https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai",
+      "url_http_status": 200,
+      "url_final": "https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai",
+      "publisher": "DeepLearning.AI (instructor Carey Phelps; partner Weights & Biases)",
+      "people_named_in_reel": [],
+      "partners_on_screen": [
+        "Weights & Biases"
+      ],
+      "free_or_paid": "Enroll for Free; accomplishment with Pro",
+      "flags": [],
+      "source": {
+        "audio": "63.92–68.10s: “…dive into evals using these resources.”",
+        "frames": [
+          "frame_0068.jpg t=67s"
+        ],
+        "on_screen": "Short Course card “Debug & Track GenAI Models” / “Evaluating and Debugging Generative AI”. Partner Weights & Biases. Intermediate, 1h.",
+        "caption": null
+      },
+      "identification_notes": "Official page description matches the card (MLOps tools for managing, versioning, debugging, and experimenting). Official: Intermediate, 1h, 7 video lessons, instructor Carey Phelps, updated May 14, 2026.",
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas as this course. Weights & Biases appears elsewhere as a tool.",
+      "step": "4 Ops + evaluation"
+    },
+    {
+      "id": "dlai-evaluating-ai-agents",
+      "name": "Evaluating AI Agents",
+      "official_url": "https://www.deeplearning.ai/courses/evaluating-ai-agents",
+      "url_http_status": 200,
+      "url_final": "https://www.deeplearning.ai/courses/evaluating-ai-agents",
+      "publisher": "DeepLearning.AI (instructors John Gilhuly, Aman Khan; partner Arize AI)",
+      "people_named_in_reel": [],
+      "partners_on_screen": [
+        "Arize AI"
+      ],
+      "free_or_paid": "Enroll for Free; accomplishment with Pro",
+      "flags": [
+        "on_screen_duration_differs_from_official"
+      ],
+      "source": {
+        "audio": "63.92–68.10s: “…dive into evals using these resources.”",
+        "frames": [
+          "frame_0068.jpg t=67s"
+        ],
+        "on_screen": "Short Course card “Assess AI Agent Performance” / “Evaluating AI Agents”. Partner Arize AI. Beginner. On-screen duration appeared as 2h36m.",
+        "caption": null
+      },
+      "identification_notes": "Official page description matches the card (systematically evaluate, improve, and iterate on AI agents using structured assessments). Official: Beginner, 2h41m (not 2h36m), 15 video lessons, instructors John Gilhuly and Aman Khan, Arize AI, updated Nov 4, 2026.",
+      "in_atlas": false,
+      "atlas_notes": "Not this course. Atlas “Evaluating AI Agents” hits refer to a different resource: Sayash Kapoor’s talk “Building and evaluating AI Agents” (https://www.youtube.com/watch?v=d5EltXhbcfA).",
+      "step": "4 Ops + evaluation"
+    },
+    {
+      "id": "bashiri-27-projects-video",
+      "name": "27 AI Engineering Projects to Get Hired - The Ultimate Guide",
+      "official_url": "https://www.youtube.com/watch?v=6RADVVSDZK8",
+      "url_http_status": 200,
+      "url_final": "https://www.youtube.com/watch?v=6RADVVSDZK8&feature=youtu.be",
+      "publisher": "Bashi Smith (YouTube channel; same person as Bashiri Smith)",
+      "people_named_in_reel": [
+        "Bashiri Smith"
+      ],
+      "free_or_paid": "Free YouTube video (31:51)",
+      "flags": [],
+      "source": {
+        "audio": "71.66–76.20s: “I made this video and PDF going over 27 projects you can build to get hired.”",
+        "frames": [
+          "frame_0075.jpg t=74s",
+          "frame_0076.jpg t=75s"
+        ],
+        "on_screen": "YouTube card: “27 AI PROJECTS build these. get hired.” Full title “27 AI Engineering Projects to Get Hired - The Ultimate Guide”. Duration 31:52, ~18K views, “1mo ago”.",
+        "caption": "https://youtu.be/6RADVVSDZK8?si=YKCrgltU_b7ZuSDx  — “27 AI engineering project ideas”"
+      },
+      "identification_notes": "yt-dlp: id 6RADVVSDZK8, duration 31:51, channel Bashi Smith. On-screen duration was 31:52.",
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas.",
+      "step": "5 Production projects / caption"
+    },
+    {
+      "id": "bashiri-27-projects-pdf",
+      "name": "27 AI engineering projects PDF / project guides (mentioned in the reel; link not printed on the reel itself)",
+      "official_url": "https://drive.google.com/drive/folders/1juyW1jEWgVNw12la8twx53PhwMhkrnK3",
+      "url_http_status": 200,
+      "url_final": "https://drive.google.com/drive/folders/1juyW1jEWgVNw12la8twx53PhwMhkrnK3",
+      "publisher": "Bashiri Smith / BASWE (Google Drive folder titled in the linked YouTube description as “Here's the project guides”)",
+      "people_named_in_reel": [
+        "Bashiri Smith"
+      ],
+      "free_or_paid": "Shared Google Drive folder (publicly reachable, HTTP 200). The reel itself says to comment “ROADMAP” to receive the link.",
+      "flags": [
+        "url_not_on_reel_taken_from_caption_linked_youtube_description",
+        "promotional_cta"
+      ],
+      "source": {
+        "audio": "71.66–76.20s: “I made this video and PDF…”. 87.34–89.44s: “Comment roadmap down below and I'll send you a link to all three.”",
+        "frames": [
+          "frame_0088.jpg–frame_0089.jpg"
+        ],
+        "on_screen": "No Drive URL is printed on the reel. End card: comment “ROADMAP”.",
+        "caption": "The caption points to the 27-projects YouTube video; that video’s description (saved at /workspace/fbreel/yt-projects.6RADVVSDZK8.description) contains: “Here's the project guides: https://drive.google.com/drive/u/1/folders/1juyW1jEWgVNw12la8twx53PhwMhkrnK3” which redirects to the official_url above."
+      },
+      "identification_notes": "The PDF/guides URL is not on the Facebook reel frames. It is taken only from the description of the YouTube video named in the reel caption. Original description used /drive/u/1/folders/…; that redirects to /drive/folders/… (HTTP 200).",
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas.",
+      "step": "5 Production projects / caption"
+    },
+    {
+      "id": "bashiri-roadmap-2026-video",
+      "name": "The Complete AI Engineer Roadmap for 2026 (Exact Courses + Step-by-Step)",
+      "official_url": "https://www.youtube.com/watch?v=ZSOecQCdea4",
+      "url_http_status": 200,
+      "url_final": "https://www.youtube.com/watch?v=ZSOecQCdea4&feature=youtu.be",
+      "publisher": "Bashi Smith (YouTube)",
+      "people_named_in_reel": [
+        "Bashiri Smith"
+      ],
+      "free_or_paid": "Free YouTube video (30:14)",
+      "flags": [],
+      "source": {
+        "audio": "76.34–80.30s: “Full roadmap video going over every single resource you need to become an AI engineer.”",
+        "frames": [
+          "frame_0077.jpg t=76s",
+          "frame_0078.jpg t=77s"
+        ],
+        "on_screen": "YouTube card titled “The Complete AI Engineer Roadmap for 2026 (Exact Courses + Step-by-Step)”. Overlay text includes 2026, STEP BY STEP, foundations / Python / AI projects.",
+        "caption": "“Full list of exact learning resources: https://youtu.be/ZSOecQCdea4?si=pRHf13cBV11VKljm”"
+      },
+      "identification_notes": "yt-dlp confirms title and 30:14 duration. Auto-subtitles for this video could not be downloaded (YouTube HTTP 429). The video description (saved at /workspace/fbreel/yt-resources.ZSOecQCdea4.description) does not itself list the individual courses; those courses are the ones shown on this Facebook reel. Extra links from that description are recorded separately below and labeled as description-only.",
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas.",
+      "step": "5 Production projects / caption"
+    },
+    {
+      "id": "baswe-ai-community",
+      "name": "BASWE.Ai Engineer community (skool.com/baswe-ai)",
+      "official_url": "https://www.skool.com/baswe-ai",
+      "url_http_status": 200,
+      "url_final": "https://www.skool.com/baswe-ai/about",
+      "publisher": "Bashiri Smith / BASWE",
+      "people_named_in_reel": [
+        "Bashiri Smith"
+      ],
+      "free_or_paid": "Paid community / career accelerator (price not printed on the reel; not invented here). The reel presents it as daily coaching from working AI/ML engineers and recruiters.",
+      "flags": [
+        "promotional_cta",
+        "vanity_domain_broken"
+      ],
+      "source": {
+        "audio": "80.30–87.28s: “I made a community with AI engineers, machine learning engineers and real life recruiters who will help you figure out how to get a job.”",
+        "frames": [
+          "frame_0083.jpg t=82s through frame_0089.jpg t=88s"
+        ],
+        "on_screen": "Card: “Become a $100k-$200k+ Ai Engineer.” “Daily Coaching from Engineers & Recruiters”. Logos: Oracle, Lockheed Martin, Shopify, Handshake, Indeed, Amazon, IBM, Cornell University. Name: BASWE.Ai Engineer. URL printed: skool.com/baswe-ai. Caption at end: comment “ROADMAP” and “I'll send you a link to all three.”",
+        "caption": "“Daily help from working AI/ML engineers and recruiters: baswe.ai”"
+      },
+      "identification_notes": "https://baswe.ai and https://www.baswe.ai both failed this check: they redirected to http://www.skool.com/baswe-ai and returned HTTP 500. The working official page is https://www.skool.com/baswe-ai (HTTP 200, redirects to /about). Employer logos on the card are promotional, not learning resources.",
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas.",
+      "step": "5 Production projects / caption"
+    }
+  ],
+  "resources_only_in_caption_linked_youtube_descriptions": [
+    {
+      "id": "baswe-resume-template",
+      "name": "AI Engineer Resume Template",
+      "official_url": "https://docs.google.com/document/d/1GdW6uk6p9b0j_G82Q-IwKrch1A8c8WAzn6QtcbzCZRA/edit?usp=sharing",
+      "url_http_status": 200,
+      "publisher": "Bashiri Smith / BASWE",
+      "free_or_paid": "Shared Google Doc (HTTP 200)",
+      "flags": [
+        "from_caption_linked_youtube_description_only",
+        "promotional"
+      ],
+      "source": {
+        "audio": null,
+        "frames": [],
+        "on_screen": null,
+        "caption": "Linked from the description of https://youtu.be/ZSOecQCdea4 (the “full list” video named in the Facebook caption)."
+      },
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas."
+    },
+    {
+      "id": "baswe-interview-guide",
+      "name": "AI Engineering Interview Preparation Guide",
+      "official_url": "https://drive.google.com/file/d/1VUHvpwfuL-9R6aijI49jH5AvRk7A_x20/view?usp=sharing",
+      "url_http_status": 200,
+      "publisher": "Bashiri Smith / BASWE",
+      "free_or_paid": "Shared Google Drive file (HTTP 200)",
+      "flags": [
+        "from_caption_linked_youtube_description_only",
+        "promotional"
+      ],
+      "source": {
+        "audio": null,
+        "frames": [],
+        "on_screen": null,
+        "caption": "Linked from the description of https://youtu.be/ZSOecQCdea4."
+      },
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas."
+    },
+    {
+      "id": "bashiri-portfolio-project-training",
+      "name": "How to Build a Coding Project That Will Get You Hired in 2026 [FULL BLUEPRINT]",
+      "official_url": "https://www.youtube.com/watch?v=vKEK6VpPNV8",
+      "url_http_status": 200,
+      "publisher": "Bashi Smith",
+      "free_or_paid": "Free YouTube video (14:29)",
+      "flags": [
+        "from_caption_linked_youtube_description_only"
+      ],
+      "source": {
+        "audio": null,
+        "frames": [],
+        "on_screen": null,
+        "caption": "Listed in the ZSOecQCdea4 description as “Portfolio Project Training: https://youtu.be/vKEK6VpPNV8”."
+      },
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas."
+    },
+    {
+      "id": "bashiri-job-search-strategy",
+      "name": "Why You’re Getting 0 Interviews (It’s Not Just Your Resume)",
+      "official_url": "https://www.youtube.com/watch?v=Raet4-RFrVY",
+      "url_http_status": 200,
+      "publisher": "Bashi Smith",
+      "free_or_paid": "Free YouTube video (7:15)",
+      "flags": [
+        "from_caption_linked_youtube_description_only"
+      ],
+      "source": {
+        "audio": null,
+        "frames": [],
+        "on_screen": null,
+        "caption": "Listed in the ZSOecQCdea4 description as “AI Engineering Job Search and Application Strategy: https://youtu.be/Raet4-RFrVY”."
+      },
+      "in_atlas": false,
+      "atlas_notes": "Not in Atlas."
+    }
+  ],
+  "people_and_channels": [
+    {
+      "name": "Bashiri Smith",
+      "also_known_as": [
+        "Bashi Smith",
+        "bashifuirkashi",
+        "basweai"
+      ],
+      "role": "Reel uploader and instructor",
+      "urls_verified": {
+        "facebook": "https://www.facebook.com/basweai/ (HTTP 200)",
+        "linkedin": "https://www.linkedin.com/in/bashiri-smith (HTTP 200, listed in the linked YouTube description)",
+        "x": "https://x.com/bashifuirkashi (HTTP 200, listed in the linked YouTube description)",
+        "tiktok": "https://www.tiktok.com/@bashifuirkashi (HTTP 200, listed in the linked YouTube description)",
+        "instagram": "https://www.instagram.com/bashi_fuirkashi/ — curl followed a redirect to the Instagram login wall (HTTP 200); profile was not fully fetched logged-out"
+      },
+      "source": "uploader metadata, on-screen name, caption, and (for socials) the linked YouTube description"
+    },
+    {
+      "name": "Andrew Ng",
+      "role": "Instructor on the AI Python for Beginners card",
+      "source": "on-screen course card, step 1"
+    },
+    {
+      "name": "Laurence Moroney",
+      "role": "Instructor on the Generative AI for Software Development card",
+      "source": "on-screen course card, step 1"
+    },
+    {
+      "name": "Andrej Karpathy",
+      "role": "Named in audio and on-screen caption for the Intro to LLMs video",
+      "source": "audio ~33–38s; frame_0036"
+    },
+    {
+      "name": "Harrison Chase",
+      "role": "Instructor on the LangChain Chat with Your Data card",
+      "source": "on-screen course card, step 2"
+    },
+    {
+      "name": "Erwin Huizenga",
+      "role": "Instructor on the LLMOps card",
+      "source": "on-screen course card, step 4"
+    },
+    {
+      "name": "IBM Technology",
+      "role": "Channel for the two agent videos",
+      "source": "audio and on-screen “from IBM” / think series badge"
+    },
+    {
+      "name": "Hugging Face",
+      "role": "Publisher of the LLM Course and Agents Course shown on screen",
+      "source": "audio and on-screen"
+    },
+    {
+      "name": "DeepLearning.AI",
+      "role": "Publisher of six courses shown on screen",
+      "source": "audio, on-screen, caption (indirect)"
+    },
+    {
+      "name": "freeCodeCamp.org",
+      "role": "Named in audio as the publisher of the RAG course",
+      "source": "audio ~38–43s"
+    },
+    {
+      "name": "TruEra, LlamaIndex, Weights & Biases, Arize AI",
+      "role": "Partner names printed on the three eval short-course cards",
+      "source": "frame_0068"
+    }
+  ],
+  "atlas_summary": {
+    "already_in_atlas_same_resource": [
+      "Karpathy [1hr Talk] Intro to Large Language Models (zjkBMFhNj_g)",
+      "Hugging Face LLM Course (formerly NLP Course)",
+      "Hugging Face AI Agents Course"
+    ],
+    "not_in_atlas_as_this_specific_resource": [
+      "Scrimba Learn Python",
+      "DeepLearning.AI AI Python for Beginners",
+      "DeepLearning.AI Generative AI for Software Development",
+      "Blog Platform YouTube tutorial 1NrHkjIWVhM (unavailable)",
+      "freeCodeCamp / Lance Martin RAG From Scratch",
+      "DeepLearning.AI LangChain Chat with Your Data",
+      "IBM Technology “What are AI Agents?”",
+      "IBM Technology “When One AI Brain Isn’t Enough”",
+      "DeepLearning.AI LLMOps (Erwin Huizenga) — Atlas has an LLMOps lesson but not this course URL",
+      "DeepLearning.AI Building and Evaluating Advanced RAG",
+      "DeepLearning.AI Evaluating and Debugging Generative AI",
+      "DeepLearning.AI Evaluating AI Agents (Arize) — Atlas “Evaluating AI Agents” is a different Sayash Kapoor talk",
+      "27 AI Engineering Projects video and Drive folder",
+      "Complete AI Engineer Roadmap for 2026 video",
+      "BASWE.Ai Engineer Skool community",
+      "Resume template, interview guide, and two extra Bashiri YouTube videos from the roadmap description"
+    ]
+  },
+  "paths": {
+    "reel_mp4": "/workspace/fbreel/reel.mp4",
+    "source_ytdlp_mp4_vp9": "/workspace/fbreel/ytdlp.mp4",
+    "transcript": "/workspace/fbreel/transcript.txt",
+    "transcript_json": "/workspace/fbreel/transcript.json",
+    "ocr": "/workspace/fbreel/ocr.txt",
+    "ocr_json": "/workspace/fbreel/ocr.json",
+    "ocr_captions": "/workspace/fbreel/ocr-captions.txt",
+    "ocr_raw_dir": "/workspace/fbreel/ocr-raw/",
+    "frames_dir": "/workspace/fbreel/frames/",
+    "caption": "/workspace/fbreel/ytdlp.description",
+    "ytdlp_info_json": "/workspace/fbreel/ytdlp.info.json",
+    "yt_resources_description": "/workspace/fbreel/yt-resources.ZSOecQCdea4.description",
+    "yt_projects_description": "/workspace/fbreel/yt-projects.6RADVVSDZK8.description",
+    "url_checks": "/workspace/fbreel/urlcheck/",
+    "tools_used": "/workspace/fbreel/TOOLS_USED.md"
+  },
+  "file_hashes": {
+    "reel.mp4": "c43e86a52c56084cb9704d1d7705e0477c3dc72e033038cb036be5ffe6f3df9d",
+    "ytdlp.mp4": "95ee0afbde33e4bf57a2c020fe18c08fbfc96b5050abfcbe19db5311fe8c3873",
+    "audio.wav": "70b0244c33366fa6d505721459fffb4e43a5cb7a9846e3deafefda2e21c2af98",
+    "transcript.txt": "174d4bf3add306f547125183eb310aeccb187e58eb27eb280dc60687914d94ee",
+    "ocr.txt": "826bc0f2b3c575bb857f8f4c3cbd1322ac1897bb7073669636087e30872e7a60",
+    "ytdlp.info.json": "edc0da52178f81f03259d332b987728289d5fc6f8ca9b8b4cb040a46ad430870",
+    "ytdlp.description": "f30c96827bc31c9d9a8530d7a6b50c174c1bb20e9262c80130f48ff7ee69102f"
+  }
+}

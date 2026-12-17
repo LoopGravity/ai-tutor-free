@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/rlbook/run/code/ch04/on_policy_mc_control.py", line 47, in <module>
+    Q, pi_prime = on_policy_mc_control(eps=0.1, gamma=0.9)
+                  ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/rlbook/run/code/ch04/on_policy_mc_control.py", line 24, in on_policy_mc_control
+    Q = {s: {a: random.random() for a in ACTIONS} for s in STATES}
+                                                           ^^^^^^
+NameError: name 'STATES' is not defined

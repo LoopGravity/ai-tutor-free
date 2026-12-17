@@ -1,0 +1,16 @@
+24 documents; worker latency 3-6 s typically, slowest three: [32.5, 26.4, 22.6] s (simulated)
+
+  strategy                                      done    time  calls  429s
+  sequential (1 worker)                         24/24  175.9s     24     0
+  all at once (24 workers, provider limit 8)    24/24   46.5s     98    74
+  bounded: 8 workers                            24/24   44.4s     24     0
+  bounded + 12 s timeout per task               21/24   23.9s     24     0
+  bounded + hedge after 8 s                     24/24   24.4s     27     0
+  bounded: stop at a quorum of 80%              20/24   16.7s    24*     0
+  * the quorum run started all 24 calls; the last ones are cancelled or ignored
+
+Fan-in: 24 summaries x 600 tokens into an 8000-token synthesiser
+    8 results: concatenate        1 reduce call(s), final input  4800 tokens
+   13 results: concatenate        1 reduce call(s), final input  7800 tokens
+   24 results: tree, 2 levels     3 reduce call(s), final input  1000 tokens
+  100 results: tree, 2 levels     9 reduce call(s), final input  4000 tokens

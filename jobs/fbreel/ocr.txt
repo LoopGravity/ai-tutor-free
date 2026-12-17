@@ -1,0 +1,1359 @@
+# OCR of Facebook reel 1686410483095167
+# tesseract 5.5.0, psm 6, 1 fps, 89 frames, deduped unique text blocks below
+# Frames that look like lists or contain URLs are flagged.
+
+## UNIQUE TEXT BLOCKS (first occurrence)
+
+--- t=00s frame_0001.jpg [LIST/URL] ---
+oP Af b % ee a
+| 1 % sh a g
+as TC
+id, TS r i * ‘Ei P.%
+TOMS Cauchy \"
+* : [ i @-
+<i | q
+=| ye
+-_ La tobecomeam Alvengineer | \\
+
+--- t=01s frame_0002.jpg ---
+AENginee
+ee ,
+| 7 : " . ‘ :
+ie ot
+froin
+OSG ee
+| | frommzeroum 2027,
+
+--- t=02s frame_0003.jpg [LIST/URL] ---
+Al Tm OLeLuG eel
+KS
+Si aM
+- | fronmzeroum 2027, - \ i
+' ~~
+
+--- t=03s frame_0004.jpg ---
+Iip@?Skip =
+JUyayo1 the noise. 7
+90 7orihemnoisevout'there: | ‘ F
+
+--- t=04s frame_0005.jpg [LIST/URL] ---
+BUyoyot the noiser
+SE: 2 (OS ae f " :
+A
+- > ”
+a - 3
+| . Lil Ofthenoiseout there. ‘ =
+
+--- t=05s frame_0006.jpg [LIST/URL] ---
+— INGE RSI YENR |
+’.. A »
+UD !
+e gees 1 ‘ - * 7 2 er
+fmMeombined total*Comip)
+| f y A ad ]
+So id- Wins Y |
+Al Engineer Job Offer q
+| After almost 3 months interviewing and studying finally | got some Job offers for Al Engineer this week, a
+3 in total. | have accepted 2 of those and will start working the next week. Wish me good luck :) This \
+(\e) 19 O11 | pe &! New comment 1h ago 3
+- . . ~ &
+aN 5
+J _ aon
+: | | . B) ? :
+C{ \) @
+= lspentthelastyear '
+| \
+
+--- t=06s frame_0007.jpg ---
+oe ; mm!
+th / |
+S4aVie
+fiiigc ombined total comp
+id le ¥ i . ae &
+~ | e\ Ey “ v4
+? Bashiri Smith 7
+Congrats! Super Cool FDE Offer q
+Hey guys! Big shout-out to @Niraj Pankhania for accepting a Forward-Deployed .
+Engineer position. It's absolutely perfect for him! Everybody, shoot him a big W in the i
+cy 28 © 22 Ged g & Last comment 6d ago
+. ts 7 7 M: i
+ras
+((\\
+,_ helpinevengineers*land'over . ad *
+/ aa
+
+--- t=07s frame_0008.jpg ---
+pak } = :
+inigcombined total comp
+Ls = > ©
+ri. © 5
+\ woe
+Great News I've just received my first Full-Time SWE offer at Xsolla
+Hey everyone, Reaching out to introduce myself, I've just received my first full time SWE offer at Xsolla.
+Shoutout to all the mentors and Bashiri for their help throughout my journey. Can't wait to keep learning,
+(\) 11 © 4 7 a & e? Last comment Aug 28
+: . Tae 4
+. yee “e. i
+_— engineersland Over
+
+--- t=08s frame_0009.jpg ---
+me AA
+iigcombined total comnip
+_ — = tf ae
+Bashiri Smith #7 p
+@ 14+ ¥ Wins
+Fullstack / Ai Engineering Job , "
+} Hey engineers, Here's the experience of another one of my mentorship students who > :
+landed a job offer just a few days back. You can all do it too, it's a formula. Drop a erg ctnrere
+" = - ey rf . — 4 '
+; j t 1“ y | ) 5 a + \:
+| S4emillion ~y
+
+--- t=09s frame_0010.jpg ---
+iiigeombined total comp
+Bashiri Smith #7
+@ reo - Y wins q
+$130,000+ FIRST SWE SALARY /
+Hey Engineers, With all the doom and gloom of the job market I'm really proud to share i
+with you all that it is still more than possible to land 6 figure software engineering roles |
+F . / Ne, ‘i ) . , 14 y)
+i . 7 * ®
+| “iii ‘a |
+
+--- t=10s frame_0011.jpg [LIST/URL] ---
+_ THE|PATHLD) FOLLOW
+gsteps *
+¢ a ’ .
+-—J yA , .
+| | .
+| f
+2.
+5 * go ’ |
+Vale | :
+a.
+VW ~
+1 ; , 4
+] Amd*thistis*the’exact: a. |
+
+--- t=11s frame_0012.jpg ---
+| = ; 9 Fm : ri j
+ws / fivestep path
+
+--- t=12s frame_0013.jpg ---
+Jsveps =
+f = j
+he
+(i
+i I =lwouldfollow,
+
+--- t=13s frame_0014.jpg ---
+ENGINEERING f
+= —_ i,
+(i
+a / ——=Sicproic —
+
+--- t=14s frame_0015.jpg [LIST/URL] ---
+ENGINEERING ,
+Sf e0o SE: Engineer | y ‘
+| r ;
+3 ea
+ifs
+-—D = engineering fundamentals :
+
+--- t=15s frame_0016.jpg ---
+SiEP/5 ———— ™
+> Soe iaeea
+| 7 i \
+LAS
+a ] specitically*withsPython:
+|
+}
+
+--- t=16s frame_0017.jpg ---
+|
+is ;
+ua specifically*with*Python
+
+--- t=17s frame_0018.jpg [LIST/URL] ---
+ANGINES RING 3
+| Ze Co 5 i baen ‘é j ‘
+] (A)
+| | 4
+-_ a youdomtalready*have™
+
+--- t=18s frame_0019.jpg [LIST/URL] ---
+| | Ze (oF Fi Eng Inger * ae : \4
+i ]
+- : aa engineering fundamentals, —
+
+--- t=19s frame_0020.jpg [LIST/URL] ---
+ENGINEERING i.
+| S200 =, Ai Eng Inger | J
+| 4 Ts
+- Lj torbecomean Alvengineer
+
+--- t=20s frame_0021.jpg ---
+| | Zee =, FrEng = hy
+| By
+| !
+a . 2
+—— / withoutthem =
+
+--- t=21s frame_0022.jpg ---
+— |
+ail :
+_— = soins tobe really difficult.
+
+--- t=22s frame_0023.jpg [LIST/URL] ---
+an “
+SVEP 1/5 ;
+SOFWARE
+aa
+rN (te | = (te | s., ed)
+Pp } ‘ ft, ;
+|
+" 2 (O —) LGA "3 — NG in ll as | i
+S Te 4
+* | i.
+Pa
+5 I SN ¥
+i a iS,
+§ S4ihrs Beginner Free @Hot ONew 42,538 students 10 languages
+Discover Python, one of the most in-demand programming languages, from the |
+ground up, building four real projects along the way: an expense-splitting app, a |
+word-scramble game, and a karaoke queue manager.
+START COURSE WATCH PREVIEW
+‘AllCourses > Course > Al Python for Beginners, }.
+—
+Al Python for Beginners Kj i a
+Instructor: Andrew Nei f| } f 3 “Ww
+DeepLearning.Al d
+Earn a cettificate with PRO « Updated Oct 31, 2026 Learn Pytho |
+=I © with Al Se
+AllCourses » Professional Certificate » Generative Al for Software Development
+| Generative Al for Software = . ¢
+Development Zz
+Instructor: Laurence Moroney xe af .
+: gy |
+DeepLearning.Al s >
+can awit wn PRO ten 22008 GenAl for Software
+| Developme! ,
+_ +o
+Watch*these*three*courses
+r= | | ——_ :
+, 7 i
+i
+
+--- t=23s frame_0024.jpg [LIST/URL] ---
+‘ >
+SORnWARE
+my Ne | | (te | e ~~ r
+bt F (@ m, 4
+y; f /
+a ‘ : J
+oy > a
+= - 2(O =/ le Canagingec (~ |
+be
+j
+A 7. \ AM
+§ 8 41hrs Beginner Free @Hot New % 42,538 students 10 languages
+Discover Python, one of the most in-demand programming languages, from the ‘
+ground up, building four real projects along the way: an expense-splitting app, a
+word-scramble game, and a karaoke queue manager. ".
+{START COURSE — WATCH PREVIEW 4
+Ye Pa
+AllCourses > Course > Al Python for Beginners,
+ce
+Al Python for Beginners K)
+Instructor: Andrew Ng f f
+DeepLearning.Al
+Earn a cettificate with PRO « Updated Oct 31, 2026 Learn Pytho
+=I © with Al “Ss
+AllCourses » Professional Certificate » Generative Al for Software Development
+;
+Generative Al for Software = ‘ cg
+Development e
+ue i
+Instructor: Laurence Moroney yA
+DeepLearning.Al :
+can acetic wn PRO Utd Sep 22028 GenAl for Software
+roy Developme >
+‘ Y, Ne ae
+jLospeedrun*what*youtneed'to*know
+| =
+| |
+
+--- t=24s frame_0025.jpg [LIST/URL] ---
+ENGINE SING 4
+pe
+ee — rs f i
+ff = ~ f p Sad
+| =y »Caginger Z
+—Y DOT Vie Sune le) i
+= pal QD PD eo — *
+2 - si alah a - ny — 2
+1 Blog Platform ~O OC
+Description: Develop a basic blog platform where users can create, edit, delete, and view
+blog posts. Add user registration and login functionality. '
+Key Learning Points:
+y 9 is
+e MVC (Model-View-Controller) architecture Tk
+ye
+¢ User authentication and authorization it
+¢ Database interactions
+¢ Data persistence (using local storage or simple databases)
+Video Tutorial:
+https://youtu.be/1NrHkjIWVhM?si=mt7 TwAmDdbffCKH3 a
+/ and *then=build*this"project:
+
+--- t=25s frame_0026.jpg ---
+ST=P2/5 -_ :
+A J
+7 _@(o0 =, rT. Cag ing€er ae \
+3 me.
+iy
+
+--- t=26s frame_0027.jpg [LIST/URL] ---
+| , N.f = ay |
+| | A e€Co 2S H.tna ineer | '
+- —FENIs"and*RAG>
+
+--- t=27s frame_0028.jpg [LIST/URL] ---
+—
+|
+|
+_, an i. : ~
+| \
+| |
+- The majorityor
+
+--- t=28s frame_0029.jpg [LIST/URL] ---
+fl
+:
+- | SSS CQuULS RAG f
+
+--- t=29s frame_0030.jpg ---
+ft
+“oa “ ay
+F ee > Hi tngineer i A
+~~ / Tequire RAG, ~~
+
+--- t=30s frame_0031.jpg [LIST/URL] ---
+sn F Ps
+| ys NE) >? Fr: Caginecr , g
+|
+- Soulsyourcanmmaster this, |
+
+--- t=31s frame_0032.jpg [LIST/URL] ---
+| Sf 20o > Ai Engineer | f G
+| 1 4
+mm
+- youll*beready*torapply itto—
+
+--- t=32s frame_0033.jpg [LIST/URL] ---
+Bi %
+|
+|
+sea
+- al Olathe yobs*out there: —
+
+--- t=33s frame_0034.jpg ---
+| | Vy | = A fr i
+8 S “
+= \
+ae 4 f\ ae | . a
+| H~.2fo Diu Cngineen
+| =a Re, ;
+— 7
+a . - 5 “iy C : x’ ;
+| Z ot, O\T he WNotm tnt Gs § i
++ *
+| - : Ae y \ pe | Bah
+d 5 ey S Nees ~ =) te iS ' ar
+¢ a - cyt by Se 7” 7 “ if
+4 36 5
+7 x
+4 os 7 ae Ly Nai 2
+
+--- t=34s frame_0035.jpg [LIST/URL] ---
+cf # oS
+Ml
+
+INTRO TO LARGE.LANGUAGE MODELS _ |
+
+1 PE gu Se rat a |
+es »& &. /
+a oe ” ia. Se L ;
+ec ¢ el ay? Py. Whee aay > yy
+| + a. ® a a ee Re Ly” |
+| > ~ Seo ~ a, “# 59:48
+
+i
+_ Watch thissplaylist.
+
+--- t=35s frame_0036.jpg ---
+———
+F_2CO SIT: CNGiINEcr | hed
+INTRO TO LARGE-LANGUAGE MODELS . |) ¥
+ae: ae ee \
+| 1. ee: Vi sa s oa # 59:48 ||
+UI
+HT
+_ =frommAndrey Karpathy
+
+--- t=36s frame_0037.jpg [LIST/URL] ---
+oP
+Siler 2/5
+= ~
+% ’
+‘ P “a a
+<=
+rf, i f 4
+> t
+. ;
+~ - 2 | ore ed _— =A A INe > /
+ < \ y yet LI J nae ,
+| Ni r
+7 a ©
+|
+|
+- || - — a.
+= LLM Course ~ EA )
+Q Search documentation BK Introduction q
+iN§Yy B O42
+Welcome to the @ Course!
+0. SETUP
+1. TRANSFORMER MODELS
+My Welcome to the Hugging Face course__» i
+Introduction Se Huaoing Fac >
+|
+Natural Language Processing and W l t th
+Large Language Models etcome to tne
+e@
+Transformers, what can they do? H F
+ee uggigg Face |
+How @ Transformers solve tasks
+e as
+Transformer Architectures re) u rse ey :
+Quick quiz
+Inference with LLMs @) Natch
+Bias and limitations F
+Summary
+Certification exam This course will teach you about large language models (LLMs) and natural language processing (NLP) using libraries from |
+}
+the Hugging Face ecosystem — @ Transformers, @ Datasets, @ Tokenizers, and @ Accelerate — as well as the Hugging y
+2. USING @ TRANSFORMERS
+Face Hub.
+3. FINE-TUNING A PRETRAINED MODEL
+4. SHARING MODELS AND TOKENIZERS We'll also cover libraries outside the Hugging Face ecosystem. These are amazing contributions to the Al community and
+incredibly useful tools.
+5. THE @ DATASETS LIBRARY |
+6. THE @ TOKENIZERS LIBRARY It’s completely free and without ads.
+——— 9 =
+7 Lal rand"dotthiseleMecourse=
+7
+a | =
+
+--- t=37s frame_0038.jpg [LIST/URL] ---
+ATOD n/c > £y
+i) = =
+LENS RAG | }
+“ ~
+~ ¥
+A \
+\
+Zs »!
+A thi fr
+one ‘a 7 f
+\
+= LLM Course ~ rE
+Q Search documentation ‘RK Introduction j »
+iy B O43 ie °
+he
+Welcome to the @ Course!
+0. SETUP |
+1. TRANSFORMER MODELS
+/™ Welcome to the Hugging Face course __.
+Introduction BP) Hu99Ing Fac . >
+Natural Language Processing and W l t th s
+| sarge tanguoge Modes etcome to the t
+e@
+Transformers, what can they do? H F
+Soe uggigg Face ,
+How @ Transformers solve tasks
+a
+Transformer Architectures re) u rse ww
+Quick quiz
+Inference with LLMs @) Watch
+Bias and limitations
+Summary
+Certification exam This course will teach you about large language models (LLMs) and natural language processing (NLP) using libraries from i
+the Hugging Face ecosystem — @ Transformers, @ Datasets, @ Tokenizers, and @ Accelerate — as well as the Hugging
+2. USING @ TRANSFORMERS
+Face Hub.
+3. FINE-TUNING A PRETRAINED MODEL
+4, SHARING MODELS AND TOKENIZERS We'll also cover libraries outside the Hugging Face ecosystem. These are amazing contributions to the Al community and
+incredibly useful tools.
+5. THE @ DATASETS LIBRARY
+iW
+6. THE @ TOKENIZERS LIBRARY It’s completely free and without ads.
+———— fi al 2 =, a =
+Lal —=lronrHugeingarace: =
+{ F
+
+--- t=38s frame_0039.jpg [LIST/URL] ---
+= a 7 =
+LLMs + RAG :
+q = 9
+yy 7
++
+?
+}
+( J
+4 1" / fi
+j S y ;
+“=f - = i _— eS ve Ss /
+SH C200 SFr: Gngineéee :
+wl : — { | P
+. ’
+| il
+=e i
+| g | i .
+— Z ay “T bare my) Weert g I / 5
+| |
+| i}
+| |
+_— ~ = 7 — = fai
+Retrieval '
+Relational DBs SropeDBs. | VectorDBs (Racking RBerent q
+& rn § & = ;
+> oa Efe = +@= [0] ty SE kaos Ele-a |
+Text-to-SQL Text-to-Cypher | sae query retriever Q \EA7 YY t |
+Natural Language te SQL ‘Nataral Language to Cypher | Auto-gensrate metadata § ‘
+andfer SCC m/ Palecter query Languyape Fer Craghots | filters free query Sarai tree One H ;
+Cary aiondlation {na ter cess hae we eee |
+(“Get question treater = (MY jae lS ae © '
+§ et pepe beatin abet weet toe fdas! ct Rte Retro ~@ CRAG \ -
+| { Multi-query, RAG-Fusion, Decomposition, Step-be f vOr S t Pe-retelese and / er retrieve fren nen data sources H
+| | Tranatate tho quection inte a Fore that 16 batter exited f+: (A-Level BID | Sega i evttteced ascinaate are eat avtet J
+| a a a Ses. Wee ay Rgcccom arene
+: :
+' _——] '
+| auestin ae (OD) > (> i=} => ST > Arwer
+: } Tents | ai
+| }
+S eS} oo proset #2 even '
+SE ‘ Inclexing 1 Generation :
+PREG EA CN NA DI ONCE EE ae ETE! Ni ERENT
+{( Gaek Opteiention | Aultiveresertation mexig | Specnlued Enkei erarencal tndesing detve Retnevel 1 }
+, Carnations e oe : 5 q
+\ Flax ae Ge. GS. a one 8-3: (o> -@ + —~
+ieeSoa| ——>g Nae gi Se
+' H
+{ Semantic Splitter | Parent Docusent, dense X | Fine-tuning, CoLBERT RAPTOR 4 ee ‘ 2:33:11
+vse generat t
+eee eee eee oww eS Se ee eee eee SSeS ee Se See oS CS eee eewes SSeeveresseworowwes
+|
+ni
+= J And*totunderstand*RAG,
+¥
+
+--- t=39s frame_0040.jpg [LIST/URL] ---
+7 ar yn sim ’ J re tz
+od) ht RmaKt Ne
+‘J
+S "d
+/
+—SS SSS j }
+} > a —i
+7_20o 7) Fr. Engineer f
+| oa x wee |
+ry ;
+Z i.
+|
+|
+| |
+= = Ps sa oe oo © 5
+Retrieval
+aoe GrophDBs | VecteDBs eee |
+Text-to-SQL Text-to-Cypher | Sel¢-query retriever q \E7 Y t
+Natural Language te SGU Mataral language to Cypher | Astonmgeeerate metadata q 4
+ander SCL m/ Dovecter query Vargupape Fer GrophOBs | Filzers (rem query {Re-Rank, RankGPT, RAG-Fusion CRAG H
+Query Toonslation ag {Sl ae i
+i Treet question tramslaton 1 q : fo] = an ‘ a Ae
+| 1 ect QED — a tepte, betlnn, abet emer toe olde = fetes retrieval '
+{ Multi-query, RAG-Fusion, Decomposition, Step-b> fice be] {_ Recrstelece and / or retriere ren pan data sources H
+| PCR ae | ee
+ee SEE SE YS =a ‘“w H .
+' => :
+aetna) > |—>> i=} >¥>Gp- dae ,
+H Cnet, | ' ;
+ie an Ns
+& af -
+\ is} | Creep #2 ees :
+| Lat LIN chooce 08 taxes | aba question and chooce \ ‘ Ht . d
+H careees e oe i! q i
+igeeee | G2 =F ge... |iiq~ 85-}| Dee |
+' bases S| — ‘t :
+t Hl
+} Semantic Splitter | Parent Document, Dense X | Fine-tuning, CoLBERT RAPTOR 4 SALERNG RRR ' 2:33:11
+{ cptinize crank size || cervert documents into compact | dennirnspecitic and / er | Tree ef docssent sumarization p 1 "#4 Queeratien cealtey 06 Inform
+(as ting [esteToat ite eg naman) | anal beating wate | Marae oeettien ate” 4] Sie seme”
+= ™ ' 7 s VY — ~~
+| «
+‘ J watelmthis*course™
+q
+
+--- t=40s frame_0041.jpg [LIST/URL] ---
+ar DD /R —s = 7 Bw ra
+| Pod pe - A l~ a
+‘ y? . PS
+th >
+J
+ri
+| [37 Az
+SJ (0 SrT: Gngineéer ey)
+| ;
+- : — oe |
+Retceval 4
+Relational DBs GrapeDBs, | VectorDBs (0 Raehing DT RPenent
+& 5 § & i
+—se@°8|—-e-B\—-e-[ iASe. |Fe-a!
+Text-to-SQL Text-to-Cypher | Self-query retriever q \EF7 VY ' \
+Bpzat guage a SG | Natural Language te Cypher, | Ascorvemarate metals § q
+nd fer SK rae query Vangugage fer GraphO@s | filters from query tr |, RankGPT, RAG-Fusion CRAG t A
+| é Input question translation 1 4 fe] oS 4
+1 crest ERD — teense, bentdinn, abet comet toe fai tne = ' Active Reteieval = CRAG ' ;
+| { Multi-query, RAG-Fusion, Decomposition, Step-d> ff Noe g | Peereteheve and / er retrieve fren pam data searces {A \
+(Gomi nacre amie ities rs ica SS | isis) 1 ratrteeaattinets are nat ater} ist
+| a LASSEN SEAS QE _ ea A ' Seer
+| Hi = q
+| auestn (> |>-|=]) > 7-> SRA dress Pa
+Ser = Bie
+a - “a
+wis eS 4 ae ‘ re,
+| tat LUM choose OF haces | Fated question anc choos | ‘ H h
+RAS ea : Indexing 1 Grenerattion F
+mnnoannannneannamannenensemmnennereneeecnecleneneseneet, sennueninmmnneneem.
+(Grek Opttention | Aultivepresertation ndexing | Specialized Exbelings Herarencal inleneg detne Retrevel i : 3
+{ Cnractors Ele a. Spits w= ¥ q §
+ieee | D2 | gee m..|Fiex OS~ | eBeeem | |
+' Scien g Sciur i a
+{ Semantic Splitter | Parent Docusent, Dense X | Fine-tuning, CoLBERT RAPTOR oH SQLRNG, ARR q 2:33:11
++ cprinize crank size || Cervert documents into corpact | Demirmspecific and / er | Tree of decaneat sumarization USE geeeratee quality te inform 7
+{NE Siatiny eT CRNA Cy | aS tase Sane ctarice tent} | SS ame or ?
+tie
+r I —fronmiree@odeEamp:
+
+--- t=41s frame_0042.jpg [LIST/URL] ---
+TUL PAK
+ar 3
+Bs . -
+| a - :
+ZF :
+| + @(0 7 FF: GAGiNECE sty)
+X .Y
+\
+~ va) . = tT
+|:
+|
+hi
+- | coat. Nisan il —
+© DeepLearning.Al Courses News » — Community » — Membership For Business ¥ = Games @ Attend Al Dev ‘Log in.
+AllCourses > Short Course > LangChain Chat with Your Data @ e
+LangChain Chat with Your Data —
+t = Harrison Chi IZ 4
+instructor: el ase : © aw .
+LangChain \<’ \ J {
+Earn an accomplishment with PRO - Updated Oct 7, 2025 Chat with Your. w ae . .
+=I © —" : Ps
+| r
+What you'll learn LangChain Chat with Your r-
+Data
+@ Learn directly from LangChain creator, Harrison Chase
+© Access over 80 unique loaders to handle accessing various data sources using LangChain a” Beginner ;
+Build your own chatbot to chat directly with information from your own documents and © sien f
+_ PATO, UTAate o Ce —
+;
+F ] And*dothis*RAG*course |
+
+--- t=42s frame_0043.jpg [LIST/URL] ---
+[ee a pa
+SIEP2/s _ =
+on nA rPAL ‘
+! *~ , if = 1
+d Co 7
+ve a
+ad
+J
+7;
+= = ' y , .
+4 ~ i \- —
+ZF Ns f |
+4 Sy fame é J
+| ~_@00 YF. Ganginece see
+| Z2—— ey
+| = (alr x 10 ae
+| jl ;
+| ¥
++4
+AllCourses > Short Course > LangChain Chat with Your Data @ e
+is
+LangChain Chat with Your Data —
+j Instructor: Harrison Chase w p
+hain OZ |
+LangChain *. A ’
+Earn an accomplishment with PRO - Updated Oct 7, 2025 Chat with Your. w = . 7
+Zo —" : -
+| s
+What you'll learn LangChain Chat with Your =
+Data
+@ Learn directly from LangChain creator, Harrison Chase :
+© Access over 80 unique loaders to handle accessing various data sources using LangChain 27 Boginner i
+Build your own chatbot to chat directly with information from your own documents and © tiem
+Ss ae - ys = “a = " vada
+. 7 oT OO Ae le ix , Bus
+| i ‘
+| |
+J Tron» Deeplwearning-Al
+
+--- t=43s frame_0044.jpg [LIST/URL] ---
+x ee A/ > l a
+—_ —e 4
+ran DAG 4
+sM
+wf :
+ts
+J ay
+Z. SS oe we
+Ss 2(o FT: Caginger ;
+| Co—— 7 ‘ «
+|
+| — a
+© DeepLearning.Al Courses News ~ — Community ¥ — Membership For Business » Games @ Attend Al Dev @ ‘Log in|
+AllCourses > Short Course > LangChain Chat with Your Data @ e
+LangChain Chat with Your Data 4
+Instructor: Harrison Chase ww J '
+LangChain \ © a
+} angChain »®. A
+| Earn an accomplishment with PRO - Updated Oct 7, 2025 Chat with Your - wo aS
+© 7s y
+q Enroll for free
+| ;
+|
+| What you'll learn LangChain Chat with Your
+Data
+@ Learn directly from LangChain creator, Harrison Chase
+© Access over 80 unique loaders to handle accessing various data sources using LangChain of Boginner
+4 Build your own chatbot to chat directly with information from your own documents and © sem
+— as ‘ . ro T (a _ ‘
+= > a ? | ATO, ie ad ) :
+@ oP Vv
+NS -
+| |
+|
+| |
+. a _ = = = — oa.
+s
+/
+
+--- t=44s frame_0045.jpg ---
+ta
+| fe 2 eo DF. Engineer | so
+OP sions
+ww =diveintoragentssand! —
+
+--- t=45s frame_0046.jpg [LIST/URL] ---
+| | Femo r A Engineer | | f /\
+- orchestrations =!
+
+--- t=46s frame_0047.jpg [LIST/URL] ---
+ORCHESTRATION
+a“ fd
+S_€Cl\ Ot A: Engineer |
+Sonal
+Welcome to the @ Al Agents Course —_ 7 € cory pee v \
+« m “A ) ¥. Hugging Face | \
+\ le 274 AgentsCourse
+DD, eS Be | Welcome |
+NS ti | to the course! FR
+Vs . ig Welcome to the Course '
+| = |
+- / Face agents course
+
+--- t=47s frame_0048.jpg [LIST/URL] ---
+y “ R t S
+
+i
+
+|
+
+Welcome to the @ Al Agents Course © conyonge V i
+
+| « ra y ¥. Hugging Face ie
+Bi Vi ay | sa
+. ) Welcome to the Course
+al i Take tints Eingging
+a / Face agents course
+
+--- t=48s frame_0049.jpg ---
+Whatare rs “oof |
+Al Agent? — yal =
+think series oe YS Beenie , | | - 7
+i @ ! ke
+Why One iis oe: |
+| Al Isn't <r i
+ma 6}
+7m then®watch*these=videos=
+
+--- t=49s frame_0050.jpg ---
+| Whatare is Ze
+Al Agente?- 2 a Py
+think series ¢
+{ | @ Pr be :
+Why One jim —|
+| Al Isn't <r LY
+, fromlBME ——
+
+--- t=50s frame_0051.jpg [LIST/URL] ---
+OPS + 4 a
+’ va a
+| | FS eo +> A; Gree /} a f
+\/
+at | Next} step four |
+
+--- t=51s frame_0052.jpg ---
+—EEEE
+TBA ‘on .
+z \
+Uae
+||
+a ‘is*wherethe majority of
+
+--- t=52s frame_0053.jpg ---
+OPS fie
+|
+| | \ ‘i
+_—_ peoplereorwrong.
+
+--- t=53s frame_0054.jpg ---
+OPS |
+| Sf e00 ? Fri Enginee A
+a |
+|
+| Ql Ve (fE
+—_—— - ‘thinksthey-neready to start
+
+--- t=54s frame_0055.jpg [LIST/URL] ---
+STEP 45 —_.*
+| Dp =
+| ~ |
+=— / =jUMpine=into*projyectss
+
+--- t=55s frame_0056.jpg ---
+: EZ evo 7 A; En g ine Oe | ii
+
+| r
+chute
+
+aii = they reemissingyoneofthe=
+
+--- t=56s frame_0057.jpg [LIST/URL] ---
+EVALUATIONS
+ag _ a ff A
+| i
+es chalga
+i
+ie:
+ml _\ Dae
+- J =mMostimportant pieces” — ~
+
+--- t=57s frame_0058.jpg ---
+AVALUAION i.
+|
+N
+| iS dl
+_— | ofbeins*anAlvengineer. -
+
+--- t=58s frame_0059.jpg ---
+_ SIERWS di
+| > Sotho oko y \
+_ ell ] =@Opsandtevaluation,
+
+--- t=59s frame_0060.jpg ---
+STEPS i
+| rf \ P
+| A
+eh
+a athis*sectionsalone is” —
+
+--- t=60s frame_0061.jpg ---
+OPS !
+| }
+ail a Phistsectionralone is: =
+
+--- t=61s frame_0062.jpg [LIST/URL] ---
+STER AS eke
+OPS + ’
+- ST00KeAlrengineer: —
+
+--- t=62s frame_0063.jpg [LIST/URL] ---
+OPSi+ . |
+| | FS 20 > A; Gagineee ef j
+| a) = |
+| , ~
+a ;
+- - mS300KeAlengineers
+
+--- t=63s frame_0064.jpg ---
+ORS
+B
+L* ——_ a
+a C|
+] LAS 4
+ail Li assd0KeMlrengineer.
+
+--- t=64s frame_0065.jpg [LIST/URL] ---
+0) DS 4
+4
+7__€00 SFr: Gnginece ) hie
+| — 4 DOT Vr_ Sune n7G/§ te i
+|
+a Da L— : ]
+- = ( K Nee \ ij D6 ,
+@Deeptearning.Al Courses News ¥ Community ¥ Membership For Business ¥ Games Attend AlDev ‘tooin
+oe
+LLMOps 7 6
+Instructor: Erwin Huizenga &) 1 -
+| © Google Cloud @
+Earn an accomplishment with PRO - Updated Oct 8, 2025 f 7
+© LLMOps he <
+=
+‘ey
+1
+What you'll learn LLMOps
+° Adapt an open source pipeline that applies supervised fine-tuning on an LLM to better a” Beginner
+answer user questions. © th3im
+@ bean best practices, including versioning your data and your models, and pre-process D 6 Video Lessons
+/ - - ‘Course
+
+--- t=65s frame_0066.jpg [LIST/URL] ---
+2
+S00 7 Fr: Gnginéer (£4
+is 7
+|
+| 7
+- : BI > (go :
+- = A R L SS) } oe) i
+| . < x ey Aan OE = SEA Sl a AS
+@Deeptearning.Al Courses News ~ Community ¥ Membership. For Business » Games Attend Al Dev | togin
+L ‘AllCourses > Short Course > LLMOps g ~= i; Ree
+| LLMOps @ ~
+Instructor: Erwin Huizenga
+| Oe
+© Google Cloud
+' ¥
+i Earn an accomplishment with PRO » Updated Oct 8, 2025 f ‘
+| LLMOps ss
+_ +==Z0 7
+| a
+What you'll learn LLMOps 7
+° Adapt an open source pipeline that applies supervised fine-tuning on an LLM to better a Beginner
+answer user questions. © th3im
+@ {22th best practices, including versioning your data and your models, and pre-process D 6 Video Lessons
+|
+“a
+= | |
+a fron Deepleearmine- Al
+:
+
+--- t=66s frame_0067.jpg ---
+SiR
+, G jf
+i : Ss y\
+> 00 SFr: Gnginger <4
+| | aed (ee
+= 7 ; ;
+ASOT Wie Von nal S$ Vv es
+| ©) © © |) :
+Q a 4 1
+is | eg
+g R \) |
+| Advanced RAG eZ Debug & Track - %
+i] Techniques Maan dd GenAl Models | es
+| | i! LGAs.
+Building and Evaluating Advanced RAG Evaluating and Debugging Generative Al | 4 4
+Learn advanced RAG retrieval methods like Learn MLOps tools for managing, versioning |
+sentence-window and auto-merging that debugging, and experimenting in your ML
+outperform baselines, and evaluate and iterate o. workflow "
+ai
+© 2h5m .” Beginner Start © 1h -* Intermediate Start Piahy.
+if ro]
+i
+Te ~
+| At.
+Assess Al ws Yo Se.
+Agent f
+Performance Ns
+|
+} (--} Arize Al F .
+Evaluating Al Agents
+Learn how to systematically evaluate, improve, and i.
+| iterate on Al agents using structured assessments. .
+|
+| © 2h36m - Beginner Start .
+t |
+=? J e" fo ce ”
+a / and"divesintorevals'
+t
+’
+
+--- t=67s frame_0068.jpg [LIST/URL] ---
+~
+@PS ”?
+ipf / VT a i
+NUN LOUN] r
+f eS
+v
+oan
+\ va a.
+¥.
+é i \
+7 > Ls F
+7S _C(O TFr: ,
+_
+the \
+” |)
+=< ae ; a |
+| TY DONT Ve Vee nai a
+>.
+© © (0) >
+|] AdvancediRAG © Ge Debug & Track ) Me
+i] Techniques mas GenAl Models uf %
+Building and Evaluating Advanced RAG Evaluating and Debugging Generative Al
+Learn advanced RAG retrieval methods like Learn MLOps tools for managing, versioning \ \y i
+sentence-window and auto-merging that debugging, and experimenting in your ML i 5 le
+outperform baselines, and evaluate and iterate o. workflow. a
+} :
+© 2h5m Beginner Start © th / intermediate Start | iy
+: |
+0)
+Assess Al w
+| Agent
+| Performance NPs
+|
+(--} Arize Al
+Evaluating Al Agents
+| Learn how to systematically evaluate, improve, and
+| iterate on Al agents using structured assessments q
+|
+| © 2h36m “ Beginner Start
+|
+a / =usingthese resources!
+= _
+
+--- t=68s frame_0069.jpg ---
+| | Ze > Ai Engineer i /
+=_- =Andthinallysstep tive, —
+
+--- t=69s frame_0070.jpg ---
+| |
+youswantstoburldla: —
+
+--- t=70s frame_0071.jpg ---
+= if
+wa b productionslevelvapplication,
+
+--- t=71s frame_0072.jpg ---
+| SH 20o z= A Cpe {
+ae |
+= productionlevelfapplication.————
+
+--- t=72s frame_0073.jpg ---
+27 Al PROJECTS | _ ia
+
+build these. iaia
+| e \ SR y
+
+get hired. a — an
+
+3
+esse
+27 Al Engineering Projects to Get Hired - The Ultimate; |
+Guide
+| > 18K Imo ago 2 —
+— lemade*this*videorand } :
+
+--- t=73s frame_0074.jpg ---
+AP PU ATION a » 4
+= .f — ] : j
+27 Al PROJECTS | | §
+buildthese. Gig, |
+| @ , ri y
+sget hired. Bi
+3
+ve
+27 Al Engineering Projects to Get Hired - The Ultimate 3; |
+Guide |
+(> 18K Imoagoo _|
+— PDEcoingtover . |
+
+--- t=74s frame_0075.jpg ---
+|
+27 Al PROJECTS | a
+buildthese. Gia, |
+get hired. = 4
+27 Al Engineering Projects to Get Hired- The Ultimate 3; ,
+Guide —_—
+“ loa DC ——=— |
+
+--- t=75s frame_0076.jpg ---
+27 Al PROJECTS = &
+
+buildthese. Gig, ©
+get hired. Bi. — ae
+\o a
+f 31:52
+27 Al Engineering Projects to Get Hired- The Ultimate
+Guide |
+p> 18K Imoagoe = _|
+
+; vo cambuildtorgethired :
+
+--- t=76s frame_0077.jpg [LIST/URL] ---
+a /
+= = | = ad #
+
+& 2026
+
+‘25 i STEP BY STEP im
+
+, - FOUNDATIONS “PYTHON” «== ALPROUECTS = DRE
+
+The Complete Al Engineer Roadmap for 2026 (Exact : |
+
+Courses + Step-by-Step) ae |
+- . > Fullfroadmapwideorgoing™
+
+--- t=77s frame_0078.jpg [LIST/URL] ---
+APPIICATION) 7 ~~
+F = a
+—ZF i = “ha , | 4
+AIENGINEER §
+Pa 2026
+\. <u STEP BY STEP >
+6 Been |
+i rounpaTions — “pyrwow’ = alpaoueers «DREN
+The Complete Al Engineer Roadmap for 2026 (Exact : 4
+Courses + Step-by-Step) a ; os
+| : : > overeveny singletresource™— \
+
+--- t=78s frame_0079.jpg [LIST/URL] ---
+AP PEC ATION , |
+i Ae /
+—_. AIENGINEER *
++ 2026
+\ 2¢ J STEP BY STEP
+5 oeeo)
+, 4 FOUNDATIONS “BYTHON' =—=«ALBROVECTS «DRE GOS4 4
+The Complete Al Engineer Roadmap for 2026 (Exact 3
+Courses + Step-by-Step) ee
+| = )OVEreveny, single*resource=—— :
+
+--- t=79s frame_0080.jpg [LIST/URL] ---
+| |
+~_ ALENGINEER |—
+& 2026
+i) 2< ie STEP BY STEP
+
+fF Gaeo,
+| The Complete Al Engineer Roadmap for 2026 (Exact 3
+| Courses + Step-by-Step)
+
+, yourneed'tow
+
+--- t=80s frame_0081.jpg [LIST/URL] ---
+/ ALENGINEER ~
+* 2026 |
+VES | STEP BY STEP im
+
+0-860
+4 FOUNDATIONS “PYTHON” «= LPROUECTS © DRE O14
+
+The Complete Al Engineer Roadmap for 2026 (Exact :
+
+| Courses + Step-by-Step) a .
+LJ |
+yp and OMtoprolethoseresources; \ s
+
+--- t=81s frame_0082.jpg [LIST/URL] ---
+APPUICATION g
+* 2026 |
+) 25 i STEP BY STEP
+OG8-D
+y 4 rolnparions “byw © moueers «DREN QS14 a
+The Complete Al Engineer Roadmap for 2026 (Exact : | :
+| Courses + Step-by-Step) _ —
+r
+pp madevarcommunityswith Al Gi
+
+--- t=82s frame_0083.jpg [LIST/URL] ---
+| | Become a $100k-$200k+ i) i 1a
+| [Daily Coaching from Engineers & Recruiters 4
+I ORACLE tockneeo martin” | shopify Handshake © e
+BASWE.Ai Engineer |G Be
+skool.com/baswe-ai my aS
+Master Ai engineering & navigate 4 , ,
+. (
+the tech job market to land a »
+a $100k-$200k+ salary. Daily :
+| coaching from working Ai/ML : ;
+_ | Engineers & Recruiters hy
+/ engineerss machine learming —
+
+--- t=83s frame_0084.jpg [LIST/URL] ---
+A ® , ‘
+i] eS “so, ae
+[become $100%-§2004+ = | hele 4
+| Tdaily Coaching from Engineers & Recruiters ue 2
+F ORACLE Lockneen martin<” | shopify Handshake ¢ Ee
+8
+BASWE.Ai Engineer 5
+skool.com/baswe-ai d r
+Master Ai engineering & navigate ={ fo
+the tech job market to land a
+$100k-$200k+ salary. Daily
+| coaching from working Ai/ML
+Engineers & Recruiters :
+a LL machinewleaming
+
+--- t=84s frame_0085.jpg [LIST/URL] ---
+Eis’ P a
+Ps. f "7 ¥ ~
+| | Become a $100k-$200k+ =a is -
+| Toaity Coaching from Engineers & Recruiters \ al oa a
+fORACLE LOCKHEED MARTIN | shopify Handshake i at , aa
+BASWE.Ai Engineer 3
+skool.com/baswe-ai 4S
+Master Ai engineering & navigate * a
+the tech job market to land a re
+$100k-$200k+ salary. Daily
+| coaching from working Ai/ML =
+Engineers & Recruiters
+a = =andrealeliferecruiters: ~ fi igs
+
+--- t=85s frame_0086.jpg [LIST/URL] ---
+if ; ; j
+| F _20o ae | a df
+Become a $100k-$200k+ GS | i Be
+| Pally Coaching from Engineers & Recruiters a Sa
+P ORACLE tockneco martin’ [i shopify Handshake 48 o-
+BASWE.Ai Engineer un
+skool.com/baswe-ai g
+Master Ai engineering & navigate _S-
+: the tech job market to land a eS
+| $100k-—$200k+ salary. Daily
+coaching from working Ai/ML '
+| Engineers & Recruiters
+| %
+-_ | =and'realelite recruiters 7
+
+--- t=86s frame_0087.jpg [LIST/URL] ---
+| Become a $100k-$200k+ @p } a
+| Daily Coaching from Engineers & Recruiters ; e 7
+
+I ORACLE tockneeo martin | shopify Handshake © %
+
+} ‘indeed AMAZON —- FER comettnveiy |
+BASWE.Ai Engineer |
+skool.com/baswe-ai ‘Ss 1
+Master Ai engineering & navigate is ici
+the tech job market to land a r ans
+$100k-$200k+ salary. Daily y AR
+coaching from working Ai/ML .t3
+Engineers & Recruiters o
+
+a = —ourhow torget-a job: | ae
+
+--- t=87s frame_0088.jpg [LIST/URL] ---
+— a s < 4 ‘ —_
+Become a $100k-$200k+ = F a f
+f ORACLE tockneeo martin” | shopify Handshake t i q
+BASWE.Ai Engineer te.
+skool.com/baswe-ai =< 4
+Master Ai engineering & navigate '
+the tech job market to land a 7
+|| | $100k-$200k+ salary. Daily r
+coaching from working Ai/ML | .
+Engineers & Recruiters
+| +
+| , commentroadmapydown below pi
+
+--- t=88s frame_0089.jpg [LIST/URL] ---
+(ar =
+| Become a $100k-$200k+ = |i. }
+| Tdaily Coaching from Engineers & Recruiters Fea...
+I ORACLE tockneeo martin” | shopify Handshake cAI oy ome i
+| Zndeed AMAZON = EERE cnrtrivo Ma ai ay
+BASWE.Ai Engineer See
+skool.com/baswe-ai Eo "
+Master Ai engineering & navigate | :
+the tech job market to land a
+| | $100k-$200k+ salary. Daily
+coaching from working Ai/ML
+| Engineers & Recruiters
+‘s ~ sand Tllesendtyouralinkstovalllthree. |
+
+## FRAMES WITH LISTS OR URLS
+
+- frame_0001.jpg t=0s dup=False url=False list=True chars=127
+- frame_0003.jpg t=2s dup=False url=False list=True chars=58
+- frame_0005.jpg t=4s dup=False url=False list=True chars=84
+- frame_0006.jpg t=5s dup=False url=False list=True chars=457
+- frame_0011.jpg t=10s dup=False url=False list=True chars=127
+- frame_0015.jpg t=14s dup=False url=False list=True chars=87
+- frame_0018.jpg t=17s dup=False url=False list=True chars=76
+- frame_0019.jpg t=18s dup=False url=False list=True chars=72
+- frame_0020.jpg t=19s dup=False url=False list=True chars=77
+- frame_0023.jpg t=22s dup=False url=False list=True chars=958
+- frame_0024.jpg t=23s dup=False url=False list=True chars=931
+- frame_0025.jpg t=24s dup=False url=True list=True chars=602
+- frame_0027.jpg t=26s dup=False url=False list=True chars=62
+- frame_0028.jpg t=27s dup=False url=False list=True chars=43
+- frame_0029.jpg t=28s dup=False url=False list=True chars=25
+- frame_0031.jpg t=30s dup=False url=False list=True chars=68
+- frame_0032.jpg t=31s dup=False url=False list=True chars=68
+- frame_0033.jpg t=32s dup=False url=False list=True chars=42
+- frame_0035.jpg t=34s dup=False url=False list=True chars=200
+- frame_0037.jpg t=36s dup=False url=False list=True chars=1262
+- frame_0038.jpg t=37s dup=False url=False list=True chars=1213
+- frame_0039.jpg t=38s dup=False url=False list=True chars=1574
+- frame_0040.jpg t=39s dup=False url=False list=True chars=1362
+- frame_0041.jpg t=40s dup=False url=False list=True chars=1626
+- frame_0042.jpg t=41s dup=False url=False list=True chars=833
+- frame_0043.jpg t=42s dup=False url=False list=True chars=818
+- frame_0044.jpg t=43s dup=False url=False list=True chars=872
+- frame_0046.jpg t=45s dup=False url=False list=True chars=50
+- frame_0047.jpg t=46s dup=False url=False list=True chars=263
+- frame_0048.jpg t=47s dup=False url=False list=True chars=182
+- frame_0051.jpg t=50s dup=False url=False list=True chars=70
+- frame_0055.jpg t=54s dup=False url=False list=True chars=55
+- frame_0057.jpg t=56s dup=False url=False list=True chars=85
+- frame_0062.jpg t=61s dup=False url=False list=True chars=42
+- frame_0063.jpg t=62s dup=False url=False list=True chars=80
+- frame_0065.jpg t=64s dup=False url=False list=True chars=620
+- frame_0066.jpg t=65s dup=False url=False list=True chars=704
+- frame_0068.jpg t=67s dup=False url=False list=True chars=845
+- frame_0077.jpg t=76s dup=False url=False list=True chars=209
+- frame_0078.jpg t=77s dup=False url=False list=True chars=258
+- frame_0079.jpg t=78s dup=False url=False list=True chars=242
+- frame_0080.jpg t=79s dup=False url=False list=True chars=154
+- frame_0081.jpg t=80s dup=False url=False list=True chars=222
+- frame_0082.jpg t=81s dup=False url=False list=True chars=210
+- frame_0083.jpg t=82s dup=False url=True list=False chars=382
+- frame_0084.jpg t=83s dup=False url=True list=False chars=373
+- frame_0085.jpg t=84s dup=False url=True list=False chars=397
+- frame_0086.jpg t=85s dup=False url=True list=True chars=398
+- frame_0087.jpg t=86s dup=False url=True list=False chars=412
+- frame_0088.jpg t=87s dup=False url=True list=False chars=335
+- frame_0089.jpg t=88s dup=False url=True list=False chars=432

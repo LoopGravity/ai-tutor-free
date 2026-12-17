@@ -1,0 +1,49 @@
+1. Elicitation (form): the tool needs details the model didn't have
+  id 1 -> input_required: details (elicitation/create)
+    user sees form: "Booking Atlas on 2026-12-03. How many people, and do you need a projector?" -> accept {'attendees': 6, 'projector': True}
+  -> Booked Atlas on 2026-12-03 for 6 with projector.
+
+2. Invalid answer: the server asks again instead of failing
+  id 1 -> input_required: details (elicitation/create)
+    user sees form: "Booking Atlas on 2026-12-04. How many people, and do you need a projector?" -> accept {'attendees': 40}
+  id 2 -> input_required: details (elicitation/create)
+    user sees form: "Attendees must be a whole number from 1 to 12." -> accept {'attendees': 9}
+  -> Booked Atlas on 2026-12-04 for 9 without projector.
+
+3. The user says no
+  decline  -> isError: Not booked: the user declined to give details.
+  cancel   -> isError: Not booked: the user dismissed the form.
+
+4. A client that didn't declare elicitation is never sent a form
+  -> error -32021: Missing required client capability {'requiredCapabilities': {'elicitation': {'form': {}}}}
+
+5. Sampling (deprecated): the server borrows the client's model, with the user's approval
+  id 1 -> input_required: summary (sampling/createMessage)
+    user reviews the server's prompt for the client's model -> approve
+  -> Summary (scripted-model): Customers like the new search but find checkout slow on mobile.
+  without sampling -> isError: Summary unavailable: this client doesn't offer sampling. (The migration path: the server calls its own model provider.)
+
+6. Elicitation (URL): credentials go to a web page, not through the client
+  id 1 -> input_required: link (elicitation/create)
+    user sees link https://calendar.example/connect?user=ben (full URL shown) -> accept
+  -> Calendar connected.
+  cy opens the link but closes the tab, then dismisses the second prompt:
+  id 1 -> input_required: link (elicitation/create)
+    user sees link https://calendar.example/connect?user=cy (full URL shown) -> accept
+  id 2 -> input_required: link (elicitation/create)
+    user sees link https://calendar.example/connect?user=cy (full URL shown) -> cancel
+  -> isError: Calendar not connected: the user declined.
+
+7. requestState is attacker-controlled input
+  echoed unchanged, same user and request        -> Booked Atlas on 2026-12-07 for 2 without projector.
+  the same state sent a second time              -> Already booked with this confirmation; nothing changed.
+  edited payload (signature no longer matches)   -> -32602 Invalid requestState: signature
+  replayed by another user                       -> -32602 Invalid requestState: issued to another user
+  replayed for a different room                  -> -32602 Invalid requestState: issued for a different request
+  presented after its 5-minute expiry            -> -32602 Invalid requestState: expired
+
+8. Client policy: forms never collect secrets
+    client policy: form asks for ['api_key']; secrets never go through forms -> decline
+  -> {'action': 'decline'}
+
+Bookings made: [('Atlas', '2026-12-03', 6), ('Atlas', '2026-12-04', 9), ('Atlas', '2026-12-07', 2)]

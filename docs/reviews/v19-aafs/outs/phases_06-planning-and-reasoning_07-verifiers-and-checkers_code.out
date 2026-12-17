@@ -1,0 +1,10 @@
+valid slots: [10, 11]   the time-zone mistake: 16 -> ["Ravi isn't working at 16:00 UTC"]
+simulated proposer: valid 35%, time-zone mistake 40%, other wrong 25%; judge wrongly accepts 30% of invalid slots
+
+samples N          single   majority vote        verified          judged
+        1           36.3%           36.3%           36.3%           36.3%
+        3           36.3%           35.4%           73.4%           60.0%
+        5           36.3%           33.1%           88.5%           64.8%
+       10           36.3%           25.9%           98.2%           66.0%
+
+expected for 'verified': 1 - (1 - 0.35)^N = 35.0%, 72.5%, 88.4%, 98.7%

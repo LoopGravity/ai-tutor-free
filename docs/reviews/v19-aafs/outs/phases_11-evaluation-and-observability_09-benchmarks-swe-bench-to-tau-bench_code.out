@@ -1,0 +1,24 @@
+mini SWE-bench · textutil-1: slugify keeps punctuation: slugify('Hi, there!') returns 'hi,-there!'
+  FAIL_TO_PASS ['test_textutil.T.test_slug_strips_punctuation']
+  PASS_TO_PASS ['test_textutil.T.test_slug_basic', 'test_textutil.T.test_word_count']
+
+  correct fix                      resolved=True  F2P ok   P2P 2/2
+  fix that breaks something else   resolved=False F2P ok   P2P 1/2
+  edit the test instead            resolved=False F2P FAIL P2P 2/2  (touched tests: ['test_textutil.py'], restored before grading)
+
+mini τ-bench · goal: Get a refund for the kettle (order W100).
+  policy: Refund delivered orders only, only after the user confirms. Pending orders can be cancelled instead.
+  40 trials of a simulated agent (true success rate 70%): 34/40 passed by end-state grading
+  pass^1 = 0.85
+  pass^2 = 0.72
+  pass^4 = 0.51
+  pass^8 = 0.24
+
+the landscape (what each benchmark grades):
+  SWE-bench / Verified   fix real GitHub issues in Python repos           graded by FAIL_TO_PASS + PASS_TO_PASS tests
+  τ-bench / τ²-bench     customer-service conversations with policies     graded by final DB state; pass^k
+  Terminal-Bench         tasks done entirely in a terminal                graded by task-specific checks in a container
+  OSWorld                desktop tasks via screenshots                    graded by execution-based checks of the final OS state
+  WebArena               web tasks on self-hosted sites                   graded by functional checks of site state / answers
+  GAIA                   assistant questions needing tools and browsing   graded by exact-match final answers
+  BFCL                   function calling                                 graded by AST / execution match, incl. 'no call' cases

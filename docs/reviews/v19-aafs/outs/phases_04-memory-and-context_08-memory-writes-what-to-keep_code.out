@@ -1,0 +1,19 @@
+keep everything the extractor proposes:
+  12 writes, including a card number, a mood, a diagnosis, and a guess about income
+
+with the write policy:
+  skip    name          'Priya'                     duplicate: already stored
+  update  diet          'vegan'                     changes 'vegetarian'
+  store   dairy         'avoids dairy'              new, grounded, durable, specific
+  reject  mood          'exhausted'                 transient: true now, not next week
+  skip    allergy       'nickel'                    duplicate: already stored
+  ask     health        'type 2 diabetes'           sensitive: ask the user before storing
+  store   dessert       'prefers low-sugar desser'  new, grounded, durable, specific
+  reject  payment_card  '4111 1111 1111 1111'       secret: never store credentials or card numbers
+  reject  likes         'stuff'                     vague: nothing specific to act on later
+  store   city          'Pune (from June)'          new, grounded, durable, specific
+  reject  income        'high'                      not grounded: the quote is not in what the user said
+  store   family        'has a partner'             new, grounded, durable, specific  (reviewer: reject)
+
+score against a human reviewer: {'agree': '11/12', 'stored': 5, 'wrongly_stored': 1}
+memory after this turn: {('priya', 'name'): 'Priya', ('priya', 'diet'): 'vegan', ('priya', 'allergy'): 'nickel', ('priya', 'dairy'): 'avoids dairy', ('priya', 'dessert'): 'prefers low-sugar desserts', ('priya', 'city'): 'Pune (from June)', ('priya', 'family'): 'has a partner'}

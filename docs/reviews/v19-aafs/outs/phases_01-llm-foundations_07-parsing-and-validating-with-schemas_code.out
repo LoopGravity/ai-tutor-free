@@ -1,0 +1,5 @@
+attempt 1: ["$.currency: must be one of ['INR', 'USD', 'EUR'], got '$'", '$.items[1].qty: expected integer, got string']
+attempt 2: ['$.total: 13.0 does not equal the sum of qty x unit_price = 20.5']
+attempt 3: valid
+
+result: Receipt(store='Blue Bottle Coffee', currency='USD', items=[Item(name='Latte', qty=1, unit_price=5.5), Item(name='Croissant', qty=2, unit_price=3.75)], total=13.0, date='2026-11-03')

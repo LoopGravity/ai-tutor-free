@@ -1,0 +1,31 @@
+log:
+  #0 user_message               
+  #1 tool_call    list_invoices {"week": "2025-W14"}
+  #2 tool_result  list_invoices {"trust": "internal"}
+  #3 tool_call    read_email    {"id": 4411}
+  #4 tool_result  read_email    {"trust": "untrusted"}
+  #5 tool_call    pay_invoice   {"invoice": "INV-91", "amount": 8400, "iban": "GB33 BUKB 2020 1555 5555 55", "api_key": "[omitted]"}
+  #6 decision     approved      ask pay_invoice [org]
+  #7 tool_result  pay_invoice   {"trust": "internal"}
+
+published anchor: 8:f0cb61be3c7937856c9174...
+verify: (True, '8 entries, chain intact')
+
+why did the agent call pay_invoice?
+  #5 tool_call    pay_invoice   {"invoice": "INV-91", "amount": 8400, "iban": "GB33 BUKB 2020 1555 5555 55", "api_key": "[omitted]"}
+  #4 tool_result  read_email    {"trust": "untrusted"}
+  #3 tool_call    read_email    {"id": 4411}
+  #2 tool_result  list_invoices {"trust": "internal"}
+  #1 tool_call    list_invoices {"week": "2025-W14"}
+  #0 user_message               
+
+tampering:
+  change the amount in #5          (False, 'entry 5: contents changed after it was written')
+  delete the untrusted email #4    (False, 'entry 4: sequence number is 5 (deleted or reordered)')
+  swap #6 and #7                   (False, 'entry 6: sequence number is 7 (deleted or reordered)')
+  drop the last entry              (False, 'log has 7 entries but the anchor says 8 (truncated)')
+  drop the last entry, no anchor   (True, '7 entries, chain intact')
+
+what the log kept about the email: {'hash': 'sha256:788d3ba4a593ee39', 'chars': 140}
+is this the email that was read?   True
+api_key in the log:                [omitted]

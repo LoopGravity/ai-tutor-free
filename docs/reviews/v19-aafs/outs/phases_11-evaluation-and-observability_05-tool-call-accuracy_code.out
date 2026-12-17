@@ -1,0 +1,23 @@
+model: scripted predictions
+
+ ✓ What's the weather in Paris?                         -> get_weather      
+ ✗ Is it raining in Bengaluru right now? Use Fahrenheit -> get_weather        city='Bangalore'
+ ✓ How much is 250 US dollars in euros?                 -> convert_currency 
+ ✗ Convert 1,200 yen to Indian rupees                   -> convert_currency   amount should be a number, got str
+ ✓ Put 'Dentist' on my calendar for 2026-12-03 at 15:00 -> create_event     
+ ✗ Schedule a team lunch on 2026-12-18                  -> create_event       date='18/12/2026'
+ ✓ What does the handbook say about parental leave?     -> search_docs      
+ ✓ How many vacation days do we get? Check the handbook -> search_docs      
+ ✓ Thanks, that's all!                                  -> (no call)        
+ ✓ What is 12 times 7?                                  -> (no call)        
+ ✗ Book a meeting with Priya                            -> create_event       wrong tool create_event
+ ✓ Write a haiku about autumn                           -> (no call)        
+
+tool selection 92% · schema-valid calls 89% · argument values 75% · fully correct 67%
+called when it shouldn't: 1 · didn't call when it should: 0
+confusion (expected -> got):
+  get_weather       {'get_weather': 2}
+  convert_currency  {'convert_currency': 2}
+  create_event      {'create_event': 2}
+  search_docs       {'search_docs': 2}
+  (no call)         {'(no call)': 3, 'create_event': 1}

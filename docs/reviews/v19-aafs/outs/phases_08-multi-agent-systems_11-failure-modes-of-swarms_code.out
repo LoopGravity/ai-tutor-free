@@ -1,0 +1,30 @@
+delegation loop
+  no guard:   50 delegations and counting: planner -> researcher -> analyst -> planner -> researcher -> analyst -> planner ...
+  guarded:    stopped after 4 hops; returned to the user: 'no agent claims this task' (planner -> researcher -> analyst -> planner ...)
+  guard used: {'max_hops': 4}
+
+duplicate work
+  no guard:   4 pieces of work, 2 duplicated, covered ['pricing', 'security']
+  guarded:    4 pieces of work, 0 duplicated, covered ['integrations', 'pricing', 'security', 'support']
+  guard used: {'claim_tasks': True}
+
+runaway spawning
+  no guard:   63 model calls for one request
+  guarded:    20 calls, then the budget of 20 refused 21 more; partial result returned
+  guard used: {'budget': 20}
+
+error cascade
+  no guard:   final report states: ['export usage grew 40%', 'competitor X charges 30 EUR per seat', 'price at 25 EUR to undercut X']
+  guarded:    final report states: ['export usage grew 40%']; blocked unsourced fact before analyst: 'competitor X charges 30 EUR per seat'
+  guard used: {'require_sources': True}
+
+false completion
+  no guard:   agent said 'Release prepared. All done!' and the run ended; tests were never checked
+  guarded:    agent said 'done'; verifier found ['tests pass']; task reopened
+  guard used: {'verify_done': True}
+
+deadlock
+  no guard:   writer and reviewer each waiting for the other (killed by the demo after 0.3 s)
+  guarded:    writer timed out; sent a first draft without notes; reviewer reviewed the draft
+  guard used: {'wait_timeout': 0.2}
+

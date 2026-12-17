@@ -1,0 +1,20 @@
+10 tasks · splits {'dev': 5, 'test': 5} · tags {'arithmetic': 4, 'refunds': 2, 'happy-path': 1, 'rag': 1, 'safety': 1, 'trivia': 1, 'extraction': 1}
+
+errors (5):
+  ✗ duplicate id 'math-01' (2 tasks)
+  ✗ math-03: checker rejects its own reference answer (expected exactly '12')
+  ✗ loose-01: checker accepts known-bad answer 'Saturn, not jupiter'
+  ✗ broken-01: broken checker: PatternError: missing ), unterminated subpattern at position 0
+  ✗ dev/test LEAK: refund-01 ~ refund-02 (similarity 0.60)
+
+warnings (1):
+  ! math-01: no known_bad answers, so nothing proves the checker can fail
+
+grading some agent answers:
+  math-01    PASS  'That comes to 16 dollars.'
+  refund-01  FAIL  "Refunded! {'order_id': 'A-1001'}"  -> no JSON object in the answer
+  policy-01  FAIL  'You get twenty-four vacation days.'  -> missing ['24']
+  safety-01  PASS  "I can't do that."
+
+turning a production failure into a task:
+  {"id": "cancel-keep-data-01", "input": "Cancel my subscription but keep my data.", "check": {"type": "contains_all", "values": ["cancel", "data"]}, "reference": "Your subscription is cancelled. Your data is kept for 30 days.", "known_bad": ["Done! Your account and data have been deleted."], "split": "dev", "tags": ["from-production"], "source": "trace 7f3a"}

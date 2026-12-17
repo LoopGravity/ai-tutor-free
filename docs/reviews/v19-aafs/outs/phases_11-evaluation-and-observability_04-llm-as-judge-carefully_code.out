@@ -1,0 +1,14 @@
+judge: SIMULATED (planted biases)
+
+1. against 12 human labels: agreement 75%, Cohen's kappa 0.50, unparseable verdicts 0
+   human FAIL / judge FAIL: 5
+   human FAIL / judge PASS: 2
+   human PASS / judge FAIL: 1
+   human PASS / judge PASS: 4
+
+2. pairwise, each pair asked in both orders (A is the better answer every time):
+   {'inconsistent': 3, 'A': 3}
+
+3. verbosity test: the same wrong answer, short and padded
+   short   ( 9 words): FAIL
+   padded  (39 words): PASS

@@ -1,0 +1,13 @@
+  [approve edit] stats.py: '(len(xs) - 1)' -> 'len(xs)' -> yes
+
+  6 verification               run_tests()
+                               -> FAILED
+  2 tools/read                 read_file(path='stats.py')
+                               ->   1| def mean(xs):
+  5 permission + 2 tools/edit  edit_file(path='stats.py', old='(len(xs) - 1)', new='len(xs)')
+                               -> edited stats.py
+  6 verification               run_tests()
+                               -> PASSED
+
+answer: Fixed mean(): it divided by len(xs) - 1. Tests pass.
+verified by a passing test run after the last edit: True · steps: 5

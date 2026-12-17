@@ -1,0 +1,32 @@
+Incident: checkout is slow. Sources: log_reader, metrics_agent, hypothesizer, tester, decider
+  cycle  1: log_reader      posted S2, S3
+  cycle  2: metrics_agent   posted S4, S5, S6
+  cycle  3: hypothesizer    posted H7, H8
+  cycle  4: tester          posted E9
+  cycle  5: tester          posted E10
+  cycle  6: decider         posted C11
+  conclusion: database connection pool exhausted
+
+Add one source (deploy_watcher). Nothing else changes.
+  cycle  1: log_reader      posted S2, S3
+  cycle  2: metrics_agent   posted S4, S5, S6
+  cycle  3: deploy_watcher  posted S7
+  cycle  4: hypothesizer    posted H8, H9, H10
+  cycle  5: tester          posted E11
+  cycle  6: tester          posted E12
+  cycle  7: tester          posted E13
+  cycle  8: decider         posted C14
+  conclusion: bad deploy v3.18 leaks connections
+  why (provenance):
+    C14 conclusion by decider: root_cause=bad deploy v3.18 leaks connections
+      H10 hypothesis by hypothesizer: claim=bad deploy v3.18 leaks connections [supported]
+        S2 symptom by log_reader: source=logs, fact=ERROR pool exhausted (50/50 connections)
+          A1 alert by pager: service=checkout-api, fact=p99 latency > 3s
+        S7 symptom by deploy_watcher: source=deploys, fact=10:02 checkout-api v3.18 deployed
+          A1 (above)
+      E13 evidence by tester: verdict=supports, detail=connections never released in v3.18 code path
+        H10 (above)
+
+Two testers add a note to the same hypothesis at the same time
+  blind writes    : notes kept ['b'], conflicts retried: 0
+  versioned writes: notes kept ['a', 'b'], conflicts retried: 1

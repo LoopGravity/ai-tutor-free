@@ -1,0 +1,7 @@
+[text] streaming from fake server (37-byte chunks)
+  Streaming feels fast because the first words arrive in ~100ms, not after the whole reply. ✅
+   time to first token: 0.23s   total: 1.51s   chunks: 18   finish: stop   usage: {'prompt_tokens': 42, 'completion_tokens': 19}
+
+[tool call] arguments arrive in fragments
+  
+   finish: tool_calls   rebuilt tool calls: [{'id': 'call_9', 'name': 'get_weather', 'arguments': {'city': 'Bengaluru', 'unit': '°C'}}]

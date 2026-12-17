@@ -1,0 +1,20 @@
+VI
+> > > v
+> > > v
+> > > v
+> > > G
+MC
+> > v v
+> v v v
+> > v v
+v > > G
+SARSA
+> v v v
+v v v v
+v v v v
+> > > G
+Q-learning
+> > > v
+> > > v
+> > > v
+> > > G

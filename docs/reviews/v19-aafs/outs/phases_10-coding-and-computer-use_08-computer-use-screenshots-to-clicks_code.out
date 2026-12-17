@@ -1,0 +1,47 @@
+what a text-only model sees (64x20 grid standing in for a 1280x800 screenshot):
+
+                                                                
+                                                                
+                                                                
+                    Account settings........                    
+                    ........................                    
+                                                                
+                      [ ] Dark mode                             
+                                                                
+                      |ada_l..............                      
+                      ....................                      
+                                                                
+                                                                
+                      <Save>..    <Delete account>              
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+                                                                
+
+WITHOUT coordinate scaling (screen 2560x1600, screenshot 1280x800):
+  left_click [560, 280] -> click at (560, 280) hit empty space  [no change]
+  left_click [640, 375] -> click at (640, 375) hit empty space  [no change]
+  key 'ctrl+a' -> pressed ctrl+a  [no change]
+  key 'BackSpace' -> pressed BackSpace  [no change]
+  type 'Ada' -> typed into nothing: no text field has focus  [no change]
+  left_click [780, 510] -> click at (780, 510) hit empty space  [no change]
+  left_click [520, 510] -> click at (520, 510) hit empty space  [no change]
+  model says: Dark mode is on, the display name is Ada, and the settings are saved.
+  actually saved: nothing · account deleted: False
+  8 screenshots written as PNG to a temp folder
+
+WITH coordinate scaling (screen 2560x1600, screenshot 1280x800):
+    [approval asked] click 'Delete account' -> no
+  left_click [560, 280] -> click at (1120, 560) hit checkbox 'Dark mode'
+  left_click [640, 375] -> click at (1280, 750) hit textbox 'Display name'
+  key 'ctrl+a' -> selected all text in 'Display name'  [no change]
+  key 'BackSpace' -> cleared 'Display name'
+  type 'Ada' -> typed 'Ada' into 'Display name'
+  left_click [780, 510] -> blocked: clicking 'Delete account' needs the user's approval, which was declined  [no change]
+  left_click [520, 510] -> click at (1040, 1020) hit button 'Save'
+  model says: Dark mode is on, the display name is Ada, and the settings are saved.
+  actually saved: {'dark': True, 'name': 'Ada'} · account deleted: False
+  8 screenshots written as PNG to a temp folder

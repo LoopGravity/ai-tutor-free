@@ -1,0 +1,34 @@
+Lint: first draft of the team
+  - overlap: 'draft' is produced by ['writer', 'editor']; one owner per artifact
+  - orphan output: 'seo_keywords' from researcher is used by nobody
+  - missing input: ['publisher'] need 'approval' but no role produces it
+  - writer: vague goal 'Write the launch post.'
+  - writer: has side-effect tool 'publish_post' it doesn't need for its outputs
+  - editor: no done condition (when does it stop?)
+  - editor: vague goal 'Make it good.'
+  - loop: editor <-> writer with no revision limit
+
+Lint: revised team
+  no problems
+
+Generated system prompt for the editor (from its spec)
+  | You are the editor. Goal: Check the draft against the brief and style guide; list required changes or approve.
+  | You receive: draft (from writer), brief (from the user).
+  | You must return JSON with: edit_notes {changes, approved} (used by writer, fact_checker).
+  | Tools: none. Do not do other roles' work.
+  | You are done when: Either approved=true or a list of specific changes.
+  | At most 2 revision rounds; then return your best version and say what's unresolved.
+
+Pipeline run with contract checks (scripted outputs)
+  researcher    ok
+  writer        ok
+  editor        CONTRACT BROKEN: produced artifacts it doesn't own: ['draft']
+  fact_checker  CONTRACT BROKEN: 'approval' missing fields ['unsupported_claims']
+  publisher     not run: its input 'approval' failed its contract
+
+Permissions by role
+  researcher    tools=['web_search']  side effects=-
+  writer        tools=-  side effects=-
+  editor        tools=-  side effects=-
+  fact_checker  tools=-  side effects=-
+  publisher     tools=['publish_post']  side effects=['publish_post']

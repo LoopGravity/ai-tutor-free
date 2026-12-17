@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/rlbook/run/code/ch04/mc_es.py", line 45, in <module>
+    Q, pi = mc_es(gamma=0.9)
+            ~~~~~^^^^^^^^^^^
+  File "/workspace/rlbook/run/code/ch04/mc_es.py", line 20, in mc_es
+    Q = {s: {a: random.random() for a in ACTIONS} for s in STATES}
+                                                           ^^^^^^
+NameError: name 'STATES' is not defined

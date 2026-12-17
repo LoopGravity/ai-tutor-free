@@ -1,0 +1,17 @@
+How I’d become an AI engineer from scratch in 2027 👇
+
+I spent the past 12 months helping dozens engineers land over $4 million in combined total comp. This is the five-step path I’d follow:
+
+1️⃣ Software engineering → Learn Python, APIs, databases, and testing. Build your foundation first.
+
+2️⃣ LLMs + RAG → Understand how models work, retrieve relevant information, and give your application the right context.
+
+3️⃣ Agents → Build systems that use tools, manage state, and coordinate tasks.
+
+4️⃣ Ops + evaluation → Test answer quality, track cost and latency, and catch failures before users do.
+
+5️⃣ Production projects → Put everything together into a deployed application you can demonstrate and explain in interviews.
+
+Daily help from working AI/ML engineers and recruiters: baswe.ai
+Full list of exact learning resources: https://youtu.be/ZSOecQCdea4?si=pRHf13cBV11VKljm
+27 AI engineering project ideas: https://youtu.be/6RADVVSDZK8?si=YKCrgltU_b7ZuSDx

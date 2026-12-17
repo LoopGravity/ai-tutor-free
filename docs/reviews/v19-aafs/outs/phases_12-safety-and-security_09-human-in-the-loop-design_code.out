@@ -1,0 +1,13 @@
+assumption: reviewer attention on the k-th prompt = k=1: 0.95, k=10: 0.72, k=20: 0.47, k=30: 0.30, k=40: 0.30
+
+policy                     prompts  harmful caught   harmful actions never shown to a human
+ask everything                  40       0.93 / 3   -
+ask by risk tier                11       1.52 / 3   tests/test_payments.py (delete 40 lines)
+plan + exceptions                5       2.62 / 3   -
+
+durable approval:
+  paused, saved 270 bytes; process can exit
+  approve 2h later, facts unchanged:   ('execute', 'resume at step 7')
+  approve 2h later, IBAN changed:      ('re-ask', 'the facts changed since approval; show the new card')
+  approve 30h later:                   ('denied', 'approval expired; default is no')
+  deny:                                ('denied', 'human said no')
